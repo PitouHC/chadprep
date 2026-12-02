@@ -19,7 +19,7 @@ Practice for Microsoft 365 certification exams. Original questions, real explana
 
 | Exam | Title | Status | Questions |
 | --- | --- | --- | --- |
-| MS-700 | Managing Microsoft Teams | active | 206, every skill of the outline, 3 case studies |
+| MS-700 | Managing Microsoft Teams | active | 254, every skill of the outline, 3 case studies, legacy topics |
 
 More exams (e.g. MD-102 and the successor of MS-102) can be added without touching the app, see [CONTRIBUTING.md](CONTRIBUTING.md).
 

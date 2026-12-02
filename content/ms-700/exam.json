@@ -151,6 +151,21 @@
       "title": "Voice routing"
     },
     {
+      "id": "calling-voicemail",
+      "parent": "teams-phone",
+      "title": "Calling & voicemail policies"
+    },
+    {
+      "id": "audio-conferencing",
+      "parent": "teams-phone",
+      "title": "Audio Conferencing"
+    },
+    {
+      "id": "emergency-calling",
+      "parent": "teams-phone",
+      "title": "Emergency calling"
+    },
+    {
       "id": "governance",
       "title": "Governance & lifecycle",
       "description": {
@@ -228,6 +243,11 @@
       "id": "org-wide-teams",
       "parent": "teams-management",
       "title": "Org-wide teams"
+    },
+    {
+      "id": "frontline-advisor",
+      "parent": "teams-management",
+      "title": "Frontline teams & Teams Advisor"
     },
     {
       "id": "channels-chats",
@@ -348,6 +368,16 @@
       "title": "Meeting templates"
     },
     {
+      "id": "meeting-branding",
+      "parent": "meetings-events",
+      "title": "Themes & virtual appointments"
+    },
+    {
+      "id": "meeting-copilot",
+      "parent": "meetings-events",
+      "title": "Copilot in meetings"
+    },
+    {
       "id": "security-compliance",
       "title": "Security & compliance",
       "description": {
@@ -386,12 +416,35 @@
       "title": "Conditional Access"
     },
     {
+      "id": "defender",
+      "parent": "security-compliance",
+      "title": "Defender for Office 365"
+    },
+    {
       "id": "devices",
       "title": "Devices & VDI",
       "description": {
         "de": "Teams Rooms Lizenzen, Remote Provisioning, Teams in VDI.",
         "en": "Teams Rooms licensing, remote provisioning, Teams in VDI."
       }
+    },
+    {
+      "id": "legacy",
+      "title": "Coexistence & legacy",
+      "description": {
+        "de": "Themen, die in der aktuellen Outline nicht mehr stehen, aber in Übungsfragen noch vorkommen: Koexistenzmodi mit Skype for Business, Interop, Teams live events.",
+        "en": "Topics no longer in the current outline that still show up in practice questions: coexistence modes with Skype for Business, interop, Teams live events."
+      }
+    },
+    {
+      "id": "coexistence",
+      "parent": "legacy",
+      "title": "Coexistence modes & interop"
+    },
+    {
+      "id": "live-events",
+      "parent": "legacy",
+      "title": "Teams live events (retired)"
     },
     {
       "id": "case-studies",
@@ -423,6 +476,8 @@
     "questions/teams-channels-apps.json",
     "questions/network-monitoring.json",
     "questions/meetings-security-devices.json",
+    "questions/coexistence-legacy.json",
+    "questions/outline-gaps.json",
     "questions/case-studies.json"
   ]
 }

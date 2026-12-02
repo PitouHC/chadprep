@@ -1,0 +1,569 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "schema": 1,
+  "exam": "ms-700",
+  "title": "Coexistence and legacy topics",
+  "questions": [
+    {
+      "id": "ms700.coex.online-only",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "single",
+      "prompt": "Which coexistence mode can a user have whose account is homed in the cloud (pure online)?",
+      "options": [
+        {
+          "text": "TeamsOnly",
+          "correct": true
+        },
+        {
+          "text": "Islands"
+        },
+        {
+          "text": "SfBWithTeamsCollab"
+        },
+        {
+          "text": "Any mode the admin assigns"
+        }
+      ],
+      "hint": {
+        "de": "Ohne Skype for Business on-premises gibt es nur noch eins.",
+        "en": "Without on-premises Skype for Business, only one is left."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Für reine Online-Benutzer ist TeamsOnly der einzige verfügbare Modus. Die anderen Modi gibt es nur für Benutzer, die in Skype for Business Server on-premises liegen.",
+          "en": "Correct. TeamsOnly is the only mode available for pure online users. The other modes only exist for users homed in Skype for Business Server on-premises."
+        },
+        "wrong": {
+          "de": "Cloud-Benutzer können nur TeamsOnly sein. Alle anderen Modi gelten nur für on-premises gehostete Benutzer.",
+          "en": "Cloud users can only be TeamsOnly. All other modes only apply to users homed on-premises."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-and-skypeforbusiness-coexistence-and-interoperability",
+        "https://learn.microsoft.com/en-us/microsoftteams/setting-your-coexistence-and-upgrade-settings"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.mode-not-online",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "single",
+      "prompt": "An admin tries to assign SfBWithTeamsCollab to a user who was moved to the cloud. Why does it fail?",
+      "options": [
+        {
+          "text": "Only users homed in Skype for Business Server on-premises can get other modes",
+          "correct": true
+        },
+        {
+          "text": "The mode requires a Teams Premium license on that user's account"
+        },
+        {
+          "text": "The mode can only be set org-wide, never for a single user"
+        },
+        {
+          "text": "The user must sign out of Teams before the mode can change"
+        }
+      ],
+      "hint": {
+        "de": "Es hängt daran, wo das Konto liegt.",
+        "en": "It depends on where the account is homed."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Andere Modi als TeamsOnly gelten nur für on-premises gehostete Benutzer, und umgekehrt können nur Cloud-Benutzer TeamsOnly haben.",
+          "en": "Correct. Modes other than TeamsOnly only apply to users homed on-premises, and conversely only cloud users can have TeamsOnly."
+        },
+        "wrong": {
+          "de": "Der Modus scheitert, weil der Benutzer in der Cloud liegt. Lizenz oder Ebene sind nicht das Problem, der Modus lässt sich auch pro Benutzer setzen.",
+          "en": "The mode fails because the user is homed in the cloud. License or scope isn't the problem; the mode can be set per user too."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/setting-your-coexistence-and-upgrade-settings"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.islands-federation",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "single",
+      "prompt": "An on-premises user is in Islands mode. A partner from another company sends the user a chat message. Where does it arrive?",
+      "options": [
+        {
+          "text": "In Skype for Business",
+          "correct": true
+        },
+        {
+          "text": "In Teams"
+        },
+        {
+          "text": "In both clients"
+        },
+        {
+          "text": "In Outlook as an email"
+        }
+      ],
+      "hint": {
+        "de": "Federation läuft in Islands über den alten Client.",
+        "en": "In Islands, federation goes through the old client."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. In Islands landen alle Nachrichten und Anrufe von föderierten Benutzern in Skype for Business.",
+          "en": "Correct. In Islands, all messages and calls from federated users are delivered to Skype for Business."
+        },
+        "wrong": {
+          "de": "Föderierte Nachrichten landen in Islands immer in Skype for Business. Intern spricht Teams mit Teams und Skype mit Skype.",
+          "en": "Federated messages always land in Skype for Business in Islands. Internally, Teams talks to Teams and Skype to Skype."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-and-skypeforbusiness-coexistence-and-interoperability"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.meetings-first",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "single",
+      "prompt": "On-premises users should keep chat and calling in Skype for Business, but schedule new meetings in Teams and use teams and channels. Which mode fits?",
+      "options": [
+        {
+          "text": "SfBWithTeamsCollabAndMeetings",
+          "correct": true
+        },
+        {
+          "text": "SfBWithTeamsCollab"
+        },
+        {
+          "text": "Islands with Teams meetings"
+        },
+        {
+          "text": "SfBOnly with Teams meetings"
+        }
+      ],
+      "hint": {
+        "de": "Er wird auch „Meetings First“ genannt.",
+        "en": "It's also called 'Meetings First'."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. SfBWithTeamsCollabAndMeetings (Meetings First): Chat und Anrufe bleiben in Skype for Business, Meetings und Channel-Zusammenarbeit laufen in Teams. Microsoft empfiehlt ihn für Benutzer, die vorher in SfBOnly oder SfBWithTeamsCollab waren.",
+          "en": "Correct. SfBWithTeamsCollabAndMeetings (Meetings First): chat and calls stay in Skype for Business, meetings and channel collaboration run in Teams. Microsoft recommends it for users previously in SfBOnly or SfBWithTeamsCollab."
+        },
+        "wrong": {
+          "de": "Richtig ist SfBWithTeamsCollabAndMeetings. SfBWithTeamsCollab lässt Meetings in Skype for Business.",
+          "en": "The answer is SfBWithTeamsCollabAndMeetings. SfBWithTeamsCollab keeps meetings in Skype for Business."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-and-skypeforbusiness-coexistence-and-interoperability"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.collab-only",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "yesno",
+      "prompt": "Users are in SfBWithTeamsCollab mode. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "They can use teams and channels in Teams.",
+          "answer": true
+        },
+        {
+          "text": "Private chat and calling in Teams are on by default.",
+          "answer": false
+        },
+        {
+          "text": "New meetings are scheduled as Teams meetings.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Nur Zusammenarbeit, sonst alles Skype.",
+        "en": "Collaboration only, everything else is Skype."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. In SfBWithTeamsCollab bringt Teams nur Teams, Channels, Dateien und Apps. Privater Chat, Anrufe und Meeting-Planung in Teams sind standardmäßig aus.",
+          "en": "All correct. In SfBWithTeamsCollab, Teams only adds teams, channels, files and apps. Private chat, calling and meeting scheduling in Teams are off by default."
+        },
+        "wrong": {
+          "de": "Privater Chat, Anrufe und Meetings bleiben in Skype for Business. Nur die Aussage zu Teams und Channels stimmt.",
+          "en": "Private chat, calls and meetings stay in Skype for Business. Only the statement about teams and channels is true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-and-skypeforbusiness-coexistence-and-interoperability"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.receiver-governs",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "single",
+      "prompt": "A Skype for Business user sends a chat to a colleague. What decides in which client the colleague receives it?",
+      "options": [
+        {
+          "text": "The coexistence mode of the receiver",
+          "correct": true
+        },
+        {
+          "text": "The coexistence mode of the sender"
+        },
+        {
+          "text": "The org-wide default mode only"
+        },
+        {
+          "text": "The client the receiver used last"
+        }
+      ],
+      "hint": {
+        "de": "Es zählt die empfangende Seite.",
+        "en": "The receiving side counts."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Der Koexistenzmodus des Empfängers steuert die Interoperabilität. Ist der Empfänger in Islands, gibt es keine Interop.",
+          "en": "Correct. The receiver's coexistence mode governs interoperability. If the receiver is in Islands, there's no interop."
+        },
+        "wrong": {
+          "de": "Entscheidend ist der Modus des Empfängers. Bei Islands gibt es gar keine Interop.",
+          "en": "The receiver's mode decides. With Islands there's no interop at all."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-and-skypeforbusiness-coexistence-and-interoperability"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.interop-limits",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "yesno",
+      "prompt": "A Teams user and a Skype for Business user chat through native interop. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "Interop chats are plain text; rich text and emoticons aren't supported.",
+          "answer": true
+        },
+        {
+          "text": "They can send files to each other in their 1:1 chat.",
+          "answer": false
+        },
+        {
+          "text": "A Teams group chat can include the Skype for Business user.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Interop ist der kleinste gemeinsame Nenner.",
+        "en": "Interop is the lowest common denominator."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Interop-Chats sind reiner Text, Dateiübertragung zwischen den Clients geht nicht, und Gruppenchats in Teams können nur Teams-Benutzer enthalten.",
+          "en": "All correct. Interop chats are plain text, file transfer between the clients isn't supported, and Teams group chats can only include Teams users."
+        },
+        "wrong": {
+          "de": "Dateiübertragung und gemischte Gruppenchats gehen nicht. Nur die Aussage zu reinem Text stimmt.",
+          "en": "File transfer and mixed group chats don't work. Only the plain-text statement is true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-and-skypeforbusiness-coexistence-and-interoperability"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.escalation",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "single",
+      "prompt": "A Teams user wants to share their screen with a Skype for Business user during an interop chat. What happens?",
+      "options": [
+        {
+          "text": "They escalate to a Meet now meeting, which works by default",
+          "correct": true
+        },
+        {
+          "text": "Screen sharing works natively in the interop chat"
+        },
+        {
+          "text": "An admin must first enable a federation setting"
+        },
+        {
+          "text": "Screen sharing between the clients isn't possible at all"
+        }
+      ],
+      "hint": {
+        "de": "Der Umweg führt über ein Meeting.",
+        "en": "The detour goes through a meeting."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Natives Screen Sharing gibt es nicht, aber Interop Escalation: Einer startet ein Meet-now-Meeting und lädt den anderen ein. Das ist standardmäßig an, abschalten lässt es sich in Teams mit -AllowPrivateMeetNow $false.",
+          "en": "Correct. There's no native screen sharing, but interop escalation: one user starts a Meet now meeting and invites the other. It's on by default; in Teams you turn it off with -AllowPrivateMeetNow $false."
+        },
+        "wrong": {
+          "de": "Screen Sharing geht über Interop Escalation, also ein Meet-now-Meeting. Das ist ohne Admin-Einstellung aktiv.",
+          "en": "Screen sharing works through interop escalation, a Meet now meeting. It's active without any admin setting."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-and-skypeforbusiness-coexistence-and-interoperability"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.teamsonly-presence",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "single",
+      "prompt": "A user is in TeamsOnly mode. Which presence do Skype for Business users see for this user?",
+      "options": [
+        {
+          "text": "The Teams presence",
+          "correct": true
+        },
+        {
+          "text": "The Skype for Business presence"
+        },
+        {
+          "text": "No presence at all"
+        },
+        {
+          "text": "Whichever client was used last"
+        }
+      ],
+      "hint": {
+        "de": "Ein Modus, eine Quelle.",
+        "en": "One mode, one source."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Bei TeamsOnly sehen alle anderen die Teams-Presence des Benutzers, egal welchen Client sie nutzen.",
+          "en": "Correct. With TeamsOnly, everyone sees the user's Teams presence, whatever client they use."
+        },
+        "wrong": {
+          "de": "Bei TeamsOnly zählt nur die Teams-Presence. In Islands wären die Presence-Infos beider Clients unabhängig.",
+          "en": "With TeamsOnly, only the Teams presence counts. In Islands, the presence of both clients would be independent."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-and-skypeforbusiness-coexistence-and-interoperability"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.tenant-teamsonly",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "multi",
+      "prompt": "Contoso wants to set TeamsOnly for the entire tenant. Which TWO steps must be completed first?",
+      "options": [
+        {
+          "text": "Move all on-premises users to TeamsOnly with Move-CsUser",
+          "correct": true
+        },
+        {
+          "text": "Update the Skype for Business DNS records to point to Microsoft 365",
+          "correct": true
+        },
+        {
+          "text": "Assign Teams Premium to all users"
+        },
+        {
+          "text": "Delete all Skype for Business meetings"
+        },
+        {
+          "text": "Turn on 'Download the Teams app in the background'"
+        }
+      ],
+      "hint": {
+        "de": "Benutzer und DNS.",
+        "en": "Users and DNS."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Erst alle on-premises Benutzer mit Move-CsUser verschieben, dann die Skype-for-Business-DNS-Einträge auf Microsoft 365 umstellen. Benutzer können danach weiter an Skype-Meetings teilnehmen.",
+          "en": "Correct. First move all on-premises users with Move-CsUser, then point the Skype for Business DNS records to Microsoft 365. Users can still join Skype meetings afterwards."
+        },
+        "wrong": {
+          "de": "Nötig sind Move-CsUser für alle on-premises Benutzer und angepasste DNS-Einträge. Der Hintergrund-Download ist nur eine Komfortoption.",
+          "en": "You need Move-CsUser for all on-premises users and updated DNS records. The background download is only a convenience option."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/setting-your-coexistence-and-upgrade-settings"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.where-set",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "single",
+      "prompt": "Where do you set the coexistence mode for a single user in the Teams admin center?",
+      "options": [
+        {
+          "text": "Users > Manage users > the user > Account > Teams upgrade",
+          "correct": true
+        },
+        {
+          "text": "Teams > Teams policies > the user's policy > Upgrade"
+        },
+        {
+          "text": "Voice > Calling policies > the user > Coexistence"
+        },
+        {
+          "text": "Org-wide settings > External access > the user"
+        }
+      ],
+      "hint": {
+        "de": "Pro Benutzer liegt es im Benutzerkonto.",
+        "en": "Per user, it lives on the user account."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Pro Benutzer: Users > Manage users > Benutzer > Account > Teams upgrade. Org-weit: Teams > Teams upgrade settings.",
+          "en": "Correct. Per user: Users > Manage users > the user > Account > Teams upgrade. Org-wide: Teams > Teams upgrade settings."
+        },
+        "wrong": {
+          "de": "Der Modus pro Benutzer sitzt im Benutzerkonto unter Teams upgrade, der org-weite unter Teams > Teams upgrade settings.",
+          "en": "The per-user mode sits on the user account under Teams upgrade; the org-wide one under Teams > Teams upgrade settings."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/setting-your-coexistence-and-upgrade-settings"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.coex.background-download",
+      "skill": "env.governance",
+      "focus": [
+        "coexistence"
+      ],
+      "type": "single",
+      "prompt": "You turn on 'Download the Teams app in the background for Skype for Business users'. When is this setting honored?",
+      "options": [
+        {
+          "text": "Only for TeamsOnly users or with upgrade notifications on",
+          "correct": true
+        },
+        {
+          "text": "Always, for every user who still runs Skype for Business"
+        },
+        {
+          "text": "Only for users on Mac that use Microsoft AutoUpdate"
+        },
+        {
+          "text": "Only after the whole tenant has been set to TeamsOnly"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt eine Bedingung.",
+        "en": "There's a condition."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Der stille Download auf Windows greift nur, wenn der Benutzer TeamsOnly ist oder die Upgrade-Benachrichtigung in Skype for Business aktiviert ist.",
+          "en": "Correct. The silent download on Windows only applies if the user is TeamsOnly or upgrade notifications in Skype for Business are enabled."
+        },
+        "wrong": {
+          "de": "Bedingung ist TeamsOnly oder eine aktivierte Upgrade-Benachrichtigung. Mac spielt keine Rolle, die Option betrifft Windows.",
+          "en": "The condition is TeamsOnly or enabled upgrade notifications. Mac doesn't matter; the option is about Windows."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/setting-your-coexistence-and-upgrade-settings"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.legacy.live-events",
+      "skill": "calling.meetings",
+      "focus": [
+        "live-events"
+      ],
+      "type": "yesno",
+      "prompt": "Contoso still uses Teams live events for its quarterly all-hands. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "Teams live events were retired on June 30, 2026.",
+          "answer": true
+        },
+        {
+          "text": "Live events scheduled before the retirement keep working until February 28, 2027.",
+          "answer": true
+        },
+        {
+          "text": "Microsoft recommends switching to webinars for events at scale.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Der Nachfolger für große Events ist ein anderes Format.",
+        "en": "The successor for large events is another format."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Live events wurden am 30.06.2026 abgekündigt, vorher geplante laufen bis 28.02.2027. Nachfolger für große Events sind Town Halls.",
+          "en": "All correct. Live events were retired on June 30, 2026; events scheduled before then run until February 28, 2027. The successor for large events is town halls."
+        },
+        "wrong": {
+          "de": "Der Nachfolger sind Town Halls, nicht Webinare. Die beiden Datumsaussagen stimmen.",
+          "en": "The successor is town halls, not webinars. The two date statements are true."
+        }
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/teams/meetings/switch-from-microsoft-teams-live-events-to-town-halls"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    }
+  ]
+}

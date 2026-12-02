@@ -1,0 +1,1523 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "schema": 1,
+  "exam": "ms-700",
+  "title": "Outline gaps: calling and voicemail policies, conferencing, emergency calling, meetings, Defender, MTO, frontline, devices",
+  "questions": [
+    {
+      "id": "ms700.call.private-calls",
+      "skill": "calling.phone",
+      "focus": [
+        "calling-voicemail"
+      ],
+      "type": "single",
+      "prompt": "Interns should not be able to make or receive any calls in Teams, but chat and meetings must keep working. Which calling policy setting do you turn off?",
+      "options": [
+        {
+          "text": "Make private calls",
+          "correct": true
+        },
+        {
+          "text": "Web PSTN calling"
+        },
+        {
+          "text": "Delegation for inbound and outbound calls"
+        },
+        {
+          "text": "Music on hold for calls"
+        }
+      ],
+      "hint": {
+        "de": "Eine Einstellung schaltet die gesamte Telefonie ab.",
+        "en": "One setting turns off all calling."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. „Make private calls“ steuert alle Anruffunktionen in Teams. Aus heißt: keine Anrufe, Chat und Meetings bleiben.",
+          "en": "Correct. 'Make private calls' controls all calling capabilities in Teams. Off means no calls; chat and meetings stay."
+        },
+        "wrong": {
+          "de": "Richtig ist „Make private calls“. Web PSTN calling betrifft nur Telefonnummern im Web-Client.",
+          "en": "The answer is 'Make private calls'. Web PSTN calling only covers phone numbers in the web client."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-calling-policy"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.call.no-voicemail",
+      "skill": "calling.phone",
+      "focus": [
+        "calling-voicemail"
+      ],
+      "type": "single",
+      "prompt": "Calls to a group of users must never go to voicemail. Where do you configure this?",
+      "options": [
+        {
+          "text": "Set 'Voicemail for inbound calls' to Off in their calling policy",
+          "correct": true
+        },
+        {
+          "text": "Turn off transcription in their voicemail policy"
+        },
+        {
+          "text": "Remove their Exchange Online license"
+        },
+        {
+          "text": "Set the maximum voicemail length to zero in the voicemail policy"
+        }
+      ],
+      "hint": {
+        "de": "Weiterleitung an Voicemail ist eine Routing-Frage.",
+        "en": "Routing to voicemail is a routing question."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ob Anrufe an Voicemail geroutet werden, steuert die Calling Policy (On, Let users decide, Off). In PowerShell z. B. -AllowVoicemail AlwaysDisabled.",
+          "en": "Correct. Whether calls are routed to voicemail is controlled by the calling policy (On, Let users decide, Off). In PowerShell e.g. -AllowVoicemail AlwaysDisabled."
+        },
+        "wrong": {
+          "de": "Das gehört in die Calling Policy, nicht in die Voicemail Policy. Die Voicemail Policy regelt Transkription, Übersetzung und Ansagesprache.",
+          "en": "This belongs in the calling policy, not the voicemail policy. The voicemail policy handles transcription, translation and prompt language."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-calling-policy",
+        "https://learn.microsoft.com/en-us/microsoftteams/set-up-phone-system-voicemail"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.call.forward-external",
+      "skill": "calling.phone",
+      "focus": [
+        "calling-voicemail"
+      ],
+      "type": "single",
+      "prompt": "Users may forward calls to colleagues, but not to external phone numbers such as private mobiles. Which setting meets the requirement?",
+      "options": [
+        {
+          "text": "Call forwarding and simultaneous ringing to external phone numbers: Off",
+          "correct": true
+        },
+        {
+          "text": "Call forwarding and simultaneous ringing to people in your organization: Off"
+        },
+        {
+          "text": "Prevent toll bypass and send calls through the PSTN: On"
+        },
+        {
+          "text": "Inbound calls can be routed to call groups: Off"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt zwei getrennte Weiterleitungs-Einstellungen.",
+        "en": "There are two separate forwarding settings."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die Calling Policy trennt Weiterleitung intern und an externe Nummern. Hier schaltest du nur die externe ab.",
+          "en": "Correct. The calling policy separates forwarding to people in the organization and to external numbers. Here you only turn off the external one."
+        },
+        "wrong": {
+          "de": "Nur die Einstellung für externe Nummern muss aus. Die interne Weiterleitung soll ja erlaubt bleiben.",
+          "en": "Only the setting for external numbers must be off. Internal forwarding should stay allowed."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-calling-policy"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.call.participant-agreement",
+      "skill": "calling.phone",
+      "focus": [
+        "calling-voicemail"
+      ],
+      "type": "single",
+      "prompt": "Before a 1:1 Teams call is recorded or transcribed, every participant must explicitly agree. Which policy contains this setting?",
+      "options": [
+        {
+          "text": "The calling policy",
+          "correct": true
+        },
+        {
+          "text": "The voicemail policy"
+        },
+        {
+          "text": "The messaging policy"
+        },
+        {
+          "text": "The app setup policy"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um Anrufe, nicht um Meetings.",
+        "en": "It's about calls, not meetings."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. „Require participant agreement for recording and transcription“ steht in der Calling Policy. Bis zur Zustimmung sind Audio, Video und Bildschirmfreigabe des Teilnehmers aus.",
+          "en": "Correct. 'Require participant agreement for recording and transcription' is in the calling policy. Until they agree, the participant's audio, video and sharing are off."
+        },
+        "wrong": {
+          "de": "Die Zustimmungspflicht für Anrufe sitzt in der Calling Policy.",
+          "en": "The agreement requirement for calls sits in the calling policy."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-calling-policy"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.call.web-pstn",
+      "skill": "calling.phone",
+      "focus": [
+        "calling-voicemail"
+      ],
+      "type": "single",
+      "prompt": "Which calling policy setting lets users call phone numbers from the Teams web client, and what is its default?",
+      "options": [
+        {
+          "text": "Web PSTN calling, on by default",
+          "correct": true
+        },
+        {
+          "text": "Make private calls, off by default"
+        },
+        {
+          "text": "Web PSTN calling, off by default"
+        },
+        {
+          "text": "Music on hold for calls, on by default"
+        }
+      ],
+      "hint": {
+        "de": "Der Name sagt es.",
+        "en": "The name says it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. „Web PSTN calling“ erlaubt PSTN-Anrufe im Web-Client und ist standardmäßig an.",
+          "en": "Correct. 'Web PSTN calling' allows PSTN calls in the web client and is on by default."
+        },
+        "wrong": {
+          "de": "Die Einstellung heißt „Web PSTN calling“ und ist standardmäßig an.",
+          "en": "The setting is 'Web PSTN calling', and it's on by default."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-calling-policy"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.vm.storage",
+      "skill": "calling.phone",
+      "focus": [
+        "calling-voicemail"
+      ],
+      "type": "single",
+      "prompt": "Where does Cloud Voicemail store voicemail messages of Teams users?",
+      "options": [
+        {
+          "text": "In the user's Exchange mailbox",
+          "correct": true
+        },
+        {
+          "text": "In the user's OneDrive"
+        },
+        {
+          "text": "In a dedicated Azure storage account"
+        },
+        {
+          "text": "In the Teams chat with the caller"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt keinen eigenen Voicemail-Speicher.",
+        "en": "There's no separate voicemail storage."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Cloud Voicemail legt Nachrichten im Exchange-Postfach des Benutzers ab, einen eigenen Speicher gibt es nicht.",
+          "en": "Correct. Cloud Voicemail puts messages in the user's Exchange mailbox; there's no separate storage."
+        },
+        "wrong": {
+          "de": "Voicemail landet im Exchange-Postfach des Benutzers.",
+          "en": "Voicemail goes to the user's Exchange mailbox."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/set-up-phone-system-voicemail"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.vm.license",
+      "skill": "calling.phone",
+      "focus": [
+        "calling-voicemail"
+      ],
+      "type": "single",
+      "prompt": "A user without a Teams Phone license receives a Teams call that isn't answered. Can it go to Cloud Voicemail?",
+      "options": [
+        {
+          "text": "Yes; Cloud Voicemail doesn't require a Teams Phone license",
+          "correct": true
+        },
+        {
+          "text": "No; Cloud Voicemail requires Teams Phone Standard"
+        },
+        {
+          "text": "Only if the user also has a Calling Plan"
+        },
+        {
+          "text": "Only if Audio Conferencing is assigned"
+        }
+      ],
+      "hint": {
+        "de": "Voicemail ist für Teams-Benutzer automatisch eingerichtet.",
+        "en": "Voicemail is set up automatically for Teams users."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Cloud Voicemail wird für Teams-Benutzer automatisch bereitgestellt. Eine Teams Phone Lizenz ist dafür laut Doku nicht nötig.",
+          "en": "Correct. Cloud Voicemail is provisioned automatically for Teams users. Per the docs, a Teams Phone license isn't required for it."
+        },
+        "wrong": {
+          "de": "Cloud Voicemail braucht keine Teams Phone Lizenz.",
+          "en": "Cloud Voicemail doesn't need a Teams Phone license."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/set-up-phone-system-voicemail"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.vm.policy-vs-calling",
+      "skill": "calling.phone",
+      "focus": [
+        "calling-voicemail"
+      ],
+      "type": "multi",
+      "prompt": "Which TWO settings are configured in a voicemail policy?",
+      "options": [
+        {
+          "text": "Voicemail transcription profanity masking",
+          "correct": true
+        },
+        {
+          "text": "System prompt language",
+          "correct": true
+        },
+        {
+          "text": "Whether inbound calls can be routed to voicemail"
+        },
+        {
+          "text": "Call forwarding to external phone numbers"
+        },
+        {
+          "text": "Busy on busy during calls"
+        }
+      ],
+      "hint": {
+        "de": "Alles rund um Ansage und Transkription.",
+        "en": "Everything around prompts and transcription."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Voicemail Policies regeln u. a. Call answering rules, Transkription, Profanity Masking, Übersetzung und Ansagesprache. Ob überhaupt an Voicemail geroutet wird, steht in der Calling Policy.",
+          "en": "Correct. Voicemail policies cover call answering rules, transcription, profanity masking, translation and prompt language. Whether calls go to voicemail at all is in the calling policy."
+        },
+        "wrong": {
+          "de": "Richtig sind Profanity Masking und Ansagesprache. Routing an Voicemail, Weiterleitung und Busy on busy gehören zur Calling Policy.",
+          "en": "The answers are profanity masking and prompt language. Routing to voicemail, forwarding and busy on busy belong to the calling policy."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/set-up-phone-system-voicemail",
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-calling-policy"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ac.license",
+      "skill": "calling.phone",
+      "focus": [
+        "audio-conferencing"
+      ],
+      "type": "single",
+      "prompt": "External customers must be able to dial in by phone to meetings organized by the sales team. Who needs an Audio Conferencing license?",
+      "options": [
+        {
+          "text": "Only the sales users who organize the meetings",
+          "correct": true
+        },
+        {
+          "text": "Every attendee who dials in"
+        },
+        {
+          "text": "Both organizers and dial-in attendees"
+        },
+        {
+          "text": "Only users with a Teams Phone license"
+        }
+      ],
+      "hint": {
+        "de": "Die Einwahl kostet den Gast nichts an Lizenzen.",
+        "en": "Dialing in costs the guest no license."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die Lizenz braucht jeder, der Meetings mit Audio Conferencing plant oder hostet. Einwählende Teilnehmer brauchen keine, und Teams Phone ist nicht nötig.",
+          "en": "Correct. Everyone who schedules or hosts Audio Conferencing meetings needs the license. Dial-in attendees don't, and Teams Phone isn't required."
+        },
+        "wrong": {
+          "de": "Nur die Organisatoren brauchen die Lizenz. Einwählende brauchen nichts, Teams Phone ist keine Voraussetzung.",
+          "en": "Only organizers need the license. Dial-in attendees need nothing, and Teams Phone isn't a prerequisite."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/audio-conferencing-in-office-365"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ac.plans",
+      "skill": "calling.phone",
+      "focus": [
+        "audio-conferencing"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about Audio Conferencing licensing.",
+      "statements": [
+        {
+          "text": "Audio Conferencing is included in Microsoft 365 E5.",
+          "answer": true
+        },
+        {
+          "text": "For Microsoft 365 E3, Audio Conferencing is available as an add-on.",
+          "answer": true
+        },
+        {
+          "text": "Audio Conferencing requires a Teams Phone license.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Konferenz und Telefonanlage sind getrennt.",
+        "en": "Conferencing and the phone system are separate."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. In E5 enthalten, für Business Standard, E1 und E3 als Add-on, und ohne Teams Phone nutzbar.",
+          "en": "All correct. Included in E5, an add-on for Business Standard, E1 and E3, and usable without Teams Phone."
+        },
+        "wrong": {
+          "de": "Audio Conferencing braucht keine Teams Phone Lizenz. Die beiden Lizenzaussagen stimmen.",
+          "en": "Audio Conferencing doesn't need a Teams Phone license. The two licensing statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/audio-conferencing-in-office-365"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ac.bridge-numbers",
+      "skill": "calling.phone",
+      "focus": [
+        "audio-conferencing"
+      ],
+      "type": "yesno",
+      "prompt": "Contoso configures its conferencing bridge. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "You can change the languages of a dedicated conference number.",
+          "answer": true
+        },
+        {
+          "text": "You can change the languages of a shared conference number.",
+          "answer": false
+        },
+        {
+          "text": "Callers can use any number assigned to the bridge, not only the default number in the invite.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Geteilte Nummern gehören nicht nur euch.",
+        "en": "Shared numbers aren't yours alone."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Dedizierte Nummern gehören nur euch, dort sind Sprachen änderbar. Shared numbers teilt ihr mit anderen Organisationen, dort nicht. Einwählen geht über jede Nummer der Bridge.",
+          "en": "All correct. Dedicated numbers are yours alone, so languages can be changed. Shared numbers are shared with other organizations, so they can't. Callers can use any bridge number."
+        },
+        "wrong": {
+          "de": "Bei shared numbers lassen sich die Sprachen nicht ändern. Die anderen beiden Aussagen stimmen.",
+          "en": "Shared numbers' languages can't be changed. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/audio-conferencing-in-office-365"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ac.credits",
+      "skill": "calling.phone",
+      "focus": [
+        "audio-conferencing"
+      ],
+      "type": "multi",
+      "prompt": "For which TWO Audio Conferencing scenarios must Contoso set up Communications Credits?",
+      "options": [
+        {
+          "text": "Toll-free conference bridge numbers",
+          "correct": true
+        },
+        {
+          "text": "Dial-out from meetings to international numbers",
+          "correct": true
+        },
+        {
+          "text": "Toll conference bridge numbers in the home country"
+        },
+        {
+          "text": "Dial-in by attendees with an Audio Conferencing license"
+        },
+        {
+          "text": "Changing the language of a dedicated number"
+        }
+      ],
+      "hint": {
+        "de": "Gebührenfrei und international.",
+        "en": "Toll-free and international."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Toll-free-Nummern für die Bridge und Dial-out zu internationalen Nummern brauchen Communications Credits.",
+          "en": "Correct. Toll-free bridge numbers and dial-out to international numbers need Communications Credits."
+        },
+        "wrong": {
+          "de": "Richtig sind toll-free Bridge-Nummern und internationaler Dial-out. Toll-Nummern im Heimatland brauchen keine Credits.",
+          "en": "The answers are toll-free bridge numbers and international dial-out. Toll numbers in the home country don't need credits."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/audio-conferencing-in-office-365"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.em.address-place",
+      "skill": "calling.phone",
+      "focus": [
+        "emergency-calling"
+      ],
+      "type": "single",
+      "prompt": "Contoso registers '1 Main Street, Hamburg' and adds '3rd floor, wing B'. What is '3rd floor, wing B' in Teams emergency calling terms?",
+      "options": [
+        {
+          "text": "A place",
+          "correct": true
+        },
+        {
+          "text": "An emergency address"
+        },
+        {
+          "text": "A network site"
+        },
+        {
+          "text": "A trusted IP"
+        }
+      ],
+      "hint": {
+        "de": "Die Adresse ist die Straße, der Rest verfeinert.",
+        "en": "The address is the street; the rest refines it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die Emergency address ist die Straßenadresse, ein Place (Stockwerk, Gebäude, Flügel) verfeinert sie. Zusammen bilden sie eine Emergency location.",
+          "en": "Correct. The emergency address is the civic address; a place (floor, building, wing) refines it. Together they form an emergency location."
+        },
+        "wrong": {
+          "de": "Stockwerk und Flügel sind ein Place, der zur Emergency address gehört.",
+          "en": "Floor and wing are a place that belongs to the emergency address."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-emergency-locations-addresses-and-call-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.em.identifier-order",
+      "skill": "calling.phone",
+      "focus": [
+        "emergency-calling"
+      ],
+      "type": "single",
+      "prompt": "A Teams client is connected through a Wi-Fi access point, a switch port and a subnet that are all configured in the Location Information Service. Which identifier is used to determine the location?",
+      "options": [
+        {
+          "text": "The wireless access point",
+          "correct": true
+        },
+        {
+          "text": "The Ethernet switch port"
+        },
+        {
+          "text": "The Ethernet switch itself"
+        },
+        {
+          "text": "The IP subnet of the client"
+        }
+      ],
+      "hint": {
+        "de": "Das genaueste zuerst.",
+        "en": "The most precise one first."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die Reihenfolge ist WAP, Switch/Port, Switch, Subnet. Der erste Treffer gewinnt.",
+          "en": "Correct. The order is WAP, switch/port, switch, subnet. The first match wins."
+        },
+        "wrong": {
+          "de": "Zuerst wird der WAP geprüft, dann Switch/Port, dann Switch, zuletzt das Subnet.",
+          "en": "The WAP is checked first, then switch/port, then switch, and finally the subnet."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.em.trusted-ip",
+      "skill": "calling.phone",
+      "focus": [
+        "emergency-calling"
+      ],
+      "type": "single",
+      "prompt": "Users at a branch don't get a dynamic emergency location based on their subnet, although the subnet is configured in the LIS. What is the most likely cause?",
+      "options": [
+        {
+          "text": "The external IP isn't in the trusted IP addresses",
+          "correct": true
+        },
+        {
+          "text": "The users have no Teams Premium license assigned"
+        },
+        {
+          "text": "Subnets can't be used for dynamic emergency calling"
+        },
+        {
+          "text": "The emergency address isn't assigned to the users"
+        }
+      ],
+      "hint": {
+        "de": "Teams muss erst erkennen, dass der Client im Firmennetz ist.",
+        "en": "Teams must first recognize that the client is in the corporate network."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Eine dynamische Location über die IP gibt es nur, wenn die externe IP des Benutzers zu den Trusted IPs passt. Anfragen über WAP und Switch laufen unabhängig davon.",
+          "en": "Correct. A dynamic location based on IP only works if the user's external IP matches the trusted IP addresses. Requests based on WAP and switch don't depend on that."
+        },
+        "wrong": {
+          "de": "Ohne passende Trusted IP wird über das Subnet keine dynamische Location ermittelt.",
+          "en": "Without a matching trusted IP, no dynamic location is determined from the subnet."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.em.policies",
+      "skill": "calling.phone",
+      "focus": [
+        "emergency-calling"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about emergency policies in Teams.",
+      "statements": [
+        {
+          "text": "An emergency call routing policy is only used with Direct Routing.",
+          "answer": true
+        },
+        {
+          "text": "If a network site and a user have different emergency calling policies, the user's policy wins.",
+          "answer": false
+        },
+        {
+          "text": "The emergency calling policy controls how the security desk is notified.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Bei Konflikten gewinnt der Ort.",
+        "en": "In a conflict, the location wins."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Routing Policy nur bei Direct Routing, Calling Policy für alle PSTN-Varianten und für die Security-Desk-Benachrichtigung. Bei Konflikt gewinnt die Policy des Netzwerkstandorts.",
+          "en": "All correct. Routing policy only with Direct Routing; calling policy for all PSTN options and security desk notification. In a conflict, the network site's policy wins."
+        },
+        "wrong": {
+          "de": "Die Policy des Netzwerkstandorts überschreibt die des Benutzers. Die anderen beiden Aussagen stimmen.",
+          "en": "The network site's policy overrides the user's. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/configure-dynamic-emergency-calling",
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-emergency-locations-addresses-and-call-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.em.disclaimer",
+      "skill": "calling.phone",
+      "focus": [
+        "emergency-calling"
+      ],
+      "type": "single",
+      "prompt": "Users should see a notice that reminds them to confirm their emergency location. Where do you configure the text?",
+      "options": [
+        {
+          "text": "In the emergency calling policy",
+          "correct": true
+        },
+        {
+          "text": "In the emergency call routing policy"
+        },
+        {
+          "text": "In the users' voicemail greeting"
+        },
+        {
+          "text": "In the Teams update policy"
+        }
+      ],
+      "hint": {
+        "de": "Gleiche Policy wie der Security Desk.",
+        "en": "The same policy as the security desk."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Den Emergency service disclaimer setzt du in der Emergency Calling Policy, maximal 250 Zeichen.",
+          "en": "Correct. You set the emergency service disclaimer in the emergency calling policy, up to 250 characters."
+        },
+        "wrong": {
+          "de": "Der Hinweistext sitzt in der Emergency Calling Policy, nicht in der Routing Policy.",
+          "en": "The notice text sits in the emergency calling policy, not the routing policy."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-emergency-locations-addresses-and-call-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.themes-license",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-branding"
+      ],
+      "type": "single",
+      "prompt": "Marketing wants branded meeting themes with the company logo and colors. Who needs Teams Premium?",
+      "options": [
+        {
+          "text": "The organizers who create themed meetings",
+          "correct": true
+        },
+        {
+          "text": "Every participant who should see the theme"
+        },
+        {
+          "text": "Only the Teams Administrator who uploads the images"
+        },
+        {
+          "text": "Nobody; themes are included in every plan"
+        }
+      ],
+      "hint": {
+        "de": "Sehen kann es jeder.",
+        "en": "Everyone can see it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Nur Organisatoren mit Teams Premium und zugewiesener Customization Policy können Meetings mit Theme erstellen. Sehen kann es jeder, auch Gäste und anonyme Teilnehmer.",
+          "en": "Correct. Only organizers with Teams Premium and an assigned customization policy can create themed meetings. Everyone can see it, guests and anonymous users included."
+        },
+        "wrong": {
+          "de": "Premium brauchen nur die Organisatoren. Teilnehmer sehen das Theme ohne Lizenz.",
+          "en": "Only organizers need Premium. Participants see the theme without a license."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/meeting-themes"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.themes-config",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-branding"
+      ],
+      "type": "yesno",
+      "prompt": "You configure meeting themes. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "Themes are configured in meeting customization policies in the Teams admin center.",
+          "answer": true
+        },
+        {
+          "text": "A customization policy can hold up to five themes.",
+          "answer": true
+        },
+        {
+          "text": "Logo images can be uploaded with PowerShell only.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Bilder gehen nur über die Oberfläche.",
+        "en": "Images only go through the UI."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Customization policies im Teams admin center, bis zu fünf Themes pro Policy, und Bilder lädst du nur über das Teams admin center hoch.",
+          "en": "All correct. Customization policies in the Teams admin center, up to five themes per policy, and images are uploaded only through the Teams admin center."
+        },
+        "wrong": {
+          "de": "Bilder lassen sich nur im Teams admin center hochladen, nicht per PowerShell. Die anderen beiden Aussagen stimmen.",
+          "en": "Images can only be uploaded in the Teams admin center, not with PowerShell. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/meeting-themes"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.virtual-appointments",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-branding"
+      ],
+      "type": "single",
+      "prompt": "A bank wants to schedule video appointments with customers who don't have Teams. What do you recommend?",
+      "options": [
+        {
+          "text": "Microsoft Bookings; customers join in the browser",
+          "correct": true
+        },
+        {
+          "text": "The Virtual Appointments app in Teams"
+        },
+        {
+          "text": "A webinar with registration for each customer"
+        },
+        {
+          "text": "A shared channel per customer"
+        }
+      ],
+      "hint": {
+        "de": "Die eigene App dafür gibt es nicht mehr.",
+        "en": "The dedicated app no longer exists."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die Virtual Appointments App in Teams ist nicht mehr verfügbar. Empfohlen ist Bookings, externe Teilnehmer kommen per Browser ohne Teams-Download dazu.",
+          "en": "Correct. The Virtual Appointments app in Teams is no longer available. Bookings is recommended, and external attendees join in the browser without downloading Teams."
+        },
+        "wrong": {
+          "de": "Die Virtual Appointments App ist eingestellt. Bookings ist der Weg, Kunden brauchen kein Teams.",
+          "en": "The Virtual Appointments app is retired. Bookings is the way, and customers don't need Teams."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/frontline/virtual-appointments"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.va-premium",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-branding"
+      ],
+      "type": "multi",
+      "prompt": "Which TWO virtual appointment features require Teams Premium?",
+      "options": [
+        {
+          "text": "SMS text notifications to customers",
+          "correct": true
+        },
+        {
+          "text": "Usage reports for admins",
+          "correct": true
+        },
+        {
+          "text": "Booking pages for customers"
+        },
+        {
+          "text": "Joining appointments from a browser"
+        },
+        {
+          "text": "Sending appointment reminders"
+        }
+      ],
+      "hint": {
+        "de": "Kommunikation per SMS und Auswertung.",
+        "en": "SMS communication and reporting."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Premium bringt u. a. SMS-Benachrichtigungen, die Queue-Ansicht für geplante und spontane Termine und Nutzungsberichte. Buchungsseiten, Erinnerungen und Browser-Beitritt gibt es mit Bookings ohne Premium.",
+          "en": "Correct. Premium adds SMS notifications, the queue view for scheduled and on-demand appointments, and usage reports. Booking pages, reminders and browser join come with Bookings without Premium."
+        },
+        "wrong": {
+          "de": "Richtig sind SMS und Admin-Berichte. Buchungsseiten, Erinnerungen und Browser-Beitritt sind Basisfunktionen.",
+          "en": "The answers are SMS and admin reports. Booking pages, reminders and browser join are basic features."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/frontline/virtual-appointments"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.copilot-default",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-copilot"
+      ],
+      "type": "single",
+      "prompt": "What is the default value of the Copilot setting in a Teams meeting policy?",
+      "options": [
+        {
+          "text": "On with saved transcript required",
+          "correct": true
+        },
+        {
+          "text": "On"
+        },
+        {
+          "text": "On with transcript saved by default"
+        },
+        {
+          "text": "Off"
+        }
+      ],
+      "hint": {
+        "de": "Der Standard verlangt ein Transkript.",
+        "en": "The default requires a transcript."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Standard ist „On with saved transcript required“ (EnabledWithTranscript). Copilot läuft dann während und nach dem Meeting, und Organisatoren können das nicht ändern.",
+          "en": "Correct. The default is 'On with saved transcript required' (EnabledWithTranscript). Copilot then runs during and after the meeting, and organizers can't change it."
+        },
+        "wrong": {
+          "de": "Standard ist „On with saved transcript required“. Diese Vorgabe ist für Organisatoren nicht änderbar.",
+          "en": "The default is 'On with saved transcript required'. Organizers can't change that value."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-transcription"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.copilot-only-during",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-copilot"
+      ],
+      "type": "single",
+      "prompt": "Organizers should use Copilot during meetings without keeping a transcript by default, but still be able to change this per meeting. Which meeting policy value fits?",
+      "options": [
+        {
+          "text": "On",
+          "correct": true
+        },
+        {
+          "text": "On with saved transcript required"
+        },
+        {
+          "text": "On with transcript saved by default"
+        },
+        {
+          "text": "Off"
+        }
+      ],
+      "hint": {
+        "de": "Gesucht ist der Wert mit „Only during the meeting“ als Vorgabe.",
+        "en": "Look for the value with 'Only during the meeting' as the default."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Bei „On“ ist die Vorgabe in den Meeting-Optionen „Only during the meeting“, Organisatoren können auf „During and after“ oder „Off“ wechseln.",
+          "en": "Correct. With 'On', the meeting option default is 'Only during the meeting'; organizers can switch to 'During and after' or 'Off'."
+        },
+        "wrong": {
+          "de": "Richtig ist „On“. Die beiden Transcript-Werte speichern standardmäßig ein Transkript, einer davon erzwingt es sogar.",
+          "en": "The answer is 'On'. The two transcript values save a transcript by default, and one of them even enforces it."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-transcription"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.copilot-missing",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "single",
+      "prompt": "A user with a Microsoft 365 Copilot license can't use Copilot in one specific meeting, but can in others. The meeting uses end-to-end encryption. Why?",
+      "options": [
+        {
+          "text": "Copilot isn't available in end-to-end encrypted meetings",
+          "correct": true
+        },
+        {
+          "text": "The user needs Teams Premium in addition to Copilot"
+        },
+        {
+          "text": "Copilot only works in channel meetings"
+        },
+        {
+          "text": "The user's client cache must be cleared"
+        }
+      ],
+      "hint": {
+        "de": "Verschlüsselung und KI vertragen sich nicht.",
+        "en": "Encryption and AI don't mix."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Copilot braucht eine Microsoft 365 Copilot Lizenz und ist in Ende-zu-Ende-verschlüsselten Meetings nicht verfügbar.",
+          "en": "Correct. Copilot needs a Microsoft 365 Copilot license and isn't available in end-to-end encrypted meetings."
+        },
+        "wrong": {
+          "de": "Der Grund ist die Ende-zu-Ende-Verschlüsselung, dort gibt es kein Copilot.",
+          "en": "The reason is end-to-end encryption; Copilot isn't available there."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-transcription"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.mdo-zap",
+      "skill": "env.security",
+      "focus": [
+        "defender"
+      ],
+      "type": "single",
+      "prompt": "A phishing link was posted in an internal Teams chat and is later classified as high confidence phishing. Which feature can quarantine the message automatically?",
+      "options": [
+        {
+          "text": "Zero-hour auto purge (ZAP) for Teams",
+          "correct": true
+        },
+        {
+          "text": "A data loss prevention policy"
+        },
+        {
+          "text": "Communication compliance"
+        },
+        {
+          "text": "An information barrier"
+        }
+      ],
+      "hint": {
+        "de": "Nachträglich, automatisch, Defender.",
+        "en": "After the fact, automatic, Defender."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. ZAP for Teams verschiebt Nachrichten in internen Chats und Channels in Quarantäne, die als Malware oder High Confidence Phishing erkannt werden. Das gehört zu Defender for Office 365 Plan 1.",
+          "en": "Correct. ZAP for Teams quarantines messages in internal chats and channels found to be malware or high confidence phishing. It's part of Defender for Office 365 Plan 1."
+        },
+        "wrong": {
+          "de": "Richtig ist ZAP for Teams. DLP prüft vertrauliche Inhalte, nicht Phishing.",
+          "en": "The answer is ZAP for Teams. DLP inspects sensitive content, not phishing."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-office-365/mdo-support-teams-about"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.mdo-plans",
+      "skill": "env.security",
+      "focus": [
+        "defender"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about Microsoft Defender for Office 365 and Teams.",
+      "statements": [
+        {
+          "text": "Safe Links and Safe Attachments for Teams require at least Defender for Office 365 Plan 1.",
+          "answer": true
+        },
+        {
+          "text": "Every Teams license includes ZAP for Teams.",
+          "answer": false
+        },
+        {
+          "text": "Teams protection settings are in the Microsoft Defender portal under Email & collaboration > Microsoft Teams protection.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Ein Feature ist nicht in jeder Lizenz.",
+        "en": "One feature isn't in every license."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Safe Links, Safe Attachments und ZAP für Teams kommen mit Plan 1, die Einstellungen liegen im Defender-Portal.",
+          "en": "All correct. Safe Links, Safe Attachments and ZAP for Teams come with Plan 1, and the settings are in the Defender portal."
+        },
+        "wrong": {
+          "de": "ZAP for Teams ist nicht in jeder Teams-Lizenz, sondern kommt mit Defender for Office 365 Plan 1. Die anderen beiden Aussagen stimmen.",
+          "en": "ZAP for Teams isn't in every Teams license; it comes with Defender for Office 365 Plan 1. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-office-365/mdo-support-teams-about"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.mto",
+      "skill": "env.external",
+      "focus": [
+        "external-access"
+      ],
+      "type": "yesno",
+      "prompt": "Contoso owns several Microsoft 365 tenants after acquisitions and plans a multitenant organization (MTO). Evaluate each statement.",
+      "statements": [
+        {
+          "text": "An MTO can have up to 100 active tenants, including the owner tenant.",
+          "answer": true
+        },
+        {
+          "text": "MTO requires Microsoft Entra ID P1 licenses.",
+          "answer": true
+        },
+        {
+          "text": "MTO users in Teams don't get notifications from the other tenants.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "MTO soll gerade die Zusammenarbeit über Tenants verbessern.",
+        "en": "MTO is meant to improve collaboration across tenants."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Bis zu 100 aktive Tenants, Entra ID P1 nötig, und im neuen Teams kommen Chat-, Anruf- und Meeting-Benachrichtigungen aus allen verbundenen Tenants.",
+          "en": "All correct. Up to 100 active tenants, Entra ID P1 required, and in new Teams chat, call and meeting notifications come from all connected tenants."
+        },
+        "wrong": {
+          "de": "Im neuen Teams bekommen MTO-Benutzer Benachrichtigungen aus allen verbundenen Tenants, und der Tenant-Wechsel ist schneller. Die anderen beiden Aussagen stimmen.",
+          "en": "In new Teams, MTO users get notifications from all connected tenants, and switching tenants is faster. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/multi-tenant-organization-overview"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.mto-create",
+      "skill": "env.external",
+      "focus": [
+        "external-access"
+      ],
+      "type": "single",
+      "prompt": "Where can an admin create a multitenant organization?",
+      "options": [
+        {
+          "text": "In the Microsoft 365 admin center",
+          "correct": true
+        },
+        {
+          "text": "In the Teams admin center under External access"
+        },
+        {
+          "text": "In the SharePoint admin center"
+        },
+        {
+          "text": "In the Microsoft Purview portal"
+        }
+      ],
+      "hint": {
+        "de": "Es ist ein Microsoft-365-weites Feature.",
+        "en": "It's a Microsoft 365-wide feature."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Eine MTO erstellst du im Microsoft 365 admin center oder per Microsoft Graph. Benutzer werden meist per Cross-Tenant Synchronization als B2B-Mitglieder bereitgestellt.",
+          "en": "Correct. You create an MTO in the Microsoft 365 admin center or with Microsoft Graph. Users are usually provisioned as B2B members through cross-tenant synchronization."
+        },
+        "wrong": {
+          "de": "Die MTO entsteht im Microsoft 365 admin center (oder per Graph), nicht im Teams admin center.",
+          "en": "The MTO is created in the Microsoft 365 admin center (or with Graph), not the Teams admin center."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/multi-tenant-organization-overview"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.policy-specific-users",
+      "skill": "env.external",
+      "focus": [
+        "external-access"
+      ],
+      "type": "single",
+      "prompt": "Only the members of the Legal department may chat with external organizations. All other users must not. How do you configure this?",
+      "options": [
+        {
+          "text": "Global external access policy with federation off, plus a policy with federation on for Legal",
+          "correct": true
+        },
+        {
+          "text": "Block all external domains org-wide and add the Legal group as an exception"
+        },
+        {
+          "text": "Create an information barrier between Legal and all external users"
+        },
+        {
+          "text": "Remove the Teams license from every user outside the Legal department"
+        }
+      ],
+      "hint": {
+        "de": "Org-Einstellung erlaubt, Benutzer-Policy schränkt ein.",
+        "en": "The org setting allows, the user policy restricts."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. External access braucht Org-Einstellung und Benutzer-Policy. Du schaltest Federation in der Global-Policy ab (EnableFederationAccess $false) und weist Legal eine Policy mit Federation an zu.",
+          "en": "Correct. External access needs both the org setting and a user policy. Turn off federation in the Global policy (EnableFederationAccess $false) and assign Legal a policy with federation on."
+        },
+        "wrong": {
+          "de": "Richtig ist die Kombination aus Global-Policy ohne Federation und eigener Policy für Legal. Blockierst du org-weit, hilft keine Benutzer-Policy mehr.",
+          "en": "The answer is the Global policy without federation plus a separate policy for Legal. If you block org-wide, no user policy helps any more."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/powershell/module/teams/set-csexternalaccesspolicy",
+        "https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.advisor",
+      "skill": "teams.teams",
+      "focus": [
+        "frontline-advisor"
+      ],
+      "type": "single",
+      "prompt": "You start Teams Advisor for the workload 'Chat, teams, channels, and apps'. What does it create?",
+      "options": [
+        {
+          "text": "A deployment team with a Planner plan, survey and assessment",
+          "correct": true
+        },
+        {
+          "text": "A Teams Premium trial for the whole project team"
+        },
+        {
+          "text": "An org-wide team with all users and default policies"
+        },
+        {
+          "text": "A set of policy packages for the whole tenant"
+        }
+      ],
+      "hint": {
+        "de": "Es ist ein Projekt-Werkzeug.",
+        "en": "It's a project tool."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Teams Advisor (Planning > Teams Advisor) legt ein Deployment-Team an, mit Planner-Plan inklusive Adoption-Aufgaben, Forms-Umfrage, Bot und Tenant-Assessment.",
+          "en": "Correct. Teams Advisor (Planning > Teams Advisor) creates a deployment team with a Planner plan including adoption tasks, a Forms survey, a bot and a tenant assessment."
+        },
+        "wrong": {
+          "de": "Teams Advisor erzeugt ein Deployment-Team mit Planner-Plan, Umfrage und Assessment, keine Policies oder Lizenzen.",
+          "en": "Teams Advisor creates a deployment team with a Planner plan, survey and assessment, not policies or licenses."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/use-advisor-teams-roll-out"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.frontline-dynamic",
+      "skill": "teams.teams",
+      "focus": [
+        "frontline-advisor"
+      ],
+      "type": "single",
+      "prompt": "A retailer wants one team per store, with membership managed automatically from user attributes. Where do you set this up?",
+      "options": [
+        {
+          "text": "Teams admin center > Frontline deployment > Manage frontline teams",
+          "correct": true
+        },
+        {
+          "text": "Teams admin center > Teams > Teams templates"
+        },
+        {
+          "text": "Microsoft 365 admin center > Teams & groups > Org-wide team"
+        },
+        {
+          "text": "SharePoint admin center > Hub sites"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt einen eigenen Bereich für Frontline.",
+        "en": "There's a dedicated area for frontline."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Unter Frontline deployment > Manage frontline teams wählst du ein Entra-Attribut für den Standort und erzeugst pro Standort ein Team mit automatischer Mitgliedschaft.",
+          "en": "Correct. Under Frontline deployment > Manage frontline teams you choose an Entra attribute for the location and create a team per location with automatic membership."
+        },
+        "wrong": {
+          "de": "Frontline-Teams pro Standort entstehen unter Frontline deployment > Manage frontline teams.",
+          "en": "Frontline teams per location are created under Frontline deployment > Manage frontline teams."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/frontline/deploy-dynamic-teams-at-scale"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.frontline-facts",
+      "skill": "teams.teams",
+      "focus": [
+        "frontline-advisor"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about frontline teams.",
+      "statements": [
+        {
+          "text": "The location of frontline workers is defined by a Microsoft Entra attribute or a custom user attribute.",
+          "answer": true
+        },
+        {
+          "text": "Static frontline teams are managed automatically when workers change location.",
+          "answer": false
+        },
+        {
+          "text": "Users with Microsoft 365 F1, F3, E3 or E5 can use dynamic frontline teams without an extra Entra ID P1 add-on.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Statisch heißt: nicht automatisch.",
+        "en": "Static means not automatic."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Der Standort kommt aus einem Attribut, statische Teams werden nicht automatisch gepflegt, und mit F1, F3, E3 oder E5 braucht es kein zusätzliches Entra ID P1.",
+          "en": "All correct. The location comes from an attribute, static teams aren't managed automatically, and with F1, F3, E3 or E5 no extra Entra ID P1 is needed."
+        },
+        "wrong": {
+          "de": "Statische Frontline-Teams werden nicht automatisch gepflegt. Die anderen beiden Aussagen stimmen.",
+          "en": "Static frontline teams aren't managed automatically. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/frontline/deploy-dynamic-teams-at-scale",
+        "https://learn.microsoft.com/en-us/microsoft-365/frontline/frontline-team-options"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.dev.config-profiles",
+      "skill": "env.devices",
+      "focus": [
+        "devices"
+      ],
+      "type": "single",
+      "prompt": "Teams Rooms on Android in two time zones need different time zone and display settings. What do you use?",
+      "options": [
+        {
+          "text": "A configuration profile per setup, assigned to the devices",
+          "correct": true
+        },
+        {
+          "text": "An app setup policy per time zone for the room accounts"
+        },
+        {
+          "text": "A Teams update policy assigned to each room account"
+        },
+        {
+          "text": "A meeting policy assigned to the room resource accounts"
+        }
+      ],
+      "hint": {
+        "de": "Geräte-Einstellungen, nicht Benutzer-Policies.",
+        "en": "Device settings, not user policies."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Configuration profiles verwalten Einstellungen von Teams-Android-Geräten (Rooms on Android, Displays, Phones, Panels) und werden Geräten zugewiesen. Unterschiedliche Zeitzonen brauchen unterschiedliche Profile.",
+          "en": "Correct. Configuration profiles manage settings of Teams Android devices (Rooms on Android, displays, phones, panels) and are assigned to devices. Different time zones need different profiles."
+        },
+        "wrong": {
+          "de": "Richtig sind Configuration profiles pro Konstellation. Benutzer-Policies steuern keine Geräteeinstellungen wie Zeitzone oder Display.",
+          "en": "The answer is configuration profiles per setup. User policies don't control device settings like time zone or display."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/devices/device-management"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.dev.roles",
+      "skill": "env.devices",
+      "focus": [
+        "devices"
+      ],
+      "type": "single",
+      "prompt": "A colleague should restart Teams phones, manage their updates and change their configuration, with least privilege. Which role do you assign?",
+      "options": [
+        {
+          "text": "Teams Device Administrator",
+          "correct": true
+        },
+        {
+          "text": "Teams Communications Administrator"
+        },
+        {
+          "text": "Teams Telephony Administrator"
+        },
+        {
+          "text": "Teams Communications Support Engineer"
+        }
+      ],
+      "hint": {
+        "de": "Die Rolle heißt wie die Aufgabe.",
+        "en": "The role is named after the job."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Geräte verwalten dürfen Teams Service admin und Teams Device admin. Least Privilege ist der Teams Device Administrator.",
+          "en": "Correct. Teams Service admin and Teams Device admin can manage devices. Least privilege is the Teams Device Administrator."
+        },
+        "wrong": {
+          "de": "Richtig ist der Teams Device Administrator. Die anderen Rollen sind für Calling, Telefonie oder Fehlersuche.",
+          "en": "The answer is the Teams Device Administrator. The other roles are for calling, telephony or troubleshooting."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/devices/device-management"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.dev.pmp",
+      "skill": "env.devices",
+      "focus": [
+        "devices"
+      ],
+      "type": "single",
+      "prompt": "Since June 2026, where is the management of Teams phones, Teams panels and Teams Rooms on Android moving?",
+      "options": [
+        {
+          "text": "To the Teams Rooms Pro Management portal",
+          "correct": true
+        },
+        {
+          "text": "To the Microsoft Intune admin center only"
+        },
+        {
+          "text": "To the Microsoft 365 admin center"
+        },
+        {
+          "text": "To each device's local web interface"
+        }
+      ],
+      "hint": {
+        "de": "Ein Portal für alle Teams-Geräte.",
+        "en": "One portal for all Teams devices."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Microsoft verschiebt Inventar, Monitoring, Updates und Configuration profiles für Android-basierte Teams-Geräte ab Juni 2026 ins Teams Rooms Pro Management Portal.",
+          "en": "Correct. From June 2026, Microsoft moves inventory, monitoring, updates and configuration profiles for Android-based Teams devices to the Teams Rooms Pro Management portal."
+        },
+        "wrong": {
+          "de": "Ziel ist das Teams Rooms Pro Management Portal als zentrale Verwaltung für alle Teams-Geräte.",
+          "en": "The destination is the Teams Rooms Pro Management portal as the central console for all Teams devices."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    }
+  ]
+}

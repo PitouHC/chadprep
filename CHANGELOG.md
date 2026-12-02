@@ -3,6 +3,8 @@
 ## 0.3.0 (2026-12-02)
 
 - Save game: save progress, XP and achievements to a JSON file and load it again. Loading merges per question (the more recent entry wins) and keeps the best XP and stats.
+- MS-700: 35 questions closing outline gaps: calling and voicemail policies, Audio Conferencing, emergency calling, meeting themes, virtual appointments, Copilot in meetings, Defender for Office 365, multitenant organizations, external access per user, Teams Advisor, frontline teams, device configuration profiles and roles.
+- MS-700: 13 questions on legacy topics that still appear in practice questions: Skype for Business coexistence modes, interop, Teams live events retirement.
 - Gamification: XP per answer, ten levels, 18 achievements, mastery per skill and focus area (correct twice in a row), profile page, level badge in the header.
 
 ## 0.2.0 (2026-12-02)
