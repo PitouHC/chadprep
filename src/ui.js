@@ -1,4 +1,5 @@
 // Tiny DOM helpers. No framework on purpose: the app must stay readable for anyone who wants to contribute.
+import { t } from "./i18n.js";
 
 export function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
@@ -86,4 +87,13 @@ export function toast(title, kind = "info", detail = "") {
   box.append(el);
   setTimeout(() => el.classList.add("out"), 4200);
   setTimeout(() => el.remove(), 4700);
+}
+
+// Browser tab title: "<part> · chadprep", or the localized default on the home page.
+// Kept as a function so a language switch can recompute it.
+let titleOf = null;
+export function setTitle(fn = null) { titleOf = fn; refreshTitle(); }
+export function refreshTitle() {
+  const part = titleOf?.();
+  document.title = part ? `${part} · chadprep` : t("pageTitle");
 }

@@ -1,5 +1,5 @@
 // Entry point: header controls, routing (#/ and #/exam/<id>) and content loading.
-import { h } from "./ui.js";
+import { h, refreshTitle } from "./ui.js";
 import { t, lang, setLang, LANGS } from "./i18n.js";
 import { prefs, savePrefs, currentGame } from "./store.js";
 import { levelFor } from "./game.js";
@@ -9,6 +9,7 @@ import { examView } from "./views/exam.js";
 import { stopTimer } from "./views/simulation.js";
 import { profileView } from "./views/profile.js";
 
+const BLOG = "https://blog.hoormann.io";
 const REPO = "https://github.com/PitouHC/chadprep";
 // busy = a round or its results are on screen; switching language must not throw them away
 const app = { exams: [], errors: [], busy: false };
@@ -40,10 +41,15 @@ function renderChrome() {
     type: "button", class: `seg${lang() === l ? " on" : ""}`, "aria-pressed": String(lang() === l), lang: l,
     onclick: () => { if (lang() !== l) { setLang(l); renderChrome(); if (!app.busy) route(); else app.rerender?.(); } },
   }, l.toUpperCase())));
+  const blog = document.getElementById("blog-link");
+  blog.setAttribute("aria-label", t("blogLabel"));
+  blog.title = t("blogLabel");
   document.getElementById("footer").replaceChildren(
     h("p", {}, t("footerNote")),
-    h("p", {}, t("footerLicense"), " ", h("a", { href: REPO, target: "_blank", rel: "noopener" }, t("source"))));
+    h("p", {}, t("footerLicense"), " ", h("a", { href: REPO, target: "_blank", rel: "noopener" }, t("source"))),
+    h("p", {}, t("footerBlog"), " ", h("a", { href: BLOG, target: "_blank", rel: "noopener" }, "chadmin (blog.hoormann.io)")));
   applyTheme();
+  refreshTitle();
 }
 
 function route() {

@@ -22,3 +22,7 @@ A static web app for Microsoft 365 certification practice. Owner: Christoph Hoor
 - Pure logic in `src/engine.js` with tests in `tests/`. Run `node --test tests/*.test.mjs`.
 - Colors only through the tokens in `assets/chadprep.css` (Catppuccin Mocha/Latte, same as blog.hoormann.io). Dark is the default.
 - All interface text goes through `t()` in `src/i18n.js`, in both languages.
+
+## Maintaining this file
+
+When something lasting changes (rule, workflow, tech, structure), Claude proposes an update to this file at the end of the task, with the exact text. It is only changed after Christoph confirms. One-off decisions don't belong here. CONTRIBUTING.md carries the same rules in more detail, so a rule change here means checking it there too. Keep the file under 200 lines and free of contradictions.

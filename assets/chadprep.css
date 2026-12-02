@@ -89,6 +89,8 @@ code, .mono { font-family: var(--mono); }
   background: transparent; color: var(--text); border: 1px solid var(--surface1); border-radius: 8px; cursor: pointer;
 }
 .theme-toggle:hover { background: var(--surface0); }
+.icon-link { color: var(--subtext0); }
+.icon-link:hover { color: var(--accent); text-decoration: none; }
 [data-theme="dark"] .icon-moon, [data-theme="light"] .icon-sun { display: none; }
 
 /* ---------- Segmented switches (language, practice mode) ---------- */

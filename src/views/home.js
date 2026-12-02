@@ -1,10 +1,11 @@
-import { h, mount, bar } from "../ui.js";
+import { h, mount, bar, setTitle } from "../ui.js";
 import { t } from "../i18n.js";
 import { status, isMastered } from "../store.js";
 import { statusBadge, formatDate } from "./shared.js";
 import { progressCard } from "./progress.js";
 
 export function homeView(app, message) {
+  setTitle();
   const cards = app.exams.map((exam) => {
     const n = exam.questions.length;
     const mastered = exam.questions.filter((q) => isMastered(q.id)).length;

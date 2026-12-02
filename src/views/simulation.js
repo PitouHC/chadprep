@@ -1,5 +1,5 @@
 // Exam simulation: timed, no hints, free navigation with flags, scored at the end.
-import { h, mount, swap, swapKeepFocus, confirmButton, go } from "../ui.js";
+import { h, mount, swap, swapKeepFocus, confirmButton, go, setTitle } from "../ui.js";
 import { t } from "../i18n.js";
 import { answer, simulationDone, announce } from "../gamify.js";
 import { buildSimulation } from "../engine.js";
@@ -15,6 +15,7 @@ export function stopTimer() {
 }
 
 export function simulationRun(app, exam) {
+  setTitle(() => `${exam.code} ${t("simTitle")}`);
   stopTimer();
   const { questions } = buildSimulation(exam.domains, exam.questions, exam.simulation.questions);
   const items = questions.map((q) => {

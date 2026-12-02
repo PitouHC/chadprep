@@ -1,11 +1,12 @@
 // Profile: level, XP, statistics and all achievements.
-import { h, mount, bar } from "../ui.js";
+import { h, mount, bar, setTitle } from "../ui.js";
 import { t, loc } from "../i18n.js";
 import { currentGame, currentProgress, isMastered } from "../store.js";
 import { levelFor, ACHIEVEMENTS, LEVELS, XP, SIM_PASS_PCT, masteryOf } from "../game.js";
 import { formatDate } from "./shared.js";
 
 export function profileView(app) {
+  setTitle(() => t("profileTitle"));
   const game = currentGame();
   const lv = levelFor(game.xp);
   const progress = currentProgress();

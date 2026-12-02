@@ -1,5 +1,5 @@
 // Exam page: simulation card and practice card (by official domain or by focus area).
-import { h, mount, swap, bar } from "../ui.js";
+import { h, mount, swap, bar, setTitle } from "../ui.js";
 import { t, loc } from "../i18n.js";
 import { status, isMastered } from "../store.js";
 import { planSimulation, pickPractice } from "../engine.js";
@@ -39,6 +39,7 @@ function stateFor(exam) {
 }
 
 export function examView(app, exam) {
+  setTitle(() => exam.code);
   const st = stateFor(exam);
   mount(
     h("a", { class: "back", href: "#/" }, "← " + t("allExams")),
