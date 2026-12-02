@@ -1,0 +1,63 @@
+// Entry point: header controls, routing (#/ and #/exam/<id>) and content loading.
+import { h } from "./ui.js";
+import { t, lang, setLang, LANGS } from "./i18n.js";
+import { prefs, savePrefs } from "./store.js";
+import { loadContent } from "./content.js";
+import { homeView } from "./views/home.js";
+import { examView } from "./views/exam.js";
+import { stopTimer } from "./views/simulation.js";
+
+const REPO = "https://github.com/PitouHC/chadprep";
+// busy = a round or its results are on screen; switching language must not throw them away
+const app = { exams: [], errors: [], busy: false };
+const root = document.documentElement;
+
+function applyTheme() {
+  root.setAttribute("data-theme", prefs.theme === "light" ? "light" : "dark");
+  const btn = document.getElementById("theme-toggle");
+  btn.setAttribute("aria-label", prefs.theme === "light" ? t("themeToDark") : t("themeToLight"));
+  btn.title = btn.getAttribute("aria-label");
+}
+
+function renderChrome() {
+  document.getElementById("tagline").textContent = t("tagline");
+  const langBox = document.getElementById("lang");
+  langBox.setAttribute("aria-label", t("langLabel"));
+  langBox.replaceChildren(...LANGS.map((l) => h("button", {
+    type: "button", class: `seg${lang() === l ? " on" : ""}`, "aria-pressed": String(lang() === l), lang: l,
+    onclick: () => { if (lang() !== l) { setLang(l); renderChrome(); if (!app.busy) route(); else app.rerender?.(); } },
+  }, l.toUpperCase())));
+  document.getElementById("footer").replaceChildren(
+    h("p", {}, t("footerNote")),
+    h("p", {}, t("footerLicense"), " ", h("a", { href: REPO, target: "_blank", rel: "noopener" }, t("source"))));
+  applyTheme();
+}
+
+function route() {
+  stopTimer();
+  app.busy = false;
+  const m = location.hash.match(/^#\/exam\/([\w-]+)/);
+  const exam = m && app.exams.find((e) => e.id === m[1]);
+  if (exam) examView(app, exam);
+  else homeView(app);
+}
+
+async function start() {
+  document.documentElement.lang = lang();
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    prefs.theme = prefs.theme === "light" ? "dark" : "light";
+    savePrefs();
+    applyTheme();
+  });
+  renderChrome();
+  try {
+    Object.assign(app, await loadContent());
+  } catch (e) {
+    app.errors = [e.message];
+    if (location.protocol === "file:") app.errors.push(t("fileHint"));
+  }
+  window.addEventListener("hashchange", route);
+  route();
+}
+
+start();

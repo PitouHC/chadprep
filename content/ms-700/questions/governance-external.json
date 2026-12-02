@@ -1,0 +1,1485 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "schema": 1,
+  "exam": "ms-700",
+  "title": "Governance and external collaboration",
+  "questions": [
+    {
+      "id": "ms700.gov.expiration-license",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "single",
+      "prompt": "Contoso wants to apply a Microsoft 365 group expiration policy. Which licensing requirement applies?",
+      "options": [
+        {
+          "text": "Microsoft Entra ID P1 for the members of the affected groups; owned, not necessarily assigned",
+          "correct": true
+        },
+        {
+          "text": "Microsoft Entra ID P1 assigned to every group owner, but not to the members"
+        },
+        {
+          "text": "A Teams Premium license assigned to every owner of an affected group"
+        },
+        {
+          "text": "No extra license, because expiration is part of every Microsoft 365 plan"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um die Mitglieder, und „besitzen“ ist nicht „zuweisen“.",
+        "en": "It's about the members, and owning isn't assigning."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Du musst Entra ID P1 (oder P2) für die Mitglieder aller betroffenen Gruppen besitzen, aber nicht zuweisen.",
+          "en": "Correct. You must own, but not necessarily assign, Entra ID P1 (or P2) licenses for the members of all groups the policy applies to."
+        },
+        "wrong": {
+          "de": "Richtig ist P1 für die Mitglieder der betroffenen Gruppen, besessen, nicht zwingend zugewiesen. Nur Owner reicht nicht, Teams Premium spielt keine Rolle.",
+          "en": "The answer is P1 for the members of the affected groups, owned but not necessarily assigned. Owners alone aren't enough, and Teams Premium plays no part."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/users/groups-lifecycle"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.expiration-renewal-activity",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "single",
+      "prompt": "A team is covered by a Microsoft 365 group expiration policy. Which activity renews the group automatically?",
+      "options": [
+        {
+          "text": "A member visits a channel of the team",
+          "correct": true
+        },
+        {
+          "text": "The owner opens the team's settings in the Teams admin center"
+        },
+        {
+          "text": "An admin views the group in the Microsoft Entra admin center"
+        },
+        {
+          "text": "A guest account is created in the tenant"
+        }
+      ],
+      "hint": {
+        "de": "Gezählt wird Benutzeraktivität im Workload, nicht Admin-Aktivität.",
+        "en": "User activity in the workload counts, not admin activity."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. In Teams zählt der Besuch eines Channels. Weitere Aktivitäten sind z. B. Dateizugriffe in SharePoint oder Gruppennachrichten in Outlook. Die Gruppe wird dann rund 35 Tage vor Ablauf ohne Benachrichtigung verlängert.",
+          "en": "Correct. In Teams, visiting a channel counts. Other activities include file access in SharePoint or group messages in Outlook. The group is then renewed about 35 days before expiry without notifying the owner."
+        },
+        "wrong": {
+          "de": "Richtig ist der Channel-Besuch. Admin-Aktionen im Teams admin center oder in Entra zählen nicht als Aktivität, ein neuer Gast auch nicht.",
+          "en": "The answer is the channel visit. Admin actions in the Teams admin center or Entra don't count as activity, and neither does a new guest."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/users/groups-lifecycle"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.expiration-facts",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "yesno",
+      "prompt": "A Microsoft 365 group expiration policy is configured. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "If a group isn't renewed automatically, owners get notifications 30, 15 and 1 day before expiration.",
+          "answer": true
+        },
+        {
+          "text": "An expired group can be restored within 30 days of its deletion.",
+          "answer": true
+        },
+        {
+          "text": "The restoration period can be extended to 90 days for selected groups.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Zwei Zahlen stimmen, eine ist erfunden.",
+        "en": "Two numbers are real, one is made up."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Benachrichtigungen kommen 30, 15 und 1 Tag vorher. Abgelaufene Gruppen werden einen Tag nach Ablauf gelöscht und sind 30 Tage wiederherstellbar.",
+          "en": "All correct. Notifications go out 30, 15 and 1 day before. Expired groups are deleted one day after expiry and can be restored for 30 days."
+        },
+        "wrong": {
+          "de": "Die 30 Tage Wiederherstellung sind fest und nicht anpassbar. Die anderen beiden Aussagen stimmen.",
+          "en": "The 30-day restoration period is fixed and can't be customized. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/users/groups-lifecycle"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.expiration-selected-limit",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "single",
+      "prompt": "Fabrikam wants the expiration policy to apply to 650 specific Microsoft 365 groups. What is true?",
+      "options": [
+        {
+          "text": "Selected groups are limited to 500; beyond that you have to apply the policy to all groups",
+          "correct": true
+        },
+        {
+          "text": "Up to 1,000 groups can be selected, so 650 groups are no problem at all"
+        },
+        {
+          "text": "You need a second expiration policy for the 150 groups above the limit"
+        },
+        {
+          "text": "Selected groups can only be added in bulk through a dynamic group rule"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt genau eine Expiration Policy pro Tenant.",
+        "en": "There's exactly one expiration policy per tenant."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Bei „Selected“ gehen bis zu 500 Gruppen. Brauchst du mehr, aktivierst du den Ablauf für alle Gruppen.",
+          "en": "Correct. 'Selected' allows up to 500 groups. If you need more, you enable expiration for all groups."
+        },
+        "wrong": {
+          "de": "Die Grenze liegt bei 500 ausgewählten Gruppen, darüber nur „All“. Eine zweite Policy gibt es nicht.",
+          "en": "The limit is 500 selected groups; above that only 'All' works. There's no second policy."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/users/groups-lifecycle"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.expiration-no-owner",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "single",
+      "prompt": "Some Microsoft 365 groups have no owner. Who receives the renewal and expiration notifications for these groups?",
+      "options": [
+        {
+          "text": "The email address configured as alternate notification address in the expiration policy",
+          "correct": true
+        },
+        {
+          "text": "All members of the group"
+        },
+        {
+          "text": "Nobody; ownerless groups are excluded from expiration"
+        },
+        {
+          "text": "The global administrators of the tenant"
+        }
+      ],
+      "hint": {
+        "de": "In der Policy gibt es dafür ein eigenes Feld.",
+        "en": "The policy has a field of its own for this."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Für Gruppen ohne Owner gibt die Policy eine eigene Mailadresse an, in PowerShell -AlternateNotificationEmails.",
+          "en": "Correct. For groups without an owner, the policy specifies a separate email address; in PowerShell it's -AlternateNotificationEmails."
+        },
+        "wrong": {
+          "de": "Die Benachrichtigungen gehen an die in der Policy hinterlegte Adresse für Gruppen ohne Owner (AlternateNotificationEmails), nicht an Mitglieder oder Admins.",
+          "en": "Notifications go to the address set in the policy for ownerless groups (AlternateNotificationEmails), not to members or admins."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/users/groups-lifecycle"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.naming-length",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "single",
+      "prompt": "A naming policy adds the prefix 'GRP_[Department]_' and the suffix '_[CountryOrRegion]'. What is the maximum length of the resulting group name, including prefix and suffix?",
+      "options": [
+        {
+          "text": "63 characters",
+          "correct": true
+        },
+        {
+          "text": "64 characters"
+        },
+        {
+          "text": "120 characters"
+        },
+        {
+          "text": "256 characters"
+        }
+      ],
+      "hint": {
+        "de": "Eine Zahl knapp unter einer Zweierpotenz.",
+        "en": "Just below a power of two."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Präfix, Gruppenname und Suffix zusammen dürfen 63 Zeichen haben.",
+          "en": "Correct. Prefix, group name and suffix together can have 63 characters."
+        },
+        "wrong": {
+          "de": "Es sind 63 Zeichen für alles zusammen. Plane Präfix und Suffix kurz, sonst bleibt für den eigentlichen Namen kaum Platz.",
+          "en": "It's 63 characters in total. Keep prefixes and suffixes short, or there's little room left for the actual name."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/users/groups-naming-policy"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.naming-blocked-words",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "yesno",
+      "prompt": "Contoso configures a naming policy with custom blocked words. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "Blocked words aren't case sensitive.",
+          "answer": true
+        },
+        {
+          "text": "A blocked word also blocks every group name that contains it as part of a longer word.",
+          "answer": false
+        },
+        {
+          "text": "Users with the Global Administrator or User Administrator role are exempt from the policy.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Eine Aussage betrifft die Art des Abgleichs.",
+        "en": "One statement is about how matching works."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Groß-/Kleinschreibung spielt keine Rolle, es wird nicht nach Teilstrings gesucht, und Global sowie User Administrator sind ausgenommen.",
+          "en": "All correct. Case doesn't matter, there's no substring search, and Global and User Administrators are exempt."
+        },
+        "wrong": {
+          "de": "Es gibt keine Teilstring-Suche: Nur ein exakter Treffer löst den Fehler aus. Die anderen beiden Aussagen stimmen.",
+          "en": "There's no substring search: only an exact match triggers the failure. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/users/groups-naming-policy"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.naming-attributes",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "single",
+      "prompt": "Which user attribute can be used in the prefix or suffix of a Microsoft 365 group naming policy?",
+      "options": [
+        {
+          "text": "[Department]",
+          "correct": true
+        },
+        {
+          "text": "[Manager]"
+        },
+        {
+          "text": "[extensionAttribute1]"
+        },
+        {
+          "text": "[EmployeeId]"
+        }
+      ],
+      "hint": {
+        "de": "Es sind sechs feste Attribute, Erweiterungsattribute gehören nicht dazu.",
+        "en": "There are six fixed attributes; extension attributes aren't among them."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Unterstützt sind [Department], [Company], [Office], [StateOrProvince], [CountryOrRegion] und [Title].",
+          "en": "Correct. Supported are [Department], [Company], [Office], [StateOrProvince], [CountryOrRegion] and [Title]."
+        },
+        "wrong": {
+          "de": "Richtig ist [Department]. Extension- und Custom-Attribute werden nicht unterstützt, nicht unterstützte Attribute werden als fester Text übernommen.",
+          "en": "The answer is [Department]. Extension and custom attributes aren't supported; unsupported attributes are treated as fixed text."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/users/groups-naming-policy"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.creation-restrict",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "multi",
+      "prompt": "Only members of the security group 'Team Creators' may create Microsoft 365 groups and teams. Which TWO settings do you configure in the Group.Unified directory setting?",
+      "options": [
+        {
+          "text": "EnableGroupCreation set to False",
+          "correct": true
+        },
+        {
+          "text": "GroupCreationAllowedGroupId set to the ID of 'Team Creators'",
+          "correct": true
+        },
+        {
+          "text": "A Teams policy that turns off team creation for everyone else"
+        },
+        {
+          "text": "A naming policy with the blocked word 'Team'"
+        },
+        {
+          "text": "AllowToAddGuests set to False"
+        }
+      ],
+      "hint": {
+        "de": "Ein Schalter sperrt, der andere nennt die Ausnahme.",
+        "en": "One switch blocks, the other names the exception."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. EnableGroupCreation auf False sperrt allgemein, GroupCreationAllowedGroupId erlaubt es genau einer Gruppe. Verschachtelte Gruppen darin sind möglich.",
+          "en": "Correct. EnableGroupCreation False blocks in general, GroupCreationAllowedGroupId allows exactly one group. Nested groups inside it are possible."
+        },
+        "wrong": {
+          "de": "Richtig sind EnableGroupCreation = False und GroupCreationAllowedGroupId. Weil Teams auf Microsoft-365-Gruppen aufbaut, wirkt das auch auf Teams. Eine eigene Teams-Policy dafür gibt es nicht.",
+          "en": "The answers are EnableGroupCreation = False and GroupCreationAllowedGroupId. Because teams are built on Microsoft 365 groups, this also covers Teams. There's no separate Teams policy for it."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.creation-license",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "single",
+      "prompt": "You restrict Microsoft 365 group creation to one security group. Who needs a Microsoft Entra ID P1 license assigned?",
+      "options": [
+        {
+          "text": "The admin who configures the setting and the members of the allowed group",
+          "correct": true
+        },
+        {
+          "text": "Every user in the tenant"
+        },
+        {
+          "text": "Only the owners of existing groups"
+        },
+        {
+          "text": "Nobody; the setting is free"
+        }
+      ],
+      "hint": {
+        "de": "Wer darf noch Gruppen erstellen, und wer richtet es ein?",
+        "en": "Who can still create groups, and who sets it up?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. P1 brauchen der Admin, der es konfiguriert, und die Mitglieder der erlaubten Gruppe. Normale Gruppenmitglieder ohne Erstellrecht brauchen keine.",
+          "en": "Correct. The admin who configures it and the members of the allowed group need P1. Regular group members who can't create groups don't."
+        },
+        "wrong": {
+          "de": "P1 brauchen nur der konfigurierende Admin und die Mitglieder der erlaubten Gruppe, nicht alle Benutzer.",
+          "en": "Only the configuring admin and the members of the allowed group need P1, not every user."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.creation-admin-roles",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle"
+      ],
+      "type": "single",
+      "prompt": "Group creation is restricted to one security group. Which admin can still create a team in the Teams admin center without being a member of that group?",
+      "options": [
+        {
+          "text": "A Teams Administrator",
+          "correct": true
+        },
+        {
+          "text": "An Exchange Administrator"
+        },
+        {
+          "text": "A SharePoint Administrator"
+        },
+        {
+          "text": "A Global Administrator"
+        }
+      ],
+      "hint": {
+        "de": "Jede Admin-Rolle behält das Recht nur in ihrem eigenen Admin Center.",
+        "en": "Each admin role keeps the right only in its own admin center."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Der Teams Administrator kann weiter im Teams admin center erstellen. Exchange- und SharePoint-Admins nur in ihren Admin Centern, Global Admins laut Doku nicht in Teams.",
+          "en": "Correct. The Teams Administrator can still create in the Teams admin center. Exchange and SharePoint admins only in their own admin centers; Global Admins, per the docs, not in Teams."
+        },
+        "wrong": {
+          "de": "Richtig ist der Teams Administrator. Die Falle ist der Global Administrator: Er kann trotz Sperre z. B. im Microsoft 365 admin center Gruppen anlegen, aber nicht in Teams.",
+          "en": "The answer is the Teams Administrator. The trap is the Global Administrator: despite the restriction it can create groups in places like the Microsoft 365 admin center, but not in Teams."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.archive-facts",
+      "skill": "env.governance",
+      "focus": [
+        "teams-lifecycle"
+      ],
+      "type": "yesno",
+      "prompt": "A project team is archived in the Teams admin center. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "Members can still view the content of standard and private channels.",
+          "answer": true
+        },
+        {
+          "text": "You can make the SharePoint site read-only for team members, while owners can still edit it.",
+          "answer": true
+        },
+        {
+          "text": "Archived teams don't count toward the limit of teams a user can be a member of.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Archivieren ist „einfrieren“, nicht „ausblenden“.",
+        "en": "Archiving means freezing, not hiding."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Aktivität endet, Lesen bleibt möglich, die SharePoint-Site kann für Mitglieder schreibgeschützt werden. Archivierte Teams zählen beim Limit von 1.000 Teams pro Benutzer mit.",
+          "en": "All correct. Activity stops, reading stays possible, and the SharePoint site can be read-only for members. Archived teams count toward the 1,000-teams-per-user limit."
+        },
+        "wrong": {
+          "de": "Archivierte Teams zählen beim Limit von 1.000 Teams pro Benutzer mit. Die anderen beiden Aussagen stimmen.",
+          "en": "Archived teams do count toward the 1,000-teams-per-user limit. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/archive-or-delete-a-team",
+        "https://learn.microsoft.com/en-us/microsoftteams/limits-specifications-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.restore-deleted-team",
+      "skill": "env.governance",
+      "focus": [
+        "teams-lifecycle"
+      ],
+      "type": "single",
+      "prompt": "A team owner deleted a team ten days ago. How do you get the team back with its channels and tabs?",
+      "options": [
+        {
+          "text": "Restore the deleted Microsoft 365 group",
+          "correct": true
+        },
+        {
+          "text": "Unarchive the team in the Teams admin center"
+        },
+        {
+          "text": "Restore the team's SharePoint site from the recycle bin"
+        },
+        {
+          "text": "It can't be restored; recreate the team from a template"
+        }
+      ],
+      "hint": {
+        "de": "Das Team hängt an einem Objekt, das 30 Tage im Soft-Delete liegt.",
+        "en": "The team hangs off an object that sits in soft-delete for 30 days."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Du stellst die Microsoft-365-Gruppe wieder her (z. B. Restore-MgDirectoryDeletedItem). Nach bis zu 24 Stunden sind Team, Channels und Tabs wieder da.",
+          "en": "Correct. You restore the Microsoft 365 group (e.g. Restore-MgDirectoryDeletedItem). After up to 24 hours the team, channels and tabs are back."
+        },
+        "wrong": {
+          "de": "Ein gelöschtes Team stellst du über die Microsoft-365-Gruppe wieder her, innerhalb von 30 Tagen. Unarchive gilt nur für archivierte Teams.",
+          "en": "You restore a deleted team through its Microsoft 365 group, within 30 days. Unarchive only applies to archived teams."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/archive-or-delete-a-team"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.storage-channel-recording",
+      "skill": "env.governance",
+      "focus": [
+        "storage"
+      ],
+      "type": "single",
+      "prompt": "A meeting is scheduled in a standard channel and recorded. Where is the recording stored?",
+      "options": [
+        {
+          "text": "In the Recordings folder of the team's SharePoint document library",
+          "correct": true
+        },
+        {
+          "text": "In the organizer's OneDrive"
+        },
+        {
+          "text": "In the Exchange mailbox of the Microsoft 365 group"
+        },
+        {
+          "text": "In the OneDrive of the person who started the recording"
+        }
+      ],
+      "hint": {
+        "de": "Channel heißt SharePoint.",
+        "en": "Channel means SharePoint."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Channel-Meetings landen im Ordner Recordings der Dokumentbibliothek der Team-Site. Andere Meetings im OneDrive des Organisators.",
+          "en": "Correct. Channel meetings go to the Recordings folder of the team site's document library. Other meetings go to the organizer's OneDrive."
+        },
+        "wrong": {
+          "de": "Bei Channel-Meetings ist es die SharePoint-Site des Teams. Das OneDrive des Organisators gilt für Meetings außerhalb von Channels.",
+          "en": "For channel meetings it's the team's SharePoint site. The organizer's OneDrive applies to meetings outside channels."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/tmr-meeting-recording-change"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.storage-private-channel",
+      "skill": "env.governance",
+      "focus": [
+        "storage"
+      ],
+      "type": "single",
+      "prompt": "Where are the files of a private channel stored?",
+      "options": [
+        {
+          "text": "In a separate SharePoint site for that channel",
+          "correct": true
+        },
+        {
+          "text": "In a folder of the parent team's SharePoint site"
+        },
+        {
+          "text": "In the OneDrive of the channel owner"
+        },
+        {
+          "text": "In the OneDrive of each channel member"
+        }
+      ],
+      "hint": {
+        "de": "Zugriff nur für Channel-Mitglieder braucht eine eigene Berechtigungsgrenze.",
+        "en": "Access for channel members only needs its own permission boundary."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Private und shared channels haben jeweils eine eigene SharePoint-Site, standard channels teilen sich die Site des Teams.",
+          "en": "Correct. Private and shared channels each get their own SharePoint site; standard channels share the team's site."
+        },
+        "wrong": {
+          "de": "Private channels haben eine eigene SharePoint-Site. Ein Ordner in der Team-Site gilt nur für standard channels.",
+          "en": "Private channels have their own SharePoint site. A folder in the team site applies to standard channels only."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/sharepoint-onedrive-interact"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.storage-facts",
+      "skill": "env.governance",
+      "focus": [
+        "storage"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about where Teams stores content.",
+      "statements": [
+        {
+          "text": "Files uploaded to a 1:1 or group chat are stored in the sender's OneDrive.",
+          "answer": true
+        },
+        {
+          "text": "All standard channels of a team use the same SharePoint site.",
+          "answer": true
+        },
+        {
+          "text": "Recordings of non-channel meetings are saved to the organizer's OneDrive only if the organizer attended the meeting.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Eine Aussage hängt eine Bedingung an, die es nicht gibt.",
+        "en": "One statement adds a condition that doesn't exist."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Chat-Dateien liegen im OneDrive des Absenders (Ordner Microsoft Teams Chat Files), standard channels teilen sich eine Site, Aufzeichnungen gehen ins OneDrive des Organisators, auch wenn er nicht teilgenommen hat.",
+          "en": "All correct. Chat files sit in the sender's OneDrive (folder Microsoft Teams Chat Files), standard channels share one site, and recordings go to the organizer's OneDrive even if the organizer didn't attend."
+        },
+        "wrong": {
+          "de": "Die Aufzeichnung landet im OneDrive des Organisators, auch wenn er nicht dabei war. Die anderen beiden Aussagen stimmen.",
+          "en": "The recording goes to the organizer's OneDrive even if the organizer didn't attend. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://support.microsoft.com/en-us/office/file-storage-in-microsoft-teams-df5cc0a5-d1bb-414c-8870-46c6eb76686a",
+        "https://learn.microsoft.com/en-us/microsoftteams/sharepoint-onedrive-interact",
+        "https://learn.microsoft.com/en-us/microsoftteams/tmr-meeting-recording-change"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.policy-precedence",
+      "skill": "env.governance",
+      "focus": [
+        "policy-assignment"
+      ],
+      "type": "single",
+      "prompt": "Megan is a member of the groups Sales (meeting policy A, rank 1) and Managers (meeting policy B, rank 2). An admin also assigned meeting policy C directly to Megan. Which policy is effective?",
+      "options": [
+        {
+          "text": "Policy C",
+          "correct": true
+        },
+        {
+          "text": "Policy A"
+        },
+        {
+          "text": "Policy B"
+        },
+        {
+          "text": "The Global (Org-wide default) policy"
+        }
+      ],
+      "hint": {
+        "de": "Direkt schlägt Gruppe.",
+        "en": "Direct beats group."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Direkt zugewiesen gewinnt. Ohne C würde A gelten (Rang 1 ist der höchste), ohne jede Zuweisung die Global-Policy.",
+          "en": "Correct. A direct assignment wins. Without C, A would apply (rank 1 is highest); without any assignment, the Global policy."
+        },
+        "wrong": {
+          "de": "Reihenfolge: direkte Zuweisung, dann Gruppenzuweisung nach Rang (1 ist am höchsten), dann Global. Megan hat C direkt.",
+          "en": "Order: direct assignment, then group assignment by rank (1 is highest), then Global. Megan has C directly."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/assign-policies-users-and-groups"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.policy-nested-groups",
+      "skill": "env.governance",
+      "focus": [
+        "policy-assignment"
+      ],
+      "type": "single",
+      "prompt": "A messaging policy is assigned to the security group 'All Staff'. Its members are the groups 'Berlin' and 'Werlte'. Users in these groups still get the Global policy. Why?",
+      "options": [
+        {
+          "text": "Group policy assignments don't propagate to members of nested groups",
+          "correct": true
+        },
+        {
+          "text": "Policies can't be assigned to security groups"
+        },
+        {
+          "text": "Messaging policies can't be assigned to groups"
+        },
+        {
+          "text": "The group has more than 50,000 members"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um direkte Mitgliedschaft.",
+        "en": "It's about direct membership."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Gruppenzuweisungen erreichen nur direkte Mitglieder. Weise die Policy den Gruppen Berlin und Werlte direkt zu.",
+          "en": "Correct. Group assignments only reach direct members. Assign the policy to the Berlin and Werlte groups directly."
+        },
+        "wrong": {
+          "de": "Zuweisungen gehen nur an direkte Mitglieder, nicht an verschachtelte Gruppen. Security groups, Microsoft-365-Gruppen und Verteilerlisten sind grundsätzlich erlaubt.",
+          "en": "Assignments only reach direct members, not nested groups. Security groups, Microsoft 365 groups and distribution lists are allowed in general."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/assign-policies-users-and-groups"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.policy-group-unsupported",
+      "skill": "env.governance",
+      "focus": [
+        "policy-assignment"
+      ],
+      "type": "multi",
+      "prompt": "Which TWO policy types can't be assigned to groups in the Teams admin center or Teams PowerShell?",
+      "options": [
+        {
+          "text": "Teams App Permission Policy",
+          "correct": true
+        },
+        {
+          "text": "Teams Upgrade Policy",
+          "correct": true
+        },
+        {
+          "text": "Teams Meeting Policy"
+        },
+        {
+          "text": "Teams Messaging Policy"
+        },
+        {
+          "text": "Teams Calling Policy"
+        }
+      ],
+      "hint": {
+        "de": "Eine betrifft Apps, eine den Koexistenzmodus.",
+        "en": "One is about apps, one about the coexistence mode."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. App Permission Policy, Upgrade Policy und Dialout Policy gehen nicht per Gruppenzuweisung.",
+          "en": "Correct. App permission policy, upgrade policy and dial-out policy can't be assigned to groups."
+        },
+        "wrong": {
+          "de": "Richtig sind App Permission Policy und Upgrade Policy (dazu Dialout Policy). Meeting-, Messaging- und Calling-Policies lassen sich Gruppen zuweisen.",
+          "en": "The answers are app permission policy and upgrade policy (plus dial-out policy). Meeting, messaging and calling policies can be assigned to groups."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/assign-policies-users-and-groups"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.guest-vs-external",
+      "skill": "env.external",
+      "focus": [
+        "external-access"
+      ],
+      "type": "single",
+      "prompt": "A partner from another company needs to work in a team: read channel conversations and edit the team's files. Which feature do you use?",
+      "options": [
+        {
+          "text": "Guest access",
+          "correct": true
+        },
+        {
+          "text": "External access (federation)"
+        },
+        {
+          "text": "Teams Phone federation"
+        },
+        {
+          "text": "Anonymous meeting join"
+        }
+      ],
+      "hint": {
+        "de": "Wer bekommt ein Konto in deinem Verzeichnis?",
+        "en": "Who gets an account in your directory?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Guest access fügt die Person mit einem B2B-Gastkonto zum Team hinzu. External access erlaubt nur Chat, Anrufe und Meetings, keinen Zugriff auf Team-Inhalte.",
+          "en": "Correct. Guest access adds the person to the team with a B2B guest account. External access only allows chat, calls and meetings, no access to team content."
+        },
+        "wrong": {
+          "de": "Für Team-Mitgliedschaft und Dateien brauchst du guest access. External access erlaubt Chat, Anrufe und Meetings, aber keinen Zugriff auf Teams-Ressourcen.",
+          "en": "Team membership and files need guest access. External access allows chat, calls and meetings, but no access to Teams resources."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/communicate-with-users-from-other-organizations"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.capabilities",
+      "skill": "env.external",
+      "focus": [
+        "external-access"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about external access and guest access.",
+      "statements": [
+        {
+          "text": "A user from another organization connected through external access can be added to a group chat.",
+          "answer": true
+        },
+        {
+          "text": "A user connected through external access can open the files of a team they chat with.",
+          "answer": false
+        },
+        {
+          "text": "Guests get a Microsoft Entra B2B collaboration account in your directory.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "External access ist Kommunikation, nicht Zusammenarbeit an Inhalten.",
+        "en": "External access is communication, not working on content."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. External access: Chat, Gruppenchat, Anrufe, Meetings. Guest access: B2B-Konto und Zugriff auf Team-Ressourcen.",
+          "en": "All correct. External access: chat, group chat, calls, meetings. Guest access: a B2B account and access to team resources."
+        },
+        "wrong": {
+          "de": "External-access-Benutzer haben keinen Zugriff auf Teams-Ressourcen wie Dateien. Die anderen beiden Aussagen stimmen.",
+          "en": "External access users have no access to Teams resources such as files. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/communicate-with-users-from-other-organizations"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.domain-allow-list",
+      "skill": "env.external",
+      "focus": [
+        "external-access"
+      ],
+      "type": "single",
+      "prompt": "In External access you choose 'Allow only specific external domains' and add fabrikam.com. What happens to chats with users at tailspintoys.com?",
+      "options": [
+        {
+          "text": "They are blocked",
+          "correct": true
+        },
+        {
+          "text": "They stay allowed until you add tailspintoys.com to a block list"
+        },
+        {
+          "text": "They are allowed, but only for meetings"
+        },
+        {
+          "text": "They are allowed for users with a Teams Premium license"
+        }
+      ],
+      "hint": {
+        "de": "Allow-Liste heißt: alles andere ist zu.",
+        "en": "An allow list means everything else is closed."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Sobald es eine Liste erlaubter Domänen gibt, sind alle anderen Domänen blockiert.",
+          "en": "Correct. Once there's a list of allowed domains, all other domains are blocked."
+        },
+        "wrong": {
+          "de": "Mit „Allow only specific external domains“ sind alle nicht gelisteten Domänen blockiert. Die Block-Liste ist der umgekehrte Modus.",
+          "en": "With 'Allow only specific external domains', every domain not on the list is blocked. The block list is the opposite mode."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.subdomains",
+      "skill": "env.external",
+      "focus": [
+        "external-access"
+      ],
+      "type": "single",
+      "prompt": "You add contoso.com to the blocked domains in External access. Users can still chat with people at marketing.contoso.com. What do you do?",
+      "options": [
+        {
+          "text": "Run Set-CsTenantFederationConfiguration -BlockAllSubdomains $True",
+          "correct": true
+        },
+        {
+          "text": "Wait up to 24 hours for the block to propagate"
+        },
+        {
+          "text": "Add *.contoso.com to the allowed domains"
+        },
+        {
+          "text": "Block the domain in the Entra external collaboration settings"
+        }
+      ],
+      "hint": {
+        "de": "Subdomänen sind standardmäßig nicht mitblockiert.",
+        "en": "Subdomains aren't blocked by default."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Wer contoso.com blockiert, blockiert marketing.contoso.com nicht automatisch. Dafür gibt es -BlockAllSubdomains.",
+          "en": "Correct. Blocking contoso.com doesn't automatically block marketing.contoso.com. That's what -BlockAllSubdomains is for."
+        },
+        "wrong": {
+          "de": "Subdomänen werden nicht automatisch mitblockiert. Die Lösung ist Set-CsTenantFederationConfiguration -BlockAllSubdomains $True. Entra-Einstellungen betreffen Gäste, nicht external access.",
+          "en": "Subdomains aren't blocked automatically. The fix is Set-CsTenantFederationConfiguration -BlockAllSubdomains $True. Entra settings affect guests, not external access."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.user-policy",
+      "skill": "env.external",
+      "focus": [
+        "external-access"
+      ],
+      "type": "single",
+      "prompt": "External access is allowed at the organization level, but one user can't chat with any external organization. Everyone else can. What is the most likely cause?",
+      "options": [
+        {
+          "text": "A user policy for external access doesn't allow it for this user",
+          "correct": true
+        },
+        {
+          "text": "The user has no Microsoft Entra ID P1 license"
+        },
+        {
+          "text": "The user's domain is on the blocked domains list"
+        },
+        {
+          "text": "Guest access is turned off for the user"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt zwei Ebenen, und beide müssen zustimmen.",
+        "en": "There are two levels, and both must agree."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Für external access müssen die Organisationseinstellung und eine Benutzer-Policy es erlauben. Beides ist standardmäßig an.",
+          "en": "Correct. For external access, both the organization setting and a user policy must allow it. Both are on by default."
+        },
+        "wrong": {
+          "de": "Wenn nur ein Benutzer betroffen ist, liegt es an der Benutzer-Policy. Guest access und Lizenzen haben damit nichts zu tun.",
+          "en": "If only one user is affected, it's the user policy. Guest access and licenses aren't involved."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.unmanaged-accounts",
+      "skill": "env.external",
+      "focus": [
+        "external-access"
+      ],
+      "type": "single",
+      "prompt": "'People in my organization can communicate with unmanaged Teams accounts' is on, but 'External users with Teams accounts not managed by an organization can contact users in my organization' is off. What is the result?",
+      "options": [
+        {
+          "text": "Your users must start every conversation; unmanaged users can't find them by email address",
+          "correct": true
+        },
+        {
+          "text": "Nobody in your organization can chat with unmanaged Teams accounts at all"
+        },
+        {
+          "text": "Unmanaged users can start chats, but your users can't reply to them"
+        },
+        {
+          "text": "Chats are blocked in both directions; only meetings with unmanaged users work"
+        }
+      ],
+      "hint": {
+        "de": "Die zweite Checkbox regelt die Richtung.",
+        "en": "The second checkbox controls the direction."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ohne die eingehende Option können unmanaged Benutzer deine Leute nicht per Mail-Adresse suchen, die Kommunikation muss von innen starten.",
+          "en": "Correct. Without the inbound option, unmanaged users can't search your people by email address; communication must start from inside."
+        },
+        "wrong": {
+          "de": "Chat ist erlaubt, aber nur deine Benutzer dürfen ihn beginnen. Ganz verhindern würdest du ihn mit der ersten Option.",
+          "en": "Chat is allowed, but only your users can start it. Turning off the first option would prevent it altogether."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.guest-prereqs",
+      "skill": "env.external",
+      "focus": [
+        "guest-access"
+      ],
+      "type": "multi",
+      "prompt": "Guests can't be added to teams. Which FOUR settings must allow guest access?",
+      "options": [
+        {
+          "text": "Microsoft Entra external collaboration settings",
+          "correct": true
+        },
+        {
+          "text": "'Allow guest access in Teams' in the Teams admin center",
+          "correct": true
+        },
+        {
+          "text": "Microsoft 365 Groups guest settings in the Microsoft 365 admin center",
+          "correct": true
+        },
+        {
+          "text": "SharePoint organization-level external sharing",
+          "correct": true
+        },
+        {
+          "text": "Inbound B2B direct connect in cross-tenant access settings"
+        },
+        {
+          "text": "A Teams Premium license for the team owner"
+        }
+      ],
+      "hint": {
+        "de": "Vier Admin Center: Entra, Teams, Microsoft 365, SharePoint.",
+        "en": "Four admin centers: Entra, Teams, Microsoft 365, SharePoint."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Entra darf Gäste nicht blockieren, Teams braucht den Schalter, die Microsoft-365-Gruppen-Einstellungen müssen Gäste erlauben, und SharePoint muss mindestens „New and existing guests“ zulassen.",
+          "en": "Correct. Entra mustn't block guests, Teams needs the toggle, the Microsoft 365 Groups settings must allow guests, and SharePoint must allow at least 'New and existing guests'."
+        },
+        "wrong": {
+          "de": "Richtig sind die vier Einstellungen in Entra, Teams, Microsoft 365 admin center und SharePoint. B2B direct connect ist für shared channels, nicht für Gäste.",
+          "en": "The answers are the four settings in Entra, Teams, the Microsoft 365 admin center and SharePoint. B2B direct connect is for shared channels, not guests."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-as-team"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.guest-sharepoint-level",
+      "skill": "env.external",
+      "focus": [
+        "guest-access"
+      ],
+      "type": "single",
+      "prompt": "Guest access in Teams should work, but SharePoint external sharing should be as restrictive as possible. Which organization-level setting do you choose?",
+      "options": [
+        {
+          "text": "New and existing guests",
+          "correct": true
+        },
+        {
+          "text": "Anyone"
+        },
+        {
+          "text": "Existing guests"
+        },
+        {
+          "text": "Only people in your organization"
+        }
+      ],
+      "hint": {
+        "de": "Gäste müssen neu eingeladen werden können.",
+        "en": "Guests must be able to be newly invited."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. „New and existing guests“ ist die restriktivste Stufe, die guest access in Teams erlaubt, und verlangt Authentifizierung. „Anyone“ würde zusätzlich anonyme Links erlauben.",
+          "en": "Correct. 'New and existing guests' is the most restrictive level that allows guest access in Teams, and it requires authentication. 'Anyone' would also allow anonymous links."
+        },
+        "wrong": {
+          "de": "Richtig ist „New and existing guests“. „Existing guests“ und „Only people in your organization“ verhindern neue Gäste, „Anyone“ ist unnötig offen.",
+          "en": "The answer is 'New and existing guests'. 'Existing guests' and 'Only people in your organization' block new guests; 'Anyone' is needlessly open."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-as-team"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.guest-delay",
+      "skill": "env.external",
+      "focus": [
+        "guest-access"
+      ],
+      "type": "single",
+      "prompt": "You turned on 'Allow guest access in Teams' an hour ago, and guests still can't be added. All other settings are correct. What is the most likely explanation?",
+      "options": [
+        {
+          "text": "The setting can take up to 24 hours to become active",
+          "correct": true
+        },
+        {
+          "text": "Guest access also needs a Teams Premium license"
+        },
+        {
+          "text": "The tenant must be restarted through PowerShell"
+        },
+        {
+          "text": "Guests must be added through B2B direct connect first"
+        }
+      ],
+      "hint": {
+        "de": "Geduld ist hier die Lösung.",
+        "en": "Patience is the fix here."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Laut Doku kann es bis zu 24 Stunden dauern, bis die Teams-Gast-Einstellungen aktiv sind.",
+          "en": "Correct. Per the docs, the Teams guest settings can take up to 24 hours to become active."
+        },
+        "wrong": {
+          "de": "Wenn alles richtig konfiguriert ist: warten. Bis zu 24 Stunden sind normal.",
+          "en": "If everything is configured correctly: wait. Up to 24 hours is normal."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-as-team"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.label-guests",
+      "skill": "env.external",
+      "focus": [
+        "guest-access"
+      ],
+      "type": "single",
+      "prompt": "Guests are allowed in the tenant, but teams labeled 'Confidential' must never contain guests. What do you configure?",
+      "options": [
+        {
+          "text": "The external user access setting of the 'Confidential' sensitivity label",
+          "correct": true
+        },
+        {
+          "text": "A blocked word in the naming policy"
+        },
+        {
+          "text": "A separate guest access setting in each team's settings"
+        },
+        {
+          "text": "An information barrier policy for guests"
+        }
+      ],
+      "hint": {
+        "de": "Labels können Container-Einstellungen mitbringen.",
+        "en": "Labels can carry container settings."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ein Sensitivity Label für Gruppen und Sites kann steuern, ob Owner Gäste hinzufügen dürfen, ähnlich wie die Gast-Einstellungen von Microsoft-365-Gruppen.",
+          "en": "Correct. A sensitivity label for groups and sites can control whether owners can add guests, similar to the Microsoft 365 groups guest setting."
+        },
+        "wrong": {
+          "de": "Richtig ist die Einstellung „External user access“ im Sensitivity Label. Sie gilt für alle Teams mit diesem Label, auch künftige.",
+          "en": "The answer is the label's external user access setting. It applies to every team with that label, including future ones."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.shared-channel-b2b",
+      "skill": "env.external",
+      "focus": [
+        "shared-channels"
+      ],
+      "type": "single",
+      "prompt": "Users from a partner organization should collaborate in a channel without switching tenants or getting guest accounts. What do you use?",
+      "options": [
+        {
+          "text": "A shared channel with Microsoft Entra B2B direct connect",
+          "correct": true
+        },
+        {
+          "text": "A private channel with guest access"
+        },
+        {
+          "text": "A standard channel with external access"
+        },
+        {
+          "text": "A private channel with B2B collaboration"
+        }
+      ],
+      "hint": {
+        "de": "Kein Gastkonto, kein Tenant-Wechsel.",
+        "en": "No guest account, no tenant switch."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Shared channels nutzen B2B direct connect: Externe arbeiten aus ihrem eigenen Tenant heraus, ohne Gastkonto.",
+          "en": "Correct. Shared channels use B2B direct connect: external people work from their own tenant, without a guest account."
+        },
+        "wrong": {
+          "de": "Richtig ist der shared channel mit B2B direct connect. Private channels mit Gästen bedeuten Gastkonten und Tenant-Wechsel.",
+          "en": "The answer is a shared channel with B2B direct connect. Private channels with guests mean guest accounts and switching tenants."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/shared-channels"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.shared-channel-setup",
+      "skill": "env.external",
+      "focus": [
+        "shared-channels"
+      ],
+      "type": "yesno",
+      "prompt": "Contoso wants to share channels with Fabrikam. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "Both organizations must configure B2B direct connect in their cross-tenant access settings.",
+          "answer": true
+        },
+        {
+          "text": "B2B direct connect is enabled by default for all external organizations.",
+          "answer": false
+        },
+        {
+          "text": "Guest access must be enabled for SharePoint and Microsoft 365 Groups, even though no guest accounts are used.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Eine Aussage betrifft die Standardeinstellung.",
+        "en": "One statement is about the default."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Beide Seiten konfigurieren B2B direct connect, standardmäßig ist es aus, und die Gast-Einstellungen von SharePoint und Microsoft-365-Gruppen müssen trotzdem an sein.",
+          "en": "All correct. Both sides configure B2B direct connect, it's off by default, and the SharePoint and Microsoft 365 Groups guest settings must still be on."
+        },
+        "wrong": {
+          "de": "B2B direct connect ist standardmäßig deaktiviert. Die anderen beiden Aussagen stimmen.",
+          "en": "B2B direct connect is disabled by default. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-teams-direct-connect",
+        "https://learn.microsoft.com/en-us/microsoftteams/shared-channels"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.shared-channel-policy",
+      "skill": "env.external",
+      "focus": [
+        "shared-channels"
+      ],
+      "type": "single",
+      "prompt": "Contoso users must be able to be invited into shared channels hosted by other organizations. Which Teams policy setting controls this?",
+      "options": [
+        {
+          "text": "Join external shared channels",
+          "correct": true
+        },
+        {
+          "text": "Invite external users to shared channels"
+        },
+        {
+          "text": "Create shared channels"
+        },
+        {
+          "text": "Allow guest access in Teams"
+        }
+      ],
+      "hint": {
+        "de": "Drei Schalter: erstellen, einladen, beitreten.",
+        "en": "Three switches: create, invite, join."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. „Join external shared channels“ erlaubt das Beitreten zu shared channels anderer Organisationen.",
+          "en": "Correct. 'Join external shared channels' allows joining shared channels of other organizations."
+        },
+        "wrong": {
+          "de": "Richtig ist „Join external shared channels“. „Invite external users“ ist die andere Richtung, „Create“ das Anlegen.",
+          "en": "The answer is 'Join external shared channels'. 'Invite external users' is the other direction; 'Create' is about creating them."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-teams-direct-connect"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.shared-channel-owner",
+      "skill": "env.external",
+      "focus": [
+        "shared-channels"
+      ],
+      "type": "single",
+      "prompt": "A team member wants to create a shared channel in a team, but the option is missing. The Teams policy allows creating shared channels. Why?",
+      "options": [
+        {
+          "text": "Only team owners can create shared channels",
+          "correct": true
+        },
+        {
+          "text": "Shared channels require a Teams Premium license"
+        },
+        {
+          "text": "The team already has 30 shared channels"
+        },
+        {
+          "text": "Shared channels can only be created in the Teams admin center"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um die Rolle im Team.",
+        "en": "It's about the role in the team."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Nur Team-Owner können shared channels erstellen, Mitglieder nicht. Die Policy legt zusätzlich fest, welche Benutzer überhaupt dürfen.",
+          "en": "Correct. Only team owners can create shared channels, members can't. The policy additionally decides which users may do so at all."
+        },
+        "wrong": {
+          "de": "Shared channels erstellen nur Team-Owner. Mit Lizenzen hat das nichts zu tun.",
+          "en": "Only team owners create shared channels. Licensing has nothing to do with it."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/shared-channels"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ext.shared-channel-limits",
+      "skill": "env.external",
+      "focus": [
+        "shared-channels"
+      ],
+      "type": "single",
+      "prompt": "What is the member limit of a shared channel?",
+      "options": [
+        {
+          "text": "5,000 direct members, including up to 50 teams, where each team counts as one member",
+          "correct": true
+        },
+        {
+          "text": "250 direct members; whole teams can't be added as members"
+        },
+        {
+          "text": "25,000 members, the same limit that applies to a whole team"
+        },
+        {
+          "text": "1,000 direct members, including up to 10 teams counting as one member each"
+        }
+      ],
+      "hint": {
+        "de": "Ganze Teams können Mitglied sein.",
+        "en": "Whole teams can be members."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. 5.000 direkte Mitglieder inklusive bis zu 50 Teams, jedes geteilte Team zählt als ein Mitglied.",
+          "en": "Correct. 5,000 direct members including up to 50 teams; each team the channel is shared with counts as one member."
+        },
+        "wrong": {
+          "de": "Es sind 5.000 direkte Mitglieder, davon bis zu 50 Teams. 25.000 ist das Limit für Mitglieder eines Teams.",
+          "en": "It's 5,000 direct members, including up to 50 teams. 25,000 is the member limit of a team."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/limits-specifications-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    }
+  ]
+}

@@ -1,0 +1,2373 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "schema": 1,
+  "exam": "ms-700",
+  "title": "Teams Phone",
+  "questions": [
+    {
+      "id": "ms700.phone.ra-required-for-number",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-apps"
+      ],
+      "type": "single",
+      "prompt": "A main phone number must ring a call queue. Which object has to exist so that the number can be assigned to the queue?",
+      "options": [
+        {
+          "text": "A resource account with the Teams Phone Resource Account license",
+          "correct": true
+        },
+        {
+          "text": "A Microsoft 365 group with a service number"
+        },
+        {
+          "text": "A shared mailbox with a Calling Plan license"
+        },
+        {
+          "text": "A user account with a Teams Phone Standard license"
+        }
+      ],
+      "hint": {
+        "de": "Voice apps können nicht selbst Anrufe annehmen, sie brauchen eine eigene Identität.",
+        "en": "Voice apps can't answer calls on their own; they need an identity of their own."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Jede call queue und jeder auto attendant, der Anrufe direkt annimmt, braucht ein resource account mit der Teams Phone Resource Account license, auch wenn gar keine Nummer zugewiesen wird.",
+          "en": "Correct. Every call queue and auto attendant that answers calls directly needs a resource account with the Teams Phone Resource Account license."
+        },
+        "wrong": {
+          "de": "Richtig ist das resource account. Der user account ist die typische Falle: Ein resource account ist für das Sign-in deaktiviert und muss es bleiben, Chat und Presence funktionieren damit nicht.",
+          "en": "The answer is the resource account. A user account is the classic trap: resource accounts are disabled for sign-in and must stay that way; chat and presence don't work for them."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-resource-accounts"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.ra-facts",
+      "skill": "env.devices",
+      "focus": [
+        "voice-apps"
+      ],
+      "type": "multi",
+      "prompt": "Which TWO statements about resource accounts for voice apps are correct?",
+      "options": [
+        {
+          "text": "A voice app that only receives calls already answered by another voice app needs no resource account of its own",
+          "correct": true
+        },
+        {
+          "text": "Each resource account needs the Teams Phone Resource Account license, even without a phone number",
+          "correct": true
+        },
+        {
+          "text": "Sign-in must be enabled so that presence works"
+        },
+        {
+          "text": "Every resource account needs a Calling Plan license"
+        },
+        {
+          "text": "The license should be assigned to the representatives of the queue"
+        }
+      ],
+      "hint": {
+        "de": "Eine Aussage betrifft die Lizenz, eine das nesting.",
+        "en": "One statement is about licensing, one about nesting."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Die Lizenz ist immer nötig, Nummer und eigenes resource account aber nur dort, wo ein voice app direkt angerufen wird. Ein genestetes voice app braucht beides nicht.",
+          "en": "Correct. The license is always required. A resource account of its own is only needed by the voice app that receives the call first; nested voice apps can do without."
+        },
+        "wrong": {
+          "de": "Richtig sind die Lizenzpflicht (unabhängig von der Nummer) und die Ausnahme beim nesting. Falsch: Sign-in bleibt deaktiviert, ein Calling Plan ist nur fürs Hinauswählen nötig, und die Resource-Account-Lizenz gehört keinem anderen als resource accounts.",
+          "en": "The true statements are the license requirement (with or without a number) and the nesting exception. Sign-in stays disabled, a Calling Plan is only needed for outbound calling, and the resource account license belongs to resource accounts only."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-resource-accounts"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.ra-minimum-nested",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-apps"
+      ],
+      "type": "single",
+      "prompt": "The main number of Contoso rings an auto attendant. Its menu forwards callers to a Sales call queue and a Support call queue. Neither queue has its own phone number. What is the minimum number of resource accounts required?",
+      "options": [
+        {
+          "text": "One",
+          "correct": true
+        },
+        {
+          "text": "None"
+        },
+        {
+          "text": "Three"
+        },
+        {
+          "text": "Two"
+        }
+      ],
+      "hint": {
+        "de": "Zähle nur die voice apps, die Anrufe direkt aus dem PSTN annehmen.",
+        "en": "Count only the voice apps that take calls straight from the PSTN."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Nur der auto attendant nimmt direkt an. Laut Microsoft Learn lizenzierst du das resource account am ersten voice app, das den Anruf bekommt. Genestete Queues brauchen kein eigenes.",
+          "en": "Correct. Only the auto attendant answers directly. Microsoft Learn says to license the resource account on the first voice app receiving the call; nested queues don't need their own."
+        },
+        "wrong": {
+          "de": "Es ist eins. Faustformel: Anzahl resource accounts = Anzahl voice apps, die direkt angerufen werden. Die zwei Queues hinter dem Menü zählen nicht mit.",
+          "en": "It's one. Rule of thumb: resource accounts = voice apps that are called directly. The two queues behind the menu don't count."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-resource-accounts"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.ra-license-allotment",
+      "skill": "env.devices",
+      "focus": [
+        "voice-apps"
+      ],
+      "type": "single",
+      "prompt": "Contoso has Teams Phone subscriptions and needs several resource accounts. Which statement about the Teams Phone Resource Account license is correct?",
+      "options": [
+        {
+          "text": "Teams Phone subscriptions include a zero-cost allotment, but the licenses still have to be acquired; licenses beyond the allotment cost money",
+          "correct": true
+        },
+        {
+          "text": "No license is needed as long as no phone number is assigned"
+        },
+        {
+          "text": "The license is assigned automatically when a resource account is created"
+        },
+        {
+          "text": "Every resource account license is billed monthly, with no free allotment"
+        }
+      ],
+      "hint": {
+        "de": "Kostenlos heißt nicht automatisch.",
+        "en": "Zero cost doesn't mean automatic."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Teams-Phone-Abos bringen ein kostenloses Kontingent mit, die Lizenzen musst du trotzdem über den Kaufprozess beziehen. Zusätzliche Lizenzen über das Kontingent hinaus kosten Geld.",
+          "en": "Correct. Teams Phone subscriptions come with a zero-cost allotment, but you still go through the purchase steps to acquire it. Licenses beyond the allotment cost money."
+        },
+        "wrong": {
+          "de": "Richtig ist: kostenloses Kontingent, trotzdem aktiv beziehen, darüber hinaus kostenpflichtig. Ohne Lizenz arbeitet ein resource account nicht mit auto attendants und call queues, egal ob mit oder ohne Nummer.",
+          "en": "The answer: a zero-cost allotment that you still have to acquire, with extra licenses at a cost. Without the license a resource account doesn't work with auto attendants and call queues, with or without a number."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-resource-accounts"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-agents-voice-enabled",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-apps"
+      ],
+      "type": "single",
+      "prompt": "Which requirement applies to the representatives of a call queue?",
+      "options": [
+        {
+          "text": "They must be voice enabled",
+          "correct": true
+        },
+        {
+          "text": "They must hold the Teams Phone Resource Account license"
+        },
+        {
+          "text": "They must hold a Teams Premium license"
+        },
+        {
+          "text": "They must be members of the resource account"
+        }
+      ],
+      "hint": {
+        "de": "Die Queue-Lizenz deckt die Agents nicht ab.",
+        "en": "The queue's license doesn't cover the agents."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Representatives brauchen eine Teams Phone license und müssen voice enabled (Enterprise Voice) sein.",
+          "en": "Correct. Representatives need a Teams Phone license and must be voice enabled (Enterprise Voice)."
+        },
+        "wrong": {
+          "de": "Representatives sind normale Benutzer und müssen voice enabled sein. Die Resource-Account-Lizenz gehört nur zum resource account der Queue.",
+          "en": "Representatives are regular users and must be voice enabled. The resource account license belongs only to the queue's resource account."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-resource-accounts"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.ra-caller-id-direct-routing",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-apps"
+      ],
+      "type": "single",
+      "prompt": "Contoso uses Direct Routing. Representatives of a call queue should present the queue's identity as caller ID for outbound calls. Besides the Teams Phone Resource Account license, what must the resource account have?",
+      "options": [
+        {
+          "text": "An online voice routing policy (a phone number is optional)",
+          "correct": true
+        },
+        {
+          "text": "A Teams Phone Standard license"
+        },
+        {
+          "text": "A Communications Credits license"
+        },
+        {
+          "text": "A Calling Plan license with a phone number"
+        }
+      ],
+      "hint": {
+        "de": "Die Voraussetzung hängt vom PSTN-Typ ab.",
+        "en": "The requirement depends on the PSTN type."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Bei Direct Routing genügt eine online voice routing policy, die Nummer ist optional. Bei Calling Plan wäre es eine Calling-Plan-Lizenz mit Nummer, bei Operator Connect eine Operator-Connect-Nummer.",
+          "en": "Correct. With Direct Routing an online voice routing policy is enough; the number is optional. With Calling Plans it's a Calling Plan license plus a number, with Operator Connect an Operator Connect number."
+        },
+        "wrong": {
+          "de": "Bei Direct Routing braucht das resource account eine online voice routing policy, die Nummer ist optional. Die Calling-Plan-Lizenz mit Nummer wäre die Variante für Calling Plan.",
+          "en": "With Direct Routing the resource account needs an online voice routing policy; the number is optional. A Calling Plan license with a number is the Calling Plan variant."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-resource-accounts"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-routing-attendant",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues"
+      ],
+      "type": "single",
+      "prompt": "Which routing method rings all representatives at the same time?",
+      "options": [
+        {
+          "text": "Attendant routing",
+          "correct": true
+        },
+        {
+          "text": "Longest idle"
+        },
+        {
+          "text": "Serial routing"
+        },
+        {
+          "text": "Round robin"
+        }
+      ],
+      "hint": {
+        "de": "Wie eine Telefonzentrale: alle Apparate klingeln.",
+        "en": "Like an old switchboard: every phone rings."
+      },
+      "explain": {
+        "correct": {
+          "de": "Attendant routing: Alle klingeln gleichzeitig, wer zuerst abnimmt, bekommt den Anruf.",
+          "en": "Attendant routing rings everyone at once; whoever picks up first gets the call."
+        },
+        "wrong": {
+          "de": "Das ist attendant routing. Serial routing geht die Agents der Reihe nach durch, round robin verteilt gleichmäßig, longest idle nimmt den am längsten Untätigen.",
+          "en": "That's attendant routing. Serial works through the list in order, round robin balances the count, longest idle picks whoever has been idle longest."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-routing-round-robin",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues"
+      ],
+      "type": "single",
+      "prompt": "A queue must distribute calls so that every representative receives the same number of calls over time. Which routing method fits?",
+      "options": [
+        {
+          "text": "Round robin",
+          "correct": true
+        },
+        {
+          "text": "Serial routing"
+        },
+        {
+          "text": "Longest idle"
+        },
+        {
+          "text": "Attendant routing"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um gleiche Anzahl, nicht um Idle-Zeit.",
+        "en": "It's about equal count, not idle time."
+      },
+      "explain": {
+        "correct": {
+          "de": "Round robin verteilt so, dass jeder Representative mit der Zeit gleich viele Anrufe bekommt.",
+          "en": "Round robin balances calls so that every representative gets the same number over time."
+        },
+        "wrong": {
+          "de": "Gleiche Anzahl = round robin. Longest idle schaut auf die Idle-Zeit, serial auf die Reihenfolge in der Liste.",
+          "en": "Equal count means round robin. Longest idle looks at idle time, serial at the order of the list."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-longest-idle-presence",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues"
+      ],
+      "type": "single",
+      "prompt": "You set the routing method of a call queue to Longest idle. What happens to presence-based routing?",
+      "options": [
+        {
+          "text": "It is enabled automatically",
+          "correct": true
+        },
+        {
+          "text": "It is disabled automatically"
+        },
+        {
+          "text": "It has to be enabled manually afterwards"
+        },
+        {
+          "text": "It is unrelated to the routing method"
+        }
+      ],
+      "hint": {
+        "de": "Longest idle muss wissen, wer untätig und erreichbar ist.",
+        "en": "Longest idle needs to know who is idle and reachable."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Longest idle braucht presence-based routing und schaltet es automatisch ein, der Schalter ist dann ausgegraut. Bonus: Bei weniger Anrufen als verfügbaren Agents werden nur den zwei am längsten Untätigen Anrufe angeboten.",
+          "en": "Correct. Longest idle requires presence-based routing and enables it automatically; the toggle is greyed out. Bonus: with fewer calls than available agents, only the two longest-idle representatives are offered calls."
+        },
+        "wrong": {
+          "de": "Longest idle aktiviert presence-based routing automatisch. Die Richtung ist die Falle: Ohne Presence-Daten hätte die Methode keine Grundlage.",
+          "en": "Longest idle enables presence-based routing automatically. Without presence data the method would have nothing to go on."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-agent-limit",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues"
+      ],
+      "type": "single",
+      "prompt": "What is the maximum number of representatives you can add to a call queue as individual users?",
+      "options": [
+        {
+          "text": "20",
+          "correct": true
+        },
+        {
+          "text": "500"
+        },
+        {
+          "text": "200"
+        },
+        {
+          "text": "50"
+        }
+      ],
+      "hint": {
+        "de": "Mehr geht nur über Gruppen oder einen Teams-Channel.",
+        "en": "More are only possible via groups or a Teams channel."
+      },
+      "explain": {
+        "correct": {
+          "de": "20 einzelne User. Über groups (distribution lists, security groups, Microsoft 365 groups, teams) oder einen Teams-Channel sind es bis zu 200.",
+          "en": "20 individual users. Up to 200 via groups or a Teams channel."
+        },
+        "wrong": {
+          "de": "Einzelne User: maximal 20. Die 200 gelten für groups und für den Teams-Channel. Szenario mit 40 Agents und Einzelzuweisung heißt also: geht nicht, nimm eine Gruppe.",
+          "en": "Individually: 20 at most. The 200 apply to groups and Teams channels. A scenario with 40 agents added one by one won't work; use a group."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-max-calls",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues"
+      ],
+      "type": "single",
+      "prompt": "What are the default and the maximum value for 'Maximum calls in the queue'?",
+      "options": [
+        {
+          "text": "Default 50, maximum 200",
+          "correct": true
+        },
+        {
+          "text": "Default 20, maximum 100"
+        },
+        {
+          "text": "Default 100, maximum 500"
+        },
+        {
+          "text": "Default 200, maximum unlimited"
+        }
+      ],
+      "hint": {
+        "de": "Der Default ist kleiner als das Maximum.",
+        "en": "The default is lower than the maximum."
+      },
+      "explain": {
+        "correct": {
+          "de": "Default 50, einstellbar von 0 bis 200. Die maximale Wartezeit (maximum wait time) liegt zwischen 0 Sekunden und 45 Minuten.",
+          "en": "Default 50, range 0 to 200. The maximum wait time ranges from 0 seconds to 45 minutes."
+        },
+        "wrong": {
+          "de": "Default ist 50, der Bereich geht von 0 bis 200. Merke auch: 45 Minuten maximum wait time.",
+          "en": "The default is 50 with a range of 0 to 200. Also remember the 45-minute maximum wait time."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-exception-handling",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about exception handling in call queues.",
+      "statements": [
+        {
+          "text": "Overflow handling applies when the maximum number of calls in the queue is exceeded.",
+          "answer": true
+        },
+        {
+          "text": "Timeout handling applies when a call reaches the maximum wait time.",
+          "answer": true
+        },
+        {
+          "text": "No-agent handling applies when the maximum wait time is reached.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Drei Auslöser: Queue voll, zu lange gewartet, niemand da.",
+        "en": "Three triggers: queue full, waited too long, nobody there."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig bewertet. Overflow = Queue voll, timeout = max wait time erreicht, no-agent = niemand verfügbar.",
+          "en": "All correct. Overflow = queue full, timeout = maximum wait time reached, no agent = nobody available."
+        },
+        "wrong": {
+          "de": "Overflow = Queue voll, timeout = max wait time erreicht, no-agent = keine Representatives verfügbar. Die dritte Aussage vermischt no-agent und timeout. Eine yes/no series zählt meist als ein Item: eine falsche Aussage kostet die ganze Frage.",
+          "en": "Overflow = queue full, timeout = maximum wait time reached, no agent = no representatives available. The third statement mixes up no agent and timeout. A yes/no series usually counts as one item: one wrong statement costs the whole question."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-no-agent-presence-on",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues"
+      ],
+      "type": "single",
+      "prompt": "Presence-based routing is turned on. When is no-agent handling triggered?",
+      "options": [
+        {
+          "text": "No representatives are logged in, or all of them appear offline",
+          "correct": true
+        },
+        {
+          "text": "The maximum wait time has been reached"
+        },
+        {
+          "text": "No representatives are opted in"
+        },
+        {
+          "text": "All representatives are busy"
+        }
+      ],
+      "hint": {
+        "de": "Die Bedingung unterscheidet sich je nachdem, ob presence-based routing an oder aus ist.",
+        "en": "The condition depends on whether presence-based routing is on."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit presence-based routing: niemand eingeloggt oder alle Appear Offline. Ohne presence-based routing greift no-agent handling, wenn niemand opted in ist.",
+          "en": "With presence-based routing: nobody logged in, or everyone on Appear Offline. Without presence-based routing, no-agent handling applies when nobody is opted in."
+        },
+        "wrong": {
+          "de": "Mit presence-based routing greift es bei 'niemand eingeloggt oder alle Appear Offline'. 'Niemand opted in' ist die Bedingung für den Fall ohne presence-based routing.",
+          "en": "With presence-based routing it's 'nobody logged in or all on Appear Offline'. 'Nobody opted in' is the condition without presence-based routing."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-conference-mode-teamsonly",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues"
+      ],
+      "type": "single",
+      "prompt": "Which Teams client mode must the representatives be in to use conference mode on a call queue?",
+      "options": [
+        {
+          "text": "TeamsOnly",
+          "correct": true
+        },
+        {
+          "text": "Islands"
+        },
+        {
+          "text": "SfBOnly"
+        },
+        {
+          "text": "SfBWithTeamsCollab"
+        }
+      ],
+      "hint": {
+        "de": "Das gehört zum Thema coexistence modes, das wir später ansehen.",
+        "en": "Think coexistence modes."
+      },
+      "explain": {
+        "correct": {
+          "de": "TeamsOnly. Representatives, die nicht TeamsOnly sind, landen nicht in der Routing-Liste. Conference mode ist nötig, wenn Benutzer mit call queues rückfragen oder weiterleiten (consult/transfer).",
+          "en": "TeamsOnly. Representatives who aren't TeamsOnly are left out of the routing list. Conference mode is required when users consult or transfer with call queues."
+        },
+        "wrong": {
+          "de": "Conference mode setzt TeamsOnly voraus. Das Stichwort merken wir uns für die coexistence modes.",
+          "en": "Conference mode requires TeamsOnly representatives."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-channel-types",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues"
+      ],
+      "type": "single",
+      "prompt": "Which channel types are fully supported for channel-based call queues?",
+      "options": [
+        {
+          "text": "Standard channels only",
+          "correct": true
+        },
+        {
+          "text": "All channel types"
+        },
+        {
+          "text": "Standard and shared channels"
+        },
+        {
+          "text": "Standard and private channels"
+        }
+      ],
+      "hint": {
+        "de": "Bei private channels gehen Anrufe an alle Team-Mitglieder.",
+        "en": "With private channels, calls go to every team member."
+      },
+      "explain": {
+        "correct": {
+          "de": "Nur standard channels sind voll unterstützt. Bei private channels landen Anrufe bei allen Team-Mitgliedern (known issue).",
+          "en": "Only standard channels are fully supported. With private channels, calls are distributed to all team members (known issue)."
+        },
+        "wrong": {
+          "de": "Voll unterstützt sind nur standard channels. Bei private channels landen Anrufe bei allen Team-Mitgliedern (known issue).",
+          "en": "Only standard channels are fully supported. Private channels distribute calls to all members of the team (known issue)."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.cq-opt-out",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues"
+      ],
+      "type": "single",
+      "prompt": "A representative has opted out of taking calls but shows presence 'Available'. What happens?",
+      "options": [
+        {
+          "text": "No calls are routed to the representative",
+          "correct": true
+        },
+        {
+          "text": "The opt-out is ignored while presence-based routing is on"
+        },
+        {
+          "text": "Calls are routed because presence is Available"
+        },
+        {
+          "text": "Calls are routed only if no other agent is available"
+        }
+      ],
+      "hint": {
+        "de": "Opt-out schlägt Presence.",
+        "en": "Opt-out beats presence."
+      },
+      "explain": {
+        "correct": {
+          "de": "Opted-out Representatives bekommen nie Anrufe, egal welche Presence sie haben.",
+          "en": "Representatives who opted out never receive calls, whatever their presence."
+        },
+        "wrong": {
+          "de": "Der opt-out gilt unabhängig von der Presence: Wer ausgetragen ist, bekommt keine Anrufe.",
+          "en": "The opt-out applies regardless of presence: whoever opted out gets no calls."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.aa-default-business-hours",
+      "skill": "calling.phone",
+      "focus": [
+        "auto-attendants"
+      ],
+      "type": "single",
+      "prompt": "An auto attendant has no business hours configured. What is the default?",
+      "options": [
+        {
+          "text": "9:00 AM to 5:00 PM, every day",
+          "correct": true
+        },
+        {
+          "text": "24 hours, every day"
+        },
+        {
+          "text": "Monday to Friday, 8:00 AM to 5:00 PM"
+        },
+        {
+          "text": "There is no default; the auto attendant cannot be saved"
+        }
+      ],
+      "hint": {
+        "de": "Achtung: nicht nur Werktage.",
+        "en": "Careful: not just weekdays."
+      },
+      "explain": {
+        "correct": {
+          "de": "Standard ist 9 bis 17 Uhr an jedem Tag. Alles außerhalb gilt als after hours, die Zeitzone bestimmt die Berechnung.",
+          "en": "The default is 9:00 to 17:00 every day of the week. Everything outside counts as after hours; the time zone drives the calculation."
+        },
+        "wrong": {
+          "de": "Default ist 9:00 bis 17:00 an jedem Tag, nicht Mo bis Fr. Wer das Wochenende nicht erreichbar haben will, muss die business hours anpassen.",
+          "en": "The default is 9:00 to 17:00 every day, not Monday to Friday. If you don't want the weekend covered, change the business hours."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-auto-attendant"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.aa-operator-key",
+      "skill": "calling.phone",
+      "focus": [
+        "auto-attendants"
+      ],
+      "type": "single",
+      "prompt": "Which statement about the operator of an auto attendant is correct?",
+      "options": [
+        {
+          "text": "Callers reach it when they make no selection or when a call-processing error occurs, but an operator key must also be mapped in the menu",
+          "correct": true
+        },
+        {
+          "text": "It can only be a call queue"
+        },
+        {
+          "text": "It replaces the after-hours call flow"
+        },
+        {
+          "text": "It works automatically; no menu key is needed"
+        }
+      ],
+      "hint": {
+        "de": "Der Operator muss zusätzlich auf eine Taste gelegt werden.",
+        "en": "The operator also has to sit on a key."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ohne gemappte Operator-Taste ist die Funktion deaktiviert.",
+          "en": "Correct. Without a mapped operator key the feature isn't enabled."
+        },
+        "wrong": {
+          "de": "Der Operator ist für 'keine Eingabe' und Verarbeitungsfehler da, braucht aber zusätzlich eine Taste im Menü, sonst ist er wirkungslos.",
+          "en": "The operator handles 'no selection' and call-processing errors, but it also needs a key in the menu, otherwise it does nothing."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-auto-attendant"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.aa-name-and-extension",
+      "skill": "calling.phone",
+      "focus": [
+        "auto-attendants"
+      ],
+      "type": "single",
+      "prompt": "Callers must be able to find users by name and also to dial an extension. What is the supported design?",
+      "options": [
+        {
+          "text": "Enable dial by name in the main auto attendant and transfer to a second auto attendant that has dial by extension enabled",
+          "correct": true
+        },
+        {
+          "text": "Enable both in one auto attendant"
+        },
+        {
+          "text": "Use a dial plan with normalization rules"
+        },
+        {
+          "text": "Use one auto attendant and one call queue"
+        }
+      ],
+      "hint": {
+        "de": "Pro auto attendant geht nur eine directory search Option.",
+        "en": "One auto attendant, one directory search option."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Zwei verkettete auto attendants.",
+          "en": "Correct. Two chained auto attendants."
+        },
+        "wrong": {
+          "de": "Beides in einem geht nicht. Lösung: dial by name im ersten auto attendant, dial by extension in einem zweiten, an den übergeben wird.",
+          "en": "Not both in one. Enable dial by name in the first auto attendant and dial by extension in a second one that the first transfers to."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-auto-attendant"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.aa-directory-search-none",
+      "skill": "calling.phone",
+      "focus": [
+        "auto-attendants"
+      ],
+      "type": "single",
+      "prompt": "A menu uses dial keys 1 to 3. Which directory search setting does Microsoft recommend?",
+      "options": [
+        {
+          "text": "None",
+          "correct": true
+        },
+        {
+          "text": "Dial by extension"
+        },
+        {
+          "text": "Dial by name and extension"
+        },
+        {
+          "text": "Dial by name"
+        }
+      ],
+      "hint": {
+        "de": "Dial keys werden zuerst ausgewertet.",
+        "en": "Dial keys are evaluated first."
+      },
+      "explain": {
+        "correct": {
+          "de": "None. Die Tasten werden zuerst geprüft, sodass Anrufer schon verbunden werden, bevor sie einen Namen fertig eingegeben haben.",
+          "en": "None. Microsoft recommends a separate auto attendant for directory search, linked from the main one with a dial key."
+        },
+        "wrong": {
+          "de": "Empfohlen ist None, sobald Dial keys vergeben sind, weil die Tasten vor der Namenssuche greifen.",
+          "en": "With dial keys assigned, Microsoft recommends None for directory search and a separate auto attendant for directory search."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-auto-attendant"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.aa-dial-by-name-delay",
+      "skill": "calling.phone",
+      "focus": [
+        "auto-attendants"
+      ],
+      "type": "single",
+      "prompt": "A newly created user cannot be found through dial by name. What is the most likely reason?",
+      "options": [
+        {
+          "text": "New users can take up to 36 hours to appear in the directory",
+          "correct": true
+        },
+        {
+          "text": "The user must first be added to a call queue"
+        },
+        {
+          "text": "The user's number must be a service number"
+        },
+        {
+          "text": "The user needs a Teams Phone Resource Account license"
+        }
+      ],
+      "hint": {
+        "de": "Es hat mit Zeit zu tun.",
+        "en": "It's a matter of time."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau, bis zu 36 Stunden. Außerdem fehlen Benutzer, die in der Exchange GAL verborgen sind oder außerhalb des dial scope liegen.",
+          "en": "Correct, up to 36 hours. Users hidden from the Exchange GAL or outside the dial scope are also missing."
+        },
+        "wrong": {
+          "de": "Neue Benutzer brauchen bis zu 36 Stunden. Außerdem fehlen Benutzer, die in der Exchange GAL verborgen sind. Der dial scope (Gruppen ein- oder ausschließen) ist die zweite Stellschraube.",
+          "en": "New users can take up to 36 hours. Users hidden from the Exchange GAL are excluded too. The dial scope (include or exclude groups) is the other lever."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-auto-attendant"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.aa-menu-keys",
+      "skill": "calling.phone",
+      "focus": [
+        "auto-attendants"
+      ],
+      "type": "single",
+      "prompt": "Menu options of an auto attendant use only the keys 1, 3 and 7. What is true?",
+      "options": [
+        {
+          "text": "That is valid; keys 0-9, * and # can be mapped and need not be sequential",
+          "correct": true
+        },
+        {
+          "text": "It is valid, but only if key 0 is the operator"
+        },
+        {
+          "text": "It is invalid; only keys 1 to 9 can be mapped"
+        },
+        {
+          "text": "It is invalid; keys must start at 1 and be consecutive"
+        }
+      ],
+      "hint": {
+        "de": "Keine Pflicht zur Reihenfolge.",
+        "en": "No order required."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Zugewiesen werden können 0 bis 9, * und #, in beliebiger Reihenfolge.",
+          "en": "Correct. Keys 0-9, * and # can be assigned in any order."
+        },
+        "wrong": {
+          "de": "Die Tasten dürfen beliebig vergeben werden. Auch * und # sind möglich.",
+          "en": "Keys can be mapped freely, including * and #, and don't need to be sequential."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-auto-attendant"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.aa-after-hours-options",
+      "skill": "calling.phone",
+      "focus": [
+        "auto-attendants"
+      ],
+      "type": "single",
+      "prompt": "Which routing options are available in the after-hours call flow of an auto attendant?",
+      "options": [
+        {
+          "text": "Disconnect, redirect call, or play menu options",
+          "correct": true
+        },
+        {
+          "text": "Disconnect or voicemail only"
+        },
+        {
+          "text": "Only play menu options"
+        },
+        {
+          "text": "Redirect call or call queue only"
+        }
+      ],
+      "hint": {
+        "de": "Es sind genau drei.",
+        "en": "There are exactly three."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau: disconnect, redirect call oder play menu options. Jeder call flow hat sein eigenes greeting (keins, Audiodatei oder Text bis 1.000 Zeichen).",
+          "en": "Correct: disconnect, redirect call, or play menu options. Each call flow has its own greeting (none, audio file, or text up to 1,000 characters)."
+        },
+        "wrong": {
+          "de": "Es gibt drei Optionen: disconnect, redirect call, play menu options. Business hours, after hours und holidays haben jeweils eigenes greeting und routing.",
+          "en": "There are three options: disconnect, redirect call, play menu options. Business hours, after hours and holidays each have their own greeting and routing."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-auto-attendant"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.aa-language-no-speech",
+      "skill": "calling.phone",
+      "focus": [
+        "auto-attendants"
+      ],
+      "type": "single",
+      "prompt": "A customer selects an auto attendant language that has no speech recognition support. What is the effect?",
+      "options": [
+        {
+          "text": "Voice inputs are disabled and dial by name is limited to keypad entry",
+          "correct": true
+        },
+        {
+          "text": "The auto attendant cannot be saved"
+        },
+        {
+          "text": "Text-to-speech greetings are disabled"
+        },
+        {
+          "text": "Only the operator remains available"
+        }
+      ],
+      "hint": {
+        "de": "Sprache raus, Tastatur bleibt.",
+        "en": "Voice out, keypad stays."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ohne Speech Recognition entfallen voice inputs, dial by name geht nur per DTMF (Tastatur).",
+          "en": "Correct. Without speech recognition, voice inputs are disabled and dial by name works with the keypad (DTMF) only."
+        },
+        "wrong": {
+          "de": "Ohne Speech-Recognition-Unterstützung der Sprache gibt es keine voice inputs, dial by name läuft nur per Tastatur.",
+          "en": "If the language doesn't support speech recognition, there are no voice inputs and dial by name is keypad only."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-auto-attendant"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.pstn-calling-plan",
+      "skill": "calling.phone",
+      "focus": [
+        "pstn"
+      ],
+      "type": "single",
+      "prompt": "A small company with one office wants the simplest setup with no hardware and no carrier contract. Which PSTN connectivity option fits best?",
+      "options": [
+        {
+          "text": "Calling Plan",
+          "correct": true
+        },
+        {
+          "text": "Direct Routing"
+        },
+        {
+          "text": "Operator Connect"
+        },
+        {
+          "text": "Teams Phone Mobile"
+        }
+      ],
+      "hint": {
+        "de": "Wer soll Carrier sein?",
+        "en": "Who should be the carrier?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Calling Plan: Microsoft ist selbst der PSTN-Carrier, die einfachste Variante. Verfügbarkeit unterscheidet sich je nach Land.",
+          "en": "Calling Plan: Microsoft is the PSTN carrier, the simplest option. Availability varies by country."
+        },
+        "wrong": {
+          "de": "Ohne Hardware und ohne Carrier-Vertrag bleibt nur Calling Plan, bei dem Microsoft der Carrier ist.",
+          "en": "No hardware and no carrier contract leaves Calling Plan, where Microsoft is the carrier."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/pstn-connectivity"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.pstn-operator-connect",
+      "skill": "calling.phone",
+      "focus": [
+        "pstn"
+      ],
+      "type": "single",
+      "prompt": "A company has a contract with a carrier that takes part in the Microsoft Operator Connect program. The company does not want to run any SBC hardware. Which option fits?",
+      "options": [
+        {
+          "text": "Operator Connect",
+          "correct": true
+        },
+        {
+          "text": "Teams Phone Mobile"
+        },
+        {
+          "text": "Direct Routing"
+        },
+        {
+          "text": "Calling Plan"
+        }
+      ],
+      "hint": {
+        "de": "Der Carrier ist im Programm, also verwaltet er den SBC.",
+        "en": "The carrier is in the program, so it runs the SBC."
+      },
+      "explain": {
+        "correct": {
+          "de": "Operator Connect: Der Carrier verwaltet PSTN-Anbindung und SBCs, der Kunde hat keinen Hardware-Footprint.",
+          "en": "Operator Connect: the carrier manages PSTN connectivity and the SBCs; the customer has no hardware footprint."
+        },
+        "wrong": {
+          "de": "Carrier im Programm plus keine Hardware = Operator Connect. Direct Routing würde einen eigenen SBC verlangen.",
+          "en": "Carrier in the program plus no hardware = Operator Connect. Direct Routing would require your own SBC."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/pstn-connectivity"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.pstn-direct-routing",
+      "skill": "calling.phone",
+      "focus": [
+        "pstn"
+      ],
+      "type": "single",
+      "prompt": "A company wants to keep its existing SIP trunks, connect an on-premises PBX and analog devices, and its carrier is not part of any Microsoft program. Which option fits?",
+      "options": [
+        {
+          "text": "Direct Routing",
+          "correct": true
+        },
+        {
+          "text": "Calling Plan"
+        },
+        {
+          "text": "Operator Connect"
+        },
+        {
+          "text": "Teams Phone Mobile"
+        }
+      ],
+      "hint": {
+        "de": "Eigener SBC, beliebiger Carrier.",
+        "en": "Your own SBC, any carrier."
+      },
+      "explain": {
+        "correct": {
+          "de": "Direct Routing: Du bindest einen zertifizierten SBC an Teams an und nutzt deinen eigenen Carrier. Dafür brauchst du SBC-Planung, Zertifikate, FQDN/DNS und voice routing.",
+          "en": "Direct Routing: you connect a certified SBC to Teams and keep your own carrier. That means SBC planning, certificates, FQDN/DNS and voice routing."
+        },
+        "wrong": {
+          "de": "Bestehende Trunks, Alt-PBX, Carrier ohne Microsoft-Beziehung: Direct Routing. Microsoft sieht nur deinen SBC.",
+          "en": "Existing trunks, a legacy PBX and a carrier without a Microsoft relationship mean Direct Routing. Microsoft only sees your SBC."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/pstn-connectivity"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.pstn-teams-phone-mobile",
+      "skill": "calling.phone",
+      "focus": [
+        "pstn"
+      ],
+      "type": "single",
+      "prompt": "Which statement about Teams Phone Mobile is correct?",
+      "options": [
+        {
+          "text": "It supports user phone numbers only, not voice application numbers",
+          "correct": true
+        },
+        {
+          "text": "It can provide the main number of an auto attendant"
+        },
+        {
+          "text": "It requires the customer to operate an SBC"
+        },
+        {
+          "text": "It supports user numbers and Audio Conferencing numbers"
+        }
+      ],
+      "hint": {
+        "de": "Die Nummer ist die SIM-Nummer eines Benutzers.",
+        "en": "The number is a user's SIM number."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Teams Phone Mobile unterstützt nur user numbers, weder Audio Conferencing noch voice application numbers.",
+          "en": "Correct. Teams Phone Mobile supports user numbers only, neither audio conferencing nor voice application numbers."
+        },
+        "wrong": {
+          "de": "Teams Phone Mobile deckt nur user numbers ab. Für einen auto attendant oder eine call queue brauchst du eine andere Nummer.",
+          "en": "Teams Phone Mobile covers user numbers only. An auto attendant or call queue needs a different number."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/pstn-connectivity"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.pstn-options-yesno",
+      "skill": "calling.phone",
+      "focus": [
+        "pstn"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about PSTN connectivity options.",
+      "statements": [
+        {
+          "text": "With Direct Routing, the carrier needs an agreement with Microsoft.",
+          "answer": false
+        },
+        {
+          "text": "With Operator Connect, the customer deploys and operates the SBC.",
+          "answer": false
+        },
+        {
+          "text": "With a Calling Plan, Microsoft acts as the PSTN carrier.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Wer betreibt den SBC, wer ist Carrier?",
+        "en": "Who runs the SBC, who is the carrier?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Direct Routing: Carrier egal, SBC beim Kunden. Operator Connect: SBC beim Carrier. Calling Plan: Microsoft ist Carrier.",
+          "en": "All correct. Direct Routing: any carrier, SBC at the customer. Operator Connect: SBC at the carrier. Calling Plan: Microsoft is the carrier."
+        },
+        "wrong": {
+          "de": "Direct Routing braucht keine Beziehung zwischen Carrier und Microsoft. Bei Operator Connect betreibt der Carrier den SBC. Nur die Calling-Plan-Aussage stimmt.",
+          "en": "Direct Routing needs no relationship between carrier and Microsoft. With Operator Connect the carrier runs the SBC. Only the Calling Plan statement is true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/pstn-connectivity"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.pstn-license-vs-connectivity",
+      "skill": "calling.phone",
+      "focus": [
+        "pstn"
+      ],
+      "type": "single",
+      "prompt": "Users have Teams Phone licenses (included in E5), but calls to external phone numbers fail. What is most likely missing?",
+      "options": [
+        {
+          "text": "A PSTN connectivity option such as Calling Plan, Operator Connect or Direct Routing",
+          "correct": true
+        },
+        {
+          "text": "An Audio Conferencing license"
+        },
+        {
+          "text": "A Teams Phone Resource Account license"
+        },
+        {
+          "text": "A Teams Premium license"
+        }
+      ],
+      "hint": {
+        "de": "Lizenz und Anbindung sind zwei getrennte Dinge.",
+        "en": "License and connectivity are two separate things."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die Teams Phone license liefert die PBX-Funktionen, für Gespräche ins öffentliche Netz brauchst du zusätzlich eine PSTN-Anbindung.",
+          "en": "Correct. The Teams Phone license provides the PBX features; calls to the public network also need PSTN connectivity."
+        },
+        "wrong": {
+          "de": "Teams Phone ist die Telefonanlage, nicht die Amtsleitung. Ohne PSTN-Anbindung (Calling Plan, Operator Connect, Teams Phone Mobile oder Direct Routing) keine externen Gespräche.",
+          "en": "Teams Phone is the phone system, not the trunk. Without PSTN connectivity (Calling Plan, Operator Connect, Teams Phone Mobile or Direct Routing) there are no external calls."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/pstn-connectivity"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.pstn-operator-connect-teamsonly",
+      "skill": "calling.phone",
+      "focus": [
+        "pstn"
+      ],
+      "type": "single",
+      "prompt": "In which mode must users be to receive phone numbers acquired through Operator Connect?",
+      "options": [
+        {
+          "text": "TeamsOnly",
+          "correct": true
+        },
+        {
+          "text": "SfBWithTeamsCollab"
+        },
+        {
+          "text": "SfBOnly"
+        },
+        {
+          "text": "Islands"
+        }
+      ],
+      "hint": {
+        "de": "Wieder ein Stichwort für die coexistence modes.",
+        "en": "Another keyword for coexistence modes."
+      },
+      "explain": {
+        "correct": {
+          "de": "TeamsOnly. Das prüfst du im Teams admin center unter Teams upgrade settings.",
+          "en": "TeamsOnly. You check it in the Teams admin center under Teams upgrade settings."
+        },
+        "wrong": {
+          "de": "Operator-Connect-Nummern setzen TeamsOnly voraus.",
+          "en": "Operator Connect numbers require users in TeamsOnly mode."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/pstn-connectivity"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.pstn-voice-app-caller-id",
+      "skill": "calling.phone",
+      "focus": [
+        "pstn"
+      ],
+      "type": "yesno",
+      "prompt": "A resource account is used so that call queue representatives can present the queue's number as caller ID. Besides the Teams Phone Resource Account license, evaluate each statement.",
+      "statements": [
+        {
+          "text": "With Direct Routing, an online voice routing policy is enough; assigning a phone number is optional.",
+          "answer": true
+        },
+        {
+          "text": "With Operator Connect, an Operator Connect phone number must be assigned.",
+          "answer": true
+        },
+        {
+          "text": "With Calling Plans, Communications Credits alone are enough; no Calling Plan license is needed.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Je PSTN-Typ eine eigene Voraussetzung.",
+        "en": "Each PSTN type has its own requirement."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Calling Plan: Lizenz plus Nummer. Operator Connect: Operator-Connect-Nummer. Direct Routing: voice routing policy, Nummer optional.",
+          "en": "All correct. Calling Plan: license plus number. Operator Connect: an Operator Connect number. Direct Routing: a voice routing policy, number optional."
+        },
+        "wrong": {
+          "de": "Bei Calling Plans braucht das resource account eine Calling-Plan-Lizenz und eine Nummer, Credits allein reichen nicht. Die anderen beiden Aussagen stimmen.",
+          "en": "With Calling Plans the resource account needs a Calling Plan license and a number; credits alone aren't enough. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.num-voice-app-usage",
+      "skill": "calling.phone",
+      "focus": [
+        "numbers-licensing"
+      ],
+      "type": "single",
+      "prompt": "Which number usage is assigned to the phone numbers of auto attendants and call queues?",
+      "options": [
+        {
+          "text": "Voice app",
+          "correct": true
+        },
+        {
+          "text": "Resource"
+        },
+        {
+          "text": "Conference"
+        },
+        {
+          "text": "User"
+        }
+      ],
+      "hint": {
+        "de": "Es ist der Name des Objekts, das die Nummer trägt.",
+        "en": "It's the name of the object that holds the number."
+      },
+      "explain": {
+        "correct": {
+          "de": "Voice app. Nummern für Benutzer haben die usage User.",
+          "en": "Voice app. Numbers for people have the usage User."
+        },
+        "wrong": {
+          "de": "Auto attendants und call queues tragen Nummern mit der usage Voice app, Benutzer die usage User.",
+          "en": "Auto attendants and call queues hold numbers with the usage Voice app; users hold numbers with the usage User."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-phone-numbers-landing-page"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.num-service-number",
+      "skill": "calling.phone",
+      "focus": [
+        "numbers-licensing"
+      ],
+      "type": "single",
+      "prompt": "A call queue is expected to handle many simultaneous calls. Which kind of phone number is designed for that?",
+      "options": [
+        {
+          "text": "A service number",
+          "correct": true
+        },
+        {
+          "text": "A user number"
+        },
+        {
+          "text": "Any number; the capacity is identical"
+        },
+        {
+          "text": "Several user numbers on one resource account"
+        }
+      ],
+      "hint": {
+        "de": "Service numbers vertragen hunderte parallele Anrufe.",
+        "en": "Service numbers handle hundreds of concurrent calls."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Eine service number verarbeitet hunderte gleichzeitige Anrufe, eine user number nur wenige.",
+          "en": "Correct. A service number handles hundreds of concurrent calls, a user number only a few."
+        },
+        "wrong": {
+          "de": "Für Warteschlangen sind service numbers gedacht. User numbers schaffen nur wenige parallele Anrufe.",
+          "en": "Queues are what service numbers are for. User numbers handle only a few concurrent calls."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-phone-numbers-landing-page"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.num-toll-free",
+      "skill": "calling.phone",
+      "focus": [
+        "numbers-licensing"
+      ],
+      "type": "single",
+      "prompt": "A company wants a toll-free number for the personal line of an executive assistant (a user). What is true?",
+      "options": [
+        {
+          "text": "It is not supported: toll-free numbers can only be assigned to voice apps and audio conferencing bridges",
+          "correct": true
+        },
+        {
+          "text": "It is supported only with Direct Routing"
+        },
+        {
+          "text": "It is supported for any user with a Teams Phone license"
+        },
+        {
+          "text": "It is supported if the user has a Calling Plan"
+        }
+      ],
+      "hint": {
+        "de": "Toll-free ist ein Servicenummern-Thema.",
+        "en": "Toll-free is a service number topic."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Toll-free numbers gehen nur an voice apps (auto attendants, call queues) und audio conferencing bridges.",
+          "en": "Correct. Toll-free numbers can only be assigned to voice apps (auto attendants, call queues) and audio conferencing bridges."
+        },
+        "wrong": {
+          "de": "Toll-free numbers sind nur für voice apps und audio conferencing bridges zulässig, nicht für Benutzer.",
+          "en": "Toll-free numbers are allowed only for voice apps and audio conferencing bridges, not for users."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-phone-numbers-landing-page"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.num-source",
+      "skill": "calling.phone",
+      "focus": [
+        "numbers-licensing"
+      ],
+      "type": "single",
+      "prompt": "A company has bought Teams Phone licenses. Where do the phone numbers come from?",
+      "options": [
+        {
+          "text": "From the provider that supplies the PSTN connectivity",
+          "correct": true
+        },
+        {
+          "text": "They are included with the Teams Phone license"
+        },
+        {
+          "text": "They are created automatically for every user"
+        },
+        {
+          "text": "From Microsoft Entra ID"
+        }
+      ],
+      "hint": {
+        "de": "Nummern gehören zur Amtsleitung, nicht zur Anlage.",
+        "en": "Numbers belong to the trunk, not to the phone system."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Telefonnummern sind nicht Teil der Teams Phone license, sie kommen vom Anbieter der PSTN-Anbindung.",
+          "en": "Correct. Phone numbers aren't part of the Teams Phone license; they come from the provider of the PSTN connectivity."
+        },
+        "wrong": {
+          "de": "Teams Phone liefert die Anlagenfunktionen. Die Nummern bekommst du vom Provider der PSTN-Anbindung.",
+          "en": "Teams Phone provides the PBX features. The numbers come from the provider of your PSTN connectivity."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-phone-numbers-landing-page"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.lic-teams-phone-standard",
+      "skill": "env.devices",
+      "focus": [
+        "numbers-licensing"
+      ],
+      "type": "single",
+      "prompt": "Which description fits the Teams Phone Standard license?",
+      "options": [
+        {
+          "text": "An add-on license for hosted telephone service with PBX capabilities such as voicemail, call transfer, auto attendants and call queues",
+          "correct": true
+        },
+        {
+          "text": "A license that includes a Calling Plan with domestic minutes"
+        },
+        {
+          "text": "A license for an SBC subscription"
+        },
+        {
+          "text": "A free license for resource accounts"
+        }
+      ],
+      "hint": {
+        "de": "Früher hieß die Lizenz Phone System.",
+        "en": "It used to be called Phone System."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Teams Phone Standard (früher Phone System) liefert die PBX-Funktionen, nicht die PSTN-Anbindung.",
+          "en": "Correct. Teams Phone Standard (formerly Phone System) provides the PBX features, not the PSTN connectivity."
+        },
+        "wrong": {
+          "de": "Teams Phone Standard = Cloud-PBX. Die Calling-Plan-Minuten und die Resource-Account-Lizenz sind separate Produkte.",
+          "en": "Teams Phone Standard = cloud PBX. Calling Plan minutes and the resource account license are separate products."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.num-toll-free-credits",
+      "skill": "calling.phone",
+      "focus": [
+        "numbers-licensing"
+      ],
+      "type": "single",
+      "prompt": "Contoso assigns a toll-free number to an auto attendant. What is required so that incoming calls on that number keep working?",
+      "options": [
+        {
+          "text": "A positive Communications Credits balance",
+          "correct": true
+        },
+        {
+          "text": "A Teams Premium license on the resource account"
+        },
+        {
+          "text": "An Audio Conferencing license on the resource account"
+        },
+        {
+          "text": "Nothing; toll-free calls are included in the Teams Phone license"
+        }
+      ],
+      "hint": {
+        "de": "Bei toll-free zahlt der Angerufene pro Minute.",
+        "en": "With toll-free, the called party pays per minute."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Toll-free-Anrufe werden pro Minute abgerechnet und brauchen ein positives Guthaben an Communications Credits. Die Credits zahlen außerdem z. B. alle ausgehenden Anrufe mit einem Pay-As-You-Go Calling Plan.",
+          "en": "Correct. Toll-free calls are billed per minute and require a positive Communications Credits balance. Credits also pay for things like all outgoing calls on a Pay-As-You-Go Calling Plan."
+        },
+        "wrong": {
+          "de": "Toll-free-Anrufe brauchen ein positives Guthaben an Communications Credits, weil sie pro Minute abgerechnet werden. Die anderen Lizenzen haben damit nichts zu tun.",
+          "en": "Toll-free calls require a positive Communications Credits balance because they're billed per minute. The other licenses play no part here."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-communications-credits"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.lic-direct-routing-users",
+      "skill": "env.devices",
+      "focus": [
+        "numbers-licensing"
+      ],
+      "type": "single",
+      "prompt": "Which licensing statement applies to users of Direct Routing?",
+      "options": [
+        {
+          "text": "Each user needs a Teams Phone license (included in E5) and must be Enterprise Voice enabled",
+          "correct": true
+        },
+        {
+          "text": "Each user needs Communications Credits"
+        },
+        {
+          "text": "No Teams license is needed; billing happens at the carrier"
+        },
+        {
+          "text": "Each user needs a Calling Plan license"
+        }
+      ],
+      "hint": {
+        "de": "Der Carrier ersetzt nicht die Teams-Lizenz.",
+        "en": "The carrier doesn't replace the Teams license."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Direct Routing verlangt eine Teams Phone license pro Benutzer, E5 enthält sie. Die Minuten rechnet der Carrier ab.",
+          "en": "Correct. Direct Routing requires a Teams Phone license per user; E5 includes it. The carrier bills the minutes."
+        },
+        "wrong": {
+          "de": "Auch bei Direct Routing braucht jeder Benutzer eine Teams Phone license und Enterprise Voice. Ein Calling Plan ist nicht nötig.",
+          "en": "With Direct Routing, every user still needs a Teams Phone license and Enterprise Voice. A Calling Plan isn't needed."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.dp-normalization",
+      "skill": "calling.phone",
+      "focus": [
+        "dial-plans"
+      ],
+      "type": "single",
+      "prompt": "What is the purpose of the normalization rules in a dial plan?",
+      "options": [
+        {
+          "text": "They translate the dialed digits into a standard format, typically E.164",
+          "correct": true
+        },
+        {
+          "text": "They decide which SBC is used for a call"
+        },
+        {
+          "text": "They define which users may place international calls"
+        },
+        {
+          "text": "They assign phone numbers to users"
+        }
+      ],
+      "hint": {
+        "de": "Stufe 1: Wie wurde gewählt?",
+        "en": "Stage 1: what did the user dial?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Normalization rules wandeln die Eingabe in ein einheitliches Format (typisch E.164) um.",
+          "en": "Correct. Normalization rules translate the input into a standard format, typically E.164."
+        },
+        "wrong": {
+          "de": "Normalization rules sind reine Ziffernumsetzung. Wohin der Anruf geht und wer ihn darf, entscheidet das voice routing.",
+          "en": "Normalization rules only translate digits. Where the call goes and who may place it is decided by voice routing."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-dial-plans"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.dp-effective",
+      "skill": "calling.phone",
+      "focus": [
+        "dial-plans"
+      ],
+      "type": "single",
+      "prompt": "A user has the tenant dial plan Global (modified by the admin) and also a user dial plan assigned. What is the effective dial plan?",
+      "options": [
+        {
+          "text": "The service dial plan plus the user dial plan; Global is not applied",
+          "correct": true
+        },
+        {
+          "text": "Only the user dial plan"
+        },
+        {
+          "text": "Service, Global and user dial plan are merged"
+        },
+        {
+          "text": "Only the Global dial plan; the user plan is ignored"
+        }
+      ],
+      "hint": {
+        "de": "Ein Benutzer hat immer service plus genau einen von beiden.",
+        "en": "A user always has the service plan plus exactly one of the other two."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Service dial plan plus entweder tenant oder user dial plan, nie beide. Der user dial plan ersetzt Global.",
+          "en": "Correct. Service dial plan plus either the tenant or the user dial plan, never both. The user dial plan replaces Global."
+        },
+        "wrong": {
+          "de": "Effective dial plan = service plus tenant ODER user. Wenn ein user dial plan zugewiesen ist, greift Global für diesen Benutzer nicht mehr.",
+          "en": "Effective dial plan = service plus tenant OR user. Once a user dial plan is assigned, Global no longer applies to that user."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-dial-plans"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.dp-order",
+      "skill": "calling.phone",
+      "focus": [
+        "dial-plans"
+      ],
+      "type": "single",
+      "prompt": "In which order are normalization rules evaluated when a user dials a number?",
+      "options": [
+        {
+          "text": "User dial plan, tenant dial plan, service dial plan",
+          "correct": true
+        },
+        {
+          "text": "Tenant dial plan, user dial plan, service dial plan"
+        },
+        {
+          "text": "Service dial plan, tenant dial plan, user dial plan"
+        },
+        {
+          "text": "All are merged and the longest match wins"
+        }
+      ],
+      "hint": {
+        "de": "Von spezifisch nach allgemein.",
+        "en": "From specific to general."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau: user, tenant, service.",
+          "en": "Correct: user, tenant, service."
+        },
+        "wrong": {
+          "de": "Die Reihenfolge ist user dial plan, tenant dial plan, service dial plan, also von spezifisch zu allgemein.",
+          "en": "The order is user dial plan, tenant dial plan, service dial plan, from specific to general."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-dial-plans"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.dp-tenant-limit",
+      "skill": "calling.phone",
+      "focus": [
+        "dial-plans"
+      ],
+      "type": "single",
+      "prompt": "What is the maximum number of tenant dial plans in a tenant?",
+      "options": [
+        {
+          "text": "1,000",
+          "correct": true
+        },
+        {
+          "text": "25"
+        },
+        {
+          "text": "Unlimited"
+        },
+        {
+          "text": "100"
+        }
+      ],
+      "hint": {
+        "de": "Reine Merkzahl.",
+        "en": "Just a number to remember."
+      },
+      "explain": {
+        "correct": {
+          "de": "1.000 tenant dial plans.",
+          "en": "1,000 tenant dial plans."
+        },
+        "wrong": {
+          "de": "Es sind 1.000.",
+          "en": "It's 1,000."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-dial-plans"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.dp-site-extensions",
+      "skill": "calling.phone",
+      "focus": [
+        "dial-plans"
+      ],
+      "type": "single",
+      "prompt": "Two company sites both use the four-digit extension 1234 internally, but they belong to different number ranges. What is the cleanest way to make dialing work?",
+      "options": [
+        {
+          "text": "Create a user dial plan per site with its own normalization rules and assign it to the users of that site",
+          "correct": true
+        },
+        {
+          "text": "Add both rules to the tenant dial plan Global"
+        },
+        {
+          "text": "Edit the service dial plan"
+        },
+        {
+          "text": "Create two voice routes"
+        }
+      ],
+      "hint": {
+        "de": "Gleiche Eingabe, andere Bedeutung.",
+        "en": "Same input, different meaning."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. User dial plans gelten für Gruppen mit abweichenden Wählgewohnheiten, Global hätte nur eine Bedeutung für 1234.",
+          "en": "Correct. User dial plans are for groups with different dialing habits; Global could give 1234 only one meaning."
+        },
+        "wrong": {
+          "de": "Dasselbe 1234 braucht je Standort eine andere Übersetzung, also je Standort ein user dial plan. Der service dial plan ist nicht änderbar, voice routes sind die falsche Stufe.",
+          "en": "The same 1234 needs a different translation per site, so one user dial plan per site. The service dial plan can't be changed, and voice routes are the wrong stage."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-dial-plans"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.dp-service-readonly",
+      "skill": "calling.phone",
+      "focus": [
+        "dial-plans"
+      ],
+      "type": "single",
+      "prompt": "Which dial plan can an administrator not change?",
+      "options": [
+        {
+          "text": "The service dial plan",
+          "correct": true
+        },
+        {
+          "text": "All of them can be changed"
+        },
+        {
+          "text": "The tenant dial plan Global"
+        },
+        {
+          "text": "A user dial plan"
+        }
+      ],
+      "hint": {
+        "de": "Er wird von Microsoft pro Land gepflegt.",
+        "en": "Microsoft maintains it per country."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Der service dial plan ist von Microsoft verwaltet, pro Land oder Region, und nicht konfigurierbar.",
+          "en": "Correct. The service dial plan is managed by Microsoft per country or region and can't be configured."
+        },
+        "wrong": {
+          "de": "Der service dial plan ist fest vorgegeben (pro Land von Microsoft). Konfigurierbar sind nur tenant und user dial plans.",
+          "en": "The service dial plan is fixed (per country, by Microsoft). Only tenant and user dial plans can be configured."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-dial-plans"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.vr-policy",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-routing"
+      ],
+      "type": "single",
+      "prompt": "Which object is assigned directly to a user and contains an ordered list of PSTN usages?",
+      "options": [
+        {
+          "text": "The online voice routing policy",
+          "correct": true
+        },
+        {
+          "text": "The online PSTN gateway"
+        },
+        {
+          "text": "The tenant dial plan"
+        },
+        {
+          "text": "The online voice route"
+        }
+      ],
+      "hint": {
+        "de": "Kette: User, dann was?",
+        "en": "Chain: user, then what?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die voice routing policy ist die Berechtigungsklasse des Benutzers und enthält die geordnete Liste der PSTN usages.",
+          "en": "Correct. The voice routing policy is the user's class of service and holds the ordered list of PSTN usages."
+        },
+        "wrong": {
+          "de": "Die policy wird dem Benutzer zugewiesen. Die voice route liegt eine Ebene tiefer.",
+          "en": "The policy is assigned to the user. The voice route sits one level further down."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/direct-routing-voice-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.vr-route-elements",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-routing"
+      ],
+      "type": "single",
+      "prompt": "Which three elements define an online voice route?",
+      "options": [
+        {
+          "text": "A number pattern, a priority and a set of online PSTN gateways",
+          "correct": true
+        },
+        {
+          "text": "A phone number, an extension and a resource account"
+        },
+        {
+          "text": "A dial plan, a PSTN usage and a voice routing policy"
+        },
+        {
+          "text": "A normalization rule, an SBC and a user"
+        }
+      ],
+      "hint": {
+        "de": "Muster, Rangfolge, Wege.",
+        "en": "Pattern, ranking, paths."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Eine voice route ist ein LCR-Eintrag: Muster (regex), priority, SBCs.",
+          "en": "Correct. A voice route is like an LCR entry: pattern (regex), priority, SBCs."
+        },
+        "wrong": {
+          "de": "Eine route besteht aus number pattern, priority und der Liste der online PSTN gateways.",
+          "en": "A route consists of a number pattern, a priority and a list of online PSTN gateways."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/direct-routing-voice-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.vr-usage-first-match",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-routing"
+      ],
+      "type": "single",
+      "prompt": "A voice routing policy contains the PSTN usages 'National' and 'International' in this order. The dialed number matches a voice route in 'National'. What happens to 'International'?",
+      "options": [
+        {
+          "text": "It is never evaluated",
+          "correct": true
+        },
+        {
+          "text": "It is evaluated in parallel"
+        },
+        {
+          "text": "It is evaluated and the route with the lowest priority wins"
+        },
+        {
+          "text": "It is evaluated only if all SBCs of the first usage are unavailable"
+        }
+      ],
+      "hint": {
+        "de": "Erster Treffer gewinnt.",
+        "en": "First match wins."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Trifft die erste usage zu, werden die übrigen nie ausgewertet. Die Reihenfolge der usages ist damit ein Designmittel.",
+          "en": "Correct. If the first usage matches, the others are never evaluated. The order of usages is a design tool."
+        },
+        "wrong": {
+          "de": "Die usages werden der Reihe nach geprüft, der erste Treffer gewinnt, die restlichen werden nicht betrachtet.",
+          "en": "Usages are checked in order; the first match wins and the rest are ignored."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/direct-routing-voice-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.vr-route-priority",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-routing"
+      ],
+      "type": "single",
+      "prompt": "Two voice routes in the same PSTN usage match the dialed number. Route A has priority 1, route B has priority 2. Which is tried first?",
+      "options": [
+        {
+          "text": "Route A, because lower numbers are tried first",
+          "correct": true
+        },
+        {
+          "text": "Both at the same time"
+        },
+        {
+          "text": "Whichever route was created first"
+        },
+        {
+          "text": "Route B, because higher numbers have higher precedence"
+        }
+      ],
+      "hint": {
+        "de": "Niedrige Zahl heißt wichtig.",
+        "en": "A low number means important."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Niedrigere priority zuerst, wie die Zeilenreihenfolge in einer LCR-Tabelle.",
+          "en": "Correct. Lower priority first, like the row order in an LCR table."
+        },
+        "wrong": {
+          "de": "Die priority 1 kommt vor priority 2.",
+          "en": "Priority 1 comes before priority 2."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/direct-routing-voice-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.vr-sbc-order",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-routing"
+      ],
+      "type": "single",
+      "prompt": "A voice route lists three online PSTN gateways. In which order are the SBCs tried?",
+      "options": [
+        {
+          "text": "In random order",
+          "correct": true
+        },
+        {
+          "text": "By the priority configured on each gateway"
+        },
+        {
+          "text": "In the order they are listed in the route"
+        },
+        {
+          "text": "By lowest measured latency"
+        }
+      ],
+      "hint": {
+        "de": "Die priority gehört zur route, nicht zum gateway.",
+        "en": "Priority belongs to the route, not the gateway."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die priority wählt die route, die SBCs innerhalb einer route werden in zufälliger Reihenfolge probiert. Für eine feste Reihenfolge brauchst du getrennte routes mit unterschiedlicher priority.",
+          "en": "Correct. Priority selects the route; the SBCs within a route are tried in random order. For a fixed order you need separate routes with different priorities."
+        },
+        "wrong": {
+          "de": "Innerhalb einer route gilt zufällige Reihenfolge (Lastverteilung). Primär und backup baust du mit zwei routes und unterschiedlicher priority.",
+          "en": "Within a route the order is random (load balancing). Build primary and backup with two routes and different priorities."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/direct-routing-voice-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.vr-calling-plan-fallback",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-routing"
+      ],
+      "type": "single",
+      "prompt": "A user has a Calling Plan license and also an online voice routing policy. What happens when the user places a call?",
+      "options": [
+        {
+          "text": "The policy is checked first; calls without a match fall through to the Calling Plan",
+          "correct": true
+        },
+        {
+          "text": "The user loses PSTN connectivity until the policy is removed"
+        },
+        {
+          "text": "The Calling Plan is used and the policy is ignored"
+        },
+        {
+          "text": "The assignment is rejected because they are mutually exclusive"
+        }
+      ],
+      "hint": {
+        "de": "Hybridszenario: eigener SBC für bestimmte Nummern, Rest über Microsoft.",
+        "en": "Hybrid: your own SBC for some numbers, Microsoft for the rest."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Zuerst die policy, dann Fallback auf den Calling Plan.",
+          "en": "Correct. The policy first, then fallback to the Calling Plan."
+        },
+        "wrong": {
+          "de": "Die policy hat Vorrang, was dort nicht passt, läuft über den Calling Plan. Ohne zugewiesene policy nutzt ein Calling-Plan-Benutzer direkt den Calling Plan.",
+          "en": "The policy takes precedence; anything without a match goes through the Calling Plan. Without an assigned policy, a Calling Plan user uses the Calling Plan directly."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/direct-routing-voice-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.vr-regex",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-routing"
+      ],
+      "type": "single",
+      "prompt": "Which regular expression matches every number that starts with +49?",
+      "options": [
+        {
+          "text": "^\\+49(\\d+)$",
+          "correct": true
+        },
+        {
+          "text": "\\+49\\d$"
+        },
+        {
+          "text": "+49*"
+        },
+        {
+          "text": "^49\\+(\\d+)$"
+        }
+      ],
+      "hint": {
+        "de": "Das Plus muss escaped werden, Anker am Anfang und Ende.",
+        "en": "Escape the plus, anchor start and end."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die Muster sind reguläre Ausdrücke, in der Doku zum Beispiel ^\\+1(425|206)(\\d{7})$. Das + wird mit Backslash maskiert.",
+          "en": "Correct. Patterns are regular expressions, e.g. ^\\+1(425|206)(\\d{7})$ in the docs. The + is escaped with a backslash."
+        },
+        "wrong": {
+          "de": "Richtig ist ^\\+49(\\d+)$: Anker am Anfang, escaptes Plus, danach beliebig viele Ziffern. Die anderen sind ungültig oder passen nur auf einzelne Fälle.",
+          "en": "The answer is ^\\+49(\\d+)$: anchor at the start, escaped plus, then any number of digits. The others are invalid or only match single cases."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/direct-routing-voice-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.vr-extension",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-routing"
+      ],
+      "type": "single",
+      "prompt": "A user dials a number with an extension (for example +1425XXXXXXX;ext=YYY). What does a voice route pattern match against?",
+      "options": [
+        {
+          "text": "Only the number without the extension",
+          "correct": true
+        },
+        {
+          "text": "Only the extension"
+        },
+        {
+          "text": "Calls with extensions never match a voice route"
+        },
+        {
+          "text": "The complete string including the extension"
+        }
+      ],
+      "hint": {
+        "de": "Die Durchwahl wird beim Routing abgeschnitten.",
+        "en": "The extension is cut off for routing."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Bei Anrufen mit Extension zählt nur die Nummer ohne Extension.",
+          "en": "Correct. For calls with an extension, only the number without the extension is matched."
+        },
+        "wrong": {
+          "de": "Die Extension spielt beim Routing keine Rolle, gematcht wird nur die Nummer.",
+          "en": "The extension plays no part in routing; only the number is matched."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/direct-routing-voice-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.vr-all-sbc-down",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-routing"
+      ],
+      "type": "single",
+      "prompt": "A Direct Routing user places a call. All SBCs of the only matching voice route are unavailable. What happens?",
+      "options": [
+        {
+          "text": "The call is dropped",
+          "correct": true
+        },
+        {
+          "text": "The call is routed through the tenant dial plan"
+        },
+        {
+          "text": "The next PSTN usage is tried regardless of the pattern"
+        },
+        {
+          "text": "The call falls back to a Calling Plan automatically"
+        }
+      ],
+      "hint": {
+        "de": "Fallback gibt es nur für Calling-Plan-Benutzer.",
+        "en": "Fallback exists only for Calling Plan users."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ohne verfügbaren SBC wird der Anruf abgebrochen. Nur ein Calling-Plan-Benutzer fällt auf den Calling Plan zurück.",
+          "en": "Correct. Without an available SBC the call is dropped. Only a Calling Plan user falls back to the Calling Plan."
+        },
+        "wrong": {
+          "de": "Ohne erreichbaren SBC und ohne weitere passende route wird der Anruf verworfen. Der Fallback auf den Calling Plan gilt nur für Calling-Plan-Benutzer.",
+          "en": "Without a reachable SBC and no other matching route, the call is dropped. The Calling Plan fallback applies to Calling Plan users only."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/direct-routing-voice-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.phone.vr-concepts",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-routing"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement.",
+      "statements": [
+        {
+          "text": "A dial plan decides which SBC carries a call.",
+          "answer": false
+        },
+        {
+          "text": "The priority of a voice route determines the order in which the SBCs inside that route are tried.",
+          "answer": false
+        },
+        {
+          "text": "A voice routing policy contains an ordered list of PSTN usages.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Zwei Stufen: normalisieren, dann routen.",
+        "en": "Two stages: normalize, then route."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Dial plan = Normalisierung, priority = Auswahl der route, SBCs innerhalb einer route zufällig.",
+          "en": "All correct. Dial plan = normalization, priority = route selection, SBCs within a route in random order."
+        },
+        "wrong": {
+          "de": "Der dial plan normalisiert nur, er wählt keinen SBC. Die priority wählt die route, die SBCs darin werden zufällig probiert. Nur die dritte Aussage stimmt.",
+          "en": "The dial plan only normalizes; it doesn't pick an SBC. Priority selects the route, and the SBCs inside it are tried in random order. Only the third statement is true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/direct-routing-voice-routing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    }
+  ]
+}

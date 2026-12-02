@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "exams": [
+    {
+      "id": "ms-700",
+      "path": "ms-700/exam.json"
+    }
+  ]
+}

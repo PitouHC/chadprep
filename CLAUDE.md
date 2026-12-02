@@ -1,0 +1,24 @@
+# CLAUDE.md: rules for AI tools working in chadprep
+
+This file is for Claude and other tools that write questions or code here. Humans read CONTRIBUTING.md, which has the same rules in more detail.
+
+## What chadprep is
+
+A static web app for Microsoft 365 certification practice. Owner: Christoph Hoormann (private project). Public repository, so everything here is visible.
+
+## Hard rules for questions
+
+- Never write or paraphrase real exam questions, and never use braindump sources. Questions come from Microsoft Learn facts only.
+- Every question gets at least one `sources` link that actually supports the answer. Check the fact on the page before writing the question. If you can't verify it, don't write the question.
+- Prompts and options in English. Hints and explanations in German and English (`{"de": ..., "en": ...}`). German: natural, direct, "du" form, English technical terms as in the Microsoft docs.
+- `explain.wrong` names the right answer and explains the trap.
+- Ids are permanent. Never rename or reuse an id. New ids: `<exam>.<topic>.<slug>`.
+- `outline` = the exam's current `outline.version`, `reviewed` = today.
+- Run `python tools/validate.py --stats` after every change; it must report 0 errors.
+
+## Code
+
+- Plain ES modules, no framework, no build step, no dependencies.
+- Pure logic in `src/engine.js` with tests in `tests/`. Run `node --test tests/*.test.mjs`.
+- Colors only through the tokens in `assets/chadprep.css` (Catppuccin Mocha/Latte, same as blog.hoormann.io). Dark is the default.
+- All interface text goes through `t()` in `src/i18n.js`, in both languages.

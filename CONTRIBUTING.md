@@ -1,0 +1,79 @@
+# Contributing to chadprep
+
+Thanks for helping. Most contributions are questions, so this guide is mostly about them.
+
+## The one rule: no exam content
+
+Every Microsoft exam starts with an agreement that forbids sharing its questions. That includes questions you remember from your own attempt, rewritten ones, and anything from braindump sites. **Pull requests that contain or paraphrase real exam questions will be closed.**
+
+Write questions from the documentation instead: take a fact from Microsoft Learn, build a realistic admin scenario around it, and link the page.
+
+## How a question looks
+
+Questions live in `content/<exam>/questions/*.json`. One file per focus topic is a good size (e.g. `teams-phone.json`). A new file must be listed in `questionFiles` of the exam's `exam.json`.
+
+```json
+{
+  "id": "ms700.phone.cq-opt-out",
+  "skill": "calling.phone",
+  "focus": ["call-queues"],
+  "type": "single",
+  "prompt": "A representative has opted out of taking calls but shows presence 'Available'. What happens?",
+  "options": [
+    { "text": "No calls are routed to the representative", "correct": true },
+    { "text": "Calls are routed because presence is Available" },
+    { "text": "Calls are routed only if no other agent is available" }
+  ],
+  "hint": { "de": "Opt-out schlägt Presence.", "en": "Opt-out beats presence." },
+  "explain": {
+    "correct": { "de": "…", "en": "…" },
+    "wrong": { "de": "…", "en": "…" }
+  },
+  "sources": ["https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"],
+  "outline": "2026-10-27",
+  "reviewed": "2026-12-02"
+}
+```
+
+| Field | Rule |
+| --- | --- |
+| `id` | Lowercase, dot-separated: `<exam>.<topic>.<slug>`. **Never change an id after it was published**, progress is stored by id. |
+| `skill` | One skill id from `exam.json`. It decides the official domain and the simulation weight. |
+| `focus` | Zero or more focus area ids from `exam.json`. Use the most specific sub-area. |
+| `type` | `single` (exactly one correct), `multi` (two or more correct; the app tells the user how many), `yesno` (2 to 5 statements, see below). |
+| `prompt`, options, statements | English, like the real exam. |
+| `options` | Mark right answers with `"correct": true`, leave it out on wrong ones. The app shuffles; set `"shuffle": false` if the order matters. |
+| `statements` | For `yesno`: `{ "text": "...", "answer": true }`. |
+| `hint` | Optional. A nudge, not the answer. |
+| `explain` | Required. `correct` is shown after a right answer, `wrong` after a wrong one. `wrong` must say what the right answer is and why the trap is a trap. German and English; one language is fine for a first PR, the app shows a note. |
+| `sources` | At least one link, preferably Microsoft Learn. |
+| `outline` | The `outline.version` of `exam.json` you wrote the question for. When Microsoft updates the outline, the validator lists every question that needs a review. |
+| `reviewed` | Date you last checked the question against its sources. |
+
+### What makes a good question
+
+- A scenario an admin actually meets, not trivia for its own sake. Numbers and limits are fine when they matter in practice (queue sizes, agent limits).
+- Wrong options are plausible: each one should break a stated constraint, not be obviously silly.
+- The right answer is not always the longest one.
+- Explanations explain. "B is correct" teaches nothing; "B, because X; A would need Y" does.
+- No real company names except the usual fictional ones (Contoso, Fabrikam, …).
+
+## Adding an exam
+
+1. Create `content/<exam-id>/exam.json` (see `schema/exam.schema.json`). Copy domains, weights and skill groups from the official study guide and set `outline.version` to its date.
+2. Add the exam to `content/catalog.json`.
+3. Add question files and list them in `questionFiles`.
+4. For a retired exam set `"status": "retired"` and `"successor"` to the new exam's id.
+
+## Before you open a pull request
+
+```bash
+python tools/validate.py --stats
+node --test tests/*.test.mjs
+```
+
+Then start a local server (`python -m http.server`) and answer your new questions once in the app. CI runs the same checks.
+
+## Code
+
+Plain ES modules, no framework, no build. Keep it that way unless there's a strong reason. A new question type is one entry in `src/types.js` plus its rules in `tools/validate.py`. Logic without DOM goes into `src/engine.js` and gets a test.

@@ -1,0 +1,209 @@
+{
+  "$schema": "../../schema/exam.schema.json",
+  "schema": 1,
+  "id": "ms-700",
+  "code": "MS-700",
+  "title": "Managing Microsoft Teams",
+  "certification": "Microsoft 365 Certified: Teams Administrator Associate",
+  "status": "active",
+  "successor": null,
+  "outline": {
+    "version": "2026-10-27",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ms-700"
+  },
+  "simulation": {
+    "questions": 50,
+    "minutes": 100,
+    "passingScore": 700
+  },
+  "domains": [
+    {
+      "id": "env",
+      "title": "Configure and manage a Teams environment",
+      "weight": [
+        40,
+        45
+      ],
+      "skills": [
+        {
+          "id": "env.network",
+          "title": "Plan network settings for Teams"
+        },
+        {
+          "id": "env.security",
+          "title": "Manage security and compliance settings for Teams"
+        },
+        {
+          "id": "env.governance",
+          "title": "Plan and implement governance for Teams"
+        },
+        {
+          "id": "env.external",
+          "title": "Configure and manage external collaboration"
+        },
+        {
+          "id": "env.devices",
+          "title": "Manage Teams clients and devices"
+        }
+      ]
+    },
+    {
+      "id": "teams",
+      "title": "Manage teams, channels, chats, and apps",
+      "weight": [
+        20,
+        25
+      ],
+      "skills": [
+        {
+          "id": "teams.teams",
+          "title": "Create and manage teams"
+        },
+        {
+          "id": "teams.channels",
+          "title": "Manage channels and chats"
+        },
+        {
+          "id": "teams.apps",
+          "title": "Manage apps for Teams"
+        }
+      ]
+    },
+    {
+      "id": "calling",
+      "title": "Manage meetings and calling",
+      "weight": [
+        15,
+        20
+      ],
+      "skills": [
+        {
+          "id": "calling.meetings",
+          "title": "Manage meetings and events"
+        },
+        {
+          "id": "calling.phone",
+          "title": "Manage phone numbers and services for Teams Phone"
+        }
+      ]
+    },
+    {
+      "id": "monitor",
+      "title": "Monitor, report on, and troubleshoot Teams",
+      "weight": [
+        15,
+        20
+      ],
+      "skills": [
+        {
+          "id": "monitor.report",
+          "title": "Monitor and report on Teams"
+        },
+        {
+          "id": "monitor.troubleshoot",
+          "title": "Troubleshoot audio, video, and client issues"
+        }
+      ]
+    }
+  ],
+  "focusAreas": [
+    {
+      "id": "teams-phone",
+      "title": "Teams Phone",
+      "description": {
+        "de": "Telefonie mit Teams: voice apps, PSTN-Anbindung, Rufnummern, dial plans, voice routing.",
+        "en": "Calling with Teams: voice apps, PSTN connectivity, numbers, dial plans, voice routing."
+      }
+    },
+    {
+      "id": "voice-apps",
+      "parent": "teams-phone",
+      "title": "Voice apps & resource accounts"
+    },
+    {
+      "id": "call-queues",
+      "parent": "teams-phone",
+      "title": "Call queues"
+    },
+    {
+      "id": "auto-attendants",
+      "parent": "teams-phone",
+      "title": "Auto attendants"
+    },
+    {
+      "id": "pstn",
+      "parent": "teams-phone",
+      "title": "PSTN connectivity"
+    },
+    {
+      "id": "numbers-licensing",
+      "parent": "teams-phone",
+      "title": "Phone numbers & licensing"
+    },
+    {
+      "id": "dial-plans",
+      "parent": "teams-phone",
+      "title": "Dial plans"
+    },
+    {
+      "id": "voice-routing",
+      "parent": "teams-phone",
+      "title": "Voice routing"
+    },
+    {
+      "id": "governance",
+      "title": "Governance & lifecycle",
+      "description": {
+        "de": "Gruppen-Lifecycle, Naming, Erstellung, Archivierung, Speicherorte, Policy-Zuweisung.",
+        "en": "Group lifecycle, naming, creation, archiving, storage locations, policy assignment."
+      }
+    },
+    {
+      "id": "groups-lifecycle",
+      "parent": "governance",
+      "title": "Microsoft 365 groups: expiration, naming, creation"
+    },
+    {
+      "id": "teams-lifecycle",
+      "parent": "governance",
+      "title": "Archive, delete, restore"
+    },
+    {
+      "id": "storage",
+      "parent": "governance",
+      "title": "Where Teams stores content"
+    },
+    {
+      "id": "policy-assignment",
+      "parent": "governance",
+      "title": "Policy assignment"
+    },
+    {
+      "id": "external-collaboration",
+      "title": "External collaboration",
+      "description": {
+        "de": "External access, Gastzugriff und shared channels mit B2B direct connect.",
+        "en": "External access, guest access and shared channels with B2B direct connect."
+      }
+    },
+    {
+      "id": "external-access",
+      "parent": "external-collaboration",
+      "title": "External access"
+    },
+    {
+      "id": "guest-access",
+      "parent": "external-collaboration",
+      "title": "Guest access"
+    },
+    {
+      "id": "shared-channels",
+      "parent": "external-collaboration",
+      "title": "Shared channels & B2B direct connect"
+    }
+  ],
+  "questionFiles": [
+    "questions/teams-phone.json",
+    "questions/governance-external.json"
+  ]
+}

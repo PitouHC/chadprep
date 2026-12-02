@@ -1,0 +1,6 @@
+{
+  "json.schemas": [
+    { "fileMatch": ["content/*/questions/*.json"], "url": "./schema/questions.schema.json" },
+    { "fileMatch": ["content/*/exam.json"], "url": "./schema/exam.schema.json" }
+  ]
+}
