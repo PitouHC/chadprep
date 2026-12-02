@@ -1,0 +1,1430 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "schema": 1,
+  "exam": "ms-700",
+  "title": "Network, monitoring and troubleshooting",
+  "questions": [
+    {
+      "id": "ms700.net.media-ports",
+      "skill": "env.network",
+      "focus": [
+        "network"
+      ],
+      "type": "single",
+      "prompt": "The firewall team asks which ports Teams prefers for media traffic from clients. What do you answer?",
+      "options": [
+        {
+          "text": "UDP 3478-3481",
+          "correct": true
+        },
+        {
+          "text": "TCP 443 only"
+        },
+        {
+          "text": "UDP 5060-5061"
+        },
+        {
+          "text": "TCP 3389"
+        }
+      ],
+      "hint": {
+        "de": "Medien laufen bevorzugt über UDP.",
+        "en": "Media prefers UDP."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Teams-Medien bevorzugen UDP 3478–3481. In manchen Umgebungen wie VDI kommen zusätzlich UDP 49152–53247 dazu.",
+          "en": "Correct. Teams media prefers UDP 3478-3481. In some environments such as VDI, UDP 49152-53247 are used as well."
+        },
+        "wrong": {
+          "de": "Richtig ist UDP 3478–3481. Fällt UDP weg, leidet die Medienqualität. 5061 TCP ist der Federation-Port zu Skype for Business on-premises.",
+          "en": "The answer is UDP 3478-3481. Without UDP, media quality suffers. TCP 5061 is the federation port to on-premises Skype for Business."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/prepare-network"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.net.vdi-ports",
+      "skill": "env.network",
+      "focus": [
+        "network"
+      ],
+      "type": "single",
+      "prompt": "In a VDI environment, call setup fails although UDP 3478-3481 are open. Which additional destination ports should you allow?",
+      "options": [
+        {
+          "text": "UDP 49152-53247",
+          "correct": true
+        },
+        {
+          "text": "TCP 8080-8090"
+        },
+        {
+          "text": "UDP 1024-2048"
+        },
+        {
+          "text": "TCP 135-139"
+        }
+      ],
+      "hint": {
+        "de": "Hohe UDP-Ports.",
+        "en": "High UDP ports."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. In VDI-Umgebungen können Teams-Clients Medien auch an UDP 49152–53247 senden. Sind die blockiert, scheitert der Medienaufbau.",
+          "en": "Correct. In VDI, Teams clients may also send media to UDP 49152-53247. If these are blocked, media setup can fail."
+        },
+        "wrong": {
+          "de": "Zusätzlich braucht es UDP 49152–53247. Die anderen Bereiche haben mit Teams-Medien nichts zu tun.",
+          "en": "You also need UDP 49152-53247. The other ranges have nothing to do with Teams media."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/prepare-network"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.net.split-tunnel",
+      "skill": "env.network",
+      "focus": [
+        "network"
+      ],
+      "type": "single",
+      "prompt": "Remote users connected through the corporate VPN report robotic voices in Teams calls. What does Microsoft recommend?",
+      "options": [
+        {
+          "text": "Split tunneling, so Teams traffic bypasses the VPN",
+          "correct": true
+        },
+        {
+          "text": "Force all Teams traffic through the VPN for inspection"
+        },
+        {
+          "text": "Switch Teams media to TCP 443 only"
+        },
+        {
+          "text": "Add a proxy server for Teams media"
+        }
+      ],
+      "hint": {
+        "de": "VPNs sind nicht für Echtzeitmedien gebaut.",
+        "en": "VPNs aren't built for real-time media."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Microsoft empfiehlt Split Tunneling: Teams-Verkehr geht direkt zu Microsoft 365. VPNs sind meist nicht für Echtzeitmedien ausgelegt, manche unterstützen nicht einmal UDP.",
+          "en": "Correct. Microsoft recommends split tunneling: Teams traffic goes directly to Microsoft 365. VPNs usually aren't designed for real-time media, and some don't even support UDP."
+        },
+        "wrong": {
+          "de": "Richtig ist Split Tunneling. Mehr Umwege durch VPN oder Proxy verschlechtern Echtzeitmedien.",
+          "en": "The answer is split tunneling. More detours through VPN or proxy make real-time media worse."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/prepare-network"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.net.audio-bandwidth",
+      "skill": "env.network",
+      "focus": [
+        "network"
+      ],
+      "type": "single",
+      "prompt": "What is the recommended bandwidth per endpoint for audio in Teams (up/down)?",
+      "options": [
+        {
+          "text": "58 kbps",
+          "correct": true
+        },
+        {
+          "text": "10 kbps"
+        },
+        {
+          "text": "150 kbps"
+        },
+        {
+          "text": "1.5 Mbps"
+        }
+      ],
+      "hint": {
+        "de": "Das Minimum ist deutlich kleiner.",
+        "en": "The minimum is much lower."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Audio: Minimum 10, empfohlen 58, beste Qualität 76 kbps. Für Video 1:1 sind 1.500 kbps empfohlen.",
+          "en": "Correct. Audio: minimum 10, recommended 58, best 76 kbps. For one-to-one video, 1,500 kbps is recommended."
+        },
+        "wrong": {
+          "de": "Empfohlen sind 58 kbps. 10 kbps ist das Minimum, 1,5 Mbps die Empfehlung für Video 1:1.",
+          "en": "Recommended is 58 kbps. 10 kbps is the minimum, 1.5 Mbps the recommendation for one-to-one video."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/prepare-network"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.net.planner-inputs",
+      "skill": "env.network",
+      "focus": [
+        "network"
+      ],
+      "type": "yesno",
+      "prompt": "You use Network Planner in the Teams admin center. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "You need the Global Administrator, Teams Administrator or Teams Communications Administrator role.",
+          "answer": true
+        },
+        {
+          "text": "With the Microsoft recommended personas, users are split 80 % office workers and 20 % remote workers.",
+          "answer": true
+        },
+        {
+          "text": "Network Planner measures the actual bandwidth at each site.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Planen ist nicht messen.",
+        "en": "Planning isn't measuring."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Network Planner rechnet aus deinen Angaben (Sites, Benutzer, WAN, Egress, Personas) den Bedarf aus, er misst nichts.",
+          "en": "All correct. Network Planner calculates requirements from your input (sites, users, WAN, egress, personas); it doesn't measure anything."
+        },
+        "wrong": {
+          "de": "Network Planner berechnet nur aus deinen Eingaben, er misst keine echte Bandbreite. Die anderen beiden Aussagen stimmen.",
+          "en": "Network Planner only calculates from your input; it doesn't measure real bandwidth. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/network-planner"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.net.planner-report",
+      "skill": "env.network",
+      "focus": [
+        "network"
+      ],
+      "type": "single",
+      "prompt": "Your Network Planner report shows no specific bandwidth recommendations for a site. What is missing?",
+      "options": [
+        {
+          "text": "WAN and internet capacity values for the site",
+          "correct": true
+        },
+        {
+          "text": "A Teams Phone license for the site's users"
+        },
+        {
+          "text": "A completed Network Assessment Tool run"
+        },
+        {
+          "text": "Call Quality Dashboard data for the site"
+        }
+      ],
+      "hint": {
+        "de": "Ohne Kapazitäten kein Vergleich.",
+        "en": "No capacities, no comparison."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Für konkrete Empfehlungen im Report musst du WAN- und Internetkapazität der Site eintragen.",
+          "en": "Correct. For specific recommendations in the report, you have to enter the site's WAN and internet capacity."
+        },
+        "wrong": {
+          "de": "Es fehlen die WAN- und Internetkapazitäten. Network Planner braucht keine Messdaten.",
+          "en": "The WAN and internet capacities are missing. Network Planner doesn't need measured data."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/network-planner"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.cqd-vs-tac",
+      "skill": "monitor.report",
+      "focus": [
+        "call-quality"
+      ],
+      "type": "single",
+      "prompt": "A network engineer wants to see whether call quality problems affect a whole site, across many users. Which tool fits?",
+      "options": [
+        {
+          "text": "Call Quality Dashboard (CQD)",
+          "correct": true
+        },
+        {
+          "text": "The user's call history in the Teams admin center"
+        },
+        {
+          "text": "The Teams usage report"
+        },
+        {
+          "text": "Network Planner"
+        }
+      ],
+      "hint": {
+        "de": "Einzelner Anruf oder Netzwerk-weiter Blick?",
+        "en": "Single call or network-wide view?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. CQD gibt einen netzwerkweiten Blick auf die Anrufqualität. Die Anrufdetails pro Benutzer im Teams admin center sind für einzelne Anrufe und Meetings gedacht, etwa für den Helpdesk.",
+          "en": "Correct. CQD gives a network-wide view of call quality. Per-user call details in the Teams admin center are for specific calls and meetings, for example for the helpdesk."
+        },
+        "wrong": {
+          "de": "Für Muster über viele Benutzer und Standorte ist CQD das Werkzeug. Die Benutzeransicht im Teams admin center zeigt einzelne Anrufe.",
+          "en": "For patterns across many users and sites, CQD is the tool. The user view in the Teams admin center shows individual calls."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/difference-between-call-analytics-and-call-quality-dashboard"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.federated-visibility",
+      "skill": "monitor.report",
+      "focus": [
+        "call-quality"
+      ],
+      "type": "single",
+      "prompt": "Contoso users join a meeting organized by Fabrikam. What does Contoso's admin see in the call quality tools?",
+      "options": [
+        {
+          "text": "Only the details of Contoso's own users",
+          "correct": true
+        },
+        {
+          "text": "All participants, because Contoso users attended"
+        },
+        {
+          "text": "Nothing, because the meeting belongs to Fabrikam"
+        },
+        {
+          "text": "All participants, but only in CQD, not in the Teams admin center"
+        }
+      ],
+      "hint": {
+        "de": "Der Organisator sieht alle.",
+        "en": "The organizer sees everyone."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Wer an einem föderierten Meeting nur teilnimmt, sieht nur seine eigenen Benutzer. Die Organisation, die das Meeting organisiert, sieht alle Teilnehmer.",
+          "en": "Correct. An organization that only attends a federated meeting sees only its own users. The organizing organization sees all participants."
+        },
+        "wrong": {
+          "de": "Contoso sieht nur die eigenen Benutzer, in allen Qualitätswerkzeugen. Alle Teilnehmer sieht nur Fabrikam als Organisator.",
+          "en": "Contoso sees only its own users, in every quality tool. Only Fabrikam, as organizer, sees all participants."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/difference-between-call-analytics-and-call-quality-dashboard"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.usage-latency",
+      "skill": "monitor.report",
+      "focus": [
+        "reports"
+      ],
+      "type": "single",
+      "prompt": "On Wednesday morning you open the Teams usage report and miss Tuesday's data. What is the most likely reason?",
+      "options": [
+        {
+          "text": "Data for a given day can take up to 48 hours to appear",
+          "correct": true
+        },
+        {
+          "text": "The report only refreshes once a week"
+        },
+        {
+          "text": "You need a Teams Premium license to see daily data"
+        },
+        {
+          "text": "Concealed names hide recent days"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt eine dokumentierte Verzögerung.",
+        "en": "There's a documented delay."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Daten eines Tages erscheinen innerhalb von 48 Stunden. Außerdem rechnet der Report in UTC.",
+          "en": "Correct. Data for a day appears within 48 hours. The report also counts in UTC."
+        },
+        "wrong": {
+          "de": "Normal ist eine Verzögerung von bis zu 48 Stunden. Lizenzen oder verschleierte Namen ändern daran nichts.",
+          "en": "A delay of up to 48 hours is normal. Licenses or concealed names don't change that."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/teams-usage-report"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.concealed-names",
+      "skill": "monitor.report",
+      "focus": [
+        "reports"
+      ],
+      "type": "single",
+      "prompt": "Teams usage reports show hashed values instead of user and team names. A manager needs real names. What do you do?",
+      "options": [
+        {
+          "text": "A Global Administrator turns off the concealment setting in the Microsoft 365 admin center",
+          "correct": true
+        },
+        {
+          "text": "A Teams Administrator enables 'Show user names' in the Teams admin center report settings"
+        },
+        {
+          "text": "Assign the Reports Reader role to the manager"
+        },
+        {
+          "text": "Export the report to CSV; the export contains real names"
+        }
+      ],
+      "hint": {
+        "de": "Die Einstellung liegt nicht im Teams admin center.",
+        "en": "The setting isn't in the Teams admin center."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die Verschleierung ist seit 2021 Standard. Ändern kann sie nur ein Global Administrator im Microsoft 365 admin center unter Settings > Org Settings > Reports. Sie gilt auch für den Export.",
+          "en": "Correct. Concealment has been the default since 2021. Only a Global Administrator can change it in the Microsoft 365 admin center under Settings > Org Settings > Reports. It also applies to exports."
+        },
+        "wrong": {
+          "de": "Die Einstellung sitzt im Microsoft 365 admin center und nur ein Global Administrator kann sie ändern. Der Export ist ebenfalls verschleiert.",
+          "en": "The setting lives in the Microsoft 365 admin center, and only a Global Administrator can change it. The export is concealed too."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/teams-reporting-reference",
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/teams-usage-report"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.global-reader-reports",
+      "skill": "monitor.report",
+      "focus": [
+        "reports"
+      ],
+      "type": "single",
+      "prompt": "An auditor has the Global Reader role and opens Teams reports. What can the auditor see?",
+      "options": [
+        {
+          "text": "Only tenant-level aggregate data",
+          "correct": true
+        },
+        {
+          "text": "All report data, including per-user details"
+        },
+        {
+          "text": "No Teams reports at all"
+        },
+        {
+          "text": "Only the PSTN usage reports"
+        }
+      ],
+      "hint": {
+        "de": "Leserolle, aber eingeschränkt.",
+        "en": "A reader role, but limited."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Global Reader sieht nur Aggregate auf Tenant-Ebene. Volle Berichte haben Teams- bzw. Skype-for-Business-Administratoren.",
+          "en": "Correct. Global Reader sees only tenant-level aggregates. Teams or Skype for Business administrators get the full reports."
+        },
+        "wrong": {
+          "de": "Global Reader bekommt nur Tenant-Aggregate, keine Daten pro Benutzer oder Team.",
+          "en": "Global Reader gets tenant aggregates only, no data per user or team."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/teams-reporting-reference"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.usage-report-users",
+      "skill": "monitor.report",
+      "focus": [
+        "reports"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about the Teams usage report.",
+      "statements": [
+        {
+          "text": "'External active users' are people using their own identity, not a guest account in your directory.",
+          "answer": true
+        },
+        {
+          "text": "Active channels include private and shared channels.",
+          "answer": true
+        },
+        {
+          "text": "Posts by apps and emails sent to a channel are counted as posts.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Gezählt wird, was über den Teams-Client passiert.",
+        "en": "What counts is what happens through the Teams client."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Externe nutzen ihre eigene Identität, aktive Channels umfassen alle Typen, und Beiträge von Apps oder E-Mails an Channels zählen nicht mit.",
+          "en": "All correct. External users use their own identity, active channels cover all types, and app posts or emails to channels aren't counted."
+        },
+        "wrong": {
+          "de": "Posts über Service-Integrationen wie Apps oder E-Mails an Channels zählen nicht. Die anderen beiden Aussagen stimmen.",
+          "en": "Posts through service integrations such as apps or emails to channels aren't counted. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/teams-usage-report"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.alert-rules",
+      "skill": "monitor.report",
+      "focus": [
+        "alerts"
+      ],
+      "type": "single",
+      "prompt": "You want to be notified when a specific user's audio quality degrades during an in-progress meeting. Where do you configure this?",
+      "options": [
+        {
+          "text": "Notifications & alerts > Rules in the Teams admin center",
+          "correct": true
+        },
+        {
+          "text": "Call Quality Dashboard > Reports"
+        },
+        {
+          "text": "Alert policies in the Microsoft Purview portal"
+        },
+        {
+          "text": "Service health in the Microsoft 365 admin center"
+        }
+      ],
+      "hint": {
+        "de": "Teams admin center, eigener Bereich für Regeln.",
+        "en": "Teams admin center, its own area for rules."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Unter Notifications & alerts gibt es Regeln für Audio-, Video- und Screen-Sharing-Qualität laufender Meetings, für Gerätezustand und für App-Einreichungen. Konfigurieren darf ein Teams Administrator.",
+          "en": "Correct. Notifications & alerts has rules for audio, video and screen sharing quality of in-progress meetings, for device state and for app submissions. A Teams Administrator configures them."
+        },
+        "wrong": {
+          "de": "Diese Regel sitzt im Teams admin center unter Notifications & alerts. Purview-Alerts betreffen Compliance, Service health betrifft Microsoft-Störungen.",
+          "en": "This rule lives in the Teams admin center under Notifications & alerts. Purview alerts are about compliance, service health about Microsoft incidents."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/alerts/teams-admin-alerts"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.alert-rule-types",
+      "skill": "monitor.report",
+      "focus": [
+        "alerts"
+      ],
+      "type": "multi",
+      "prompt": "Which TWO conditions can you monitor with rules under Notifications & alerts in the Teams admin center?",
+      "options": [
+        {
+          "text": "A Teams device goes offline",
+          "correct": true
+        },
+        {
+          "text": "An app is submitted for approval",
+          "correct": true
+        },
+        {
+          "text": "A user signs in from a new country"
+        },
+        {
+          "text": "A team is deleted"
+        },
+        {
+          "text": "A guest is added to a team"
+        }
+      ],
+      "hint": {
+        "de": "Geräte und Apps.",
+        "en": "Devices and apps."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Zu den Regeln gehören Device state, App submissions und die Qualität laufender Meetings (Audio, Video, Screen Sharing).",
+          "en": "Correct. The rules include device state, app submissions and the quality of in-progress meetings (audio, video, screen sharing)."
+        },
+        "wrong": {
+          "de": "Richtig sind Gerät offline und App-Einreichung. Anmeldungen, gelöschte Teams oder neue Gäste überwachst du mit Entra- oder Purview-Werkzeugen.",
+          "en": "The answers are device offline and app submission. Sign-ins, deleted teams or new guests are monitored with Entra or Purview tools."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/alerts/teams-admin-alerts"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.collect-logs-shortcut",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "single",
+      "prompt": "A Windows user should collect Teams support logs for a Microsoft support case. Which keyboard shortcut do you give them?",
+      "options": [
+        {
+          "text": "Ctrl + Alt + Shift + 1",
+          "correct": true
+        },
+        {
+          "text": "Ctrl + Shift + L"
+        },
+        {
+          "text": "Ctrl + Alt + Shift + D"
+        },
+        {
+          "text": "Win + Shift + T"
+        }
+      ],
+      "hint": {
+        "de": "Drei Modifier-Tasten plus eine Ziffer.",
+        "en": "Three modifier keys plus a digit."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Unter Windows Ctrl + Alt + Shift + 1, alternativ über das Teams-Symbol im System Tray > Collect support files. Am Mac Option + Command + Shift + 1.",
+          "en": "Correct. On Windows Ctrl + Alt + Shift + 1, or the Teams icon in the system tray > Collect support files. On a Mac Option + Command + Shift + 1."
+        },
+        "wrong": {
+          "de": "Der Shortcut ist Ctrl + Alt + Shift + 1. Die Logs landen im Downloads-Ordner.",
+          "en": "The shortcut is Ctrl + Alt + Shift + 1. The logs end up in the Downloads folder."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/log-files"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.log-facts",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about Teams client logs.",
+      "statements": [
+        {
+          "text": "Collected logs are saved to the Downloads folder by default.",
+          "answer": true
+        },
+        {
+          "text": "An admin must enable media logging with a policy before media logs are written.",
+          "answer": false
+        },
+        {
+          "text": "When you collect logs in the Teams browser client, no MS Teams Support Log Files are created.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Eine frühere Policy ist abgekündigt.",
+        "en": "An earlier policy has been deprecated."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Logs landen in Downloads, Media Logging ist inzwischen immer an (die Policy ist abgekündigt), und im Browser-Client gibt es nur Weblogs.",
+          "en": "All correct. Logs go to Downloads, media logging is now always on (the policy is deprecated), and the browser client only produces weblogs."
+        },
+        "wrong": {
+          "de": "Media Logging ist immer aktiv, die Policy dafür ist abgekündigt. Die anderen beiden Aussagen stimmen.",
+          "en": "Media logging is always on; the policy for it is deprecated. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/log-files"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.cache-path",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "single",
+      "prompt": "You want to clear the cache of the new Teams client on Windows by deleting files. Which folder do you empty?",
+      "options": [
+        {
+          "text": "%userprofile%\\appdata\\local\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache\\Microsoft\\MSTeams",
+          "correct": true
+        },
+        {
+          "text": "%appdata%\\Microsoft\\Teams"
+        },
+        {
+          "text": "%localappdata%\\Microsoft\\Teams\\current\\resources\\LocalCache\\MSTeams"
+        },
+        {
+          "text": "%userprofile%\\appdata\\local\\Microsoft\\Office\\16.0\\Teams\\LocalCache"
+        }
+      ],
+      "hint": {
+        "de": "Das neue Teams ist eine Store-App (Package).",
+        "en": "New Teams is a Store app (package)."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Das neue Teams speichert unter Packages\\MSTeams_8wekyb3d8bbwe. %appdata%\\Microsoft\\Teams ist der Pfad des klassischen Teams.",
+          "en": "Correct. New Teams stores its data under Packages\\MSTeams_8wekyb3d8bbwe. %appdata%\\Microsoft\\Teams is the classic Teams path."
+        },
+        "wrong": {
+          "de": "Richtig ist der Package-Pfad MSTeams_8wekyb3d8bbwe. Die Falle ist %appdata%\\Microsoft\\Teams, das gehört zum klassischen Client.",
+          "en": "The answer is the MSTeams_8wekyb3d8bbwe package path. The trap is %appdata%\\Microsoft\\Teams, which belongs to the classic client."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/clear-teams-cache"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.cache-before-logs",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "single",
+      "prompt": "A user reports that a chat doesn't load. You plan to clear the Teams cache. What should you do first?",
+      "options": [
+        {
+          "text": "Collect the diagnostic logs first",
+          "correct": true
+        },
+        {
+          "text": "Reset the user's password"
+        },
+        {
+          "text": "Reassign the user's Teams license"
+        },
+        {
+          "text": "Nothing; the cache holds no logs"
+        }
+      ],
+      "hint": {
+        "de": "Beweise sichern, bevor man aufräumt.",
+        "en": "Save the evidence before cleaning up."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Laut Doku löscht das Leeren des Caches die Diagnose-Logs, die zur Ursachenanalyse bei Chat- und Channel-Problemen gebraucht werden. Also erst Logs sammeln.",
+          "en": "Correct. Per the docs, clearing the cache deletes the diagnostic logs needed to find the cause of chat and channel issues. So collect logs first."
+        },
+        "wrong": {
+          "de": "Erst Logs sammeln: Das Leeren des Caches löscht die Diagnose-Logs.",
+          "en": "Collect logs first: clearing the cache deletes the diagnostic logs."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/clear-teams-cache"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.cache-restart",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "single",
+      "prompt": "After you cleared the Teams cache, the user complains that Teams starts slower than usual. What do you tell them?",
+      "options": [
+        {
+          "text": "That's expected once, because the cache files are rebuilt",
+          "correct": true
+        },
+        {
+          "text": "The cache was cleared incorrectly and must be cleared again"
+        },
+        {
+          "text": "The client must be reinstalled"
+        },
+        {
+          "text": "Clearing the cache permanently disables hardware acceleration"
+        }
+      ],
+      "hint": {
+        "de": "Einmaliger Effekt.",
+        "en": "A one-off effect."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Der erste Start nach dem Leeren dauert länger, weil Teams die Cache-Dateien neu aufbaut.",
+          "en": "Correct. The first start after clearing takes longer because Teams rebuilds its cache files."
+        },
+        "wrong": {
+          "de": "Das ist normal: Teams baut den Cache neu auf, danach startet es wieder wie gewohnt.",
+          "en": "That's normal: Teams rebuilds the cache, after which it starts as usual."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/clear-teams-cache"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.audit-teams",
+      "skill": "monitor.report",
+      "focus": [
+        "audit"
+      ],
+      "type": "yesno",
+      "prompt": "Contoso wants to find out who deleted a team last month. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "Team creation and team deletion are recorded in the Microsoft Purview audit log.",
+          "answer": true
+        },
+        {
+          "text": "Audit data is available for the time before auditing was turned on.",
+          "answer": false
+        },
+        {
+          "text": "Audit events from private channels are logged like those from standard channels.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Ohne eingeschaltetes Audit keine Daten.",
+        "en": "No audit, no data."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Team erstellt, Team gelöscht und Channel-Änderungen stehen im Purview Audit Log, auch für private channels. Daten gibt es aber erst ab dem Einschalten des Audits.",
+          "en": "All correct. Team created, team deleted and channel changes are in the Purview audit log, private channels included. Data only exists from the point auditing was turned on."
+        },
+        "wrong": {
+          "de": "Audit-Daten gibt es erst ab dem Zeitpunkt, an dem das Audit eingeschaltet wurde. Die anderen beiden Aussagen stimmen.",
+          "en": "Audit data only exists from the point auditing was turned on. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/audit-log-events"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.audit-initiator",
+      "skill": "monitor.report",
+      "focus": [
+        "audit"
+      ],
+      "type": "single",
+      "prompt": "An admin removed a member from a team in the Microsoft Entra admin center. Which initiator does the Teams audit message show?",
+      "options": [
+        {
+          "text": "An existing owner of the team",
+          "correct": true
+        },
+        {
+          "text": "The admin who removed the member"
+        },
+        {
+          "text": "The member who was removed"
+        },
+        {
+          "text": "The Microsoft Entra service principal"
+        }
+      ],
+      "hint": {
+        "de": "Bekannte Eigenheit bei Änderungen außerhalb von Teams.",
+        "en": "A known quirk with changes made outside Teams."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Bei Änderungen über Entra ID, das Microsoft 365 admin center oder die Groups-Graph-API zeigen Teams-Audit und General-Channel einen bestehenden Owner als Auslöser, nicht den tatsächlichen.",
+          "en": "Correct. For changes through Entra ID, the Microsoft 365 admin center or the Groups Graph API, the Teams audit and the General channel show an existing owner as initiator, not the actual one."
+        },
+        "wrong": {
+          "de": "Angezeigt wird ein bestehender Team-Owner. Für den echten Auslöser schaust du in die Entra-Protokolle.",
+          "en": "An existing team owner is shown. For the real initiator, look at the Entra logs."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/audit-log-events"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.guest-added-log",
+      "skill": "monitor.report",
+      "focus": [
+        "audit"
+      ],
+      "type": "single",
+      "prompt": "As which activity is adding a guest to a team logged in Microsoft Entra ID?",
+      "options": [
+        {
+          "text": "Added member to group",
+          "correct": true
+        },
+        {
+          "text": "Invited external user"
+        },
+        {
+          "text": "Added guest to team"
+        },
+        {
+          "text": "Created B2B direct connect user"
+        }
+      ],
+      "hint": {
+        "de": "Ein Team ist eine Gruppe.",
+        "en": "A team is a group."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Das Hinzufügen eines Gasts in Teams wird als Entra-Gruppenverwaltungsaktivität „Added member to group“ protokolliert.",
+          "en": "Correct. Adding a guest in Teams is logged as the Entra group administration activity 'Added member to group'."
+        },
+        "wrong": {
+          "de": "Die Aktivität heißt „Added member to group“, weil ein Team auf einer Microsoft-365-Gruppe basiert.",
+          "en": "The activity is 'Added member to group', because a team is based on a Microsoft 365 group."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/guest-access"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.guest-access-review",
+      "skill": "monitor.report",
+      "focus": [
+        "audit"
+      ],
+      "type": "single",
+      "prompt": "Every quarter, team owners should confirm whether the guests in their teams still need access. What do you use?",
+      "options": [
+        {
+          "text": "A recurring Microsoft Entra access review",
+          "correct": true
+        },
+        {
+          "text": "A Teams usage report filtered on guests"
+        },
+        {
+          "text": "A Microsoft 365 group expiration policy"
+        },
+        {
+          "text": "A Purview retention policy for guests"
+        }
+      ],
+      "hint": {
+        "de": "Regelmäßig, mit Bestätigung durch Owner.",
+        "en": "Recurring, confirmed by owners."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Access Reviews in Microsoft Entra ID prüfen Mitglieder von Gruppen und Teams wiederkehrend. Prüfen können Owner, Fachverantwortliche oder die Gäste selbst.",
+          "en": "Correct. Access reviews in Microsoft Entra ID review members of groups and teams on a schedule. Owners, business decision makers or the guests themselves can review."
+        },
+        "wrong": {
+          "de": "Richtig ist ein Access Review in Entra ID. Der Usage Report zeigt nur Aktivität, die Expiration Policy betrifft ganze Gruppen.",
+          "en": "The answer is an Entra access review. The usage report only shows activity, and the expiration policy affects whole groups."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/guest-access"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.guest-leave",
+      "skill": "monitor.report",
+      "focus": [
+        "audit"
+      ],
+      "type": "single",
+      "prompt": "A guest leaves a team on their own. What happens to the guest account?",
+      "options": [
+        {
+          "text": "It stays in the directory until an admin removes it",
+          "correct": true
+        },
+        {
+          "text": "It's deleted automatically after 30 days"
+        },
+        {
+          "text": "It's deleted immediately"
+        },
+        {
+          "text": "It's converted into an external access contact"
+        }
+      ],
+      "hint": {
+        "de": "Team verlassen ist nicht Tenant verlassen.",
+        "en": "Leaving a team isn't leaving the tenant."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Wer das Team verlässt, bleibt als Gastkonto im Verzeichnis. Das Konto entfernt ein Entra-Admin.",
+          "en": "Correct. Leaving the team keeps the guest account in the directory. An Entra admin removes the account."
+        },
+        "wrong": {
+          "de": "Das Gastkonto bleibt bestehen, bis ein Admin es in Entra ID löscht.",
+          "en": "The guest account remains until an admin deletes it in Entra ID."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/guest-access"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.mon.feedback",
+      "skill": "monitor.report",
+      "focus": [
+        "reports"
+      ],
+      "type": "single",
+      "prompt": "Users shouldn't see the pop-up surveys about their Teams experience. Where is this controlled?",
+      "options": [
+        {
+          "text": "In the Cloud Policy service for Microsoft 365",
+          "correct": true
+        },
+        {
+          "text": "In the Teams messaging policy"
+        },
+        {
+          "text": "In the Teams admin center under Org-wide settings > Teams settings"
+        },
+        {
+          "text": "In the Teams update policy"
+        }
+      ],
+      "hint": {
+        "de": "Teams nutzt dafür einen Microsoft-365-weiten Dienst.",
+        "en": "Teams uses a Microsoft 365-wide service for this."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ob Benutzer Probleme an Microsoft melden und Umfragen bekommen, steuert Teams über den Cloud Policy service for Microsoft 365.",
+          "en": "Correct. Whether users can report problems to Microsoft and receive surveys is controlled through the Cloud Policy service for Microsoft 365."
+        },
+        "wrong": {
+          "de": "Feedback und Umfragen laufen über den Cloud Policy service for Microsoft 365, nicht über Teams-Policies.",
+          "en": "Feedback and surveys go through the Cloud Policy service for Microsoft 365, not Teams policies."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-feedback-policies-in-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.signin-diagnostic",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "single",
+      "prompt": "A user can't sign in to Teams. What does Microsoft recommend as a first step for an admin?",
+      "options": [
+        {
+          "text": "Run the Teams Sign-in diagnostic",
+          "correct": true
+        },
+        {
+          "text": "Reinstall Teams on the device"
+        },
+        {
+          "text": "Reset the user's password"
+        },
+        {
+          "text": "Clear the Teams cache"
+        }
+      ],
+      "hint": {
+        "de": "Erst die automatische Prüfung, dann Hand anlegen.",
+        "en": "First the automatic check, then manual work."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Erster Schritt ist der Test „Teams Sign-in“ im Microsoft 365 admin center. Findet er nichts, prüfst du die Client-Version, Neuinstallation kommt erst bei hartnäckigen Fehlern.",
+          "en": "Correct. The first step is the 'Teams Sign-in' test in the Microsoft 365 admin center. If it finds nothing, check the client version; reinstalling comes only for persistent errors."
+        },
+        "wrong": {
+          "de": "Zuerst die Self-help-Diagnose „Teams Sign-in“ im Microsoft 365 admin center. Neuinstallation ist der letzte Schritt.",
+          "en": "First the self-help diagnostic 'Teams Sign-in' in the Microsoft 365 admin center. Reinstalling is the last step."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-sign-in/resolve-sign-in-errors"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.signin-error-codes",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about Teams sign-in error codes.",
+      "statements": [
+        {
+          "text": "Error 0xCAA20004 points to an issue with Conditional Access.",
+          "answer": true
+        },
+        {
+          "text": "Errors 0xCAA82EE7 and 0xCAA82EE2 point to network problems; check internet access and use the Network assessment tool.",
+          "answer": true
+        },
+        {
+          "text": "Error 0xCAA20004 is fixed by clearing the Teams cache.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Ein Code betrifft Richtlinien, einer das Netz.",
+        "en": "One code is about policies, one about the network."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. 0xCAA20004 deutet auf Conditional Access, 0xCAA82EE7/0xCAA82EE2 auf Netzwerkprobleme.",
+          "en": "All correct. 0xCAA20004 points to Conditional Access, 0xCAA82EE7/0xCAA82EE2 to network problems."
+        },
+        "wrong": {
+          "de": "0xCAA20004 ist ein Conditional-Access-Problem, das löst kein Cache-Leeren. Die anderen beiden Aussagen stimmen.",
+          "en": "0xCAA20004 is a Conditional Access issue; clearing the cache doesn't fix it. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-sign-in/resolve-sign-in-errors"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.client-age",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about Teams desktop client updates.",
+      "statements": [
+        {
+          "text": "The Teams client is updated twice a month and installs updates automatically.",
+          "answer": true
+        },
+        {
+          "text": "Users whose client is more than three months old see a blocking page.",
+          "answer": true
+        },
+        {
+          "text": "Teams for Mac waits for the user before it restarts to apply updates.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Mac wartet auf den Benutzer.",
+        "en": "Mac waits for the user."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Updates kommen zweimal im Monat, ab drei Monaten Alter gibt es eine Sperrseite, und Teams für Mac wartet mit dem Neustart auf den Benutzer.",
+          "en": "All correct. Updates arrive twice a month, clients older than three months get a blocking page, and Teams for Mac waits for the user to restart."
+        },
+        "wrong": {
+          "de": "Alle drei Aussagen stimmen: zwei Updates pro Monat, Sperrseite nach drei Monaten, Mac wartet auf den Benutzer.",
+          "en": "All three statements are true: two updates a month, a blocking page after three months, and Mac waits for the user."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-client-update"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.update-failures",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "multi",
+      "prompt": "Many Windows clients in a branch office show update failures. Which TWO network configurations commonly cause this?",
+      "options": [
+        {
+          "text": "SSL inspection on Microsoft 365 endpoints",
+          "correct": true
+        },
+        {
+          "text": "Windows Delivery Optimization disabled or set to an unsupported mode",
+          "correct": true
+        },
+        {
+          "text": "UDP 3478-3481 blocked"
+        },
+        {
+          "text": "Split tunneling for Teams media"
+        },
+        {
+          "text": "IPv6 enabled on the clients"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um den Download der Updates.",
+        "en": "It's about downloading the updates."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. SSL Inspection verursacht viele fehlgeschlagene Update-Downloads, und Delivery Optimization darf nicht abgeschaltet oder auf Modus 100 stehen.",
+          "en": "Correct. SSL inspection causes many failed update downloads, and Delivery Optimization must not be disabled or set to mode 100."
+        },
+        "wrong": {
+          "de": "Richtig sind SSL Inspection und abgeschaltete Delivery Optimization. Die UDP-Ports betreffen Medien, nicht Updates.",
+          "en": "The answers are SSL inspection and disabled Delivery Optimization. The UDP ports affect media, not updates."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-client-update"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.ts.client-health",
+      "skill": "monitor.troubleshoot",
+      "focus": [
+        "troubleshooting"
+      ],
+      "type": "single",
+      "prompt": "You want to see how many devices in the tenant had Teams crashes or launch failures over the last 28 days. Where do you look?",
+      "options": [
+        {
+          "text": "Teams client health",
+          "correct": true
+        },
+        {
+          "text": "Call Quality Dashboard"
+        },
+        {
+          "text": "Teams usage report"
+        },
+        {
+          "text": "Purview audit log"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt ein eigenes Dashboard für den Client.",
+        "en": "There's a dashboard just for the client."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Teams client health zeigt Abstürze, Startfehler und Update-Fehler der letzten 7 und 28 Tage, mit betroffenen Geräten und Empfehlungen.",
+          "en": "Correct. Teams client health shows crashes, launch failures and update failures for the last 7 and 28 days, with affected devices and suggested actions."
+        },
+        "wrong": {
+          "de": "Richtig ist Teams client health im Teams admin center. CQD zeigt Anrufqualität, der Usage Report Aktivität.",
+          "en": "The answer is Teams client health in the Teams admin center. CQD shows call quality, the usage report activity."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-client-health"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.preview-default",
+      "skill": "env.governance",
+      "focus": [
+        "update-policies"
+      ],
+      "type": "single",
+      "prompt": "What is the default value of 'Show Teams preview features' in a Teams update policy?",
+      "options": [
+        {
+          "text": "On for users in Current Channel (Preview)",
+          "correct": true
+        },
+        {
+          "text": "Off"
+        },
+        {
+          "text": "Users can opt in"
+        },
+        {
+          "text": "On for everyone"
+        }
+      ],
+      "hint": {
+        "de": "Er hängt an einem Office-Kanal.",
+        "en": "It's tied to an Office channel."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Standard ist „On for users in Current Channel (Preview)“. Diese Benutzer bekommen Public Preview automatisch und können es nicht abschalten.",
+          "en": "Correct. The default is 'On for users in Current Channel (Preview)'. Those users get public preview automatically and can't turn it off."
+        },
+        "wrong": {
+          "de": "Standard ist „On for users in Current Channel (Preview)“. Die anderen Werte sind Off, Users can opt in und On for everyone.",
+          "en": "The default is 'On for users in Current Channel (Preview)'. The other values are Off, Users can opt in and On for everyone."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/public-preview-doc-updates"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.preview-opt-in",
+      "skill": "env.governance",
+      "focus": [
+        "update-policies"
+      ],
+      "type": "single",
+      "prompt": "An update policy sets 'Show Teams preview features' to 'Users can opt in'. What must a user do to get preview features?",
+      "options": [
+        {
+          "text": "Turn on Public preview in About Teams",
+          "correct": true
+        },
+        {
+          "text": "Nothing; it's on automatically"
+        },
+        {
+          "text": "Switch Office to Current Channel (Preview)"
+        },
+        {
+          "text": "Ask for a second update policy"
+        }
+      ],
+      "hint": {
+        "de": "Opt-in heißt: der Benutzer schaltet selbst.",
+        "en": "Opt-in means the user switches it on."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Bei „Users can opt in“ ist Public Preview nicht automatisch an. Der Benutzer aktiviert es unter Settings > About Teams > Early access.",
+          "en": "Correct. With 'Users can opt in', public preview isn't on automatically. The user turns it on under Settings > About Teams > Early access."
+        },
+        "wrong": {
+          "de": "Der Benutzer muss Public Preview selbst in About Teams einschalten. Office-Kanäle spielen bei diesem Wert keine Rolle.",
+          "en": "The user has to turn on public preview in About Teams. Office channels don't matter with this value."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/public-preview-doc-updates"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.gov.preview-web",
+      "skill": "env.governance",
+      "focus": [
+        "update-policies"
+      ],
+      "type": "single",
+      "prompt": "Users in Office Current Channel (Preview) get preview features in the Teams desktop app, but not in Teams on the web. The policy uses the default value. Why?",
+      "options": [
+        {
+          "text": "Device policies don't apply on the web, so it counts as Off",
+          "correct": true
+        },
+        {
+          "text": "Preview features never exist in Teams on the web"
+        },
+        {
+          "text": "The policy takes a few days to reach the web client"
+        },
+        {
+          "text": "Users must clear their browser cache first"
+        }
+      ],
+      "hint": {
+        "de": "Der Wert hängt an einer Geräte-Eigenschaft.",
+        "en": "The value depends on a device property."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Laut Doku gelten Geräte-Policies im Web nicht, „On for users in Current Channel (Preview)“ wird dort wie Off behandelt.",
+          "en": "Correct. Per the docs, device policies don't apply on the web, so 'On for users in Current Channel (Preview)' is treated as Off there."
+        },
+        "wrong": {
+          "de": "Im Web-Client wird der Standardwert wie Off behandelt, weil Geräte-Policies dort nicht greifen.",
+          "en": "In the web client the default value is treated as Off, because device policies don't apply there."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/public-preview-doc-updates"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    }
+  ]
+}

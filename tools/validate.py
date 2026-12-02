@@ -23,7 +23,7 @@ STATUSES = ("active", "beta", "retired")
 TYPES = ("single", "multi", "yesno")
 
 QUESTION_KEYS = {"id", "skill", "focus", "type", "prompt", "options", "statements", "shuffle",
-                 "hint", "explain", "sources", "outline", "reviewed"}
+                 "hint", "explain", "sources", "outline", "reviewed", "caseStudy"}
 
 errors, warnings = [], []
 
@@ -136,6 +136,9 @@ def check_question(where, q, exam, seen_ids, stats):
         if "options" in q:
             err(where, "yesno questions use statements, not options")
 
+    if "caseStudy" in q and q["caseStudy"] not in exam["_cases"]:
+        err(where, f'caseStudy "{q["caseStudy"]}" is not defined in any question file of this exam')
+
     if "shuffle" in q and not isinstance(q["shuffle"], bool):
         err(where, "shuffle must be true or false")
 
@@ -238,11 +241,31 @@ def check_exam(entry, seen_ids):
     stats = {"questions": 0, "missing_de": 0, "missing_en": 0, "stale": 0,
              "domain": {d.get("id"): 0 for d in domains}, "skill": {s: 0 for s in skills},
              "focus": {f: 0 for f in focus}}
+    files = []
     for qf in exam.get("questionFiles") or []:
         qpath = path.parent / qf
         data = load(qpath)
-        if data is None:
-            continue
+        if data is not None:
+            files.append((qpath, data))
+    # case studies first, so questions in any file can refer to them
+    exam["_cases"] = {}
+    for qpath, data in files:
+        qwhere = str(qpath.relative_to(ROOT))
+        for i, c in enumerate(data.get("caseStudies") or []):
+            cw = f"{qwhere} caseStudies[{i}]"
+            cid = c.get("id") if isinstance(c, dict) else None
+            if not isinstance(cid, str) or not ID_RE.match(cid):
+                err(cw, "id missing or invalid")
+                continue
+            if cid in exam["_cases"]:
+                err(cw, f'case study id "{cid}" is used twice')
+            if not text(c.get("title")):
+                err(cw, "title is missing")
+            secs = c.get("sections")
+            if not isinstance(secs, list) or not secs or not all(isinstance(s, dict) and text(s.get("heading")) and text(s.get("text")) for s in secs):
+                err(cw, 'sections must be a non-empty list of {"heading": ..., "text": ...}')
+            exam["_cases"][cid] = 0
+    for qpath, data in files:
         qwhere = str(qpath.relative_to(ROOT))
         if data.get("schema") != 1:
             err(qwhere, "schema must be 1")
@@ -256,12 +279,18 @@ def check_exam(entry, seen_ids):
             check_question(f"{qwhere} #{i + 1}", q, exam, seen_ids, stats)
             if isinstance(q, dict):
                 stats["questions"] += 1
+                if q.get("caseStudy") in exam["_cases"]:
+                    exam["_cases"][q["caseStudy"]] += 1
                 if q.get("skill") in skills:
                     stats["skill"][q["skill"]] += 1
                     stats["domain"][skills[q["skill"]]] += 1
                 for f in q.get("focus") or []:
                     if f in stats["focus"]:
                         stats["focus"][f] += 1
+    for cid, n in exam["_cases"].items():
+        if n == 0:
+            warn(str(path.relative_to(ROOT)), f'case study "{cid}" has no questions')
+    stats["cases"] = len(exam["_cases"])
     listed = {(path.parent / qf).resolve() for qf in exam.get("questionFiles") or []}
     for orphan in sorted((path.parent / "questions").glob("*.json")):
         if orphan.resolve() not in listed:
@@ -286,7 +315,7 @@ def main():
         if not res:
             continue
         exam, st = res
-        print(f'{exam.get("code")}: {st["questions"]} questions'
+        print(f'{exam.get("code")}: {st["questions"]} questions, {st["cases"]} case studies'
               f'{", " + str(st["missing_en"]) + " without English explanation" if st["missing_en"] else ""}'
               f'{", " + str(st["missing_de"]) + " without German explanation" if st["missing_de"] else ""}'
               f'{", " + str(st["stale"]) + " written for an older outline" if st["stale"] else ""}')

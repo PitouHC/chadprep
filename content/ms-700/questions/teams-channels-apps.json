@@ -1,0 +1,1253 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "schema": 1,
+  "exam": "ms-700",
+  "title": "Teams, channels, chats and apps",
+  "questions": [
+    {
+      "id": "ms700.teams.from-group-size",
+      "skill": "teams.teams",
+      "focus": [
+        "team-creation"
+      ],
+      "type": "single",
+      "prompt": "A user wants to create a team from the existing Microsoft 365 group 'All Engineering', which has 12,000 members. The group doesn't appear in the list. Why?",
+      "options": [
+        {
+          "text": "Groups with more than 10,000 members can't be used to create a team",
+          "correct": true
+        },
+        {
+          "text": "Only Teams administrators can create teams from existing groups"
+        },
+        {
+          "text": "The group first has to be converted into a security group"
+        },
+        {
+          "text": "Groups with more than 5,000 members need a Teams Premium license"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt eine Mitgliedergrenze für die Umwandlung.",
+        "en": "There's a member limit for the conversion."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Zur Auswahl stehen nur Gruppen, die du besitzt, die noch kein Team haben und weniger als 10.000 Mitglieder haben.",
+          "en": "Correct. The list only shows groups you own that don't have a team yet and have fewer than 10,000 members."
+        },
+        "wrong": {
+          "de": "Gruppen mit mehr als 10.000 Mitgliedern oder mit bereits verbundenem Team lassen sich nicht umwandeln. Außerdem musst du Owner der Gruppe sein.",
+          "en": "Groups with more than 10,000 members, or that already have a team, can't be converted. You also have to own the group."
+        }
+      },
+      "sources": [
+        "https://support.microsoft.com/office/create-a-team-from-an-existing-group-24ec428e-40d7-4a1a-ab87-29be7d145865"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.from-distribution-list",
+      "skill": "teams.teams",
+      "focus": [
+        "team-creation"
+      ],
+      "type": "single",
+      "prompt": "A department works with a distribution list and now wants a team with the same members. What is the supported path?",
+      "options": [
+        {
+          "text": "Upgrade it to a Microsoft 365 group, then create the team from that group",
+          "correct": true
+        },
+        {
+          "text": "Create the team directly from the distribution list in the Teams client"
+        },
+        {
+          "text": "Convert the distribution list into a security group, then into a team"
+        },
+        {
+          "text": "Assign a team template to the distribution list in the Teams admin center"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt einen Zwischenschritt.",
+        "en": "There's an intermediate step."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Der Weg ist Verteilerliste → Microsoft-365-Gruppe → Team.",
+          "en": "Correct. The path is distribution list → Microsoft 365 group → team."
+        },
+        "wrong": {
+          "de": "Eine Verteilerliste wird erst zur Microsoft-365-Gruppe, daraus entsteht dann das Team. Direkt oder über eine Sicherheitsgruppe geht es nicht.",
+          "en": "A distribution list first becomes a Microsoft 365 group, and the team is created from that. Neither a direct path nor a detour through a security group works."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/training/modules/create-manage-teams/03-create-team-existing-resource"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.from-group-facts",
+      "skill": "teams.teams",
+      "focus": [
+        "team-creation"
+      ],
+      "type": "yesno",
+      "prompt": "A team owner creates a team from an existing Microsoft 365 group. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "The team gets its own privacy setting, independent of the group.",
+          "answer": false
+        },
+        {
+          "text": "Later changes to the group membership are synced to the team automatically.",
+          "answer": true
+        },
+        {
+          "text": "The same group can be used again to create a second team.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Gruppe und Team sind danach ein Objekt.",
+        "en": "Afterwards, group and team are one object."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Privacy und Mitglieder kommen von der Gruppe, Änderungen an der Gruppe synchronisieren ins Team, und eine Gruppe kann nur ein Team haben.",
+          "en": "All correct. Privacy and members come from the group, group changes sync to the team, and a group can only have one team."
+        },
+        "wrong": {
+          "de": "Das Team übernimmt Privacy und Mitglieder der Gruppe, und eine Gruppe kann nur ein Team haben. Nur die Aussage zur Synchronisation stimmt.",
+          "en": "The team takes over the group's privacy and members, and a group can only have one team. Only the statement about syncing is true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/enhance-office-365-groups",
+        "https://support.microsoft.com/office/create-a-team-from-an-existing-group-24ec428e-40d7-4a1a-ab87-29be7d145865",
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-channels-overview"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.template-content",
+      "skill": "teams.teams",
+      "focus": [
+        "templates"
+      ],
+      "type": "yesno",
+      "prompt": "You create a custom team template in the Teams admin center. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "The template can include team membership.",
+          "answer": false
+        },
+        {
+          "text": "The template can include private channels.",
+          "answer": false
+        },
+        {
+          "text": "You can create the template from an existing team.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Ein Template beschreibt Struktur, keine Personen.",
+        "en": "A template describes structure, not people."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Mitglieder, Teambild, Channel-Einstellungen, Connectors und Dateien werden nicht übernommen, private und shared channels auch nicht. Erstellen geht von Grund auf, aus einem Team oder aus einem Template.",
+          "en": "All correct. Members, team picture, channel settings, connectors and files aren't carried over, nor are private and shared channels. You can create templates from scratch, from a team or from a template."
+        },
+        "wrong": {
+          "de": "Templates enthalten weder Mitglieder noch private oder shared channels. Aus einem bestehenden Team kannst du ein Template aber erstellen.",
+          "en": "Templates contain neither members nor private or shared channels. You can, however, create one from an existing team."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/get-started-with-teams-templates-in-the-admin-console"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.template-limits",
+      "skill": "teams.teams",
+      "focus": [
+        "templates"
+      ],
+      "type": "single",
+      "prompt": "What is the maximum number of channels in a team template?",
+      "options": [
+        {
+          "text": "15",
+          "correct": true
+        },
+        {
+          "text": "10"
+        },
+        {
+          "text": "30"
+        },
+        {
+          "text": "200"
+        }
+      ],
+      "hint": {
+        "de": "Danach kannst du im Team selbst weitere Channels anlegen.",
+        "en": "You can add more channels to the team afterwards."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. 15 Channels pro Template, 20 Tabs pro Channel und 50 Apps pro Template. Mehr kannst du nach dem Erstellen ergänzen.",
+          "en": "Correct. 15 channels per template, 20 tabs per channel and 50 apps per template. You can add more after the team is created."
+        },
+        "wrong": {
+          "de": "Es sind 15 Channels. Merke dazu: 20 Tabs pro Channel, 50 Apps pro Template.",
+          "en": "It's 15 channels. Also remember: 20 tabs per channel, 50 apps per template."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/get-started-with-teams-templates-in-the-admin-console"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.template-policy",
+      "skill": "teams.teams",
+      "focus": [
+        "templates"
+      ],
+      "type": "single",
+      "prompt": "Project managers should see only the 'Manage a project' template when they create a team. What do you use?",
+      "options": [
+        {
+          "text": "A templates policy assigned to the project managers",
+          "correct": true
+        },
+        {
+          "text": "A team template with restricted visibility"
+        },
+        {
+          "text": "An app setup policy that pins the template"
+        },
+        {
+          "text": "A Teams policy that disables creating teams from scratch"
+        }
+      ],
+      "hint": {
+        "de": "Policies steuern, welche Templates jemand sieht.",
+        "en": "Policies control which templates someone sees."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Mit Templates Policies legst du fest, welche Templates Benutzer und Gruppen beim Erstellen eines Teams sehen.",
+          "en": "Correct. Templates policies control which templates users and groups see when they create a team."
+        },
+        "wrong": {
+          "de": "Richtig ist eine Templates Policy, zugewiesen an die Gruppe. Ein Template selbst hat keine Sichtbarkeitseinstellung, App setup policies betreffen Apps.",
+          "en": "The answer is a templates policy assigned to the group. A template has no visibility setting of its own, and app setup policies are about apps."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/get-started-with-teams-templates-in-the-admin-console"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.orgwide-limit",
+      "skill": "teams.teams",
+      "focus": [
+        "org-wide-teams"
+      ],
+      "type": "single",
+      "prompt": "How many org-wide teams can a tenant have?",
+      "options": [
+        {
+          "text": "5",
+          "correct": true
+        },
+        {
+          "text": "1"
+        },
+        {
+          "text": "10"
+        },
+        {
+          "text": "50"
+        }
+      ],
+      "hint": {
+        "de": "Mehr als eins, aber wenige.",
+        "en": "More than one, but few."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Bis zu fünf org-wide teams pro Tenant, und nur in Organisationen mit höchstens 10.000 Benutzern.",
+          "en": "Correct. Up to five org-wide teams per tenant, and only in organizations with no more than 10,000 users."
+        },
+        "wrong": {
+          "de": "Es sind fünf. Dazu kommt die Grenze von 10.000 Benutzern in der Organisation.",
+          "en": "It's five, plus the limit of 10,000 users in the organization."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-an-org-wide-team"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.orgwide-creator",
+      "skill": "teams.teams",
+      "focus": [
+        "org-wide-teams"
+      ],
+      "type": "single",
+      "prompt": "Who can create an org-wide team?",
+      "options": [
+        {
+          "text": "A Global Administrator",
+          "correct": true
+        },
+        {
+          "text": "Any team owner"
+        },
+        {
+          "text": "A Teams Communications Administrator"
+        },
+        {
+          "text": "A Groups Administrator"
+        }
+      ],
+      "hint": {
+        "de": "Es ist die höchste Rolle.",
+        "en": "It's the highest role."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Laut Doku erstellen Global Administrators org-wide teams. Global Admins und Teams Admins werden automatisch Owner.",
+          "en": "Correct. Per the docs, Global Administrators create org-wide teams. Global Admins and Teams Admins are added as owners automatically."
+        },
+        "wrong": {
+          "de": "Org-wide teams erstellt ein Global Administrator. Normale Team-Owner können das nicht.",
+          "en": "A Global Administrator creates org-wide teams. Regular team owners can't."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-an-org-wide-team"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.orgwide-membership",
+      "skill": "teams.teams",
+      "focus": [
+        "org-wide-teams"
+      ],
+      "type": "yesno",
+      "prompt": "Contoso has an org-wide team. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "Guests are added to the team automatically.",
+          "answer": false
+        },
+        {
+          "text": "Team members can't leave the org-wide team.",
+          "answer": true
+        },
+        {
+          "text": "Users removed outside of Teams, e.g. in the Microsoft 365 admin center, might be added back automatically.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Wer zählt als „jeder in der Organisation“?",
+        "en": "Who counts as 'everyone in the organization'?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Gäste, blockierte Konten, Resource-, Raum- und Shared-Mailbox-Konten werden nicht hinzugefügt. Mitglieder können nicht austreten, und entfernen solltest du über Teams.",
+          "en": "All correct. Guests, blocked accounts, resource, room and shared mailbox accounts aren't added. Members can't leave, and you should remove people through Teams."
+        },
+        "wrong": {
+          "de": "Gäste werden nicht automatisch hinzugefügt. Die anderen beiden Aussagen stimmen.",
+          "en": "Guests aren't added automatically. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-an-org-wide-team"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.orgwide-tenant-size",
+      "skill": "teams.teams",
+      "focus": [
+        "org-wide-teams"
+      ],
+      "type": "single",
+      "prompt": "Fabrikam has 14,000 users and wants a team that automatically contains everyone. What is true?",
+      "options": [
+        {
+          "text": "Org-wide teams aren't available for organizations with more than 10,000 users",
+          "correct": true
+        },
+        {
+          "text": "An org-wide team works, but only the first 10,000 users are added"
+        },
+        {
+          "text": "An org-wide team works if Teams Premium is licensed"
+        },
+        {
+          "text": "Two org-wide teams with 7,000 users each solve it"
+        }
+      ],
+      "hint": {
+        "de": "Die Grenze gilt für die Organisation, nicht für das Team.",
+        "en": "The limit applies to the organization, not to the team."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Org-wide teams sind auf Organisationen mit höchstens 10.000 Benutzern begrenzt. Größere Tenants brauchen einen anderen Weg.",
+          "en": "Correct. Org-wide teams are limited to organizations with no more than 10,000 users. Larger tenants need another approach."
+        },
+        "wrong": {
+          "de": "Bei mehr als 10.000 Benutzern gibt es keine org-wide teams. Aufteilen oder Lizenzen ändern daran nichts.",
+          "en": "Above 10,000 users there are no org-wide teams. Splitting or licensing doesn't change that."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-an-org-wide-team"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.private-channel-creators",
+      "skill": "teams.channels",
+      "focus": [
+        "private-channels"
+      ],
+      "type": "single",
+      "prompt": "Who can create a private channel by default?",
+      "options": [
+        {
+          "text": "Owners and members, but not guests",
+          "correct": true
+        },
+        {
+          "text": "Only team owners, never members"
+        },
+        {
+          "text": "Only the Teams administrators"
+        },
+        {
+          "text": "Owners, members and also guests"
+        }
+      ],
+      "hint": {
+        "de": "Anders als bei shared channels.",
+        "en": "Different from shared channels."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Standardmäßig dürfen Owner und Mitglieder private channels anlegen, Gäste nicht. Steuerbar per Teams-Policy und pro Team in den Einstellungen.",
+          "en": "Correct. By default owners and members can create private channels, guests can't. You control it with a Teams policy and per team in its settings."
+        },
+        "wrong": {
+          "de": "Owner und Mitglieder dürfen standardmäßig, Gäste nie. „Nur Owner“ gilt für shared channels.",
+          "en": "Owners and members can by default, guests never. 'Owners only' applies to shared channels."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/private-channels"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.private-channel-members",
+      "skill": "teams.channels",
+      "focus": [
+        "private-channels"
+      ],
+      "type": "single",
+      "prompt": "A team owner wants to add a colleague to a private channel created by someone else. The owner isn't a member of that channel. What is true?",
+      "options": [
+        {
+          "text": "Only the private channel owner can add or remove members directly",
+          "correct": true
+        },
+        {
+          "text": "Every team owner can add members to every private channel"
+        },
+        {
+          "text": "Any member of the private channel can add people"
+        },
+        {
+          "text": "Members can only be added in the Teams admin center"
+        }
+      ],
+      "hint": {
+        "de": "Team-Owner ist nicht Channel-Owner.",
+        "en": "Team owner isn't channel owner."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Wer den private channel erstellt, ist sein Owner, und nur Channel-Owner fügen direkt Mitglieder hinzu oder entfernen sie.",
+          "en": "Correct. Whoever creates the private channel owns it, and only channel owners add or remove members directly."
+        },
+        "wrong": {
+          "de": "Mitglieder eines private channels verwaltet dessen Owner. Team-Owner haben darauf keinen automatischen Zugriff.",
+          "en": "A private channel's members are managed by its owner. Team owners have no automatic access."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/private-channels"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.private-channel-guest",
+      "skill": "teams.channels",
+      "focus": [
+        "private-channels"
+      ],
+      "type": "single",
+      "prompt": "A private channel owner wants to add an external guest to the channel. What is required?",
+      "options": [
+        {
+          "text": "The guest must already be a member of the team",
+          "correct": true
+        },
+        {
+          "text": "Guests can't be added to private channels"
+        },
+        {
+          "text": "The guest must be invited through B2B direct connect"
+        },
+        {
+          "text": "The channel must be converted into a shared channel first"
+        }
+      ],
+      "hint": {
+        "de": "Der private channel ist eine Teilmenge des Teams.",
+        "en": "The private channel is a subset of the team."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Jeder, auch Gäste, kann Mitglied eines private channels werden, solange er bereits Mitglied des Teams ist.",
+          "en": "Correct. Anyone, including guests, can be added to a private channel as long as they're already a member of the team."
+        },
+        "wrong": {
+          "de": "Gäste sind erlaubt, müssen aber vorher Mitglied des Teams sein. Umwandeln in einen anderen Channel-Typ geht nicht.",
+          "en": "Guests are allowed, but they must be team members first. Converting to another channel type isn't possible."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/private-channels"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.private-channel-convert",
+      "skill": "teams.channels",
+      "focus": [
+        "private-channels"
+      ],
+      "type": "single",
+      "prompt": "A private channel should become visible to the whole team. What can you do?",
+      "options": [
+        {
+          "text": "Create a standard channel and move the content; a private channel can't be converted",
+          "correct": true
+        },
+        {
+          "text": "Change the channel type in the channel settings"
+        },
+        {
+          "text": "Convert it with Set-TeamChannel -MembershipType Standard"
+        },
+        {
+          "text": "Remove all private channel owners; the channel then becomes standard"
+        }
+      ],
+      "hint": {
+        "de": "Der Channel-Typ ist fest.",
+        "en": "The channel type is fixed."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Private channels lassen sich weder in standard channels umwandeln noch umgekehrt, und auch nicht in ein anderes Team verschieben.",
+          "en": "Correct. Private channels can't be converted to standard channels or the other way round, nor moved to another team."
+        },
+        "wrong": {
+          "de": "Eine Umwandlung ist nicht möglich. Du legst einen neuen standard channel an und ziehst die Inhalte um.",
+          "en": "Conversion isn't possible. You create a new standard channel and move the content."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/private-channels"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.private-channel-owner-leaves",
+      "skill": "teams.channels",
+      "focus": [
+        "private-channels"
+      ],
+      "type": "single",
+      "prompt": "The only owner of a private channel leaves the company and is removed from the team's Microsoft 365 group. What happens?",
+      "options": [
+        {
+          "text": "A member of the private channel is promoted to owner automatically",
+          "correct": true
+        },
+        {
+          "text": "The private channel is deleted after 30 days"
+        },
+        {
+          "text": "The team owner becomes the private channel owner"
+        },
+        {
+          "text": "The channel stays without an owner until an admin assigns one"
+        }
+      ],
+      "hint": {
+        "de": "Teams sorgt selbst für einen Nachfolger.",
+        "en": "Teams picks a successor itself."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Verlässt der Owner die Organisation oder die Gruppe, wird automatisch ein Mitglied des private channels zum Owner.",
+          "en": "Correct. If the owner leaves the organization or the group, a member of the private channel is promoted to owner automatically."
+        },
+        "wrong": {
+          "de": "Ein Mitglied des private channels wird automatisch Owner. Der Team-Owner wird es nicht automatisch, wenn er kein Channel-Mitglied ist.",
+          "en": "A member of the private channel is promoted automatically. The team owner doesn't take over unless they're a channel member."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/private-channels"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.private-channel-features",
+      "skill": "teams.channels",
+      "focus": [
+        "private-channels"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about private channels.",
+      "statements": [
+        {
+          "text": "Private channels count toward the limit of 1,000 channels per team.",
+          "answer": true
+        },
+        {
+          "text": "Private channels support channel meetings.",
+          "answer": true
+        },
+        {
+          "text": "Private channels support Planner tabs.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Eine Aussage betrifft eine bekannte Einschränkung bei Tabs.",
+        "en": "One statement is about a known tab limitation."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Private channels zählen zu den 1.000 Channels, unterstützen Channel-Meetings, aber keine Connectors und keine Tabs für Stream, Planner, To Do und Forms.",
+          "en": "All correct. Private channels count toward the 1,000 channels, support channel meetings, but no connectors and no tabs for Stream, Planner, To Do or Forms."
+        },
+        "wrong": {
+          "de": "Planner-Tabs werden in private channels nicht unterstützt. Die anderen beiden Aussagen stimmen.",
+          "en": "Planner tabs aren't supported in private channels. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/private-channels",
+        "https://learn.microsoft.com/en-us/microsoftteams/limits-specifications-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.msg-delete-sent",
+      "skill": "teams.channels",
+      "focus": [
+        "messaging-policies"
+      ],
+      "type": "single",
+      "prompt": "For compliance reasons, users must not be able to delete messages they've sent. Which messaging policy setting do you turn off?",
+      "options": [
+        {
+          "text": "Delete sent messages",
+          "correct": true
+        },
+        {
+          "text": "Owners can delete sent messages"
+        },
+        {
+          "text": "Edit sent messages"
+        },
+        {
+          "text": "User can delete messages sent by bots"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um die eigenen Nachrichten des Benutzers.",
+        "en": "It's about the user's own messages."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. „Delete sent messages“ steuert, ob Benutzer ihre eigenen Nachrichten löschen dürfen. „Owners can delete sent messages“ betrifft Team-Owner und fremde Nachrichten.",
+          "en": "Correct. 'Delete sent messages' controls whether users can delete their own messages. 'Owners can delete sent messages' is about team owners and other people's messages."
+        },
+        "wrong": {
+          "de": "Richtig ist „Delete sent messages“. Die ähnlich klingende Option „Owners can delete sent messages“ ist die Falle.",
+          "en": "The answer is 'Delete sent messages'. The similar-sounding 'Owners can delete sent messages' is the trap."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/messaging-policies-in-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.msg-read-receipts",
+      "skill": "teams.channels",
+      "focus": [
+        "messaging-policies"
+      ],
+      "type": "single",
+      "prompt": "In which conversations do read receipts work?",
+      "options": [
+        {
+          "text": "1:1 chats and group chats of up to 20 people",
+          "correct": true
+        },
+        {
+          "text": "All chats and all channel conversations"
+        },
+        {
+          "text": "1:1 chats only, never group chats"
+        },
+        {
+          "text": "Group chats of up to 250 people"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt eine Größengrenze für Gruppenchats.",
+        "en": "There's a size limit for group chats."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Read receipts gelten für 1:1-Chats und Gruppenchats mit höchstens 20 Personen.",
+          "en": "Correct. Read receipts apply to 1:1 chats and group chats of 20 people or fewer."
+        },
+        "wrong": {
+          "de": "Read receipts gibt es in 1:1-Chats und Gruppenchats bis 20 Personen, nicht in Channels.",
+          "en": "Read receipts exist in 1:1 chats and group chats of up to 20 people, not in channels."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/messaging-policies-in-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.msg-giphy-team",
+      "skill": "teams.channels",
+      "focus": [
+        "messaging-policies"
+      ],
+      "type": "single",
+      "prompt": "Giphy is allowed in the messaging policy, but one formal team shouldn't use it. What is the simplest way?",
+      "options": [
+        {
+          "text": "The team owner turns off Giphy in the team's settings",
+          "correct": true
+        },
+        {
+          "text": "Create a new messaging policy and assign it to the team's group"
+        },
+        {
+          "text": "Block the Giphy app for the team in the Teams admin center"
+        },
+        {
+          "text": "Apply a sensitivity label to the team"
+        }
+      ],
+      "hint": {
+        "de": "Manches lässt sich zusätzlich auf Team-Ebene regeln.",
+        "en": "Some things can also be set at the team level."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Giphy lässt sich zusätzlich von Team-Ownern auf Team-Ebene und von Channel-Ownern in private oder shared channels regeln.",
+          "en": "Correct. Giphy can also be configured at the team level by team owners and at the private or shared channel level by channel owners."
+        },
+        "wrong": {
+          "de": "Am einfachsten schaltet der Team-Owner Giphy in den Team-Einstellungen ab. Eine eigene Policy würde die Benutzer in allen Teams treffen.",
+          "en": "The simplest way is for the team owner to turn off Giphy in the team settings. A separate policy would affect those users in every team."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/messaging-policies-in-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.app-specific-users",
+      "skill": "teams.apps",
+      "focus": [
+        "app-availability"
+      ],
+      "type": "single",
+      "prompt": "Your tenant uses app-centric management. A third-party app should only be available to the HR department. What do you configure?",
+      "options": [
+        {
+          "text": "On Manage apps, set the app's availability to the HR group",
+          "correct": true
+        },
+        {
+          "text": "Create an app permission policy that allows the app and assign it to HR"
+        },
+        {
+          "text": "Pin the app for HR with an app setup policy"
+        },
+        {
+          "text": "Allow the app in the org-wide app settings"
+        }
+      ],
+      "hint": {
+        "de": "Mit app-centric management hängt die Zuweisung am App-Eintrag selbst.",
+        "en": "With app-centric management, assignment lives on the app itself."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. App-centric management ersetzt die App Permission Policies: Du stellst pro App ein, ob Everyone, bestimmte Benutzer/Gruppen oder No one sie nutzen dürfen.",
+          "en": "Correct. App-centric management replaces app permission policies: per app, you choose Everyone, specific users or groups, or No one."
+        },
+        "wrong": {
+          "de": "Mit app-centric management gibt es keine App Permission Policies mehr. Die Verfügbarkeit stellst du direkt an der App auf „Specific users or groups“.",
+          "en": "With app-centric management there are no app permission policies anymore. You set the app's availability to 'Specific users or groups' directly."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/app-centric-management"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.app-availability-facts",
+      "skill": "teams.apps",
+      "focus": [
+        "app-availability"
+      ],
+      "type": "yesno",
+      "prompt": "Your tenant uses app-centric management. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "If an app is available to specific users or groups, guests can't use it, even if they're assigned.",
+          "answer": true
+        },
+        {
+          "text": "The org-wide app settings override availability that you saved individually for an app.",
+          "answer": false
+        },
+        {
+          "text": "Apps that were blocked before the migration show 'No one' as availability.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Eine Aussage dreht die Rangfolge um.",
+        "en": "One statement flips the precedence."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Gäste sind bei „Specific users or groups“ ausgeschlossen, einzeln gespeicherte Einstellungen gewinnen gegen die Org-weiten, und blockierte Apps erscheinen als „No one“.",
+          "en": "All correct. Guests are excluded with 'Specific users or groups', individually saved settings win over org-wide settings, and blocked apps appear as 'No one'."
+        },
+        "wrong": {
+          "de": "Die Org-weiten Einstellungen gelten nur für neue und nicht aktiv verwaltete Apps, sie überschreiben keine einzeln gespeicherte Verfügbarkeit. Die anderen beiden Aussagen stimmen.",
+          "en": "Org-wide settings only apply to new apps and apps you didn't actively manage; they don't override individually saved availability. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/app-centric-management"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.app-block",
+      "skill": "teams.apps",
+      "focus": [
+        "app-availability"
+      ],
+      "type": "single",
+      "prompt": "Your tenant uses app-centric management. Nobody should be able to use a specific app. What do you set?",
+      "options": [
+        {
+          "text": "Availability 'No one' for the app",
+          "correct": true
+        },
+        {
+          "text": "An app permission policy that blocks the app"
+        },
+        {
+          "text": "Turn off third-party apps in the org-wide app settings"
+        },
+        {
+          "text": "Remove the app from all app setup policies"
+        }
+      ],
+      "hint": {
+        "de": "Blockieren heißt im neuen Modell: niemandem verfügbar.",
+        "en": "In the new model, blocking means available to nobody."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Im app-centric Modell blockierst du eine App, indem du sie „No one“ zuweist.",
+          "en": "Correct. In the app-centric model, you block an app by assigning it to 'No one'."
+        },
+        "wrong": {
+          "de": "Richtig ist „No one“ an der App. Die Org-weite Einstellung würde alle Drittanbieter-Apps treffen, und Setup Policies steuern nur Installation und Pinning.",
+          "en": "The answer is 'No one' on the app. The org-wide setting would hit all third-party apps, and setup policies only control installing and pinning."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/app-centric-management"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.setup-user-pinning",
+      "skill": "teams.apps",
+      "focus": [
+        "setup-policies"
+      ],
+      "type": "single",
+      "prompt": "An app setup policy pins Planner and Approvals, and user pinning is turned on. A user pins another app. Where does it appear?",
+      "options": [
+        {
+          "text": "Below the apps pinned by the admin",
+          "correct": true
+        },
+        {
+          "text": "Above the apps pinned by the admin"
+        },
+        {
+          "text": "It replaces the last admin-pinned app"
+        },
+        {
+          "text": "It isn't shown until an admin approves it"
+        }
+      ],
+      "hint": {
+        "de": "Admin-Pins haben immer Vorrang.",
+        "en": "Admin pins always take precedence."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Admin-Pins haben Vorrang, Pins der Benutzer erscheinen darunter.",
+          "en": "Correct. Admin pins take precedence; user pins appear below them."
+        },
+        "wrong": {
+          "de": "Benutzer-Pins stehen immer unter den Admin-Pins.",
+          "en": "User pins always appear below admin pins."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-app-setup-policies"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.setup-pinning-off",
+      "skill": "teams.apps",
+      "focus": [
+        "setup-policies"
+      ],
+      "type": "single",
+      "prompt": "You turn off user pinning in an app setup policy. What happens to apps users pinned themselves?",
+      "options": [
+        {
+          "text": "Users lose their existing pins; only admin-pinned apps remain",
+          "correct": true
+        },
+        {
+          "text": "Existing user pins stay, but no new pins are possible"
+        },
+        {
+          "text": "User pins move to the end of the app bar"
+        },
+        {
+          "text": "Nothing changes for users who already pinned apps"
+        }
+      ],
+      "hint": {
+        "de": "Der Schalter wirkt rückwirkend.",
+        "en": "The switch applies retroactively."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ohne User pinning verlieren Benutzer ihre bestehenden Pins, nur die Admin-Pins bleiben.",
+          "en": "Correct. Without user pinning, users lose their existing pins; only admin pins remain."
+        },
+        "wrong": {
+          "de": "Die bestehenden Pins der Benutzer verschwinden. Es gibt keinen Bestandsschutz.",
+          "en": "Users' existing pins disappear. Nothing is grandfathered."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-app-setup-policies"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.setup-propagation",
+      "skill": "teams.apps",
+      "focus": [
+        "setup-policies"
+      ],
+      "type": "single",
+      "prompt": "You changed the pinned apps in an app setup policy. Users don't see the change yet. What is the most likely reason?",
+      "options": [
+        {
+          "text": "Changes to setup policies can take a few hours to take effect",
+          "correct": true
+        },
+        {
+          "text": "Users have to reinstall the Teams client"
+        },
+        {
+          "text": "The policy has to be republished in the Microsoft 365 admin center"
+        },
+        {
+          "text": "Pinned apps only change when the user's license changes"
+        }
+      ],
+      "hint": {
+        "de": "Policies wirken nicht sofort.",
+        "en": "Policies don't apply instantly."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Nach dem Bearbeiten oder Zuweisen kann es einige Stunden dauern, bis Änderungen greifen.",
+          "en": "Correct. After you edit or assign a policy, it can take a few hours for changes to take effect."
+        },
+        "wrong": {
+          "de": "Warten ist hier die Lösung, Änderungen brauchen einige Stunden.",
+          "en": "Waiting is the fix here; changes take a few hours."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-app-setup-policies"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.custom-upload-member",
+      "skill": "teams.apps",
+      "focus": [
+        "custom-apps"
+      ],
+      "type": "single",
+      "prompt": "Custom app upload is allowed org-wide, and a team member's app setup policy has 'Upload custom apps' turned on. The member, who isn't a team owner, still can't upload a custom app to the team. What is missing?",
+      "options": [
+        {
+          "text": "The team setting 'Allow members to upload custom apps'",
+          "correct": true
+        },
+        {
+          "text": "A Teams Premium license for the member"
+        },
+        {
+          "text": "The member has to be a Global Administrator"
+        },
+        {
+          "text": "The app first has to be approved by an admin"
+        }
+      ],
+      "hint": {
+        "de": "Drei Ebenen: Org, Policy, Team.",
+        "en": "Three levels: org, policy, team."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Für den Team-Upload braucht ein Mitglied, das nicht Owner ist, zusätzlich die Team-Einstellung „Allow members to upload custom apps“. Team-Owner brauchen sie nicht.",
+          "en": "Correct. For team upload, a member who isn't an owner also needs the team setting 'Allow members to upload custom apps'. Team owners don't need it."
+        },
+        "wrong": {
+          "de": "Org-Einstellung und Policy sind erfüllt, es fehlt die Team-Einstellung „Allow members to upload custom apps“.",
+          "en": "The org setting and policy are in place; what's missing is the team setting 'Allow members to upload custom apps'."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.custom-upload-org-off",
+      "skill": "teams.apps",
+      "focus": [
+        "custom-apps"
+      ],
+      "type": "single",
+      "prompt": "The org-wide setting for custom app upload is off. What can a user still do with a custom app?",
+      "options": [
+        {
+          "text": "Submit it for admin approval",
+          "correct": true
+        },
+        {
+          "text": "Upload it for personal use"
+        },
+        {
+          "text": "Upload it to teams they own"
+        },
+        {
+          "text": "Nothing; the app can't be brought into the tenant"
+        }
+      ],
+      "hint": {
+        "de": "Ein Weg bleibt immer offen und lässt sich nicht abschalten.",
+        "en": "One path is always open and can't be turned off."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ist die Org-Einstellung aus, gibt es keinen Upload mehr, aber Benutzer können Apps zur Freigabe einreichen. Diese Option lässt sich nicht abschalten, Admins können ablehnen.",
+          "en": "Correct. With the org setting off there's no upload, but users can submit apps for approval. That option can't be turned off; admins can reject submissions."
+        },
+        "wrong": {
+          "de": "Ohne die Org-Einstellung ist jeder Upload weg, die Einreichung zur Freigabe bleibt.",
+          "en": "Without the org setting, every upload is gone; submitting for approval remains."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.custom-org-catalog",
+      "skill": "teams.apps",
+      "focus": [
+        "custom-apps"
+      ],
+      "type": "single",
+      "prompt": "A line-of-business app should be available to the entire organization without an approval step. Who can publish it that way?",
+      "options": [
+        {
+          "text": "A Global Administrator or Teams Administrator",
+          "correct": true
+        },
+        {
+          "text": "Any team owner"
+        },
+        {
+          "text": "Any user with 'Upload custom apps' in their setup policy"
+        },
+        {
+          "text": "Only the app's developer through Partner Center"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um den Org-Katalog, nicht um Team oder persönlichen Bereich.",
+        "en": "It's about the org catalog, not a team or personal scope."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Global oder Teams Administrators laden Apps direkt in den Org-Katalog, ohne Freigabe. Benutzer-Uploads bleiben auf persönlich oder Team beschränkt.",
+          "en": "Correct. Global or Teams Administrators upload apps straight to the org catalog, with no approval. User uploads stay limited to personal or team scope."
+        },
+        "wrong": {
+          "de": "Direkt in den Org-Katalog veröffentlichen nur Global oder Teams Administrators. Benutzer können nur einreichen.",
+          "en": "Only Global or Teams Administrators publish straight to the org catalog. Users can only submit."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.teams.store-customize",
+      "skill": "teams.apps",
+      "focus": [
+        "app-store"
+      ],
+      "type": "single",
+      "prompt": "You customize the Teams app store with your company logo and a background color. Where do users see it?",
+      "options": [
+        {
+          "text": "In the header of Apps > Built for your org",
+          "correct": true
+        },
+        {
+          "text": "On the Teams sign-in screen"
+        },
+        {
+          "text": "In the Teams app bar next to pinned apps"
+        },
+        {
+          "text": "On the start page of the Microsoft 365 app"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um den Bereich mit euren eigenen Apps.",
+        "en": "It's about the section with your own apps."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Logo, Hintergrund und Textfarbe erscheinen im Kopfbereich von Apps > Built for your org. Konfiguriert wird das unter Teams apps > Customize store.",
+          "en": "Correct. Logo, background and text color appear in the header of Apps > Built for your org. You configure it under Teams apps > Customize store."
+        },
+        "wrong": {
+          "de": "Die Anpassung gilt nur für den Kopfbereich von „Built for your org“ im App Store.",
+          "en": "The customization only affects the header of 'Built for your org' in the app store."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/customize-your-app-store"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    }
+  ]
+}

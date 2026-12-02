@@ -43,7 +43,7 @@ Questions live in `content/<exam>/questions/*.json`. One file per focus topic is
 | `type` | `single` (exactly one correct), `multi` (two or more correct; the app tells the user how many), `yesno` (2 to 5 statements, see below). |
 | `prompt`, options, statements | English, like the real exam. |
 | `options` | Mark right answers with `"correct": true`, leave it out on wrong ones. The app shuffles; set `"shuffle": false` if the order matters. |
-| `statements` | For `yesno`: `{ "text": "...", "answer": true }`. |
+| `statements` | For `yesno`: `{ "text": "...", "answer": true }`. The app shuffles them too, so explanations must not refer to "the first/second/third statement". Vary the pattern: not every series should have exactly one "No". |
 | `hint` | Optional. A nudge, not the answer. |
 | `explain` | Required. `correct` is shown after a right answer, `wrong` after a wrong one. `wrong` must say what the right answer is and why the trap is a trap. German and English; one language is fine for a first PR, the app shows a note. |
 | `sources` | At least one link, preferably Microsoft Learn. |
@@ -54,9 +54,26 @@ Questions live in `content/<exam>/questions/*.json`. One file per focus topic is
 
 - A scenario an admin actually meets, not trivia for its own sake. Numbers and limits are fine when they matter in practice (queue sizes, agent limits).
 - Wrong options are plausible: each one should break a stated constraint, not be obviously silly.
-- The right answer is not always the longest one.
+- The right answer is not always the longest one. Keep all options about the same length and level of detail; `tools/quality.py` lists suspicious questions.
 - Explanations explain. "B is correct" teaches nothing; "B, because X; A would need Y" does.
 - No real company names except the usual fictional ones (Contoso, Fabrikam, …).
+
+## Case studies
+
+Like in the real exam, a case study is a company scenario with several questions. Define it once in `caseStudies` at the top level of a question file and refer to it from each question with `"caseStudy": "<id>"`:
+
+```json
+"caseStudies": [{
+  "id": "ms700.case.northwind-traders",
+  "title": "Northwind Traders",
+  "sections": [
+    { "heading": "Overview", "text": "Paragraph text.\n\nNext paragraph." },
+    { "heading": "Requirements", "text": "- First requirement\n- Second requirement" }
+  ]
+}]
+```
+
+Usual sections: Overview, Existing environment, Planned changes, Requirements, Problem statements. Lines starting with `- ` become a list. Tag the questions with the case's focus area too, so it can be practiced as a set. Use only fictional companies (Contoso, Fabrikam, Northwind Traders, Woodgrove Bank, Tailspin Toys, …).
 
 ## Adding an exam
 

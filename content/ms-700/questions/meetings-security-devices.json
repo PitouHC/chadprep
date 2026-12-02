@@ -1,0 +1,1341 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "schema": 1,
+  "exam": "ms-700",
+  "title": "Meetings, security and devices",
+  "questions": [
+    {
+      "id": "ms700.meet.capacity",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-types"
+      ],
+      "type": "single",
+      "prompt": "An Enterprise customer expects 4,000 people in a Teams meeting. What happens?",
+      "options": [
+        {
+          "text": "The first 1,000 participants can interact; the others join in view-only mode",
+          "correct": true
+        },
+        {
+          "text": "The meeting stops accepting participants at 1,000"
+        },
+        {
+          "text": "All 4,000 participants can use audio, video and screen sharing"
+        },
+        {
+          "text": "The meeting is converted into a town hall automatically"
+        }
+      ],
+      "hint": {
+        "de": "Zwei Zahlen: interaktiv und view-only.",
+        "en": "Two numbers: interactive and view-only."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Meetings fassen bis zu 11.000 Teilnehmer: 1.000 interaktiv, bis zu 10.000 weitere im view-only-Modus (Enterprise-Pläne).",
+          "en": "Correct. Meetings hold up to 11,000 participants: 1,000 interactive, up to 10,000 more in view-only mode (Enterprise plans)."
+        },
+        "wrong": {
+          "de": "Die ersten 1.000 sind interaktiv, der Rest bis 10.000 schaut nur zu. Eine automatische Umwandlung in einen Town Hall gibt es nicht.",
+          "en": "The first 1,000 are interactive; the rest, up to 10,000, only watch. There's no automatic conversion into a town hall."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/quick-start-meetings-live-events",
+        "https://learn.microsoft.com/en-us/microsoftteams/meetings-events-feature-comparison"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.business-plan",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-types"
+      ],
+      "type": "single",
+      "prompt": "A small company on a Microsoft 365 Business plan asks how many interactive participants a Teams meeting supports. What do you answer?",
+      "options": [
+        {
+          "text": "300",
+          "correct": true
+        },
+        {
+          "text": "1,000"
+        },
+        {
+          "text": "250"
+        },
+        {
+          "text": "10,000"
+        }
+      ],
+      "hint": {
+        "de": "Business-Pläne haben eine kleinere Grenze als Enterprise.",
+        "en": "Business plans have a lower limit than Enterprise."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. 300 interaktive Teilnehmer bei Business-Plänen, 1.000 bei Enterprise-Plänen. View-only gibt es nur bei Enterprise.",
+          "en": "Correct. 300 interactive participants on Business plans, 1,000 on Enterprise plans. View-only exists on Enterprise only."
+        },
+        "wrong": {
+          "de": "Bei Business-Plänen sind es 300. Die 1.000 gelten für Enterprise-Pläne.",
+          "en": "On Business plans it's 300. The 1,000 applies to Enterprise plans."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/meetings-events-feature-comparison"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.choose-webinar",
+      "skill": "calling.meetings",
+      "focus": [
+        "events"
+      ],
+      "type": "single",
+      "prompt": "Marketing plans a product launch for 600 external customers. Attendees must register in advance and be able to use their microphone and camera. Which format fits?",
+      "options": [
+        {
+          "text": "A webinar",
+          "correct": true
+        },
+        {
+          "text": "A town hall"
+        },
+        {
+          "text": "A Teams meeting"
+        },
+        {
+          "text": "A channel meeting"
+        }
+      ],
+      "hint": {
+        "de": "Registrierung und Mikrofon für Teilnehmer.",
+        "en": "Registration and attendee microphones."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Events bis 1.000 Teilnehmer (Webinare) bieten Registrierung und Mikrofon/Kamera für Teilnehmer. Town Halls sind broadcast-artig ohne Teilnehmer-Mikrofon, Meetings haben keine Registrierung.",
+          "en": "Correct. Events for up to 1,000 attendees (webinars) offer registration and attendee mic and camera. Town halls are broadcast-style without attendee mics, and meetings have no registration."
+        },
+        "wrong": {
+          "de": "Richtig ist ein Webinar. Der Town Hall erlaubt kein Teilnehmer-Mikrofon, ein Meeting keine Registrierung.",
+          "en": "The answer is a webinar. A town hall doesn't allow attendee mics, and a meeting has no registration."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/meetings-events-feature-comparison",
+        "https://learn.microsoft.com/en-us/microsoftteams/quick-start-meetings-live-events"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.choose-townhall",
+      "skill": "calling.meetings",
+      "focus": [
+        "events"
+      ],
+      "type": "single",
+      "prompt": "The CEO holds a quarterly all-hands for 8,000 employees. Attendees should only watch and ask questions through moderated Q&A. Which format fits?",
+      "options": [
+        {
+          "text": "A town hall",
+          "correct": true
+        },
+        {
+          "text": "A webinar"
+        },
+        {
+          "text": "A meeting with breakout rooms"
+        },
+        {
+          "text": "A group call"
+        }
+      ],
+      "hint": {
+        "de": "Großes Publikum, kontrollierter Ablauf.",
+        "en": "Large audience, controlled delivery."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Town Halls sind für große Publikumsevents mit kontrolliertem, broadcast-artigem Ablauf und moderiertem Q&A gedacht. Sie nutzen die Town-Hall-Policy.",
+          "en": "Correct. Town halls are for large-audience events with controlled, broadcast-style delivery and moderated Q&A. They use the town hall policy."
+        },
+        "wrong": {
+          "de": "Richtig ist der Town Hall. Webinare sind für interaktive Events bis 1.000 Teilnehmer.",
+          "en": "The answer is a town hall. Webinars are for interactive events up to 1,000 attendees."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/quick-start-meetings-live-events"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.event-features",
+      "skill": "calling.meetings",
+      "focus": [
+        "events"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about meetings and events in Teams.",
+      "statements": [
+        {
+          "text": "Interactive events with up to 1,000 attendees use webinar policy settings.",
+          "answer": true
+        },
+        {
+          "text": "Breakout rooms are available in town halls.",
+          "answer": false
+        },
+        {
+          "text": "Q&A is available in meetings, webinars and town halls.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Eine Funktion braucht kleine, interaktive Gruppen.",
+        "en": "One feature needs small interactive groups."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Webinare nutzen die Webinar-Policy, große Events die Town-Hall-Policy. Breakout Rooms gibt es nicht bei Events über 1.000 Teilnehmern, Q&A überall.",
+          "en": "All correct. Webinars use the webinar policy, large events the town hall policy. Breakout rooms aren't supported above 1,000 attendees; Q&A is available everywhere."
+        },
+        "wrong": {
+          "de": "Breakout Rooms gibt es in Town Halls nicht. Die anderen beiden Aussagen stimmen.",
+          "en": "Town halls don't support breakout rooms. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/quick-start-meetings-live-events",
+        "https://learn.microsoft.com/en-us/microsoftteams/meetings-events-feature-comparison"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.lobby-default",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-policies"
+      ],
+      "type": "single",
+      "prompt": "What is the default value of the meeting policy setting 'Who can bypass the lobby'?",
+      "options": [
+        {
+          "text": "People in my org and guests",
+          "correct": true
+        },
+        {
+          "text": "Everyone"
+        },
+        {
+          "text": "Only organizers and co-organizers"
+        },
+        {
+          "text": "People in my org"
+        }
+      ],
+      "hint": {
+        "de": "Gäste gehören dazu, anonyme Benutzer nicht.",
+        "en": "Guests are included, anonymous users aren't."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Standard ist „People in my org and guests“. Die Einstellung ist nur der Vorgabewert, Organisatoren können sie in den Meeting-Optionen ändern.",
+          "en": "Correct. The default is 'People in my org and guests'. It's only the default value; organizers can change it in the meeting options."
+        },
+        "wrong": {
+          "de": "Standard ist „People in my org and guests“. Organisatoren und Co-Organisatoren können den Wert pro Meeting anpassen.",
+          "en": "The default is 'People in my org and guests'. Organizers and co-organizers can change it per meeting."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/settings-policies-reference"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.dialin-lobby",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-policies"
+      ],
+      "type": "single",
+      "prompt": "'Who can bypass the lobby' is set to Everyone, but people who dial in by phone still wait in the lobby. Why?",
+      "options": [
+        {
+          "text": "'People dialing in can bypass the lobby' is Off, which is the default",
+          "correct": true
+        },
+        {
+          "text": "Dial-in users always wait in the lobby, there's no setting for it"
+        },
+        {
+          "text": "The organizer has no Audio Conferencing license"
+        },
+        {
+          "text": "Anonymous join is turned off"
+        }
+      ],
+      "hint": {
+        "de": "Für Einwahl gibt es eine eigene Einstellung.",
+        "en": "Dial-in has its own setting."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. „People dialing in can bypass the lobby“ gilt unabhängig von „Who can bypass the lobby“ und steht standardmäßig auf Off.",
+          "en": "Correct. 'People dialing in can bypass the lobby' applies regardless of 'Who can bypass the lobby' and is Off by default."
+        },
+        "wrong": {
+          "de": "Für Einwahlteilnehmer gibt es die eigene Einstellung „People dialing in can bypass the lobby“, Standard Off.",
+          "en": "Dial-in callers have their own setting, 'People dialing in can bypass the lobby', which is Off by default."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/settings-policies-reference"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.anonymous",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-policies"
+      ],
+      "type": "single",
+      "prompt": "A meeting policy allows anonymous users to join, but anonymous users still can't join any meeting. What is the most likely cause?",
+      "options": [
+        {
+          "text": "Anonymous join is off in the org-wide meeting settings",
+          "correct": true
+        },
+        {
+          "text": "The organizer has no Teams Premium license assigned"
+        },
+        {
+          "text": "The lobby is set to 'People in my org' for the meeting"
+        },
+        {
+          "text": "External access is configured to block all domains"
+        }
+      ],
+      "hint": {
+        "de": "Die Org-Einstellung sticht die Policy.",
+        "en": "The org setting trumps the policy."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ist anonymer Beitritt in den Org-weiten Meeting-Einstellungen aus, kommen anonyme Benutzer in kein Meeting, egal was die Policy sagt.",
+          "en": "Correct. If anonymous join is off in the org-wide meeting settings, anonymous users can't join any meeting, whatever the policy says."
+        },
+        "wrong": {
+          "de": "Die Org-weite Meeting-Einstellung hat Vorrang vor der Policy. Die Lobby würde Beitritt nur verzögern, nicht verhindern.",
+          "en": "The org-wide meeting setting takes precedence over the policy. The lobby would only delay joining, not prevent it."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/settings-policies-reference"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.recording-expiry",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-policies"
+      ],
+      "type": "single",
+      "prompt": "With default settings, after how many days do new meeting recordings expire?",
+      "options": [
+        {
+          "text": "120 days",
+          "correct": true
+        },
+        {
+          "text": "60 days"
+        },
+        {
+          "text": "30 days"
+        },
+        {
+          "text": "Never"
+        }
+      ],
+      "hint": {
+        "de": "Vier Monate.",
+        "en": "Four months."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. „Recordings automatically expire“ ist standardmäßig an, die Standard-Ablaufzeit beträgt 120 Tage (einstellbar von 1 bis 99.999 Tage).",
+          "en": "Correct. 'Recordings automatically expire' is on by default, and the default expiration time is 120 days (configurable from 1 to 99,999 days)."
+        },
+        "wrong": {
+          "de": "Standard sind 120 Tage. Die Ablaufzeit lässt sich zwischen 1 und 99.999 Tagen einstellen.",
+          "en": "The default is 120 days. It can be set between 1 and 99,999 days."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/settings-policies-reference"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.recording-permissions",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-policies"
+      ],
+      "type": "single",
+      "prompt": "A user's meeting policy allows recording, but the user can't record a meeting organized by a colleague. What is the most likely cause?",
+      "options": [
+        {
+          "text": "The organizer's policy doesn't allow recording",
+          "correct": true
+        },
+        {
+          "text": "The user isn't a presenter in this meeting"
+        },
+        {
+          "text": "The meeting has more than 300 participants"
+        },
+        {
+          "text": "Transcription is turned off for this user"
+        }
+      ],
+      "hint": {
+        "de": "Zwei Personen brauchen die Berechtigung.",
+        "en": "Two people need the permission."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Organisator und Person, die die Aufzeichnung startet, brauchen beide die Berechtigung zum Aufzeichnen.",
+          "en": "Correct. Both the organizer and the person who starts the recording need recording permissions."
+        },
+        "wrong": {
+          "de": "Auch die Policy des Organisators muss Aufzeichnung erlauben, nicht nur die des Startenden.",
+          "en": "The organizer's policy must allow recording too, not only that of the person starting it."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/settings-policies-reference"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.templates",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-templates"
+      ],
+      "type": "yesno",
+      "prompt": "Contoso uses custom meeting templates. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "A template can lock an option so that organizers can't change it.",
+          "answer": true
+        },
+        {
+          "text": "A tenant can have up to 50 custom meeting templates.",
+          "answer": true
+        },
+        {
+          "text": "Changes to a template also affect meetings already scheduled with that template.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Eine Aussage betrifft bereits geplante Meetings.",
+        "en": "One statement is about meetings already scheduled."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Optionen lassen sich sperren, bis zu 50 Templates sind möglich, und Änderungen wirken auch auf bereits geplante Meetings.",
+          "en": "All correct. Options can be locked, up to 50 templates are possible, and changes also affect meetings already scheduled."
+        },
+        "wrong": {
+          "de": "Alle drei Aussagen stimmen. Besonders die letzte überrascht: Änderungen am Template wirken auch rückwirkend auf geplante Meetings.",
+          "en": "All three statements are true. The last one surprises people: template changes also apply to meetings already scheduled."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-custom-meeting-template"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.template-delay",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-templates"
+      ],
+      "type": "single",
+      "prompt": "You created a custom meeting template an hour ago. Users can't see it yet. What is the most likely reason?",
+      "options": [
+        {
+          "text": "It can take up to 24 hours for users to see a new template",
+          "correct": true
+        },
+        {
+          "text": "Templates must be published in the Microsoft 365 admin center"
+        },
+        {
+          "text": "Users must restart Outlook to load templates"
+        },
+        {
+          "text": "Templates are only shown to users with a Copilot license"
+        }
+      ],
+      "hint": {
+        "de": "Warten.",
+        "en": "Wait."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Nach dem Erstellen kann es bis zu 24 Stunden dauern, bis Benutzer das Template sehen.",
+          "en": "Correct. After creation, it can take up to 24 hours for users to see the template."
+        },
+        "wrong": {
+          "de": "Bis zu 24 Stunden Verzögerung sind normal.",
+          "en": "A delay of up to 24 hours is normal."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-custom-meeting-template"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.premium-features",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-types"
+      ],
+      "type": "multi",
+      "prompt": "Which TWO meeting features require Teams Premium?",
+      "options": [
+        {
+          "text": "Watermarks on shared content",
+          "correct": true
+        },
+        {
+          "text": "Sensitivity labels for meetings",
+          "correct": true
+        },
+        {
+          "text": "Meeting lobby"
+        },
+        {
+          "text": "Meeting recording"
+        },
+        {
+          "text": "Q&A"
+        }
+      ],
+      "hint": {
+        "de": "Schutzfunktionen für vertrauliche Meetings.",
+        "en": "Protection features for confidential meetings."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Watermarks, Sensitivity Labels für Meetings und End-to-End-Verschlüsselung gehören zu Teams Premium. Lobby, Aufzeichnung und Q&A sind Standard.",
+          "en": "Correct. Watermarks, sensitivity labels for meetings and end-to-end encryption belong to Teams Premium. Lobby, recording and Q&A are standard."
+        },
+        "wrong": {
+          "de": "Premium sind Watermarks und Sensitivity Labels für Meetings. Lobby, Aufzeichnung und Q&A gibt es ohne Premium.",
+          "en": "Watermarks and sensitivity labels for meetings are Premium. Lobby, recording and Q&A exist without Premium."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/meetings-events-feature-comparison"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.outlook-addin",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-policies"
+      ],
+      "type": "single",
+      "prompt": "Users can schedule Teams meetings in the Teams calendar but not from Outlook. Which meeting policy setting controls this?",
+      "options": [
+        {
+          "text": "Outlook add-in",
+          "correct": true
+        },
+        {
+          "text": "Private meeting scheduling"
+        },
+        {
+          "text": "Meet now in private meetings"
+        },
+        {
+          "text": "Channel meeting scheduling"
+        }
+      ],
+      "hint": {
+        "de": "Die Einstellung heißt wie die Erweiterung.",
+        "en": "The setting is named after the extension."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. „Outlook add-in“ erlaubt das Planen privater Meetings aus Outlook. „Private meeting scheduling“ betrifft die Planung allgemein.",
+          "en": "Correct. 'Outlook add-in' allows scheduling private meetings from Outlook. 'Private meeting scheduling' is about scheduling in general."
+        },
+        "wrong": {
+          "de": "Richtig ist „Outlook add-in“. Wäre „Private meeting scheduling“ aus, ginge es auch im Teams-Kalender nicht.",
+          "en": "The answer is 'Outlook add-in'. If 'Private meeting scheduling' were off, it wouldn't work in the Teams calendar either."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/meeting-policies-in-teams-general"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.meet.who-can-register",
+      "skill": "calling.meetings",
+      "focus": [
+        "meeting-policies"
+      ],
+      "type": "single",
+      "prompt": "Meeting registration is on. Only employees should be able to register for meetings organized by HR. Which value do you set for 'Who can register'?",
+      "options": [
+        {
+          "text": "People in my organization",
+          "correct": true
+        },
+        {
+          "text": "Everyone"
+        },
+        {
+          "text": "People in my org and guests"
+        },
+        {
+          "text": "Organizers and co-organizers"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt nur zwei Werte.",
+        "en": "There are only two values."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. „Who can register“ kennt zwei Werte: Everyone oder People in my organization.",
+          "en": "Correct. 'Who can register' has two values: Everyone or People in my organization."
+        },
+        "wrong": {
+          "de": "Richtig ist „People in my organization“. Die Einstellung hat nur die Werte Everyone und People in my organization.",
+          "en": "The answer is 'People in my organization'. The setting only has the values Everyone and People in my organization."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/meeting-policies-in-teams-general"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.role-telephony",
+      "skill": "env.security",
+      "focus": [
+        "admin-roles"
+      ],
+      "type": "single",
+      "prompt": "A colleague should manage phone numbers, calling policies, auto attendants and call queues, but nothing else. Which role follows least privilege?",
+      "options": [
+        {
+          "text": "Teams Telephony Administrator",
+          "correct": true
+        },
+        {
+          "text": "Teams Administrator"
+        },
+        {
+          "text": "Teams Communications Administrator"
+        },
+        {
+          "text": "Teams Device Administrator"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt eine Rolle nur für Telefonie.",
+        "en": "There's a role just for telephony."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Der Teams Telephony Administrator verwaltet Calling Policies, Rufnummern, voice apps und resource accounts, aber keine Meeting-Policies.",
+          "en": "Correct. The Teams Telephony Administrator manages calling policies, phone numbers, voice apps and resource accounts, but not meeting policies."
+        },
+        "wrong": {
+          "de": "Am wenigsten Rechte für genau diese Aufgaben hat der Teams Telephony Administrator. Der Communications Administrator kann zusätzlich Meetings.",
+          "en": "The Teams Telephony Administrator has the least rights for exactly these tasks. The Communications Administrator can also manage meetings."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/using-admin-roles"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.role-meetings",
+      "skill": "env.security",
+      "focus": [
+        "admin-roles"
+      ],
+      "type": "single",
+      "prompt": "A colleague should manage meeting policies and conference bridges. Which role follows least privilege?",
+      "options": [
+        {
+          "text": "Teams Communications Administrator",
+          "correct": true
+        },
+        {
+          "text": "Teams Telephony Administrator"
+        },
+        {
+          "text": "Teams Administrator"
+        },
+        {
+          "text": "Teams Communications Support Engineer"
+        }
+      ],
+      "hint": {
+        "de": "Calling und Meetings in einer Rolle.",
+        "en": "Calling and meetings in one role."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Der Teams Communications Administrator verwaltet Calling- und Meeting-Funktionen, inklusive Meeting-Policies und Konferenzbrücken.",
+          "en": "Correct. The Teams Communications Administrator manages calling and meeting features, including meeting policies and conference bridges."
+        },
+        "wrong": {
+          "de": "Richtig ist der Teams Communications Administrator. Der Telephony Administrator hat keine Meeting-Policies, der Teams Administrator wäre zu viel.",
+          "en": "The answer is the Teams Communications Administrator. The Telephony Administrator has no meeting policies, and the Teams Administrator would be too much."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/using-admin-roles"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.role-support",
+      "skill": "env.security",
+      "focus": [
+        "admin-roles"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about the Teams communications support roles.",
+      "statements": [
+        {
+          "text": "The Teams Communications Support Engineer can drill down in CQD to the users affected by poor call quality.",
+          "answer": true
+        },
+        {
+          "text": "The Teams Communications Support Specialist can only view user information for the specific user being searched for.",
+          "answer": true
+        },
+        {
+          "text": "Both support roles can change calling policies.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Support heißt analysieren, nicht konfigurieren.",
+        "en": "Support means analyzing, not configuring."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Der Engineer hat erweiterte Werkzeuge und den Drilldown in CQD, der Specialist Basiswerkzeuge für den gesuchten Benutzer. Konfigurieren dürfen beide nichts.",
+          "en": "All correct. The Engineer gets advanced tools and the CQD drill-down, the Specialist basic tools for the user searched for. Neither can configure anything."
+        },
+        "wrong": {
+          "de": "Die Support-Rollen sind für Fehlersuche, nicht für Konfiguration. Die anderen beiden Aussagen stimmen.",
+          "en": "The support roles are for troubleshooting, not configuration. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/using-admin-roles"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.retention-locations",
+      "skill": "env.security",
+      "focus": [
+        "retention"
+      ],
+      "type": "yesno",
+      "prompt": "You create a Microsoft Purview retention policy for Teams. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "Teams chats and Teams channel messages are separate locations.",
+          "answer": true
+        },
+        {
+          "text": "Shared channels need their own retention location.",
+          "answer": false
+        },
+        {
+          "text": "Files shared in Teams channels are covered by the Teams channel messages location.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Dateien liegen nicht in Teams.",
+        "en": "Files don't live in Teams."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Chats, Channel-Nachrichten und Private-Channel-Nachrichten sind eigene Orte. Shared channels erben vom übergeordneten Team, und Dateien brauchen Policies für SharePoint- bzw. OneDrive-Orte.",
+          "en": "All correct. Chats, channel messages and private channel messages are separate locations. Shared channels inherit from the parent team, and files need policies for SharePoint or OneDrive locations."
+        },
+        "wrong": {
+          "de": "Shared channels erben die Einstellungen des Teams, und Dateien deckt die Teams-Policy nicht ab. Nur die Aussage zu getrennten Orten stimmt.",
+          "en": "Shared channels inherit the team's settings, and files aren't covered by the Teams policy. Only the statement about separate locations is true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/retention-policies-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.retention-chat-files",
+      "skill": "env.security",
+      "focus": [
+        "retention"
+      ],
+      "type": "single",
+      "prompt": "Files that users share in 1:1 chats must be retained for seven years. Which retention location do you include?",
+      "options": [
+        {
+          "text": "OneDrive accounts",
+          "correct": true
+        },
+        {
+          "text": "Teams chats"
+        },
+        {
+          "text": "Exchange mailboxes"
+        },
+        {
+          "text": "Microsoft 365 Group mailboxes & sites"
+        }
+      ],
+      "hint": {
+        "de": "Wo liegen Chat-Dateien?",
+        "en": "Where do chat files live?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Dateien aus Chats liegen im OneDrive, also braucht es eine Policy mit dem Ort OneDrive accounts. Teams-Policies decken nur Nachrichten ab.",
+          "en": "Correct. Chat files live in OneDrive, so you need a policy with the OneDrive accounts location. Teams policies only cover messages."
+        },
+        "wrong": {
+          "de": "Chat-Dateien gehören zu OneDrive. Der Ort „Teams chats“ deckt nur die Nachrichten ab.",
+          "en": "Chat files belong to OneDrive. The 'Teams chats' location only covers the messages."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/retention-policies-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.retention-delay",
+      "skill": "env.security",
+      "focus": [
+        "retention"
+      ],
+      "type": "single",
+      "prompt": "A delete-only retention policy for Teams chats has a one-day retention period. A week later, an old message can still be found with eDiscovery. Why?",
+      "options": [
+        {
+          "text": "A timer job and the SubstrateHolds folder delay deletion by up to about 16 days",
+          "correct": true
+        },
+        {
+          "text": "Retention policies for Teams always wait at least 30 days before deleting"
+        },
+        {
+          "text": "Delete-only policies never remove Teams messages, they only mark them"
+        },
+        {
+          "text": "The policy only applies to messages sent after the policy was created"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt einen Hintergrundjob und einen versteckten Ordner.",
+        "en": "There's a background job and a hidden folder."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Ein Timer-Job läuft typischerweise alle 1–7 Tage, Nachrichten liegen mindestens einen Tag in SubstrateHolds. Laut Doku kann eine Ein-Tages-Policy bis zu 16 Tage bis zur endgültigen Löschung brauchen.",
+          "en": "Correct. A timer job typically runs every 1-7 days, and messages stay at least one day in SubstrateHolds. Per the docs, a one-day policy can take up to 16 days until permanent deletion."
+        },
+        "wrong": {
+          "de": "Das Löschen läuft verzögert über einen Timer-Job und den Ordner SubstrateHolds. Bis zu 16 Tage sind möglich.",
+          "en": "Deletion is delayed through a timer job and the SubstrateHolds folder. Up to 16 days is possible."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/retention-policies-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.dlp-license",
+      "skill": "env.security",
+      "focus": [
+        "dlp"
+      ],
+      "type": "single",
+      "prompt": "Contoso has Microsoft 365 E3. DLP should block credit card numbers in Teams chat messages. What is true?",
+      "options": [
+        {
+          "text": "An E5 license such as Microsoft 365 E5 or E5 Compliance is required",
+          "correct": true
+        },
+        {
+          "text": "Microsoft 365 E3 already includes DLP for Teams chat messages"
+        },
+        {
+          "text": "DLP can't inspect Teams messages at all, only the files in them"
+        },
+        {
+          "text": "A Teams Premium add-on license enables DLP for chat messages"
+        }
+      ],
+      "hint": {
+        "de": "Dateien ja mit E3, Nachrichten nicht.",
+        "en": "Files yes with E3, messages no."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. DLP für Teams-Nachrichten braucht E5 (oder E5 Compliance bzw. Information Protection and Governance). E3 deckt DLP für SharePoint, OneDrive und Exchange ab, also auch über Teams geteilte Dateien.",
+          "en": "Correct. DLP for Teams messages needs E5 (or E5 Compliance, or Information Protection and Governance). E3 covers DLP for SharePoint, OneDrive and Exchange, including files shared through Teams."
+        },
+        "wrong": {
+          "de": "Für Chat- und Channel-Nachrichten braucht es E5. Mit E3 schützt DLP nur die Dateien in SharePoint und OneDrive.",
+          "en": "Chat and channel messages need E5. With E3, DLP only protects files in SharePoint and OneDrive."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/dlp-microsoft-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.dlp-behavior",
+      "skill": "env.security",
+      "focus": [
+        "dlp"
+      ],
+      "type": "yesno",
+      "prompt": "A DLP policy for Teams detects sensitive information in a chat message. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "The sender can override the policy only if you allowed overrides in the policy.",
+          "answer": true
+        },
+        {
+          "text": "Users receive a notification email like with DLP for Exchange.",
+          "answer": false
+        },
+        {
+          "text": "In a shared channel, each user's messages are evaluated against the DLP policies of their own tenant.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Teams benachrichtigt anders als Exchange.",
+        "en": "Teams notifies differently from Exchange."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Override nur, wenn erlaubt. Teams schickt keine E-Mails, sondern markiert Nachrichten. In shared channels zählt der Tenant des Absenders.",
+          "en": "All correct. Overrides only if allowed. Teams sends no emails but flags messages. In shared channels, the sender's tenant counts."
+        },
+        "wrong": {
+          "de": "DLP für Teams verschickt keine Benachrichtigungs-E-Mails, nur Markierungen an der Nachricht. Die anderen beiden Aussagen stimmen.",
+          "en": "DLP for Teams sends no notification emails, only message flags. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/dlp-microsoft-teams"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.ib-scenario",
+      "skill": "env.security",
+      "focus": [
+        "information-barriers"
+      ],
+      "type": "single",
+      "prompt": "A law firm must prevent lawyers who represent competing clients from chatting, calling or adding each other to teams. What do you use?",
+      "options": [
+        {
+          "text": "Information barriers",
+          "correct": true
+        },
+        {
+          "text": "A DLP policy"
+        },
+        {
+          "text": "Communication compliance"
+        },
+        {
+          "text": "Sensitivity labels"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um Kommunikation zwischen Personengruppen, nicht um Inhalte.",
+        "en": "It's about communication between groups of people, not content."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Information Barriers verhindern zwischen Segmenten Suche, Chats, Anrufe, Meetings, Hinzufügen zu Teams und Dateifreigaben.",
+          "en": "Correct. Information barriers prevent searching, chats, calls, meetings, adding to teams and file sharing between segments."
+        },
+        "wrong": {
+          "de": "Richtig sind Information Barriers. DLP prüft Inhalte, Communication Compliance sucht nach Fehlverhalten in Nachrichten.",
+          "en": "The answer is information barriers. DLP inspects content; communication compliance looks for misconduct in messages."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/information-barriers"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.ib-existing-chats",
+      "skill": "env.security",
+      "focus": [
+        "information-barriers"
+      ],
+      "type": "single",
+      "prompt": "Two users are already in the same group chat when an information barrier policy that blocks communication between their segments takes effect. What can happen?",
+      "options": [
+        {
+          "text": "They might be removed from the chat",
+          "correct": true
+        },
+        {
+          "text": "Nothing, because IB policies only affect new chats"
+        },
+        {
+          "text": "The chat becomes read-only for everyone"
+        },
+        {
+          "text": "Both users are blocked from signing in"
+        }
+      ],
+      "hint": {
+        "de": "IB wirkt auch auf bestehende Unterhaltungen.",
+        "en": "IB also affects existing conversations."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Sind betroffene Benutzer schon im selben Team oder Gruppenchat, können sie entfernt werden, und weitere Kommunikation ist dann eventuell nicht erlaubt.",
+          "en": "Correct. If affected users are already in the same team or group chat, they might be removed, and further communication might not be allowed."
+        },
+        "wrong": {
+          "de": "Information Barriers wirken auch auf bestehende Chats: Betroffene können entfernt werden.",
+          "en": "Information barriers also apply to existing chats: affected users can be removed."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/information-barriers"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.cc-scenario",
+      "skill": "env.security",
+      "focus": [
+        "communication-compliance"
+      ],
+      "type": "single",
+      "prompt": "HR wants to detect harassing or threatening language in Teams chats and review the messages. Which solution fits?",
+      "options": [
+        {
+          "text": "Communication compliance",
+          "correct": true
+        },
+        {
+          "text": "Information barriers"
+        },
+        {
+          "text": "Retention policies"
+        },
+        {
+          "text": "Conditional Access"
+        }
+      ],
+      "hint": {
+        "de": "Es geht um Verhaltensverstöße in Nachrichten.",
+        "en": "It's about conduct violations in messages."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Communication Compliance erkennt u. a. belästigende oder bedrohliche Sprache, vertrauliche Inhalte und regulatorische Verstöße in Teams, Exchange und Viva Engage.",
+          "en": "Correct. Communication compliance detects harassing or threatening language, confidential content and regulatory violations in Teams, Exchange and Viva Engage, among others."
+        },
+        "wrong": {
+          "de": "Richtig ist Communication Compliance. Information Barriers trennen Gruppen, Retention bewahrt auf, Conditional Access regelt Anmeldungen.",
+          "en": "The answer is communication compliance. Information barriers separate groups, retention keeps data, Conditional Access controls sign-ins."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/communication-compliance"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.sec.ca-dependencies",
+      "skill": "env.security",
+      "focus": [
+        "conditional-access"
+      ],
+      "type": "single",
+      "prompt": "You create a Conditional Access policy that requires compliant devices for the Microsoft Teams cloud app. Users can still open meeting files from SharePoint on unmanaged devices. What should you do?",
+      "options": [
+        {
+          "text": "Also target SharePoint Online and Exchange Online",
+          "correct": true
+        },
+        {
+          "text": "Turn off guest access in the Teams admin center"
+        },
+        {
+          "text": "Assign Teams Premium licenses to all users"
+        },
+        {
+          "text": "Remove the Files app with an app setup policy"
+        }
+      ],
+      "hint": {
+        "de": "Teams hängt an anderen Diensten.",
+        "en": "Teams depends on other services."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Teams nutzt Exchange Online und SharePoint für Meetings, Kalender und Dateien. Ohne passende Policies für diese Apps erreichen Benutzer die Ressourcen direkt.",
+          "en": "Correct. Teams relies on Exchange Online and SharePoint for meetings, calendars and files. Without matching policies for those apps, users can reach the resources directly."
+        },
+        "wrong": {
+          "de": "Conditional Access für Teams allein reicht nicht, Exchange Online und SharePoint müssen mit abgedeckt sein.",
+          "en": "Conditional Access for Teams alone isn't enough; Exchange Online and SharePoint must be covered too."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/security-compliance-overview"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.dev.rooms-basic-limit",
+      "skill": "env.devices",
+      "focus": [
+        "devices"
+      ],
+      "type": "single",
+      "prompt": "Fabrikam wants to license 40 certified Teams Rooms systems as cheaply as possible. What do you recommend?",
+      "options": [
+        {
+          "text": "25 Basic and 15 Pro licenses",
+          "correct": true
+        },
+        {
+          "text": "40 Teams Rooms Basic licenses"
+        },
+        {
+          "text": "40 Microsoft 365 E3 licenses"
+        },
+        {
+          "text": "40 Teams Shared Space licenses"
+        }
+      ],
+      "hint": {
+        "de": "Die kostenlose Lizenz ist begrenzt.",
+        "en": "The free license is capped."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Bis zu 25 Teams Rooms Basic sind kostenlos, darüber hinaus braucht es Teams Rooms Pro. User-Lizenzen und Shared Space sind für Teams Rooms nicht vorgesehen.",
+          "en": "Correct. Up to 25 Teams Rooms Basic licenses are free; beyond that you need Teams Rooms Pro. User licenses and Shared Space aren't meant for Teams Rooms."
+        },
+        "wrong": {
+          "de": "Basic ist auf 25 pro Tenant begrenzt, der Rest braucht Pro. E3 ist für Raumgeräte nicht erlaubt, Shared Space funktioniert auf Teams Rooms nicht.",
+          "en": "Basic is limited to 25 per tenant; the rest need Pro. E3 isn't allowed on room devices, and Shared Space doesn't work on Teams Rooms."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-licensing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.dev.rooms-pro",
+      "skill": "env.devices",
+      "focus": [
+        "devices"
+      ],
+      "type": "yesno",
+      "prompt": "Evaluate each statement about Teams Rooms licenses.",
+      "statements": [
+        {
+          "text": "Remote device management and Conditional Access policies require Teams Rooms Pro.",
+          "answer": true
+        },
+        {
+          "text": "Teams panels can be licensed with Teams Rooms Basic.",
+          "answer": false
+        },
+        {
+          "text": "A Teams Rooms resource account can additionally get a Microsoft 365 E5 user license.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Basic ist nur für Raumsysteme.",
+        "en": "Basic is for room systems only."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Pro bringt Remote-Management, Conditional Access und Analytics. Panels brauchen Pro, und Enterprise-User-Lizenzen sind auf geteilten Raumgeräten nicht erlaubt.",
+          "en": "All correct. Pro brings remote management, Conditional Access and analytics. Panels need Pro, and enterprise user licenses aren't allowed on shared room devices."
+        },
+        "wrong": {
+          "de": "Panels brauchen Teams Rooms Pro, und Enterprise-User-Lizenzen gehören nicht auf Raumkonten. Nur die Aussage zu Pro-Funktionen stimmt.",
+          "en": "Panels need Teams Rooms Pro, and enterprise user licenses don't belong on room accounts. Only the statement about Pro features is true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/rooms/rooms-licensing"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.dev.remote-provisioning",
+      "skill": "env.devices",
+      "focus": [
+        "devices"
+      ],
+      "type": "yesno",
+      "prompt": "You provision Teams Android devices remotely through the Teams Pro Management Portal. Evaluate each statement.",
+      "statements": [
+        {
+          "text": "You upload the device's MAC address or hardware ID first.",
+          "answer": true
+        },
+        {
+          "text": "The verification code that the technician enters on the device is valid for 24 hours.",
+          "answer": true
+        },
+        {
+          "text": "The admin completes the sign-in remotely with a code at microsoft.com/devicelogin.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Eine Zahl stimmt nicht.",
+        "en": "One number is wrong."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. MAC-Adresse oder Hardware-ID hochladen, Verifizierungscode (24 Stunden gültig) am Gerät eingeben, dann Remote-Anmeldung über microsoft.com/devicelogin.",
+          "en": "All correct. Upload the MAC address or hardware ID, enter the verification code (valid for 24 hours) on the device, then sign in remotely through microsoft.com/devicelogin."
+        },
+        "wrong": {
+          "de": "Alle drei Aussagen stimmen: Kennung hochladen, Code ist 24 Stunden gültig, Anmeldung über microsoft.com/devicelogin.",
+          "en": "All three statements are true: upload the identifier, the code is valid for 24 hours, sign-in through microsoft.com/devicelogin."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/devices/remote-provision-remote-login"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.dev.vdi-update",
+      "skill": "env.devices",
+      "focus": [
+        "devices"
+      ],
+      "type": "single",
+      "prompt": "Contoso runs Teams in a non-persistent VDI environment. How is Teams kept up to date?",
+      "options": [
+        {
+          "text": "Teams auto-update is disabled; you update Teams in the image",
+          "correct": true
+        },
+        {
+          "text": "Teams updates itself in each user session"
+        },
+        {
+          "text": "Users update Teams from the Microsoft Store"
+        },
+        {
+          "text": "Teams updates through Intune on each session host at sign-in"
+        }
+      ],
+      "hint": {
+        "de": "Nach dem Abmelden wäre ein Update im Session-Host wieder weg.",
+        "en": "After sign-out, an update inside the session host would be gone again."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. In nicht-persistenten VDI-Umgebungen ist das Auto-Update deaktiviert. Teams wird im Image aktualisiert. In persistenten Umgebungen aktualisiert sich Teams selbst.",
+          "en": "Correct. In non-persistent VDI, auto-update is disabled. Teams is updated in the image. In persistent environments, Teams updates itself."
+        },
+        "wrong": {
+          "de": "In nicht-persistenten VDI-Umgebungen ist Auto-Update aus, aktualisiert wird das Image.",
+          "en": "In non-persistent VDI, auto-update is off; you update the image."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-for-vdi"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    }
+  ]
+}

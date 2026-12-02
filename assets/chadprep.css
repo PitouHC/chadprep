@@ -257,3 +257,13 @@ tr.thin td:nth-child(3) { color: var(--peach); }
 .footer-inner a { color: var(--subtext0); text-decoration: underline; text-underline-offset: 3px; }
 .footer-inner a:hover { color: var(--accent); }
 .columns { display: flex; flex-direction: column; gap: 24px; }
+
+/* ---------- Case studies ---------- */
+.case { border: 1px solid var(--surface1); border-left: 3px solid var(--mauve); border-radius: 0 10px 10px 0; background: var(--mantle); }
+.case summary { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 14px 18px; cursor: pointer; }
+.case-label { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--mauve); }
+.case-title { font-weight: 600; }
+.case-body { padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; max-height: 420px; overflow-y: auto; }
+.case-body h3 { font-size: 14px; font-weight: 600; color: var(--subtext0); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.case-body section { display: flex; flex-direction: column; gap: 6px; }
+.case-body ul { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }

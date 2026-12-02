@@ -14,17 +14,17 @@
       "prompt": "A main phone number must ring a call queue. Which object has to exist so that the number can be assigned to the queue?",
       "options": [
         {
-          "text": "A resource account with the Teams Phone Resource Account license",
+          "text": "A licensed resource account",
           "correct": true
         },
         {
-          "text": "A Microsoft 365 group with a service number"
+          "text": "A Microsoft 365 group"
         },
         {
-          "text": "A shared mailbox with a Calling Plan license"
+          "text": "A licensed shared mailbox"
         },
         {
-          "text": "A user account with a Teams Phone Standard license"
+          "text": "A licensed user account"
         }
       ],
       "hint": {
@@ -147,17 +147,17 @@
       "prompt": "Contoso has Teams Phone subscriptions and needs several resource accounts. Which statement about the Teams Phone Resource Account license is correct?",
       "options": [
         {
-          "text": "Teams Phone subscriptions include a zero-cost allotment, but the licenses still have to be acquired; licenses beyond the allotment cost money",
+          "text": "A zero-cost allotment exists, but it must still be acquired",
           "correct": true
         },
         {
-          "text": "No license is needed as long as no phone number is assigned"
+          "text": "No license is needed until a phone number is assigned"
         },
         {
-          "text": "The license is assigned automatically when a resource account is created"
+          "text": "The license is assigned automatically at creation"
         },
         {
-          "text": "Every resource account license is billed monthly, with no free allotment"
+          "text": "Every license is billed; there's no free allotment"
         }
       ],
       "hint": {
@@ -233,7 +233,7 @@
       "prompt": "Contoso uses Direct Routing. Representatives of a call queue should present the queue's identity as caller ID for outbound calls. Besides the Teams Phone Resource Account license, what must the resource account have?",
       "options": [
         {
-          "text": "An online voice routing policy (a phone number is optional)",
+          "text": "An online voice routing policy",
           "correct": true
         },
         {
@@ -243,7 +243,7 @@
           "text": "A Communications Credits license"
         },
         {
-          "text": "A Calling Plan license with a phone number"
+          "text": "A Calling Plan license with a number"
         }
       ],
       "hint": {
@@ -513,8 +513,8 @@
           "en": "All correct. Overflow = queue full, timeout = maximum wait time reached, no agent = nobody available."
         },
         "wrong": {
-          "de": "Overflow = Queue voll, timeout = max wait time erreicht, no-agent = keine Representatives verfügbar. Die dritte Aussage vermischt no-agent und timeout. Eine yes/no series zählt meist als ein Item: eine falsche Aussage kostet die ganze Frage.",
-          "en": "Overflow = queue full, timeout = maximum wait time reached, no agent = no representatives available. The third statement mixes up no agent and timeout. A yes/no series usually counts as one item: one wrong statement costs the whole question."
+          "de": "Overflow = Queue voll, timeout = max wait time erreicht, no-agent = keine Representatives verfügbar. Die Aussage zu no-agent vermischt no-agent und timeout. Eine yes/no series zählt meist als ein Item: eine falsche Aussage kostet die ganze Frage.",
+          "en": "Overflow = queue full, timeout = maximum wait time reached, no agent = no representatives available. The no-agent statement mixes up no agent and timeout. A yes/no series usually counts as one item: one wrong statement costs the whole question."
         }
       },
       "sources": [
@@ -533,17 +533,17 @@
       "prompt": "Presence-based routing is turned on. When is no-agent handling triggered?",
       "options": [
         {
-          "text": "No representatives are logged in, or all of them appear offline",
+          "text": "Nobody is logged in, or everyone appears offline",
           "correct": true
         },
         {
           "text": "The maximum wait time has been reached"
         },
         {
-          "text": "No representatives are opted in"
+          "text": "No representatives are opted in to the queue"
         },
         {
-          "text": "All representatives are busy"
+          "text": "All representatives are busy on other calls"
         }
       ],
       "hint": {
@@ -748,7 +748,7 @@
       "prompt": "Which statement about the operator of an auto attendant is correct?",
       "options": [
         {
-          "text": "Callers reach it when they make no selection or when a call-processing error occurs, but an operator key must also be mapped in the menu",
+          "text": "It also needs a key mapped in the menu",
           "correct": true
         },
         {
@@ -758,7 +758,7 @@
           "text": "It replaces the after-hours call flow"
         },
         {
-          "text": "It works automatically; no menu key is needed"
+          "text": "It works without any menu key"
         }
       ],
       "hint": {
@@ -791,17 +791,17 @@
       "prompt": "Callers must be able to find users by name and also to dial an extension. What is the supported design?",
       "options": [
         {
-          "text": "Enable dial by name in the main auto attendant and transfer to a second auto attendant that has dial by extension enabled",
+          "text": "Chain two auto attendants, one per search type",
           "correct": true
         },
         {
-          "text": "Enable both in one auto attendant"
+          "text": "Enable both options in one auto attendant"
         },
         {
           "text": "Use a dial plan with normalization rules"
         },
         {
-          "text": "Use one auto attendant and one call queue"
+          "text": "Combine one auto attendant with a call queue"
         }
       ],
       "hint": {
@@ -920,17 +920,17 @@
       "prompt": "Menu options of an auto attendant use only the keys 1, 3 and 7. What is true?",
       "options": [
         {
-          "text": "That is valid; keys 0-9, * and # can be mapped and need not be sequential",
+          "text": "It's valid; keys don't need to be sequential",
           "correct": true
         },
         {
-          "text": "It is valid, but only if key 0 is the operator"
+          "text": "It's valid only if key 0 is the operator"
         },
         {
-          "text": "It is invalid; only keys 1 to 9 can be mapped"
+          "text": "It's invalid; only keys 1 to 9 can be used"
         },
         {
-          "text": "It is invalid; keys must start at 1 and be consecutive"
+          "text": "It's invalid; keys must start at 1 in order"
         }
       ],
       "hint": {
@@ -967,13 +967,13 @@
           "correct": true
         },
         {
-          "text": "Disconnect or voicemail only"
+          "text": "Disconnect or send the caller to voicemail only"
         },
         {
-          "text": "Only play menu options"
+          "text": "Only play menu options, nothing else"
         },
         {
-          "text": "Redirect call or call queue only"
+          "text": "Redirect call or send to a call queue only"
         }
       ],
       "hint": {
@@ -1006,11 +1006,11 @@
       "prompt": "A customer selects an auto attendant language that has no speech recognition support. What is the effect?",
       "options": [
         {
-          "text": "Voice inputs are disabled and dial by name is limited to keypad entry",
+          "text": "No voice inputs; dial by name is keypad only",
           "correct": true
         },
         {
-          "text": "The auto attendant cannot be saved"
+          "text": "The auto attendant can't be saved"
         },
         {
           "text": "Text-to-speech greetings are disabled"
@@ -1263,7 +1263,7 @@
       "prompt": "Users have Teams Phone licenses (included in E5), but calls to external phone numbers fail. What is most likely missing?",
       "options": [
         {
-          "text": "A PSTN connectivity option such as Calling Plan, Operator Connect or Direct Routing",
+          "text": "A PSTN connectivity option",
           "correct": true
         },
         {
@@ -1477,17 +1477,17 @@
       "prompt": "A company wants a toll-free number for the personal line of an executive assistant (a user). What is true?",
       "options": [
         {
-          "text": "It is not supported: toll-free numbers can only be assigned to voice apps and audio conferencing bridges",
+          "text": "Not supported; toll-free is for voice apps and conferencing bridges only",
           "correct": true
         },
         {
-          "text": "It is supported only with Direct Routing"
+          "text": "Supported only when the number comes through Direct Routing"
         },
         {
-          "text": "It is supported for any user with a Teams Phone license"
+          "text": "Supported for any user who has a Teams Phone license"
         },
         {
-          "text": "It is supported if the user has a Calling Plan"
+          "text": "Supported if the user also has a Calling Plan license"
         }
       ],
       "hint": {
@@ -1563,17 +1563,17 @@
       "prompt": "Which description fits the Teams Phone Standard license?",
       "options": [
         {
-          "text": "An add-on license for hosted telephone service with PBX capabilities such as voicemail, call transfer, auto attendants and call queues",
+          "text": "An add-on for PBX features like voicemail, transfer, auto attendants and queues",
           "correct": true
         },
         {
-          "text": "A license that includes a Calling Plan with domestic minutes"
+          "text": "A license that includes a Calling Plan with domestic calling minutes"
         },
         {
-          "text": "A license for an SBC subscription"
+          "text": "A subscription that provides a hosted SBC for Direct Routing"
         },
         {
-          "text": "A free license for resource accounts"
+          "text": "A free license that's meant only for resource accounts"
         }
       ],
       "hint": {
@@ -1649,17 +1649,17 @@
       "prompt": "Which licensing statement applies to users of Direct Routing?",
       "options": [
         {
-          "text": "Each user needs a Teams Phone license (included in E5) and must be Enterprise Voice enabled",
+          "text": "A Teams Phone license and Enterprise Voice enabled",
           "correct": true
         },
         {
-          "text": "Each user needs Communications Credits"
+          "text": "Communications Credits for each user"
         },
         {
-          "text": "No Teams license is needed; billing happens at the carrier"
+          "text": "No Teams license; the carrier bills everything"
         },
         {
-          "text": "Each user needs a Calling Plan license"
+          "text": "A Calling Plan license for each user"
         }
       ],
       "hint": {
@@ -1692,14 +1692,14 @@
       "prompt": "What is the purpose of the normalization rules in a dial plan?",
       "options": [
         {
-          "text": "They translate the dialed digits into a standard format, typically E.164",
+          "text": "They translate dialed digits, typically to E.164",
           "correct": true
         },
         {
-          "text": "They decide which SBC is used for a call"
+          "text": "They decide which SBC carries a call"
         },
         {
-          "text": "They define which users may place international calls"
+          "text": "They define who may call internationally"
         },
         {
           "text": "They assign phone numbers to users"
@@ -1735,17 +1735,17 @@
       "prompt": "A user has the tenant dial plan Global (modified by the admin) and also a user dial plan assigned. What is the effective dial plan?",
       "options": [
         {
-          "text": "The service dial plan plus the user dial plan; Global is not applied",
+          "text": "Service plus user dial plan; Global doesn't apply",
           "correct": true
         },
         {
-          "text": "Only the user dial plan"
+          "text": "Only the user dial plan, nothing else"
         },
         {
-          "text": "Service, Global and user dial plan are merged"
+          "text": "Service, Global and user dial plan merged"
         },
         {
-          "text": "Only the Global dial plan; the user plan is ignored"
+          "text": "Only Global; the user dial plan is ignored"
         }
       ],
       "hint": {
@@ -1864,17 +1864,17 @@
       "prompt": "Two company sites both use the four-digit extension 1234 internally, but they belong to different number ranges. What is the cleanest way to make dialing work?",
       "options": [
         {
-          "text": "Create a user dial plan per site with its own normalization rules and assign it to the users of that site",
+          "text": "One user dial plan per site, assigned to that site's users",
           "correct": true
         },
         {
-          "text": "Add both rules to the tenant dial plan Global"
+          "text": "Both sets of rules in the Global tenant dial plan"
         },
         {
-          "text": "Edit the service dial plan"
+          "text": "A change to the service dial plan for the country"
         },
         {
-          "text": "Create two voice routes"
+          "text": "Two online voice routes, one per site"
         }
       ],
       "hint": {
@@ -1954,10 +1954,10 @@
           "correct": true
         },
         {
-          "text": "The online PSTN gateway"
+          "text": "The online PSTN gateway (SBC)"
         },
         {
-          "text": "The tenant dial plan"
+          "text": "The tenant dial plan Global"
         },
         {
           "text": "The online voice route"
@@ -2165,7 +2165,7 @@
       "prompt": "A user has a Calling Plan license and also an online voice routing policy. What happens when the user places a call?",
       "options": [
         {
-          "text": "The policy is checked first; calls without a match fall through to the Calling Plan",
+          "text": "Policy first; unmatched calls fall back to the Calling Plan",
           "correct": true
         },
         {
@@ -2359,8 +2359,8 @@
           "en": "All correct. Dial plan = normalization, priority = route selection, SBCs within a route in random order."
         },
         "wrong": {
-          "de": "Der dial plan normalisiert nur, er wählt keinen SBC. Die priority wählt die route, die SBCs darin werden zufällig probiert. Nur die dritte Aussage stimmt.",
-          "en": "The dial plan only normalizes; it doesn't pick an SBC. Priority selects the route, and the SBCs inside it are tried in random order. Only the third statement is true."
+          "de": "Der dial plan normalisiert nur, er wählt keinen SBC. Die priority wählt die route, die SBCs darin werden zufällig probiert. Nur die Aussage zur voice routing policy stimmt.",
+          "en": "The dial plan only normalizes; it doesn't pick an SBC. Priority selects the route, and the SBCs inside it are tried in random order. Only the statement about the voice routing policy is true."
         }
       },
       "sources": [

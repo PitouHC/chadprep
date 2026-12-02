@@ -18,7 +18,7 @@ Practice for Microsoft 365 certification exams. Original questions, real explana
 
 | Exam | Title | Status | Questions |
 | --- | --- | --- | --- |
-| MS-700 | Managing Microsoft Teams | active | 89 (Teams Phone, governance, external collaboration) |
+| MS-700 | Managing Microsoft Teams | active | 206, every skill of the outline, 3 case studies |
 
 More exams (e.g. MD-102 and the successor of MS-102) can be added without touching the app, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -35,6 +35,7 @@ python -m http.server 8000
 
 ```bash
 python tools/validate.py --stats   # validates all content, prints coverage per domain, skill and focus area
+python tools/quality.py            # lists patterns that make answers guessable
 node --test tests/*.test.mjs       # tests for selection, simulation planning and scoring
 ```
 
@@ -59,6 +60,7 @@ content/
   <exam>/questions/*.json  question files
 schema/                    JSON schemas for editor autocomplete
 tools/validate.py          content validation (standard library only)
+tools/quality.py           review aid for guessable patterns
 tests/                     node:test tests
 ```
 

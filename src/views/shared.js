@@ -26,6 +26,19 @@ function shortUrl(u) {
   }
 }
 
+/** Case study text: paragraphs separated by blank lines, lines starting with "- " become a list. */
+export function casePanel(c, open = true) {
+  const blocks = (txt) => txt.split(/\n\s*\n/).map((block) => {
+    const lines = block.split("\n");
+    return lines.every((l) => l.startsWith("- "))
+      ? h("ul", {}, lines.map((l) => h("li", {}, l.slice(2))))
+      : h("p", {}, block);
+  });
+  return h("details", { class: "case", open },
+    h("summary", {}, h("span", { class: "case-label" }, t("caseStudy")), h("span", { class: "case-title" }, c.title)),
+    h("div", { class: "case-body" }, c.sections.map((s) => h("section", {}, h("h3", {}, s.heading), blocks(s.text)))));
+}
+
 export function explainBox(q, ok) {
   return h("div", { class: `explain ${ok ? "ok" : "bad"}` },
     h("strong", { class: "verdict" }, ok ? t("correct") : t("notQuite")),

@@ -4,6 +4,14 @@
 
 - MS-700: 34 new questions for "Configure and manage a Teams environment": group expiration, naming and creation, archive and restore, storage locations, policy assignment, external access, guest access, shared channels.
 - New focus areas: Governance & lifecycle, External collaboration.
+- MS-700: 29 new questions for "Manage teams, channels, chats, and apps": teams from groups, templates, org-wide teams, private channels, messaging policies, app availability, setup policies, custom apps, app store.
+- New focus areas: Creating and managing teams, Channels & chats, Apps.
+- MS-700: 19 new questions on network planning, call quality, reports, alert rules and client troubleshooting. All four domains now have questions.
+- New focus areas: Network, Monitoring & reports, Client troubleshooting.
+- Case studies: shared scenario text shown above the question in practice, simulation and review. MS-700: three case studies (Northwind Traders, Woodgrove Bank, Tailspin Toys) with 24 questions.
+- MS-700: 31 new questions on meetings and events, security and compliance (admin roles, retention, DLP, information barriers, communication compliance, Conditional Access) and devices (Teams Rooms, remote provisioning, VDI). Every skill of the outline now has questions.
+- MS-700: 14 more questions on audit, guest monitoring, feedback, sign-in errors, client updates, client health and update policies (public preview).
+- Quality pass: options rebalanced so the right answer isn't the longest one, Yes/No statements are shuffled and their patterns varied. New tool `tools/quality.py` lists such patterns.
 
 ## 0.1.0 (2026-12-02)
 

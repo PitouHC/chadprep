@@ -4,7 +4,7 @@ import { t } from "../i18n.js";
 import { record } from "../store.js";
 import { buildSimulation } from "../engine.js";
 import { TYPES } from "../types.js";
-import { typeChip, domainTitle } from "./shared.js";
+import { typeChip, domainTitle, casePanel } from "./shared.js";
 import { resultView } from "./result.js";
 
 let timer = null;
@@ -64,6 +64,7 @@ function show(app, exam, run, clock) {
       confirmButton(t("leaveSim"), t("leaveConfirm"), () => { stopTimer(); go(`#/exam/${exam.id}`); }, { class: "btn-link" }),
       h("span", { class: "row" }, h("span", { class: "muted mono" }, t("qOf", { i: run.i + 1, n: run.items.length })), clock)),
     nav,
+    it.q.case ? casePanel(it.q.case, true) : null,
     h("article", { class: "card question" },
       h("div", { class: "row" }, typeChip(it.q)),
       h("p", { class: "prompt" }, it.q.prompt),

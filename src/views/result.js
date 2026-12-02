@@ -3,7 +3,7 @@ import { h, mount, pct, go } from "../ui.js";
 import { t } from "../i18n.js";
 import { summarize, shuffle } from "../engine.js";
 import { TYPES } from "../types.js";
-import { localized, sourceLinks } from "./shared.js";
+import { localized, sourceLinks, casePanel } from "./shared.js";
 import { simulationRun } from "./simulation.js";
 
 export function resultView(app, exam, opts) {
@@ -44,6 +44,7 @@ function reviewItem(r, i) {
       h("span", { class: "rev-prompt" }, r.q.prompt),
       h("span", { class: `rev-state ${r.ok ? "text-green" : "text-red"}` }, t(state))),
     h("div", { class: "rev-body" },
+      r.q.case ? casePanel(r.q.case, false) : null,
       type.render({ q: r.q, vm: r.vm, answer: r.answer, locked: true, reveal: true, onChange: () => {} }),
       h("div", { class: `explain ${r.ok ? "ok" : "bad"}` }, localized(r.ok ? r.q.explain.correct : r.q.explain.wrong), sourceLinks(r.q))));
 }

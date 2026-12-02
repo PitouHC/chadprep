@@ -179,6 +179,11 @@
       "title": "Policy assignment"
     },
     {
+      "id": "update-policies",
+      "parent": "governance",
+      "title": "Update policies & public preview"
+    },
+    {
       "id": "external-collaboration",
       "title": "External collaboration",
       "description": {
@@ -200,10 +205,224 @@
       "id": "shared-channels",
       "parent": "external-collaboration",
       "title": "Shared channels & B2B direct connect"
+    },
+    {
+      "id": "teams-management",
+      "title": "Creating and managing teams",
+      "description": {
+        "de": "Teams aus Gruppen erstellen, Templates und Templates Policies, org-wide teams.",
+        "en": "Teams from existing groups, templates and templates policies, org-wide teams."
+      }
+    },
+    {
+      "id": "team-creation",
+      "parent": "teams-management",
+      "title": "Creating teams"
+    },
+    {
+      "id": "templates",
+      "parent": "teams-management",
+      "title": "Templates & templates policies"
+    },
+    {
+      "id": "org-wide-teams",
+      "parent": "teams-management",
+      "title": "Org-wide teams"
+    },
+    {
+      "id": "channels-chats",
+      "title": "Channels & chats",
+      "description": {
+        "de": "Private channels und messaging policies.",
+        "en": "Private channels and messaging policies."
+      }
+    },
+    {
+      "id": "private-channels",
+      "parent": "channels-chats",
+      "title": "Private channels"
+    },
+    {
+      "id": "messaging-policies",
+      "parent": "channels-chats",
+      "title": "Messaging policies"
+    },
+    {
+      "id": "apps",
+      "title": "Apps",
+      "description": {
+        "de": "App-Verfügbarkeit, Setup Policies, Custom Apps und App Store.",
+        "en": "App availability, setup policies, custom apps and the app store."
+      }
+    },
+    {
+      "id": "app-availability",
+      "parent": "apps",
+      "title": "App availability (app-centric management)"
+    },
+    {
+      "id": "setup-policies",
+      "parent": "apps",
+      "title": "App setup policies"
+    },
+    {
+      "id": "custom-apps",
+      "parent": "apps",
+      "title": "Custom apps"
+    },
+    {
+      "id": "app-store",
+      "parent": "apps",
+      "title": "App store"
+    },
+    {
+      "id": "network",
+      "title": "Network",
+      "description": {
+        "de": "Ports, Bandbreite, VPN und Network Planner.",
+        "en": "Ports, bandwidth, VPN and Network Planner."
+      }
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring & reports",
+      "description": {
+        "de": "Anrufqualität, Nutzungsberichte und Alert-Regeln.",
+        "en": "Call quality, usage reports and alert rules."
+      }
+    },
+    {
+      "id": "call-quality",
+      "parent": "monitoring",
+      "title": "Call quality (CQD, call details)"
+    },
+    {
+      "id": "reports",
+      "parent": "monitoring",
+      "title": "Usage reports"
+    },
+    {
+      "id": "alerts",
+      "parent": "monitoring",
+      "title": "Alert rules"
+    },
+    {
+      "id": "audit",
+      "parent": "monitoring",
+      "title": "Audit & guest monitoring"
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Client troubleshooting",
+      "description": {
+        "de": "Logs sammeln und Cache leeren.",
+        "en": "Collecting logs and clearing the cache."
+      }
+    },
+    {
+      "id": "meetings-events",
+      "title": "Meetings & events",
+      "description": {
+        "de": "Meeting-Typen und Limits, Webinare, Town Halls, Meeting-Policies, Meeting-Templates.",
+        "en": "Meeting types and limits, webinars, town halls, meeting policies, meeting templates."
+      }
+    },
+    {
+      "id": "meeting-types",
+      "parent": "meetings-events",
+      "title": "Meeting types, limits & Premium"
+    },
+    {
+      "id": "events",
+      "parent": "meetings-events",
+      "title": "Webinars & town halls"
+    },
+    {
+      "id": "meeting-policies",
+      "parent": "meetings-events",
+      "title": "Meeting policies"
+    },
+    {
+      "id": "meeting-templates",
+      "parent": "meetings-events",
+      "title": "Meeting templates"
+    },
+    {
+      "id": "security-compliance",
+      "title": "Security & compliance",
+      "description": {
+        "de": "Admin-Rollen, Retention, DLP, Information Barriers, Communication Compliance, Conditional Access.",
+        "en": "Admin roles, retention, DLP, information barriers, communication compliance, Conditional Access."
+      }
+    },
+    {
+      "id": "admin-roles",
+      "parent": "security-compliance",
+      "title": "Teams admin roles"
+    },
+    {
+      "id": "retention",
+      "parent": "security-compliance",
+      "title": "Retention"
+    },
+    {
+      "id": "dlp",
+      "parent": "security-compliance",
+      "title": "Data loss prevention"
+    },
+    {
+      "id": "information-barriers",
+      "parent": "security-compliance",
+      "title": "Information barriers"
+    },
+    {
+      "id": "communication-compliance",
+      "parent": "security-compliance",
+      "title": "Communication compliance"
+    },
+    {
+      "id": "conditional-access",
+      "parent": "security-compliance",
+      "title": "Conditional Access"
+    },
+    {
+      "id": "devices",
+      "title": "Devices & VDI",
+      "description": {
+        "de": "Teams Rooms Lizenzen, Remote Provisioning, Teams in VDI.",
+        "en": "Teams Rooms licensing, remote provisioning, Teams in VDI."
+      }
+    },
+    {
+      "id": "case-studies",
+      "title": "Case studies",
+      "description": {
+        "de": "Szenarien wie in der Prüfung: ein Unternehmen, mehrere Fragen über alle Domänen.",
+        "en": "Scenarios like in the exam: one company, several questions across all domains."
+      }
+    },
+    {
+      "id": "northwind-traders",
+      "parent": "case-studies",
+      "title": "Northwind Traders (Teams Phone migration)"
+    },
+    {
+      "id": "woodgrove-bank",
+      "parent": "case-studies",
+      "title": "Woodgrove Bank (governance and external collaboration)"
+    },
+    {
+      "id": "tailspin-toys",
+      "parent": "case-studies",
+      "title": "Tailspin Toys (teams, apps and monitoring)"
     }
   ],
   "questionFiles": [
     "questions/teams-phone.json",
-    "questions/governance-external.json"
+    "questions/governance-external.json",
+    "questions/teams-channels-apps.json",
+    "questions/network-monitoring.json",
+    "questions/meetings-security-devices.json",
+    "questions/case-studies.json"
   ]
 }

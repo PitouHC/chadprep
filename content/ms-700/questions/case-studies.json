@@ -1,0 +1,1160 @@
+{
+  "$schema": "../../../schema/questions.schema.json",
+  "schema": 1,
+  "exam": "ms-700",
+  "title": "Case studies",
+  "caseStudies": [
+    {
+      "id": "ms700.case.northwind-traders",
+      "title": "Northwind Traders",
+      "sections": [
+        {
+          "heading": "Overview",
+          "text": "Northwind Traders is a logistics company with 4,800 employees. The headquarters is in Hamburg. The company also runs three warehouses in Bremen, Hanover and Leipzig.\n\nNorthwind Traders uses Microsoft 365 E5 for all users and plans to replace its on-premises PBX with Teams Phone."
+        },
+        {
+          "heading": "Existing environment",
+          "text": "- The PBX connects to a regional carrier through SIP trunks. The contract with the carrier runs for three more years. The carrier doesn't take part in any Microsoft program.\n- Each warehouse uses analog phones and door intercoms that must keep working.\n- Each warehouse uses four-digit internal extensions. Several extensions, such as 2000, exist at more than one warehouse.\n- Many sales employees work from home and connect through a full-tunnel VPN."
+        },
+        {
+          "heading": "Planned changes",
+          "text": "- The main number of the headquarters will be answered by an auto attendant.\n- Callers who press 1 reach the Sales call queue; callers who press 2 reach the Support call queue. Neither queue gets its own phone number.\n- The Sales queue will have 35 representatives. The Support queue will use the members of the Support team in Teams."
+        },
+        {
+          "heading": "Requirements",
+          "text": "- Keep the existing carrier contract and the analog devices.\n- Use the minimum number of resource accounts.\n- Distribute Sales calls so that every representative receives the same number of calls over time.\n- The auto attendant must treat Monday to Friday, 7:00 to 19:00, as business hours.\n- Users at each warehouse must keep dialing their local four-digit extensions."
+        },
+        {
+          "heading": "Problem statements",
+          "text": "Sales employees working from home report choppy audio and robotic voices in Teams calls."
+        }
+      ]
+    },
+    {
+      "id": "ms700.case.woodgrove-bank",
+      "title": "Woodgrove Bank",
+      "sections": [
+        {
+          "heading": "Overview",
+          "text": "Woodgrove Bank is a regional bank with 9,500 employees. All users have Microsoft 365 E5 licenses. The bank is subject to strict regulatory audits."
+        },
+        {
+          "heading": "Existing environment",
+          "text": "- Every user can create Microsoft 365 groups and teams. The tenant contains more than 3,000 teams, many of them unused.\n- External access in Teams is set to allow all external domains.\n- Guest access is enabled in Microsoft Entra ID, Microsoft 365 Groups, SharePoint and Teams."
+        },
+        {
+          "heading": "Planned changes",
+          "text": "- An audit firm, Fabrikam, will review the bank's projects for six months. Fabrikam uses its own Microsoft 365 tenant.\n- Teams containing customer data will be labeled with the sensitivity label 'Confidential'."
+        },
+        {
+          "heading": "Requirements",
+          "text": "- Only members of the security group 'Workspace Governance' may create Microsoft 365 groups and teams.\n- Groups that nobody uses must expire after 365 days. Groups in active use must not expire.\n- Team names must start with the department of the person who creates the team.\n- Fabrikam auditors must work in a channel of the 'Audit 2027' team without receiving guest accounts in the Woodgrove tenant.\n- Users may chat externally only with users at tailspintoys.com, the bank's IT service provider.\n- Teams labeled 'Confidential' must never contain guests.\n- A deleted team must be recoverable, including its channels and tabs."
+        }
+      ]
+    },
+    {
+      "id": "ms700.case.tailspin-toys",
+      "title": "Tailspin Toys",
+      "sections": [
+        {
+          "heading": "Overview",
+          "text": "Tailspin Toys is a toy manufacturer with 2,300 employees in Munich (headquarters) and two production sites in Leipzig and Linz. Teams is the main communication tool. The tenant uses app-centric management."
+        },
+        {
+          "heading": "Existing environment",
+          "text": "- The HR department uses a third-party app for vacation requests. Currently, every user can install it.\n- The internal development team built a line-of-business app for production planning.\n- The Teams usage reports show hashed values instead of user names.\n- Each site has several Teams Rooms devices."
+        },
+        {
+          "heading": "Requirements",
+          "text": "- Every employee must automatically be a member of one company-wide team, including new hires.\n- Only the HR department may use the vacation app.\n- The production planning app must be available to the entire organization without an approval step for users.\n- The Approvals app must be pinned for all users. Users may pin additional apps themselves.\n- Marketing project teams must be created with the same set of channels and tabs.\n- The works council has approved showing real user names in Teams reports for the IT department.\n- The IT department must be notified when a Teams Rooms device goes offline."
+        },
+        {
+          "heading": "Problem statements",
+          "text": "Several users in Leipzig report poor call quality. IT needs to find out whether the problem affects the whole site or only individual users."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "ms700.case.nw-pstn-option",
+      "skill": "calling.phone",
+      "focus": [
+        "pstn",
+        "northwind-traders"
+      ],
+      "caseStudy": "ms700.case.northwind-traders",
+      "type": "single",
+      "prompt": "You need to recommend a PSTN connectivity option for Northwind Traders that meets the requirements. What should you recommend?",
+      "options": [
+        {
+          "text": "Direct Routing",
+          "correct": true
+        },
+        {
+          "text": "Calling Plan"
+        },
+        {
+          "text": "Operator Connect"
+        },
+        {
+          "text": "Teams Phone Mobile"
+        }
+      ],
+      "hint": {
+        "de": "Carrier ohne Microsoft-Programm, Vertrag bleibt, analoge Geräte.",
+        "en": "Carrier without a Microsoft program, contract stays, analog devices."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Bestehender Carrier ohne Microsoft-Programm, SIP-Trunks und analoge Geräte sprechen für Direct Routing mit eigenem SBC.",
+          "en": "Correct. An existing carrier outside any Microsoft program, SIP trunks and analog devices point to Direct Routing with your own SBC."
+        },
+        "wrong": {
+          "de": "Richtig ist Direct Routing. Calling Plan würde den Carrier ersetzen, Operator Connect setzt einen Carrier im Microsoft-Programm voraus, Teams Phone Mobile kennt nur Benutzernummern.",
+          "en": "The answer is Direct Routing. Calling Plan would replace the carrier, Operator Connect needs a carrier in the Microsoft program, and Teams Phone Mobile only covers user numbers."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/pstn-connectivity"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.nw-resource-accounts",
+      "skill": "calling.phone",
+      "focus": [
+        "voice-apps",
+        "northwind-traders"
+      ],
+      "caseStudy": "ms700.case.northwind-traders",
+      "type": "single",
+      "prompt": "How many resource accounts do you need for the planned voice apps at Northwind Traders?",
+      "options": [
+        {
+          "text": "1",
+          "correct": true
+        },
+        {
+          "text": "2"
+        },
+        {
+          "text": "3"
+        },
+        {
+          "text": "0"
+        }
+      ],
+      "hint": {
+        "de": "Welche voice apps werden direkt angerufen?",
+        "en": "Which voice apps are called directly?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Nur der auto attendant nimmt direkt an, die beiden Queues ohne eigene Nummer sind genestet. Das resource account lizenzierst du am ersten voice app, das den Anruf bekommt.",
+          "en": "Correct. Only the auto attendant answers directly; the two queues without their own number are nested. You license the resource account on the first voice app that receives the call."
+        },
+        "wrong": {
+          "de": "Es ist eins, für den auto attendant. Genestete Queues ohne eigene Nummer brauchen kein eigenes resource account.",
+          "en": "It's one, for the auto attendant. Nested queues without their own number don't need their own resource account."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/manage-resource-accounts"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.nw-sales-agents",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues",
+        "northwind-traders"
+      ],
+      "caseStudy": "ms700.case.northwind-traders",
+      "type": "single",
+      "prompt": "How should you add the 35 representatives to the Sales call queue?",
+      "options": [
+        {
+          "text": "Add a group that contains the representatives",
+          "correct": true
+        },
+        {
+          "text": "Add all 35 users individually"
+        },
+        {
+          "text": "Create two queues with 20 and 15 users"
+        },
+        {
+          "text": "Increase the individual user limit in the queue settings"
+        }
+      ],
+      "hint": {
+        "de": "Einzeln geht nur bis 20.",
+        "en": "Individually only up to 20."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Einzeln sind maximal 20 Representatives möglich, über Gruppen bis zu 200.",
+          "en": "Correct. Individually you can add up to 20 representatives; via groups up to 200."
+        },
+        "wrong": {
+          "de": "Über Gruppen, weil einzeln nur 20 gehen. Das Limit lässt sich nicht erhöhen, und zwei Queues würden die Anforderung an einen Sales-Eingang verfehlen.",
+          "en": "Through a group, because only 20 can be added individually. The limit can't be raised, and two queues would break the single Sales entry point."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.nw-sales-routing",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues",
+        "northwind-traders"
+      ],
+      "caseStudy": "ms700.case.northwind-traders",
+      "type": "single",
+      "prompt": "Which routing method should you configure for the Sales call queue?",
+      "options": [
+        {
+          "text": "Round robin",
+          "correct": true
+        },
+        {
+          "text": "Attendant routing"
+        },
+        {
+          "text": "Serial routing"
+        },
+        {
+          "text": "Longest idle"
+        }
+      ],
+      "hint": {
+        "de": "Gleiche Anzahl über die Zeit.",
+        "en": "Equal number over time."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Round robin verteilt so, dass alle mit der Zeit gleich viele Anrufe bekommen.",
+          "en": "Correct. Round robin balances calls so everyone receives the same number over time."
+        },
+        "wrong": {
+          "de": "Die Anforderung „gleiche Anzahl“ erfüllt round robin. Longest idle optimiert auf Idle-Zeit, nicht auf die Anzahl.",
+          "en": "The 'same number' requirement is met by round robin. Longest idle optimizes for idle time, not count."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.nw-aa-hours",
+      "skill": "calling.phone",
+      "focus": [
+        "auto-attendants",
+        "northwind-traders"
+      ],
+      "caseStudy": "ms700.case.northwind-traders",
+      "type": "yesno",
+      "prompt": "For each statement about the Northwind Traders auto attendant, select Yes if it's true.",
+      "statements": [
+        {
+          "text": "If you don't change the business hours, the requirement for business hours is met.",
+          "answer": false
+        },
+        {
+          "text": "Callers who make no selection can be sent to an operator, but only if an operator key is also mapped in the menu.",
+          "answer": true
+        },
+        {
+          "text": "The menu can use keys 1 and 2 only and leave the other keys unassigned.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Wie lauten die Standard-Geschäftszeiten?",
+        "en": "What are the default business hours?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Standard ist 9 bis 17 Uhr an jedem Tag, also müssen die Zeiten auf Mo bis Fr 7 bis 19 Uhr angepasst werden. Der Operator braucht eine Taste, und Tasten müssen nicht lückenlos belegt sein.",
+          "en": "All correct. The default is 9:00 to 17:00 every day, so the hours must be changed to Mon-Fri 7:00-19:00. The operator needs a key, and keys don't have to be sequential."
+        },
+        "wrong": {
+          "de": "Die Standard-Geschäftszeiten (9–17 Uhr, jeden Tag) erfüllen die Anforderung nicht. Die anderen beiden Aussagen stimmen.",
+          "en": "The default business hours (9:00-17:00, every day) don't meet the requirement. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-auto-attendant"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.nw-extensions",
+      "skill": "calling.phone",
+      "focus": [
+        "dial-plans",
+        "northwind-traders"
+      ],
+      "caseStudy": "ms700.case.northwind-traders",
+      "type": "single",
+      "prompt": "What should you configure so that warehouse users can keep dialing their local four-digit extensions?",
+      "options": [
+        {
+          "text": "One user dial plan per warehouse, assigned to the users of that warehouse",
+          "correct": true
+        },
+        {
+          "text": "Normalization rules for all warehouses in the Global tenant dial plan"
+        },
+        {
+          "text": "A separate online voice route per warehouse"
+        },
+        {
+          "text": "A change to the service dial plan for Germany"
+        }
+      ],
+      "hint": {
+        "de": "Dieselbe Durchwahl bedeutet je Standort etwas anderes.",
+        "en": "The same extension means something different at each site."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Weil 2000 an mehreren Standorten existiert, braucht jeder Standort eigene Normalisierungsregeln, also einen eigenen user dial plan.",
+          "en": "Correct. Because 2000 exists at several sites, each site needs its own normalization rules, so its own user dial plan."
+        },
+        "wrong": {
+          "de": "Je Standort ein user dial plan. Global kann 2000 nur eine Bedeutung geben, voice routes sind die falsche Stufe, und der service dial plan ist nicht änderbar.",
+          "en": "One user dial plan per site. Global can only give 2000 one meaning, voice routes are the wrong stage, and the service dial plan can't be changed."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/what-are-dial-plans"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.nw-support-channel",
+      "skill": "calling.phone",
+      "focus": [
+        "call-queues",
+        "northwind-traders"
+      ],
+      "caseStudy": "ms700.case.northwind-traders",
+      "type": "yesno",
+      "prompt": "The Support call queue will use a channel of the Support team. For each statement, select Yes if it's true.",
+      "statements": [
+        {
+          "text": "The channel should be a standard channel, because only standard channels are fully supported.",
+          "answer": true
+        },
+        {
+          "text": "Up to 200 representatives can be added through the channel.",
+          "answer": true
+        },
+        {
+          "text": "If the channel is a private channel, only the members of that private channel receive calls.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Bei private channels gibt es ein bekanntes Problem.",
+        "en": "There's a known issue with private channels."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Nur standard channels sind voll unterstützt, bis zu 200 Representatives sind über den Channel möglich, und bei private channels gehen Anrufe an alle Team-Mitglieder.",
+          "en": "All correct. Only standard channels are fully supported, up to 200 representatives are possible through the channel, and with private channels calls go to all team members."
+        },
+        "wrong": {
+          "de": "Bei einem private channel gehen Anrufe an alle Mitglieder des Teams, nicht nur an die des Channels. Die anderen beiden Aussagen stimmen.",
+          "en": "With a private channel, calls go to every team member, not only the channel's members. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-a-phone-system-call-queue"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.nw-vpn-audio",
+      "skill": "env.network",
+      "focus": [
+        "network",
+        "northwind-traders"
+      ],
+      "caseStudy": "ms700.case.northwind-traders",
+      "type": "single",
+      "prompt": "What should you recommend to resolve the audio problem of the Sales employees who work from home?",
+      "options": [
+        {
+          "text": "Configure split tunneling so that Teams traffic bypasses the VPN",
+          "correct": true
+        },
+        {
+          "text": "Increase the VPN bandwidth for Teams"
+        },
+        {
+          "text": "Force Teams media over TCP 443 through the VPN"
+        },
+        {
+          "text": "Assign Teams Premium licenses to the Sales employees"
+        }
+      ],
+      "hint": {
+        "de": "Das Problem ist der Weg, nicht die Bandbreite.",
+        "en": "The problem is the path, not the bandwidth."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Microsoft empfiehlt Split Tunneling für Teams, weil VPNs meist nicht für Echtzeitmedien ausgelegt sind und manche kein UDP unterstützen.",
+          "en": "Correct. Microsoft recommends split tunneling for Teams, because VPNs usually aren't designed for real-time media and some don't support UDP."
+        },
+        "wrong": {
+          "de": "Richtig ist Split Tunneling. Mehr VPN-Bandbreite oder TCP lösen das Grundproblem nicht.",
+          "en": "The answer is split tunneling. More VPN bandwidth or TCP doesn't solve the underlying problem."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/prepare-network"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.wb-group-creation",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle",
+        "woodgrove-bank"
+      ],
+      "caseStudy": "ms700.case.woodgrove-bank",
+      "type": "multi",
+      "prompt": "You need to meet the requirement for creating groups and teams at Woodgrove Bank. Which TWO actions should you perform?",
+      "options": [
+        {
+          "text": "Set EnableGroupCreation to False",
+          "correct": true
+        },
+        {
+          "text": "Set GroupCreationAllowedGroupId to the ID of 'Workspace Governance'",
+          "correct": true
+        },
+        {
+          "text": "Turn off team creation in the global Teams policy"
+        },
+        {
+          "text": "Remove the Teams license from all other users"
+        },
+        {
+          "text": "Configure a naming policy with the blocked word 'Team'"
+        }
+      ],
+      "hint": {
+        "de": "Zwei Werte in der Group.Unified-Einstellung.",
+        "en": "Two values in the Group.Unified setting."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. EnableGroupCreation = False plus GroupCreationAllowedGroupId. Weil Teams auf Microsoft-365-Gruppen basiert, wirkt das auch auf Teams.",
+          "en": "Correct. EnableGroupCreation = False plus GroupCreationAllowedGroupId. Because teams are based on Microsoft 365 groups, this also covers Teams."
+        },
+        "wrong": {
+          "de": "Richtig sind die beiden Werte in der Group.Unified-Einstellung. Eine Teams-Policy für die Team-Erstellung gibt es nicht, und Lizenzen zu entziehen ist keine Lösung.",
+          "en": "The answers are the two values in the Group.Unified setting. There's no Teams policy for team creation, and removing licenses isn't a solution."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.wb-creation-license",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle",
+        "woodgrove-bank"
+      ],
+      "caseStudy": "ms700.case.woodgrove-bank",
+      "type": "single",
+      "prompt": "Woodgrove Bank restricts group creation as required. Which users need a Microsoft Entra ID P1 license assigned for this restriction?",
+      "options": [
+        {
+          "text": "The configuring admin and the members of 'Workspace Governance'",
+          "correct": true
+        },
+        {
+          "text": "All 9,500 users, because every user can be a group member"
+        },
+        {
+          "text": "Only the owners of teams that already exist in the tenant"
+        },
+        {
+          "text": "Only the Global Administrators who manage group settings"
+        }
+      ],
+      "hint": {
+        "de": "Wer darf noch erstellen?",
+        "en": "Who can still create?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Laut Doku brauchen der konfigurierende Admin und die Mitglieder der erlaubten Gruppe eine zugewiesene P1- oder P2-Lizenz. Normale Mitglieder ohne Erstellrecht brauchen keine.",
+          "en": "Correct. Per the docs, the configuring admin and the members of the allowed group need an assigned P1 or P2 license. Regular members who can't create groups don't."
+        },
+        "wrong": {
+          "de": "P1 brauchen der Admin und die Mitglieder der erlaubten Gruppe, nicht alle Benutzer.",
+          "en": "The admin and the members of the allowed group need P1, not every user."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.wb-expiration",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle",
+        "woodgrove-bank"
+      ],
+      "caseStudy": "ms700.case.woodgrove-bank",
+      "type": "yesno",
+      "prompt": "You configure a Microsoft 365 group expiration policy with a lifetime of 365 days for Woodgrove Bank. For each statement, select Yes if it's true.",
+      "statements": [
+        {
+          "text": "Teams whose members visit a channel are renewed automatically.",
+          "answer": true
+        },
+        {
+          "text": "Owners of unused groups receive notifications 30, 15 and 1 day before expiration.",
+          "answer": true
+        },
+        {
+          "text": "An expired team can no longer be recovered.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Ablauf heißt Soft-Delete.",
+        "en": "Expiry means soft delete."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Aktivität verlängert automatisch, Owner werden 30, 15 und 1 Tag vorher benachrichtigt, und abgelaufene Gruppen sind 30 Tage wiederherstellbar.",
+          "en": "All correct. Activity renews automatically, owners are notified 30, 15 and 1 day before, and expired groups can be restored for 30 days."
+        },
+        "wrong": {
+          "de": "Abgelaufene Gruppen werden gelöscht, sind aber 30 Tage wiederherstellbar. Die anderen beiden Aussagen stimmen.",
+          "en": "Expired groups are deleted but can be restored for 30 days. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/users/groups-lifecycle"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.wb-naming",
+      "skill": "env.governance",
+      "focus": [
+        "groups-lifecycle",
+        "woodgrove-bank"
+      ],
+      "caseStudy": "ms700.case.woodgrove-bank",
+      "type": "single",
+      "prompt": "Which naming policy setting meets the requirement for team names at Woodgrove Bank?",
+      "options": [
+        {
+          "text": "A prefix that uses the [Department] attribute",
+          "correct": true
+        },
+        {
+          "text": "A custom blocked words list"
+        },
+        {
+          "text": "A suffix that uses the [Manager] attribute"
+        },
+        {
+          "text": "A sensitivity label per department"
+        }
+      ],
+      "hint": {
+        "de": "Präfixe können Benutzerattribute verwenden.",
+        "en": "Prefixes can use user attributes."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Präfixe und Suffixe können feste Texte oder Attribute wie [Department] des erstellenden Benutzers sein. Alles zusammen darf 63 Zeichen lang sein.",
+          "en": "Correct. Prefixes and suffixes can be fixed text or attributes like [Department] of the creating user. Everything together can be 63 characters long."
+        },
+        "wrong": {
+          "de": "Richtig ist ein Präfix mit [Department]. [Manager] wird nicht unterstützt, Blocked words verbieten nur Wörter.",
+          "en": "The answer is a prefix with [Department]. [Manager] isn't supported, and blocked words only forbid words."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/users/groups-naming-policy"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.wb-auditors",
+      "skill": "env.external",
+      "focus": [
+        "shared-channels",
+        "woodgrove-bank"
+      ],
+      "caseStudy": "ms700.case.woodgrove-bank",
+      "type": "single",
+      "prompt": "How should you give the Fabrikam auditors access to the 'Audit 2027' team?",
+      "options": [
+        {
+          "text": "Create a shared channel and configure B2B direct connect with Fabrikam in both tenants",
+          "correct": true
+        },
+        {
+          "text": "Add the auditors as guests to a private channel"
+        },
+        {
+          "text": "Allow fabrikam.com in External access and add the auditors to a standard channel"
+        },
+        {
+          "text": "Configure inbound B2B direct connect only in the Woodgrove tenant"
+        }
+      ],
+      "hint": {
+        "de": "Keine Gastkonten, und beide Seiten müssen mitmachen.",
+        "en": "No guest accounts, and both sides have to take part."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Shared channels mit B2B direct connect brauchen keine Gastkonten. Beide Organisationen müssen die Cross-Tenant-Einstellungen konfigurieren.",
+          "en": "Correct. Shared channels with B2B direct connect need no guest accounts. Both organizations must configure their cross-tenant settings."
+        },
+        "wrong": {
+          "de": "Richtig ist ein shared channel mit B2B direct connect in beiden Tenants. Nur auf einer Seite reicht nicht, und private channels mit Gästen widersprechen der Anforderung.",
+          "en": "The answer is a shared channel with B2B direct connect in both tenants. One side alone isn't enough, and private channels with guests break the requirement."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/shared-channels",
+        "https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-teams-direct-connect"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.wb-external-domains",
+      "skill": "env.external",
+      "focus": [
+        "external-access",
+        "woodgrove-bank"
+      ],
+      "caseStudy": "ms700.case.woodgrove-bank",
+      "type": "single",
+      "prompt": "Which External access setting meets the chat requirement of Woodgrove Bank?",
+      "options": [
+        {
+          "text": "Allow only specific external domains, with tailspintoys.com on the allow list",
+          "correct": true
+        },
+        {
+          "text": "Block specific domains, with tailspintoys.com on the block list"
+        },
+        {
+          "text": "Block all external domains"
+        },
+        {
+          "text": "Allow all external domains and turn off guest access"
+        }
+      ],
+      "hint": {
+        "de": "Nur eine Domäne soll erlaubt sein.",
+        "en": "Only one domain should be allowed."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Mit einer Allow-Liste sind alle anderen Domänen automatisch blockiert.",
+          "en": "Correct. With an allow list, every other domain is blocked automatically."
+        },
+        "wrong": {
+          "de": "Richtig ist „Allow only specific external domains“ mit tailspintoys.com. Die Block-Liste würde genau diese Domäne sperren.",
+          "en": "The answer is 'Allow only specific external domains' with tailspintoys.com. The block list would block exactly that domain."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.wb-confidential-guests",
+      "skill": "env.external",
+      "focus": [
+        "guest-access",
+        "woodgrove-bank"
+      ],
+      "caseStudy": "ms700.case.woodgrove-bank",
+      "type": "single",
+      "prompt": "How should you meet the requirement for teams labeled 'Confidential'?",
+      "options": [
+        {
+          "text": "Configure the external user access setting in the 'Confidential' label",
+          "correct": true
+        },
+        {
+          "text": "Turn off guest access in the Teams admin center"
+        },
+        {
+          "text": "Remove guest access from the Microsoft 365 Groups settings"
+        },
+        {
+          "text": "Ask the owners of each confidential team to remove guests regularly"
+        }
+      ],
+      "hint": {
+        "de": "Die Regel soll nur für gelabelte Teams gelten.",
+        "en": "The rule should only apply to labeled teams."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Das Label steuert, ob Owner Gäste hinzufügen dürfen, und wirkt nur auf Teams mit diesem Label. Tenant-weite Schalter würden Gäste überall abschalten.",
+          "en": "Correct. The label controls whether owners can add guests and applies only to teams with that label. Tenant-wide switches would turn guests off everywhere."
+        },
+        "wrong": {
+          "de": "Richtig ist die Einstellung im Label. Die tenant-weiten Schalter würden auch die Gäste in allen anderen Teams treffen.",
+          "en": "The answer is the label setting. The tenant-wide switches would also hit guests in every other team."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.wb-restore",
+      "skill": "env.governance",
+      "focus": [
+        "teams-lifecycle",
+        "woodgrove-bank"
+      ],
+      "caseStudy": "ms700.case.woodgrove-bank",
+      "type": "single",
+      "prompt": "A team at Woodgrove Bank was deleted by mistake eight days ago. How should you recover it with its channels and tabs?",
+      "options": [
+        {
+          "text": "Restore the deleted Microsoft 365 group",
+          "correct": true
+        },
+        {
+          "text": "Unarchive the team in the Teams admin center"
+        },
+        {
+          "text": "Recreate the team from a template"
+        },
+        {
+          "text": "Restore the team's SharePoint site from the site recycle bin"
+        }
+      ],
+      "hint": {
+        "de": "30 Tage Soft-Delete.",
+        "en": "30 days of soft delete."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Du stellst die Microsoft-365-Gruppe wieder her, nach bis zu 24 Stunden sind Team, Channels und Tabs zurück.",
+          "en": "Correct. You restore the Microsoft 365 group; after up to 24 hours the team, channels and tabs are back."
+        },
+        "wrong": {
+          "de": "Gelöschte Teams kommen über die Microsoft-365-Gruppe zurück. Unarchive gilt nur für archivierte Teams.",
+          "en": "Deleted teams come back through the Microsoft 365 group. Unarchive applies only to archived teams."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/archive-or-delete-a-team"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.tt-company-team",
+      "skill": "teams.teams",
+      "focus": [
+        "org-wide-teams",
+        "tailspin-toys"
+      ],
+      "caseStudy": "ms700.case.tailspin-toys",
+      "type": "yesno",
+      "prompt": "Tailspin Toys plans an org-wide team to meet the company-wide team requirement. For each statement, select Yes if it's true.",
+      "statements": [
+        {
+          "text": "An org-wide team is possible, because the organization has fewer than 10,000 users.",
+          "answer": true
+        },
+        {
+          "text": "New employees are added to the team automatically.",
+          "answer": true
+        },
+        {
+          "text": "A team owner can create the org-wide team.",
+          "answer": false
+        }
+      ],
+      "hint": {
+        "de": "Wer darf org-wide teams anlegen?",
+        "en": "Who can create org-wide teams?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Mit 2.300 Benutzern liegt Tailspin unter der Grenze von 10.000, die Mitgliedschaft wird automatisch gepflegt, und erstellen muss ein Global Administrator.",
+          "en": "All correct. With 2,300 users, Tailspin is below the 10,000 limit, membership is maintained automatically, and a Global Administrator must create the team."
+        },
+        "wrong": {
+          "de": "Org-wide teams erstellt ein Global Administrator, kein normaler Team-Owner. Die anderen beiden Aussagen stimmen.",
+          "en": "A Global Administrator creates org-wide teams, not a regular team owner. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/create-an-org-wide-team"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.tt-hr-app",
+      "skill": "teams.apps",
+      "focus": [
+        "app-availability",
+        "tailspin-toys"
+      ],
+      "caseStudy": "ms700.case.tailspin-toys",
+      "type": "single",
+      "prompt": "How should you meet the requirement for the vacation app?",
+      "options": [
+        {
+          "text": "On Manage apps, set the app's availability to the HR group",
+          "correct": true
+        },
+        {
+          "text": "Create an app permission policy for HR"
+        },
+        {
+          "text": "Unpin the app for all other users"
+        },
+        {
+          "text": "Turn off third-party apps in the org-wide app settings"
+        }
+      ],
+      "hint": {
+        "de": "Der Tenant nutzt app-centric management.",
+        "en": "The tenant uses app-centric management."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Mit app-centric management stellst du die Verfügbarkeit direkt an der App ein, hier auf die HR-Gruppe.",
+          "en": "Correct. With app-centric management, you set availability directly on the app, here to the HR group."
+        },
+        "wrong": {
+          "de": "App Permission Policies gibt es mit app-centric management nicht mehr. Die Org-weite Einstellung würde alle Drittanbieter-Apps treffen.",
+          "en": "App permission policies don't exist with app-centric management. The org-wide setting would hit all third-party apps."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/app-centric-management"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.tt-lob-app",
+      "skill": "teams.apps",
+      "focus": [
+        "custom-apps",
+        "tailspin-toys"
+      ],
+      "caseStudy": "ms700.case.tailspin-toys",
+      "type": "single",
+      "prompt": "Who should upload the production planning app to meet the requirement?",
+      "options": [
+        {
+          "text": "A Teams Administrator, through the Teams admin center",
+          "correct": true
+        },
+        {
+          "text": "A developer, who submits it for approval"
+        },
+        {
+          "text": "Each team owner, into their own team"
+        },
+        {
+          "text": "Any user whose setup policy allows uploading custom apps"
+        }
+      ],
+      "hint": {
+        "de": "Ohne Freigabeschritt, für alle.",
+        "en": "No approval step, for everyone."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Global oder Teams Administrators laden Apps direkt in den Org-Katalog, ohne Freigabe.",
+          "en": "Correct. Global or Teams Administrators upload apps straight to the org catalog, without approval."
+        },
+        "wrong": {
+          "de": "Direkt und ohne Freigabe in den Org-Katalog kommt eine App nur durch einen Global oder Teams Administrator. Uploads von Benutzern gelten nur persönlich oder im Team.",
+          "en": "Only a Global or Teams Administrator gets an app straight into the org catalog without approval. User uploads apply only personally or in a team."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.tt-pinning",
+      "skill": "teams.apps",
+      "focus": [
+        "setup-policies",
+        "tailspin-toys"
+      ],
+      "caseStudy": "ms700.case.tailspin-toys",
+      "type": "single",
+      "prompt": "You edit the global app setup policy to pin Approvals. Which additional setting meets the requirement for pinning?",
+      "options": [
+        {
+          "text": "Turn on User pinning",
+          "correct": true
+        },
+        {
+          "text": "Turn on Upload custom apps"
+        },
+        {
+          "text": "Add Approvals to the Installed apps list only"
+        },
+        {
+          "text": "Assign a separate setup policy to each user"
+        }
+      ],
+      "hint": {
+        "de": "Benutzer sollen selbst pinnen dürfen.",
+        "en": "Users should be able to pin themselves."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Mit User pinning dürfen Benutzer weitere Apps pinnen, sie erscheinen unter den Admin-Pins.",
+          "en": "Correct. With user pinning, users can pin more apps; they appear below the admin pins."
+        },
+        "wrong": {
+          "de": "Richtig ist User pinning. Upload custom apps betrifft eigene Apps, nicht das Pinnen.",
+          "en": "The answer is user pinning. Upload custom apps is about custom apps, not pinning."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-app-setup-policies"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.tt-templates",
+      "skill": "teams.teams",
+      "focus": [
+        "templates",
+        "tailspin-toys"
+      ],
+      "caseStudy": "ms700.case.tailspin-toys",
+      "type": "yesno",
+      "prompt": "You create a team template for the Marketing project teams. For each statement, select Yes if it's true.",
+      "statements": [
+        {
+          "text": "The template can include channels and pinned tabs.",
+          "answer": true
+        },
+        {
+          "text": "The template can add the Marketing department as members automatically.",
+          "answer": false
+        },
+        {
+          "text": "A template can include up to 15 channels.",
+          "answer": true
+        }
+      ],
+      "hint": {
+        "de": "Struktur ja, Personen nein.",
+        "en": "Structure yes, people no."
+      },
+      "explain": {
+        "correct": {
+          "de": "Alles richtig. Channels und Tabs gehören ins Template, bis zu 15 Channels. Mitglieder übernimmt ein Template nicht.",
+          "en": "All correct. Channels and tabs belong in the template, up to 15 channels. A template doesn't carry members."
+        },
+        "wrong": {
+          "de": "Templates enthalten keine Mitglieder. Die anderen beiden Aussagen stimmen.",
+          "en": "Templates don't contain members. The other two statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/get-started-with-teams-templates-in-the-admin-console"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.tt-report-names",
+      "skill": "monitor.report",
+      "focus": [
+        "reports",
+        "tailspin-toys"
+      ],
+      "caseStudy": "ms700.case.tailspin-toys",
+      "type": "single",
+      "prompt": "What should you do to meet the requirement for showing user names in Teams reports?",
+      "options": [
+        {
+          "text": "A Global Administrator changes the reports setting in the Microsoft 365 admin center",
+          "correct": true
+        },
+        {
+          "text": "A Teams Administrator enables user names in the Teams admin center report settings"
+        },
+        {
+          "text": "Assign the Global Reader role to the members of the IT department"
+        },
+        {
+          "text": "Export the reports to CSV, because exports always contain real names"
+        }
+      ],
+      "hint": {
+        "de": "Die Einstellung sitzt im Microsoft 365 admin center.",
+        "en": "The setting lives in the Microsoft 365 admin center."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Nur ein Global Administrator kann die Verschleierung unter Settings > Org Settings > Reports abschalten. Sie gilt auch für Exporte.",
+          "en": "Correct. Only a Global Administrator can turn off concealment under Settings > Org Settings > Reports. It also applies to exports."
+        },
+        "wrong": {
+          "de": "Die Einstellung liegt im Microsoft 365 admin center und erfordert einen Global Administrator. Global Reader sieht ohnehin nur Aggregate.",
+          "en": "The setting is in the Microsoft 365 admin center and requires a Global Administrator. Global Reader only sees aggregates anyway."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/teams-reporting-reference"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.tt-device-alert",
+      "skill": "monitor.report",
+      "focus": [
+        "alerts",
+        "tailspin-toys"
+      ],
+      "caseStudy": "ms700.case.tailspin-toys",
+      "type": "single",
+      "prompt": "How should you meet the requirement for Teams Rooms devices going offline?",
+      "options": [
+        {
+          "text": "Create a device state rule in the Teams admin center",
+          "correct": true
+        },
+        {
+          "text": "Create an alert policy for devices in the Microsoft Purview portal"
+        },
+        {
+          "text": "Build a Call Quality Dashboard report for each production site"
+        },
+        {
+          "text": "Monitor the devices with a Network Planner plan per site"
+        }
+      ],
+      "hint": {
+        "de": "Es gibt eine Regel genau dafür.",
+        "en": "There's a rule for exactly this."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. Die Device state rule überwacht Teams-Geräte, die offline gehen. Konfigurieren darf ein Teams Administrator.",
+          "en": "Correct. The device state rule monitors Teams devices going offline. A Teams Administrator configures it."
+        },
+        "wrong": {
+          "de": "Richtig ist die Device state rule im Teams admin center. Purview-Alerts betreffen Compliance, CQD die Anrufqualität.",
+          "en": "The answer is the device state rule in the Teams admin center. Purview alerts are about compliance, CQD about call quality."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/alerts/teams-admin-alerts"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    },
+    {
+      "id": "ms700.case.tt-leipzig-quality",
+      "skill": "monitor.report",
+      "focus": [
+        "call-quality",
+        "tailspin-toys"
+      ],
+      "caseStudy": "ms700.case.tailspin-toys",
+      "type": "single",
+      "prompt": "Which tool should IT use first to find out whether the Leipzig call quality problem affects the whole site?",
+      "options": [
+        {
+          "text": "Call Quality Dashboard (CQD)",
+          "correct": true
+        },
+        {
+          "text": "The call details of one user in the Teams admin center"
+        },
+        {
+          "text": "The Teams usage report"
+        },
+        {
+          "text": "The Teams client logs of one user"
+        }
+      ],
+      "hint": {
+        "de": "Ganzer Standort, nicht ein Anruf.",
+        "en": "A whole site, not a single call."
+      },
+      "explain": {
+        "correct": {
+          "de": "Genau. CQD liefert einen netzwerkweiten Blick und eignet sich für Muster über einen ganzen Standort. Anrufdetails pro Benutzer helfen bei einzelnen Anrufen.",
+          "en": "Correct. CQD gives a network-wide view and suits patterns across a whole site. Per-user call details help with individual calls."
+        },
+        "wrong": {
+          "de": "Für den ganzen Standort ist CQD das Werkzeug. Einzelne Anrufdetails oder Logs zeigen nur einen Benutzer.",
+          "en": "For the whole site, CQD is the tool. Individual call details or logs only show one user."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoftteams/difference-between-call-analytics-and-call-quality-dashboard"
+      ],
+      "outline": "2026-10-27",
+      "reviewed": "2026-12-02"
+    }
+  ]
+}

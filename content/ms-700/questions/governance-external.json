@@ -142,7 +142,7 @@
       "prompt": "Fabrikam wants the expiration policy to apply to 650 specific Microsoft 365 groups. What is true?",
       "options": [
         {
-          "text": "Selected groups are limited to 500; beyond that you have to apply the policy to all groups",
+          "text": "Selected groups are limited to 500; above that, only 'All' works",
           "correct": true
         },
         {
@@ -185,17 +185,17 @@
       "prompt": "Some Microsoft 365 groups have no owner. Who receives the renewal and expiration notifications for these groups?",
       "options": [
         {
-          "text": "The email address configured as alternate notification address in the expiration policy",
+          "text": "The alternate notification address set in the expiration policy",
           "correct": true
         },
         {
-          "text": "All members of the group"
+          "text": "All members of the group, because there's no owner to notify"
         },
         {
-          "text": "Nobody; ownerless groups are excluded from expiration"
+          "text": "Nobody, because groups without an owner never expire"
         },
         {
-          "text": "The global administrators of the tenant"
+          "text": "The Global Administrators of the tenant, by email"
         }
       ],
       "hint": {
@@ -403,17 +403,17 @@
       "prompt": "You restrict Microsoft 365 group creation to one security group. Who needs a Microsoft Entra ID P1 license assigned?",
       "options": [
         {
-          "text": "The admin who configures the setting and the members of the allowed group",
+          "text": "The configuring admin and the members of the allowed group",
           "correct": true
         },
         {
-          "text": "Every user in the tenant"
+          "text": "Every user in the tenant who is a member of any group"
         },
         {
-          "text": "Only the owners of existing groups"
+          "text": "Only the owners of Microsoft 365 groups that already exist"
         },
         {
-          "text": "Nobody; the setting is free"
+          "text": "Nobody, because restricting group creation is free"
         }
       ],
       "hint": {
@@ -748,17 +748,17 @@
       "prompt": "A messaging policy is assigned to the security group 'All Staff'. Its members are the groups 'Berlin' and 'Werlte'. Users in these groups still get the Global policy. Why?",
       "options": [
         {
-          "text": "Group policy assignments don't propagate to members of nested groups",
+          "text": "Assignments don't reach members of nested groups",
           "correct": true
         },
         {
-          "text": "Policies can't be assigned to security groups"
+          "text": "Policies can't be assigned to security groups at all"
         },
         {
           "text": "Messaging policies can't be assigned to groups"
         },
         {
-          "text": "The group has more than 50,000 members"
+          "text": "The group is above the 50,000-member assignment limit"
         }
       ],
       "hint": {
@@ -889,8 +889,8 @@
           "answer": false
         },
         {
-          "text": "Guests get a Microsoft Entra B2B collaboration account in your directory.",
-          "answer": true
+          "text": "Users connected through external access get a guest account in your directory.",
+          "answer": false
         }
       ],
       "hint": {
@@ -899,12 +899,12 @@
       },
       "explain": {
         "correct": {
-          "de": "Alles richtig. External access: Chat, Gruppenchat, Anrufe, Meetings. Guest access: B2B-Konto und Zugriff auf Team-Ressourcen.",
-          "en": "All correct. External access: chat, group chat, calls, meetings. Guest access: a B2B account and access to team resources."
+          "de": "Alles richtig. External access erlaubt Chat und Gruppenchat, aber keinen Zugriff auf Team-Dateien und kein Gastkonto. Gastkonten gibt es nur bei guest access.",
+          "en": "All correct. External access allows chat and group chat, but no access to team files and no guest account. Guest accounts only come with guest access."
         },
         "wrong": {
-          "de": "External-access-Benutzer haben keinen Zugriff auf Teams-Ressourcen wie Dateien. Die anderen beiden Aussagen stimmen.",
-          "en": "External access users have no access to Teams resources such as files. The other two statements are true."
+          "de": "External access bedeutet weder Dateizugriff noch Gastkonto, nur die Gruppenchat-Aussage stimmt.",
+          "en": "External access means neither file access nor a guest account; only the group chat statement is true."
         }
       },
       "sources": [
@@ -1009,17 +1009,17 @@
       "prompt": "External access is allowed at the organization level, but one user can't chat with any external organization. Everyone else can. What is the most likely cause?",
       "options": [
         {
-          "text": "A user policy for external access doesn't allow it for this user",
+          "text": "A user policy for external access blocks this user",
           "correct": true
         },
         {
-          "text": "The user has no Microsoft Entra ID P1 license"
+          "text": "The user has no Microsoft Entra ID P1 license assigned"
         },
         {
-          "text": "The user's domain is on the blocked domains list"
+          "text": "The user's own domain is on the list of blocked domains"
         },
         {
-          "text": "Guest access is turned off for the user"
+          "text": "Guest access in Teams is turned off for this user"
         }
       ],
       "hint": {
@@ -1233,17 +1233,17 @@
       "prompt": "Guests are allowed in the tenant, but teams labeled 'Confidential' must never contain guests. What do you configure?",
       "options": [
         {
-          "text": "The external user access setting of the 'Confidential' sensitivity label",
+          "text": "The external user access setting of the 'Confidential' label",
           "correct": true
         },
         {
-          "text": "A blocked word in the naming policy"
+          "text": "A blocked word 'Confidential' in the group naming policy"
         },
         {
-          "text": "A separate guest access setting in each team's settings"
+          "text": "A guest access switch in the settings of each confidential team"
         },
         {
-          "text": "An information barrier policy for guests"
+          "text": "An information barrier policy between guests and employees"
         }
       ],
       "hint": {
@@ -1280,13 +1280,13 @@
           "correct": true
         },
         {
-          "text": "A private channel with guest access"
+          "text": "A private channel with guests invited through B2B collaboration"
         },
         {
-          "text": "A standard channel with external access"
+          "text": "A standard channel with partners connected via external access"
         },
         {
-          "text": "A private channel with B2B collaboration"
+          "text": "A private channel that partners join with guest accounts"
         }
       ],
       "hint": {

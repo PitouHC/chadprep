@@ -59,8 +59,8 @@ const choice = {
 };
 
 const yesno = {
-  prepare(q) {
-    return { statements: q.statements };
+  prepare(q, random) {
+    return { statements: q.shuffle === false ? q.statements : shuffle(q.statements, random) };
   },
   need: () => 0,
   chip: () => t("typeYesno"),

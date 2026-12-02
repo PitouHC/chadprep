@@ -3,7 +3,7 @@ import { h, mount, swap, swapKeepFocus, bar, go } from "../ui.js";
 import { t, loc } from "../i18n.js";
 import { record } from "../store.js";
 import { TYPES } from "../types.js";
-import { explainBox, localized, typeChip, skillTitle, focusTitle } from "./shared.js";
+import { explainBox, localized, typeChip, skillTitle, focusTitle, casePanel } from "./shared.js";
 import { resultView } from "./result.js";
 
 export function practiceRun(app, exam, questions, mode) {
@@ -46,6 +46,8 @@ function show(app, exam, run) {
     nextBtn.focus();
   }
 
+  // the case text opens fully the first time, afterwards it starts collapsed
+  if (q.case) queueMicrotask(() => (run.caseSeen ||= new Set()).add(q.case.id));
   const area = run.mode === "focus" ? q.focus.map((f) => focusTitle(exam, f)).join(", ") : skillTitle(exam, q.skill);
   mount(
     h("div", { class: "row spread" },
@@ -53,6 +55,7 @@ function show(app, exam, run) {
         run.results.length ? t("endAndScore") : t("abort")),
       h("span", { class: "muted mono" }, t("qOf", { i: run.i + 1, n: run.questions.length }))),
     bar(run.i, run.questions.length),
+    q.case ? casePanel(q.case, !run.caseSeen?.has(q.case.id)) : null,
     h("article", { class: "card question" },
       h("div", { class: "row" }, h("span", { class: "chip" }, area), typeChip(q)),
       h("p", { class: "prompt" }, q.prompt),

@@ -103,6 +103,7 @@ const STRINGS = {
     footerLicense: "Code unter MIT, Fragen unter CC BY-SA 4.0.",
     source: "Quellcode",
     generalArea: "allgemein",
+    caseStudy: "Fallstudie",
   },
   en: {
     tagline: "Microsoft 365 certification practice. No braindumps.",
@@ -202,6 +203,7 @@ const STRINGS = {
     footerLicense: "Code under MIT, questions under CC BY-SA 4.0.",
     source: "Source code",
     generalArea: "general",
+    caseStudy: "Case study",
   },
 };
 

@@ -12,6 +12,8 @@ async function getJson(url) {
 }
 
 function prepareExam(exam, questionSets) {
+  const cases = new Map();
+  for (const set of questionSets) for (const c of set.caseStudies || []) cases.set(c.id, c);
   const skillDomain = new Map();
   for (const d of exam.domains) for (const s of d.skills) skillDomain.set(s.id, d.id);
   const focusIds = new Set((exam.focusAreas || []).map((f) => f.id));
@@ -22,10 +24,10 @@ function prepareExam(exam, questionSets) {
         console.warn(`chadprep: question ${q.id} has unknown skill ${q.skill}, skipped`);
         continue;
       }
-      questions.push({ ...q, domain: skillDomain.get(q.skill), focus: (q.focus || []).filter((f) => focusIds.has(f)) });
+      questions.push({ ...q, domain: skillDomain.get(q.skill), focus: (q.focus || []).filter((f) => focusIds.has(f)), case: cases.get(q.caseStudy) || null });
     }
   }
-  return { ...exam, focusAreas: exam.focusAreas || [], questions, skillDomain };
+  return { ...exam, focusAreas: exam.focusAreas || [], questions, skillDomain, cases };
 }
 
 /** Returns the list of exams, each with its questions attached. Exams that fail to load are reported in `errors`. */
