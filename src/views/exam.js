@@ -1,7 +1,7 @@
 // Exam page: simulation card and practice card (by official domain or by focus area).
 import { h, mount, swap, bar } from "../ui.js";
 import { t, loc } from "../i18n.js";
-import { status } from "../store.js";
+import { status, isMastered } from "../store.js";
 import { planSimulation, pickPractice } from "../engine.js";
 import { focusTree } from "../content.js";
 import { statusBadge, weightText, formatDate } from "./shared.js";
@@ -103,6 +103,7 @@ function practiceCard(app, exam, st) {
   const card = h("section", { class: "card", "aria-labelledby": "practice-title" },
     h("h2", { id: "practice-title" }, t("practiceTitle")),
     h("p", { class: "muted" }, t("practiceLead")),
+    h("p", { class: "muted small" }, t("masteryExplain")),
     h("div", { class: "segmented", role: "group" }, modeBtn("domain", t("byDomain")), modeBtn("focus", t("byFocus"))),
     treeBox,
     h("div", { class: "form-grid" },
@@ -148,8 +149,12 @@ function tree(exam, st, refresh) {
   })];
 }
 
+/** Mastery per group: a question is mastered after two correct answers in a row. */
 function progressCount(qs) {
   if (!qs.length) return h("span", { class: "tree-count muted" }, "0");
-  const ok = qs.filter((q) => status(q.id) === "ok").length;
-  return h("span", { class: "tree-count", title: `${ok} ${t("lastCorrect")}` }, bar(ok, qs.length), h("span", { class: "mono" }, `${ok}/${qs.length}`));
+  const m = qs.filter((q) => isMastered(q.id)).length;
+  const done = m === qs.length;
+  return h("span", { class: `tree-count${done ? " done" : ""}`, title: t("masteredOf", { m, n: qs.length }) },
+    done ? h("span", { class: "badge badge-mauve" }, t("masteredBadge")) : bar(m, qs.length),
+    h("span", { class: "mono" }, `${m}/${qs.length}`));
 }

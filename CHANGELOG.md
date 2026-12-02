@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026-12-02)
+
+- Save game: save progress, XP and achievements to a JSON file and load it again. Loading merges per question (the more recent entry wins) and keeps the best XP and stats.
+- Gamification: XP per answer, ten levels, 18 achievements, mastery per skill and focus area (correct twice in a row), profile page, level badge in the header.
+
 ## 0.2.0 (2026-12-02)
 
 - MS-700: 34 new questions for "Configure and manage a Teams environment": group expiration, naming and creation, archive and restore, storage locations, policy assignment, external access, guest access, shared channels.

@@ -7,7 +7,7 @@ import { localized, sourceLinks, casePanel } from "./shared.js";
 import { simulationRun } from "./simulation.js";
 
 export function resultView(app, exam, opts) {
-  const { results, group, retry, simulation = false, message = null } = opts;
+  const { results, group, retry, simulation = false, message = null, xp = 0, simBonus = 0 } = opts;
   app.busy = true;
   app.rerender = () => resultView(app, exam, opts);
   const n = results.length;
@@ -19,7 +19,9 @@ export function resultView(app, exam, opts) {
     h("section", { class: "page-head" }, h("h1", {}, t("resultTitle"))),
     message ? h("p", { class: "notice notice-warn", role: "alert" }, message) : null,
     h("section", { class: "card" },
-      h("div", { class: "score" }, h("span", { class: "mono" }, `${ok} / ${n}`), h("span", { class: "muted" }, t("resultPct", { pct: pct(ok, n) }))),
+      h("div", { class: "score" }, h("span", { class: "mono" }, `${ok} / ${n}`), h("span", { class: "muted" }, t("resultPct", { pct: pct(ok, n) })),
+        xp ? h("span", { class: "xp-gain mono" }, `+${xp} XP`) : null),
+      simBonus ? h("p", { class: "notice" }, t("simPassBonus", { xp: simBonus })) : null,
       simulation ? h("p", { class: "muted" }, t("resultSimNote", { pass: exam.simulation.passingScore })) : null,
       h("div", { class: "table-wrap" }, h("table", {},
         h("thead", {}, h("tr", {}, h("th", {}, t("group")), h("th", {}, t("right")), h("th", {}, t("rate")))),

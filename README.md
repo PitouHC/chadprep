@@ -12,7 +12,8 @@ Practice for Microsoft 365 certification exams. Original questions, real explana
 - **Practice by focus area.** Cross-cutting topics like *Teams Phone*, with sub-areas such as call queues, auto attendants, dial plans or voice routing. Good for the topic that keeps tripping you up.
 - **Exam simulation.** Timed, no hints, questions drawn by the weight of each domain, flags and an overview like in the real exam, results per domain at the end.
 - **Explanations in German and English**, questions in English like the real exam. Dark mode by default, light mode on request.
-- **Your progress stays in your browser.** No account, no tracking, no server.
+- **Level up while you learn.** XP for every answer, ten levels from *Tenant Tourist* to *Tenant Overlord*, 18 achievements and mastery per area: a question counts as mastered once you get it right twice in a row.
+- **Your save game stays in your browser.** No account, no tracking, no server. Save it to a JSON file to back it up or move it to another device, and load it again to continue where you left off.
 
 ## Exams
 

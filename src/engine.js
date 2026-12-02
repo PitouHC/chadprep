@@ -70,6 +70,28 @@ export function buildSimulation(domains, questions, size, random = Math.random) 
   return { plan, questions: shuffle(picked, random) };
 }
 
+/**
+ * Merges two progress maps ({ id: { n, right, last, at } }). Per question the more recent entry wins
+ * (by date "at"; on equal dates the one with more attempts). Returns { merged, added, updated }.
+ */
+export function mergeProgress(current, incoming) {
+  const merged = { ...current };
+  let added = 0, updated = 0;
+  for (const [id, p] of Object.entries(incoming || {})) {
+    if (!isEntry(p)) continue;
+    const mine = merged[id];
+    if (!mine) { merged[id] = p; added++; continue; }
+    const newer = (p.at || "") > (mine.at || "") || ((p.at || "") === (mine.at || "") && p.n > mine.n);
+    if (newer) { merged[id] = p; updated++; }
+  }
+  return { merged, added, updated };
+}
+
+function isEntry(p) {
+  return p && typeof p === "object" && Number.isInteger(p.n) && p.n >= 0 && Number.isInteger(p.right)
+    && p.right >= 0 && p.right <= p.n && (p.last === "ok" || p.last === "bad" || p.last === null);
+}
+
 /** Groups results [{ q, ok }] by key(q) and returns rows in the order of `order` (ids), skipping empty groups. */
 export function summarize(results, key, order) {
   const map = new Map(order.map((id) => [id, { id, n: 0, ok: 0 }]));

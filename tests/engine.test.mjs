@@ -1,7 +1,7 @@
 // Run with: node --test tests/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { rng, shuffle, pickPractice, planSimulation, buildSimulation, summarize } from "../src/engine.js";
+import { rng, shuffle, pickPractice, planSimulation, buildSimulation, summarize, mergeProgress } from "../src/engine.js";
 
 const domains = [
   { id: "a", title: "A", weight: [40, 45] },
@@ -53,4 +53,20 @@ test("practice filters by last result", () => {
 test("summarize groups by key and keeps the given order", () => {
   const rows = summarize([{ q: { k: ["x", "y"] }, ok: true }, { q: { k: ["y"] }, ok: false }], (q) => q.k, ["y", "x", "z"]);
   assert.deepEqual(rows, [{ id: "y", n: 2, ok: 1 }, { id: "x", n: 1, ok: 1 }]);
+});
+
+test("mergeProgress keeps the newer entry per question and ignores broken ones", () => {
+  const mine = { a: { n: 2, right: 1, last: "bad", at: "2026-12-01" }, b: { n: 1, right: 1, last: "ok", at: "2026-12-05" } };
+  const theirs = {
+    a: { n: 3, right: 2, last: "ok", at: "2026-12-03" },
+    b: { n: 4, right: 4, last: "ok", at: "2026-12-02" },
+    c: { n: 1, right: 0, last: "bad", at: "2026-12-04" },
+    d: { n: 1, right: 5, last: "ok", at: "2026-12-04" },
+  };
+  const { merged, added, updated } = mergeProgress(mine, theirs);
+  assert.equal(merged.a.last, "ok");
+  assert.equal(merged.b.at, "2026-12-05");
+  assert.equal(merged.c.last, "bad");
+  assert.equal(merged.d, undefined);
+  assert.deepEqual([added, updated], [1, 1]);
 });

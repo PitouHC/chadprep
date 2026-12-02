@@ -1,7 +1,7 @@
 // Practice: one question at a time, hint on request, explanation right after checking.
 import { h, mount, swap, swapKeepFocus, bar, go } from "../ui.js";
 import { t, loc } from "../i18n.js";
-import { record } from "../store.js";
+import { answer } from "../gamify.js";
 import { TYPES } from "../types.js";
 import { explainBox, localized, typeChip, skillTitle, focusTitle, casePanel } from "./shared.js";
 import { resultView } from "./result.js";
@@ -17,7 +17,7 @@ function show(app, exam, run) {
   const q = run.questions[run.i];
   const type = TYPES[q.type];
   const vm = type.prepare(q, Math.random);
-  let answer = type.empty();
+  let given = type.empty();
   let checked = false;
 
   const body = h("div");
@@ -30,18 +30,19 @@ function show(app, exam, run) {
   const nextBtn = h("button", { type: "button", class: "btn-primary", hidden: true, onclick: () => { run.i++; last ? finish(app, exam, run) : show(app, exam, run); } }, last ? t("finish") : t("next"));
 
   const draw = () => {
-    swapKeepFocus(body, type.render({ q, vm, answer, locked: checked, reveal: checked, onChange: (a) => { answer = a; draw(); checkBtn.disabled = !type.complete(q, vm, answer); } }));
+    swapKeepFocus(body, type.render({ q, vm, answer: given, locked: checked, reveal: checked, onChange: (a) => { given = a; draw(); checkBtn.disabled = !type.complete(q, vm, given); } }));
   };
 
   function check() {
     checked = true;
-    const ok = type.grade(q, vm, answer);
-    run.results.push({ q, ok, vm, answer });
-    record(q.id, ok);
+    const ok = type.grade(q, vm, given);
+    run.results.push({ q, ok, vm, answer: given });
+    const award = answer(app, q, ok, "practice");
+    run.xp = (run.xp || 0) + award.xp;
     draw();
     checkBtn.hidden = true;
     hintBtn.hidden = true;
-    swap(feedback, explainBox(q, ok));
+    swap(feedback, explainBox(q, ok, award));
     nextBtn.hidden = false;
     nextBtn.focus();
   }
@@ -70,6 +71,7 @@ function finish(app, exam, run) {
     : { key: (q) => q.skill, order: exam.domains.flatMap((d) => d.skills.map((s) => s.id)), label: (id) => skillTitle(exam, id) };
   resultView(app, exam, {
     results: run.results,
+    xp: run.xp || 0,
     group,
     retry: (wrong) => practiceRun(app, exam, wrong, run.mode),
   });

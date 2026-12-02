@@ -74,3 +74,16 @@ export function go(hash) {
   if (location.hash === hash) window.dispatchEvent(new HashChangeEvent("hashchange"));
   else location.hash = hash;
 }
+
+/** Short notification at the bottom of the screen (level-ups, achievements). */
+export function toast(title, kind = "info", detail = "") {
+  let box = document.getElementById("toasts");
+  if (!box) {
+    box = h("div", { id: "toasts", class: "toasts", role: "status", "aria-live": "polite" });
+    document.body.append(box);
+  }
+  const el = h("div", { class: `toast toast-${kind}` }, h("strong", {}, title), detail ? h("span", {}, detail) : null);
+  box.append(el);
+  setTimeout(() => el.classList.add("out"), 4200);
+  setTimeout(() => el.remove(), 4700);
+}

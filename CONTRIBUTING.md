@@ -93,4 +93,6 @@ Then start a local server (`python -m http.server`) and answer your new question
 
 ## Code
 
+Game rules (XP, levels, achievements) live in `src/game.js`; new achievements are one entry in `ACHIEVEMENTS` with a `check` function and a test.
+
 Plain ES modules, no framework, no build. Keep it that way unless there's a strong reason. A new question type is one entry in `src/types.js` plus its rules in `tools/validate.py`. Logic without DOM goes into `src/engine.js` and gets a test.

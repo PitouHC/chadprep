@@ -1,7 +1,7 @@
 // Exam simulation: timed, no hints, free navigation with flags, scored at the end.
 import { h, mount, swap, swapKeepFocus, confirmButton, go } from "../ui.js";
 import { t } from "../i18n.js";
-import { record } from "../store.js";
+import { answer, simulationDone, announce } from "../gamify.js";
 import { buildSimulation } from "../engine.js";
 import { TYPES } from "../types.js";
 import { typeChip, domainTitle, casePanel } from "./shared.js";
@@ -82,15 +82,27 @@ function submit(app, exam, run, message) {
   if (run.done) return;
   run.done = true;
   stopTimer();
+  let xp = 0;
+  const unlocked = [];
+  let levelUp = null;
   const results = run.items.map((it) => {
     const done = answered(it);
     const ok = done && it.type.grade(it.q, it.vm, it.answer);
-    record(it.q.id, ok);
+    const award = answer(app, it.q, ok, "simulation", { quiet: true });
+    xp += award.xp;
+    unlocked.push(...award.unlocked);
+    levelUp = award.levelUp || levelUp;
     return { q: it.q, ok, vm: it.vm, answer: it.answer, unanswered: !done };
   });
+  const pctRight = results.length ? Math.round((results.filter((r) => r.ok).length / results.length) * 100) : 0;
+  const sim = simulationDone(app, pctRight);
+  xp += sim.bonus;
+  announce({ levelUp: sim.levelUp || levelUp, unlocked: [...unlocked, ...sim.unlocked] });
   resultView(app, exam, {
     results,
     simulation: true,
+    xp,
+    simBonus: sim.bonus,
     message,
     group: { key: (q) => q.domain, order: exam.domains.map((d) => d.id), label: (id) => domainTitle(exam, id) },
     retry: null,

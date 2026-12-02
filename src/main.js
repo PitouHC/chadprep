@@ -1,11 +1,13 @@
 // Entry point: header controls, routing (#/ and #/exam/<id>) and content loading.
 import { h } from "./ui.js";
 import { t, lang, setLang, LANGS } from "./i18n.js";
-import { prefs, savePrefs } from "./store.js";
+import { prefs, savePrefs, currentGame } from "./store.js";
+import { levelFor } from "./game.js";
 import { loadContent } from "./content.js";
 import { homeView } from "./views/home.js";
 import { examView } from "./views/exam.js";
 import { stopTimer } from "./views/simulation.js";
+import { profileView } from "./views/profile.js";
 
 const REPO = "https://github.com/PitouHC/chadprep";
 // busy = a round or its results are on screen; switching language must not throw them away
@@ -19,7 +21,18 @@ function applyTheme() {
   btn.title = btn.getAttribute("aria-label");
 }
 
+function renderPill() {
+  const g = currentGame();
+  const lv = levelFor(g.xp);
+  const pill = document.getElementById("level-pill");
+  pill.replaceChildren(h("span", { class: "pill-lv mono" }, `Lv ${lv.level}`), h("span", { class: "pill-xp mono" }, `${g.xp} XP`),
+    h("span", { class: "pill-bar" }, h("span", { style: `width:${lv.pct}%` })));
+  pill.title = `${lv.title} · ${t("profileTitle")}`;
+  pill.setAttribute("aria-label", `${t("profileTitle")}: Level ${lv.level}, ${lv.title}, ${g.xp} XP`);
+}
+
 function renderChrome() {
+  renderPill();
   document.getElementById("tagline").textContent = t("tagline");
   const langBox = document.getElementById("lang");
   langBox.setAttribute("aria-label", t("langLabel"));
@@ -36,6 +49,7 @@ function renderChrome() {
 function route() {
   stopTimer();
   app.busy = false;
+  if (location.hash === "#/profile") return profileView(app);
   const m = location.hash.match(/^#\/exam\/([\w-]+)/);
   const exam = m && app.exams.find((e) => e.id === m[1]);
   if (exam) examView(app, exam);
@@ -57,6 +71,7 @@ async function start() {
     if (location.protocol === "file:") app.errors.push(t("fileHint"));
   }
   window.addEventListener("hashchange", route);
+  window.addEventListener("chadprep:game", renderPill);
   route();
 }
 

@@ -39,9 +39,12 @@ export function casePanel(c, open = true) {
     h("div", { class: "case-body" }, c.sections.map((s) => h("section", {}, h("h3", {}, s.heading), blocks(s.text)))));
 }
 
-export function explainBox(q, ok) {
+export function explainBox(q, ok, award = null) {
   return h("div", { class: `explain ${ok ? "ok" : "bad"}` },
-    h("strong", { class: "verdict" }, ok ? t("correct") : t("notQuite")),
+    h("div", { class: "verdict-row" },
+      h("strong", { class: "verdict" }, ok ? t("correct") : t("notQuite")),
+      award ? h("span", { class: "xp-gain mono" }, `+${award.xp} XP`) : null,
+      award?.info?.mastered ? h("span", { class: "badge badge-mauve" }, t("masteredNow")) : null),
     localized(ok ? q.explain.correct : q.explain.wrong),
     sourceLinks(q));
 }
