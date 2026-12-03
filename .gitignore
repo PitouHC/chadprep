@@ -6,3 +6,5 @@ Thumbs.db
 !.vscode/settings.json
 content/*/batch.json
 .claude/author-logs/
+.claude/scheduled_tasks.lock
+troubleshooting/
