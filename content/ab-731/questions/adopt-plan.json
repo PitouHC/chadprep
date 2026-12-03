@@ -1,0 +1,871 @@
+{
+  "schema": 1,
+  "exam": "ab-731",
+  "questions": [
+    {
+      "id": "ab731.adopt.foundry-payg",
+      "skill": "adopt.plan",
+      "focus": ["foundry-pricing"],
+      "type": "single",
+      "prompt": "A startup wants to explore Microsoft Foundry models without committing to a fixed spending level. It expects low, unpredictable usage in the first months. Which Foundry billing model fits this scenario?",
+      "options": [
+        { "text": "Pay-as-you-go, billed by usage with no long-term commitment", "correct": true },
+        { "text": "Provisioned throughput, billed hourly for dedicated capacity whether or not it is used" },
+        { "text": "A commitment tier, which requires a fixed fee for a predetermined usage level" },
+        { "text": "Batch processing, designed for time-sensitive interactive workloads" }
+      ],
+      "hint": {
+        "de": "Keine Vorauszahlung, keine Verpflichtung, Abrechnung nach tatsächlichem Verbrauch.",
+        "en": "No upfront payment, no commitment, billed for actual consumption."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Pay-as-you-go eignet sich für Nutzung, bei der man zahlt, wenn sie anfällt, ohne langfristige Verpflichtung. Für Modelle wird die Nutzung typischerweise in Tokens gemessen.",
+          "en": "Correct. Pay-as-you-go is best for usage that you pay for as it happens, with no long-term commitment. For models, usage is typically metered in tokens."
+        },
+        "wrong": {
+          "de": "Richtig ist Pay-as-you-go. Provisioned Throughput läuft stündlich weiter, auch wenn nichts verarbeitet wird, das passt nicht zu unvorhersehbarer niedriger Nutzung. Commitment Tiers verlangen eine feste Vorauszahlung. Batch ist für große, nicht zeitkritische Jobs.",
+          "en": "The answer is pay-as-you-go. Provisioned throughput bills hourly even when idle — wrong for unpredictable low usage. Commitment tiers require a fixed upfront fee. Batch is for large, non-time-sensitive jobs."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.foundry-provisioned",
+      "skill": "adopt.plan",
+      "focus": ["foundry-pricing"],
+      "type": "single",
+      "prompt": "A company runs a customer-facing AI assistant that handles thousands of requests during business hours and needs consistent, predictable response times. Which Foundry billing model is designed for this type of production workload?",
+      "options": [
+        { "text": "Provisioned throughput, which provides dedicated capacity and predictable latency billed hourly per PTU", "correct": true },
+        { "text": "Pay-as-you-go token billing, which is designed for committed, high-volume production workloads" },
+        { "text": "Commitment tiers, which provide dedicated compute capacity billed per second of usage" },
+        { "text": "Flex processing, designed for time-sensitive, low-latency interactive workloads" }
+      ],
+      "hint": {
+        "de": "Dedizierte Kapazität, voraussehbare Latenz, stündliche Abrechnung.",
+        "en": "Dedicated capacity, predictable latency, hourly billing."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Provisioned Throughput ist für Produktionsworkloads konzipiert, die dedizierte Kapazität und voraussehbare Latenz brauchen. Die Abrechnung erfolgt stündlich pro bereitgestellter PTU-Einheit, unabhängig davon, ob Anfragen verarbeitet werden.",
+          "en": "Correct. Provisioned throughput is designed for production workloads that need dedicated capacity and predictable latency. It is billed hourly for each deployed provisioned throughput unit (PTU), whether or not the deployment handles requests."
+        },
+        "wrong": {
+          "de": "Richtig ist Provisioned Throughput. Pay-as-you-go eignet sich für unvorhersehbare oder geringe Nutzung, Commitment Tiers bieten kein dediziertes Compute, und Flex Processing ist für niedrig-priorisierte, tolerante Jobs.",
+          "en": "The answer is provisioned throughput. Pay-as-you-go suits unpredictable or low usage, commitment tiers do not provide dedicated compute, and flex processing is for lower-priority, latency-tolerant jobs."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.foundry-commitment",
+      "skill": "adopt.plan",
+      "focus": ["foundry-pricing"],
+      "type": "single",
+      "prompt": "A business has a steady, predictable monthly volume of AI requests and wants to reduce costs compared to pay-as-you-go by committing to that level. Which Foundry billing model fits?",
+      "options": [
+        { "text": "A commitment tier, with a fixed fee for a committed usage level and an overage rate above that", "correct": true },
+        { "text": "Pay-as-you-go, billed by tokens with no long-term commitment" },
+        { "text": "Provisioned throughput, billed hourly for a dedicated number of PTUs" },
+        { "text": "Batch processing, designed for large jobs that don't need an immediate response" }
+      ],
+      "hint": {
+        "de": "Feste Gebühr für eine zugesagte Nutzungsmenge, Überschreitung zu einem Aufpreis.",
+        "en": "Fixed fee for a committed usage amount, overage billed at an extra rate."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Commitment Tiers bieten vorhersehbare Kosten, wenn man sich auf eine Nutzungshöhe festlegt. Eine feste Gebühr deckt die zugesagte Menge, Nutzung darüber hinaus wird zum Overage-Preis abgerechnet.",
+          "en": "Correct. Commitment tiers provide predictable costs when you can commit to a level of usage. A fixed fee covers the committed amount, and usage above the commitment is billed at an overage rate."
+        },
+        "wrong": {
+          "de": "Richtig ist der Commitment Tier. Pay-as-you-go bietet keine Rabattierung für committed Volumen, Provisioned Throughput ist für dedizierte Kapazität, und Batch ist für asynchrone Massenjobs.",
+          "en": "The answer is a commitment tier. Pay-as-you-go offers no discount for committed volume, provisioned throughput is for dedicated capacity, and batch is for asynchronous bulk jobs."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.copilot-payg-agents",
+      "skill": "adopt.plan",
+      "focus": ["licensing-billing"],
+      "type": "single",
+      "prompt": "A company has Microsoft 365 Copilot (Premium) licenses for its staff and wants some employees to use Copilot agents that access organizational work data. How are those agents billed?",
+      "options": [
+        { "text": "Pay-as-you-go, billed based on consumption", "correct": true },
+        { "text": "Included at no extra cost within any Microsoft 365 subscription" },
+        { "text": "Billed as a fixed monthly add-on per agent regardless of usage" },
+        { "text": "Included automatically with the Copilot Chat (Basic) experience" }
+      ],
+      "hint": {
+        "de": "Agents mit Zugriff auf Organisationsdaten laufen auf Verbrauchsbasis.",
+        "en": "Agents that access organizational data run on consumption-based billing."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Agents, die auf Web- und Organisationsdaten zugreifen, sind über Usage-based Billing (Pay-as-you-go) verfügbar. Die Nutzung wird verbrauchsbasiert abgerechnet.",
+          "en": "Correct. Agents that access web and organizational data are available through usage-based billing (pay-as-you-go). Usage is billed based on consumption."
+        },
+        "wrong": {
+          "de": "Richtig ist Pay-as-you-go. Agents mit Organisationsdatenzugriff sind weder in allen Microsoft-365-Abos enthalten noch pauschal pro Agent berechnet. Der einfache Copilot Chat (Basic) bietet nur Agents mit Web-Daten.",
+          "en": "The answer is pay-as-you-go. Agents with organisational data access are not included in all Microsoft 365 subscriptions, not billed as a flat per-agent fee, and not included with Copilot Chat (Basic), which only covers agents using web data."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.champions-role",
+      "skill": "adopt.plan",
+      "focus": ["champions"],
+      "type": "single",
+      "prompt": "A company establishes an AI champions program as part of its Copilot rollout. What is the primary role of a champion, according to Microsoft's adoption guidance?",
+      "options": [
+        { "text": "A trusted changemaker who experiments with AI and demonstrates its value to colleagues", "correct": true },
+        { "text": "An IT administrator responsible for configuring Copilot tenant settings and security policies" },
+        { "text": "A vendor representative who provides licensing and billing support to the organisation" },
+        { "text": "A project manager who tracks timelines and reports KPIs to the executive sponsor" }
+      ],
+      "hint": {
+        "de": "Champions verbinden die Einführungsstrategie mit der alltäglichen Arbeit der Teams.",
+        "en": "Champions connect the adoption strategy to the day-to-day work of their teams."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Champions sind vertrauenswürdige Changemaker, die mit KI experimentieren, ihren Wert in der Praxis zeigen und die Copilot-Einführung in ihrer Organisation zugänglich und relevant machen.",
+          "en": "Correct. Champions are trusted changemakers who experiment with AI, demonstrate its value in practice, and make Copilot adoption approachable and relevant within their organisation."
+        },
+        "wrong": {
+          "de": "Richtig ist die Rolle als Changemaker. IT-Administration, Lizenz-Support und KPI-Tracking sind andere Rollen. Champions ergänzen IT- und Adoption-Teams, ersetzen sie aber nicht.",
+          "en": "The answer is the changemaker role. IT administration, licensing support, and KPI tracking are other roles. Champions complement IT and adoption programme teams but do not replace them."
+        }
+      },
+      "sources": ["https://adoption.microsoft.com/en-us/copilot/define-your-ai-champion-role-and-charter/"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.champions-complement",
+      "skill": "adopt.plan",
+      "focus": ["champions", "adoption-team"],
+      "type": "single",
+      "prompt": "During an AI rollout, a manager asks whether the champions program replaces the IT team and the central Copilot adoption team. What does Microsoft's guidance say?",
+      "options": [
+        { "text": "Champions complement these teams by applying organisational guidance to day-to-day work, but do not replace them", "correct": true },
+        { "text": "Champions fully replace IT once deployment is complete, taking over all technical decisions" },
+        { "text": "Champions replace the adoption team once early adopters have been trained" },
+        { "text": "Champions and the IT team perform identical roles and can be merged into one group" }
+      ],
+      "hint": {
+        "de": "Champions ergänzen, ersetzen nicht.",
+        "en": "Champions complement, they do not replace."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Champions ersetzen IT, Compliance, Training oder Adoption-Programme-Teams nicht. Sie ergänzen diese, indem sie organisatorische Vorgaben auf die Realität der alltäglichen Arbeit übertragen.",
+          "en": "Correct. Champions don't replace IT, compliance, training, or Copilot adoption programme teams. They complement these teams by applying organisational guidance to the realities of day-to-day work."
+        },
+        "wrong": {
+          "de": "Richtig ist das Ergänzen, nicht das Ersetzen. Champions übernehmen keine IT-Entscheidungen und haben eine andere Rolle als das Adoption-Team. Die beiden Rollen sind klar getrennt.",
+          "en": "The answer is complement, not replace. Champions do not take over IT decisions and have a distinct role from the adoption team. The two roles are clearly separated."
+        }
+      },
+      "sources": ["https://adoption.microsoft.com/en-us/copilot/define-your-ai-champion-role-and-charter/"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.foundry-billing-facts",
+      "skill": "adopt.plan",
+      "focus": ["foundry-pricing"],
+      "type": "yesno",
+      "prompt": "A finance team reviews Microsoft Foundry billing models before approving an AI project. Evaluate each statement.",
+      "statements": [
+        { "text": "With provisioned throughput, billing stops only when you delete the deployment — it cannot be paused.", "answer": true },
+        { "text": "Pay-as-you-go billing for Foundry models is typically metered in tokens.", "answer": true },
+        { "text": "A commitment tier covers any amount of usage at the fixed fee, with no additional charges above the commitment.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage ignoriert den Overage-Preis beim Commitment Tier.",
+        "en": "One statement ignores the overage rate on commitment tiers."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Provisioned Throughput kann nicht pausiert werden, und Pay-as-you-go wird in Tokens gemessen.",
+          "en": "Judged correctly. Provisioned throughput cannot be paused, and pay-as-you-go is metered in tokens."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Beim Commitment Tier wird Nutzung über die zugesagte Menge hinaus zum Overage-Preis abgerechnet, nicht kostenlos. Die anderen beiden Aussagen stimmen.",
+          "en": "The third statement is false: with a commitment tier, usage above the committed amount is billed at an overage rate, not included for free. The other two statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.champions-facts",
+      "skill": "adopt.plan",
+      "focus": ["champions"],
+      "type": "yesno",
+      "prompt": "A project lead defines the AI champions program for a Copilot rollout. Evaluate each statement about champions.",
+      "statements": [
+        { "text": "Champions connect organisation-wide adoption efforts with the day-to-day work of individual teams.", "answer": true },
+        { "text": "Champions are responsible for testing responsible AI practices and sharing real-world examples with colleagues.", "answer": true },
+        { "text": "A champions program only requires finding enthusiastic early adopters — no defined role or charter is needed.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage unterschätzt, was ein Programm braucht, um zu funktionieren.",
+        "en": "One statement underestimates what a programme needs to succeed."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Champions verbinden die Strategie mit dem Alltag und teilen praxiserprobte Beispiele.",
+          "en": "Judged correctly. Champions connect strategy to everyday work and share real-world examples."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Ein erfolgreiches Champions-Programm braucht mehr als enthusiastische Early Adopters. Die Rolle muss definiert werden, es braucht klare Erwartungen und einen Grund zur Teilnahme. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: building a successful champions programme requires more than finding enthusiastic early adopters — the role must be defined, with clear expectations and a reason to participate. The other statements are true."
+        }
+      },
+      "sources": ["https://adoption.microsoft.com/en-us/copilot/define-your-ai-champion-role-and-charter/"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.copilot-licensing-facts",
+      "skill": "adopt.plan",
+      "focus": ["licensing-billing"],
+      "type": "yesno",
+      "prompt": "A business leader reviews Copilot licensing options before proposing a rollout budget. Evaluate each statement.",
+      "statements": [
+        { "text": "Microsoft Copilot Chat is included with eligible Microsoft 365 licenses, using web data by default.", "answer": true },
+        { "text": "Only the Microsoft 365 Copilot add-on license grounds responses automatically in organisational data via Microsoft Graph.", "answer": true },
+        { "text": "The Microsoft 365 Copilot add-on is included at no extra cost with every Microsoft 365 subscription.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage verwechselt 'enthalten bei geeigneten M365-Lizenzen' mit 'kostenlos bei jedem M365-Abo'.",
+        "en": "One statement confuses 'included with eligible M365 licences' with 'free with every M365 subscription'."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Copilot Chat ist in geeigneten M365-Lizenzen enthalten und nutzt Web-Daten, automatisches Graph-Grounding gibt es nur mit dem Add-on.",
+          "en": "Judged correctly. Copilot Chat is included with eligible M365 licences and uses web data; automatic Graph grounding only comes with the add-on."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Das Microsoft-365-Copilot-Add-on kostet extra und ist nicht in jedem Microsoft-365-Abo enthalten. Die anderen beiden Aussagen stimmen.",
+          "en": "The third statement is false: the Microsoft 365 Copilot add-on costs extra and is not included with every Microsoft 365 subscription. The other two statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.security-privacy-impacts",
+      "skill": "adopt.plan",
+      "focus": ["adoption-impacts"],
+      "type": "multi",
+      "prompt": "Before deploying Microsoft Copilot across the organisation, the AI adoption team asks which potential impacts must be understood. Which TWO are explicitly listed in Microsoft's adoption planning guidance?",
+      "options": [
+        { "text": "Data and security: AI models often use sensitive production data, requiring robust security across all layers", "correct": true },
+        { "text": "Cost: usage-based billing means consumption drives cost, and monitoring is needed to stay within budget", "correct": true },
+        { "text": "Network topology: Copilot requires replacing all existing firewalls with Azure-native alternatives" },
+        { "text": "Hardware: every user device must be replaced with a Copilot-certified PC before rollout" }
+      ],
+      "hint": {
+        "de": "Zwei Auswirkungen stehen in der Adoption-Guidance, die anderen beiden sind erfunden.",
+        "en": "Two impacts appear in adoption guidance; the other two are invented."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Die Guidance nennt explizit potenzielle Auswirkungen auf Daten, Sicherheit, Datenschutz und Kosten. Modelle nutzen oft sensible Produktionsdaten, deshalb sind robuste Sicherheitsmaßnahmen nötig, und verbrauchsbasierte Abrechnung bedeutet, dass Kosten überwacht werden müssen.",
+          "en": "Correct. The guidance explicitly lists potential impacts to data, security, privacy, and cost. Models often use sensitive production data, requiring robust security measures, and usage-based billing means costs must be monitored."
+        },
+        "wrong": {
+          "de": "Richtig sind Daten/Sicherheit und Kosten. Das Ersetzen von Firewalls oder Geräten ist kein Teil der Adoption-Guidance, das sind erfundene Anforderungen.",
+          "en": "The answers are data/security and cost. Replacing firewalls or user devices is not part of adoption guidance — those are invented requirements."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/well-architected/ai/design-principles",
+        "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.usecase-first-step",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team"],
+      "type": "single",
+      "prompt": "A leadership team is about to begin an AI adoption programme. According to Microsoft's Cloud Adoption Framework, what is the first step in framing an AI strategy?",
+      "options": [
+        { "text": "Use case identification, to discover where AI can improve business outcomes", "correct": true },
+        { "text": "Immediately purchasing licences for the most advanced AI products available" },
+        { "text": "Replacing all current software with AI-native alternatives before analysis" },
+        { "text": "Training all staff in machine learning before identifying any use cases" }
+      ],
+      "hint": {
+        "de": "Zuerst herausfinden, wo KI echten Mehrwert schafft, bevor Technologie gewählt wird.",
+        "en": "First find where AI creates real value, before choosing technology."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Der erste Schritt bei der Entwicklung einer KI-Strategie ist die Use-Case-Identifikation, bei der Entscheidungsträger herausfinden, wo KI Geschäftsergebnisse verbessern kann.",
+          "en": "Correct. The first step in framing an AI strategy is use case identification, where decision makers discover where AI can improve business outcomes across the organisation."
+        },
+        "wrong": {
+          "de": "Richtig ist Use-Case-Identifikation. Lizenzen sofort kaufen, Software ersetzen oder Trainings ohne Use Cases sind falsche Startpunkte; zuerst kommt der Mehrwert-Nachweis.",
+          "en": "The answer is use case identification. Immediately purchasing licences, replacing software, or training without use cases are wrong starting points; value comes first."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.classify-usecase",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team", "adoption-barriers"],
+      "type": "single",
+      "prompt": "A project team classifies two AI use cases: (A) helping consultants draft reports inside Word, and (B) automating customer order routing between three back-end systems. How does Microsoft's CAF classify these?",
+      "options": [
+        { "text": "A is individual work (aligns to Copilot); B is business automation", "correct": true },
+        { "text": "Both are individual work because they involve employees" },
+        { "text": "Both are business automation because all AI automates tasks" },
+        { "text": "A is business automation; B is individual work" }
+      ],
+      "hint": {
+        "de": "Personenproduktivität in Apps vs. Prozessautomation mit Systemintegration.",
+        "en": "Personal productivity in apps vs. process automation requiring system integration."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft CAF sind Individual-Work-Use-Cases (wie Schreibassistenz) stark auf generative KI-Lösungen wie Microsoft 365 Copilot ausgerichtet, während Business-Automation-Use-Cases (wie automatisiertes Routing) oft Systemintegration erfordern.",
+          "en": "Correct. Per the Microsoft CAF, individual work use cases (such as writing assistance) align strongly to generative AI solutions like Microsoft 365 Copilot, while business automation use cases (like automated routing) often need integration with other systems."
+        },
+        "wrong": {
+          "de": "Richtig ist A = Individual Work, B = Business Automation. Nicht alle Use Cases mit Mitarbeitern sind Individual Work, und nicht alle KI automatisiert im Sinne von Business Automation.",
+          "en": "The answer is A = individual work, B = business automation. Not all use cases involving employees are individual work, and not all AI counts as business automation in this sense."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.copilot-fastest-roi",
+      "skill": "adopt.plan",
+      "focus": ["licensing-billing", "adoption-barriers"],
+      "type": "single",
+      "prompt": "A CFO asks which Microsoft AI solution typically delivers the shortest time to return on investment. What does the Cloud Adoption Framework state?",
+      "options": [
+        { "text": "Microsoft Copilots, with ROI timelines of days to weeks", "correct": true },
+        { "text": "Custom Azure AI and machine learning workloads, which are always fastest" },
+        { "text": "Training a custom large language model from scratch, which delivers ROI in hours" },
+        { "text": "All Microsoft AI solutions deliver ROI within the same fixed 30-day window" }
+      ],
+      "hint": {
+        "de": "Microsoft Copilots haben die kürzeste ROI-Zeit; Custom ML braucht Wochen bis Monate.",
+        "en": "Microsoft Copilots have the shortest ROI timeline; custom ML takes weeks to months."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Microsoft Copilots bieten typischerweise die kürzesten ROI-Timelines (Tage bis Wochen), während Custom Azure AI- und Machine-Learning-Workloads mehrere Wochen bis Monate brauchen, um Produktionsreife zu erreichen.",
+          "en": "Correct. Microsoft Copilots typically provide the shortest timelines for return on investment (days to weeks), while custom Azure AI and machine learning workloads require several weeks to months to reach production readiness."
+        },
+        "wrong": {
+          "de": "Richtig sind Copilots mit Tagen bis Wochen. Custom ML ist nicht am schnellsten, Training von Grund auf dauert viel länger, und es gibt kein einheitliches 30-Tage-Fenster.",
+          "en": "The answer is Copilots with days to weeks. Custom ML is not fastest, training from scratch takes much longer, and there is no universal 30-day window."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.poc-internal-first",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team"],
+      "type": "single",
+      "prompt": "Fabrikam is running its first AI proof of concept. The project sponsor proposes launching it as a customer-facing application immediately. What does Microsoft's CAF recommend instead?",
+      "options": [
+        { "text": "Start with internal, non-customer-facing projects to limit risk and test the approach", "correct": true },
+        { "text": "Always launch proofs of concept externally first to get real user feedback quickly" },
+        { "text": "Skip proof of concept entirely and move straight to full production deployment" },
+        { "text": "Only start a PoC once every employee has completed AI certification" }
+      ],
+      "hint": {
+        "de": "Intern und nicht kundenseitig zuerst, um Risiken zu begrenzen.",
+        "en": "Internal and non-customer-facing first, to limit risk."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft CAF sollte man mit internen, nicht kundenseitigen Projekten beginnen, um Risiken zu begrenzen und den Ansatz zu testen.",
+          "en": "Correct. Per the Microsoft CAF, start with internal, non-customer-facing projects to limit risk and test your approach."
+        },
+        "wrong": {
+          "de": "Richtig ist internen Start. Externe Erstlancierung erhöht das Risiko, den PoC zu überspringen widerspricht dem Framework, und Zertifizierungen sind keine Voraussetzung.",
+          "en": "The answer is starting internally. Launching externally first increases risk, skipping the PoC contradicts the framework, and certifications are not a prerequisite."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.responsible-ai-early",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team"],
+      "type": "single",
+      "prompt": "A programme manager asks when to introduce responsible AI practices into an AI implementation project. What does Microsoft's CAF recommend?",
+      "options": [
+        { "text": "Embed ethical considerations and governance from the beginning of the implementation plan", "correct": true },
+        { "text": "Address responsible AI only after the system has been in production for six months" },
+        { "text": "Responsible AI is optional for internal tools and only required for customer-facing AI" },
+        { "text": "Delegate all responsible AI decisions entirely to the legal team after deployment" }
+      ],
+      "hint": {
+        "de": "Responsible AI von Anfang an einbauen, nicht nachträglich.",
+        "en": "Embed responsible AI from the start, not as an afterthought."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft CAF sollen ethische Überlegungen, Governance-Frameworks und Sicherheitsmaßnahmen von Anfang an in den Implementierungsplan eingebettet werden. Frühe Integration verhindert kostspielige Redesigns.",
+          "en": "Correct. Per the Microsoft CAF, embed ethical considerations, governance frameworks, and security measures into your implementation plan from the beginning. Early integration prevents costly redesigns and builds stakeholder trust."
+        },
+        "wrong": {
+          "de": "Richtig ist von Anfang an. Nachträgliche Einführung nach sechs Monaten, optionale Behandlung oder reine Delegation an Legal widersprechen dem Framework und erhöhen das Risiko kostspieliger Nacharbeiten.",
+          "en": "The answer is from the beginning. Introducing it after six months, treating it as optional, or delegating entirely to Legal contradicts the framework and increases the risk of costly rework."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.prioritize-by-value",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team", "adoption-barriers"],
+      "type": "single",
+      "prompt": "Contoso has identified twenty potential AI use cases and must decide which to pursue first. What criteria does Microsoft's CAF say to rank them against?",
+      "options": [
+        { "text": "Strategic value and implementation feasibility", "correct": true },
+        { "text": "Alphabetical order and project name length" },
+        { "text": "Only by cost, ignoring business impact" },
+        { "text": "By the seniority of the manager who proposed each idea" }
+      ],
+      "hint": {
+        "de": "Strategischer Wert und Umsetzbarkeit bestimmen die Reihenfolge.",
+        "en": "Strategic value and implementation feasibility determine the order."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft CAF sollen Use Cases nach strategischem Wert und Umsetzbarkeit bewertet werden, um begrenzte Ressourcen auf Projekte mit dem höchsten Potenzial und der größten Erfolgswahrscheinlichkeit zu konzentrieren.",
+          "en": "Correct. Per the Microsoft CAF, rank use cases by strategic value and implementation feasibility to allocate limited resources to projects with the highest potential impact and success probability."
+        },
+        "wrong": {
+          "de": "Richtig sind strategischer Wert und Umsetzbarkeit. Alphabetische Reihenfolge, reiner Kostenfokus oder Hierarchie des Vorschlagenden sind keine validen Priorisierungskriterien.",
+          "en": "The answer is strategic value and feasibility. Alphabetical order, cost alone, or the seniority of the proposer are not valid prioritisation criteria."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.plan-facts",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team", "adoption-barriers"],
+      "type": "yesno",
+      "prompt": "A business analyst reviews AI adoption planning principles. Evaluate each statement.",
+      "statements": [
+        { "text": "The first step in AI adoption planning is use case identification, not technology selection.", "answer": true },
+        { "text": "Individual work use cases, such as writing assistance, align strongly to Copilot solutions.", "answer": true },
+        { "text": "Microsoft Copilots and custom Azure ML workloads both typically deliver ROI within the same timeframe.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage ignoriert den Unterschied in der ROI-Geschwindigkeit zwischen Copilot und Custom ML.",
+        "en": "One statement ignores the difference in ROI speed between Copilot and custom ML."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Use Cases kommen vor Technologie, und individuelle Produktivitäts-Use-Cases passen gut zu Copilot.",
+          "en": "Judged correctly. Use cases come before technology, and individual productivity use cases align well to Copilot."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Copilots liefern ROI typischerweise in Tagen bis Wochen, während Custom Azure AI- und ML-Workloads Wochen bis Monate brauchen. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: Copilots typically deliver ROI in days to weeks, while custom Azure AI and ML workloads require several weeks to months. The other statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.timeline-facts",
+      "skill": "adopt.plan",
+      "focus": ["adoption-barriers", "adoption-team"],
+      "type": "yesno",
+      "prompt": "A project manager reviews implementation planning advice from Microsoft's CAF. Evaluate each statement.",
+      "statements": [
+        { "text": "It is recommended to add 20–30% contingency time to initial AI project estimates.", "answer": true },
+        { "text": "Proofs of concept should start with internal projects to limit risk before scaling externally.", "answer": true },
+        { "text": "Responsible AI considerations should only be introduced after the full system is live in production.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage verschiebt Responsible AI auf den falschen Zeitpunkt.",
+        "en": "One statement moves responsible AI to the wrong point in time."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Buffer-Zeit und interner PoC-Start sind explizite Empfehlungen im Microsoft CAF.",
+          "en": "Judged correctly. Buffer time and internal PoC start are explicit recommendations in the Microsoft CAF."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Responsible AI soll von Anfang an eingebettet werden, nicht nach Go-Live. Frühe Integration verhindert kostspielige Redesigns. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: responsible AI should be embedded from the beginning, not after go-live. Early integration prevents costly redesigns. The other statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.skills-approaches",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team"],
+      "type": "multi",
+      "prompt": "Tailspin Toys identifies an AI skills gap and needs to build capability quickly. Which TWO approaches does Microsoft's CAF recommend?",
+      "options": [
+        { "text": "Develop skills internally using the AI learning hub for free training and certifications", "correct": true },
+        { "text": "Recruit AI professionals externally to fill gaps that would take too long to develop internally", "correct": true },
+        { "text": "Forbid all external hires and only promote from within regardless of skills gap" },
+        { "text": "Delay all AI projects indefinitely until every staff member completes a PhD in AI" }
+      ],
+      "hint": {
+        "de": "Zwei der drei empfohlenen Wege: intern aufbauen und extern rekrutieren.",
+        "en": "Two of the three recommended paths: build internally and recruit externally."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Das Microsoft CAF empfiehlt drei Wege: intern Fähigkeiten entwickeln (z. B. AI Learning Hub), extern rekrutieren (für spezialisierte Expertise) und Microsoft-Partner einsetzen. Hier passen die ersten beiden.",
+          "en": "Correct. The Microsoft CAF recommends three approaches: develop skills internally (e.g. AI Learning Hub), recruit AI professionals externally (for specialised expertise), and use Microsoft partners. The first two apply here."
+        },
+        "wrong": {
+          "de": "Richtig sind internes Training und externe Rekrutierung. Externe Einstellungen zu verbieten oder Projekte bis zu einem PhD zu verzögern sind keine validen Strategien.",
+          "en": "The answers are internal training and external recruitment. Forbidding external hires or delaying projects until everyone has a PhD are not valid strategies."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.maturity-rag",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team"],
+      "type": "single",
+      "prompt": "A project team wants to build a generative AI application with Retrieval-Augmented Generation (RAG) to answer customer queries from internal documents. According to Microsoft's CAF AI maturity framework, what skill profile is required?",
+      "options": [
+        { "text": "Level 3, which requires prompt engineering proficiency and experience grounding data for indexing", "correct": true },
+        { "text": "Level 1, which requires only basic AI concepts and minimal data for any generative AI project" },
+        { "text": "Level 2, which requires model-selection experience and a small structured dataset" },
+        { "text": "Level 4, which requires advanced machine learning expertise and large-scale GPU infrastructure" }
+      ],
+      "hint": {
+        "de": "RAG erfordert Kenntnisse im Prompt Engineering, Data Chunking und Grounding — das ist Level 3.",
+        "en": "RAG requires prompt engineering, data chunking, and grounding expertise — that is Level 3."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut dem CAF-Reifegradmodell erfordert eine generative KI-App mit RAG Level 3: Kompetenz im Prompt Engineering, in der Modellauswahl und Datenverarbeitung sowie Erfahrung mit Grounding-Daten für die Indizierung.",
+          "en": "Correct. Per the CAF AI maturity framework, building a generative AI app with RAG requires Level 3: proficiency in prompt engineering, AI model selection, data chunking and query processing, and grounding data for indexing."
+        },
+        "wrong": {
+          "de": "Richtig ist Level 3. Level 1 reicht für Copilot-Lösungen, Level 2 für Fine-Tuning und einfache Custom-Apps ohne RAG, Level 4 für das Training großer Modelle auf eigener VM-Infrastruktur.",
+          "en": "The answer is Level 3. Level 1 covers Copilot solutions, Level 2 covers fine-tuning and simple custom apps without RAG, and Level 4 covers training large models on custom VM infrastructure."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.edp-all-tiers",
+      "skill": "adopt.plan",
+      "focus": ["licensing-billing", "adoption-impacts"],
+      "type": "single",
+      "prompt": "An IT admin asks whether users with Copilot Chat (Basic) — without the Microsoft 365 Copilot add-on — still receive enterprise data protection for their prompts and responses. What does Microsoft state?",
+      "options": [
+        { "text": "Enterprise Data Protection applies to all Copilot licence tiers when signed in with Entra accounts", "correct": true },
+        { "text": "EDP is only available to users who hold the Microsoft 365 Copilot (Premium) add-on licence" },
+        { "text": "EDP requires a separate purchase and is not included with any Copilot licence by default" },
+        { "text": "EDP is provided only to organisations in the European Union to meet data residency requirements" }
+      ],
+      "hint": {
+        "de": "EDP gilt für alle Copilot-Lizenzstufen, wenn der Nutzer mit einem Entra-Konto angemeldet ist.",
+        "en": "EDP applies to all Copilot licence tiers when signed in with a Microsoft Entra account."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Copilot Chat (Basic), Microsoft 365 Copilot (Basic) und Microsoft 365 Copilot (Premium) sind alle durch Enterprise Data Protection geschützt, wenn die Nutzenden mit einem Microsoft-Entra-Konto angemeldet sind.",
+          "en": "Correct. Copilot Chat (Basic), Microsoft 365 Copilot (Basic), and Microsoft 365 Copilot (Premium) are all protected by Enterprise Data Protection when users sign in with a Microsoft Entra account."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass EDP für alle Lizenzstufen gilt. Es ist kein separater Kauf nötig und nicht auf EU-Organisationen beschränkt. Auch Basic-Nutzer sind durch EDP geschützt.",
+          "en": "The answer is that EDP applies to all licence tiers. It requires no separate purchase and is not limited to EU organisations. Even Basic users are covered by EDP."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.eudb-eu-compliance",
+      "skill": "adopt.plan",
+      "focus": ["adoption-impacts"],
+      "type": "single",
+      "prompt": "A multinational company's EU-based employees are concerned about whether their Copilot prompts and responses are processed outside the European Union. What does Microsoft provide to address this?",
+      "options": [
+        { "text": "The European Union Data Boundary, which keeps EU Copilot traffic within the EU boundary", "correct": true },
+        { "text": "A separate EU-only Copilot product that must be purchased through a European reseller" },
+        { "text": "An EU compliance waiver that exempts the organisation from GDPR obligations for AI usage" },
+        { "text": "Manual data localisation settings that IT administrators must configure in the admin centre" }
+      ],
+      "hint": {
+        "de": "Für EU-Nutzer gibt es eine spezifische Datenboundary, die EU-Daten innerhalb der EU hält.",
+        "en": "For EU users, there is a specific data boundary that keeps EU traffic within the EU."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Für EU-Nutzende bietet Microsoft die European Union Data Boundary (EUDB) als zusätzliche Absicherung: EU-Traffic wird innerhalb der EU-Datenboundary verarbeitet, während weltweiter Traffic auch in anderen Regionen verarbeitet werden kann.",
+          "en": "Correct. For EU users, Microsoft provides the European Union Data Boundary (EUDB) as an additional safeguard: EU traffic stays within the EU Data Boundary, while worldwide traffic can be sent to the EU and other regions for LLM processing."
+        },
+        "wrong": {
+          "de": "Richtig ist die European Union Data Boundary. Es gibt kein separates EU-Copilot-Produkt, keine DSGVO-Ausnahmen und keine manuelle Konfiguration — die EUDB ist für EU-Nutzende automatisch verfügbar.",
+          "en": "The answer is the European Union Data Boundary. There is no separate EU Copilot product, no GDPR waiver, and no manual configuration needed — the EUDB is automatically available for EU users."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.copilot-data-security-facts",
+      "skill": "adopt.plan",
+      "focus": ["adoption-impacts", "licensing-billing"],
+      "type": "yesno",
+      "prompt": "A CISO reviews security and data-grounding features before approving a Copilot rollout. Evaluate each statement.",
+      "statements": [
+        { "text": "Enterprise Data Protection applies to all Copilot licence tiers when users sign in with a Microsoft Entra account.", "answer": true },
+        { "text": "Microsoft 365 Copilot (Premium) automatically retrieves organisational data through Microsoft Graph without requiring manual file uploads.", "answer": true },
+        { "text": "Copilot Chat (Basic) automatically indexes SharePoint content and emails to ground every response.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage überschätzt, was Copilot Chat (Basic) ohne Add-on-Lizenz automatisch kann.",
+        "en": "One statement overstates what Copilot Chat (Basic) does automatically without an add-on licence."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. EDP gilt für alle Lizenzstufen, und die Premium-Lizenz gründet Antworten automatisch in Microsoft Graph.",
+          "en": "Judged correctly. EDP applies to all licence tiers, and the Premium licence automatically grounds responses in Microsoft Graph."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Copilot Chat (Basic) indexiert keine SharePoint-Inhalte oder E-Mails automatisch. Um Organisationsdaten zu nutzen, müssen Nutzer Dateien manuell hochladen oder einen Pay-as-you-go-Agent verwenden. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: Copilot Chat (Basic) does not automatically index SharePoint content or emails. To use organisational data, users must upload files manually or use a pay-as-you-go agent. The other statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.maturity-mismatch",
+      "skill": "adopt.plan",
+      "focus": ["adoption-barriers"],
+      "type": "single",
+      "prompt": "According to Microsoft's CAF AI planning guidance, what is identified as a common root cause when AI projects fail during implementation?",
+      "options": [
+        { "text": "Attempting AI use cases that exceed the organisation's current technical maturity or data availability", "correct": true },
+        { "text": "Using Microsoft AI products as the first implementation instead of open-source alternatives" },
+        { "text": "Leadership teams spending too much time reviewing responsible AI requirements before project launch" },
+        { "text": "AI vendors delivering licensed products that don't meet the agreed technical specification" }
+      ],
+      "hint": {
+        "de": "Das CAF warnt ausdrücklich vor zu ambitionierten Projekten für den aktuellen Reifegrad.",
+        "en": "The CAF explicitly warns against projects that are too ambitious for the current maturity level."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft CAF scheitern KI-Projekte häufig, wenn Organisationen Implementierungen versuchen, die über ihre technische Reife oder Datenverfügbarkeit hinausgehen. Deshalb ist die Bewertung des KI-Reifegrads ein expliziter Schritt in der Planung.",
+          "en": "Correct. Per the Microsoft CAF, AI projects fail when organisations attempt implementations beyond their technical maturity or data availability. That is why assessing AI maturity is an explicit step in the planning process."
+        },
+        "wrong": {
+          "de": "Richtig ist die Reifegradüberschreitung. Die Wahl von Microsoft-Produkten, gründliche Responsible-AI-Prüfungen oder Anbieterprobleme sind keine häufigen Ursachen für Projektscheitern laut CAF.",
+          "en": "The answer is exceeding current AI maturity. Using Microsoft products, thorough responsible AI reviews, or vendor delivery issues are not named as common failure causes in the CAF."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.data-quality-assessment",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team", "adoption-barriers"],
+      "type": "single",
+      "prompt": "Before starting an AI project, a team is asked to inventory its existing data assets and assess their quality. According to Microsoft's CAF, why is this step important?",
+      "options": [
+        { "text": "Data quality directly impacts AI model performance and determines which use cases are feasible", "correct": true },
+        { "text": "The inventory is only required for compliance audits and has no effect on AI model selection" },
+        { "text": "Data assets are irrelevant for Copilot-based projects because Copilot provides its own data" },
+        { "text": "Inventorying data is only needed when training a model from scratch, not for other AI types" }
+      ],
+      "hint": {
+        "de": "Datenqualität bestimmt, welche KI-Use-Cases realisierbar sind.",
+        "en": "Data quality determines which AI use cases are achievable."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft CAF beeinflusst die Datenqualität direkt die KI-Modellleistung und bestimmt, welche Use Cases erfolgreich implementiert werden können. Die Inventur deckt Anforderungen an die Datenvorbereitung auf.",
+          "en": "Correct. Per the Microsoft CAF, data quality directly impacts AI model performance and determines which use cases can be implemented successfully. The inventory reveals data preparation requirements and helps prioritise use cases."
+        },
+        "wrong": {
+          "de": "Richtig ist der direkte Einfluss auf Modellleistung und Machbarkeit. Datenqualität ist nicht nur für Compliance oder das Training von Grund auf relevant, und Copilot-Projekte sind keineswegs immun gegen schlechte Datenqualität.",
+          "en": "The answer is the direct impact on model performance and feasibility. Data quality matters beyond compliance and training from scratch, and Copilot projects are not immune to poor data quality."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.poc-lessons",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team"],
+      "type": "yesno",
+      "prompt": "A steering committee plans how to use results from an AI proof of concept. Evaluate each statement.",
+      "statements": [
+        { "text": "PoC results should be used to refine use case priorities based on proven feasibility and measured impact.", "answer": true },
+        { "text": "Organisations should document lessons learned, technical challenges, and business value demonstrated during a PoC.", "answer": true },
+        { "text": "A successful internal PoC means the solution is production-ready and requires no further evaluation or iteration.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage übersieht, dass ein PoC ein Lernschritt ist, kein Deployment-Gate.",
+        "en": "One statement overlooks that a PoC is a learning step, not a deployment gate."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. PoC-Ergebnisse sollen Priorisierungen verfeinern und liefern reale Daten für Zeitplanung und Ressourcen.",
+          "en": "Judged correctly. PoC results should refine prioritisation and provide real data for timeline and resource planning."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Das CAF empfiehlt, PoC-Erkenntnisse zu nutzen, um den Ansatz zu verfeinern, und plant mehrere Entwicklungszyklen ein. Ein erfolgreicher PoC bedeutet keine sofortige Produktionsreife. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: the CAF recommends using PoC insights to refine the approach and plans for multiple development cycles. A successful PoC does not mean the solution is immediately production-ready. The other statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.copilot-studio-license",
+      "skill": "adopt.plan",
+      "focus": ["licensing-billing"],
+      "type": "single",
+      "prompt": "A company wants to build custom agents using Microsoft Copilot Studio to automate HR workflows. According to Microsoft's CAF access guidance, what licensing does Copilot Studio require?",
+      "options": [
+        { "text": "A standalone licence or an add-on licence for Copilot Studio, separate from Microsoft 365", "correct": true },
+        { "text": "Copilot Studio is included at no additional cost in every Microsoft 365 subscription" },
+        { "text": "Any Azure subscription includes access to Copilot Studio without additional licensing" },
+        { "text": "Copilot Studio requires the Microsoft 365 Copilot add-on and cannot be purchased separately" }
+      ],
+      "hint": {
+        "de": "Copilot Studio hat eigene Lizenzoptionen — eigenständig oder als Add-on.",
+        "en": "Copilot Studio has its own licensing options — standalone or as an add-on."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft CAF erfordert Copilot Studio eine eigenständige Lizenz oder eine Add-on-Lizenz und ist nicht automatisch in Microsoft-365-Abonnements enthalten.",
+          "en": "Correct. Per the Microsoft CAF, Copilot Studio requires a standalone licence or an add-on licence, and is not automatically included in Microsoft 365 subscriptions."
+        },
+        "wrong": {
+          "de": "Richtig ist die eigenständige oder Add-on-Lizenz. Copilot Studio ist nicht in jedem M365-Abo enthalten, nicht über Azure zugänglich und nicht an die Copilot-Premium-Lizenz gebunden.",
+          "en": "The answer is the standalone or add-on licence. Copilot Studio is not included in every M365 subscription, not accessible via Azure, and not tied to the Copilot Premium add-on."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.barriers-facts",
+      "skill": "adopt.plan",
+      "focus": ["adoption-barriers"],
+      "type": "yesno",
+      "prompt": "A change management lead maps common risks before an AI adoption programme. Evaluate each statement.",
+      "statements": [
+        { "text": "AI projects are more likely to fail when organisations attempt implementations beyond their current AI maturity level.", "answer": true },
+        { "text": "Skills gaps in AI can slow project timelines and increase the risk of implementation failure.", "answer": true },
+        { "text": "Any team can successfully implement any AI use case regardless of prior AI experience or data availability.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage ignoriert die Bedeutung von Reifegrad und Daten für den Projekterfolg.",
+        "en": "One statement ignores the role of maturity level and data in project success."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Reifegradüberschreitung und Kompetenzlücken sind explizit genannte Risikofaktoren im Microsoft CAF.",
+          "en": "Judged correctly. Exceeding maturity level and skills gaps are explicitly named risk factors in the Microsoft CAF."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Das CAF empfiehlt ausdrücklich, Use Cases gegen den aktuellen Reifegrad und die verfügbaren Daten zu bewerten, bevor man beginnt. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: the CAF explicitly recommends evaluating use cases against the current maturity level and data availability before proceeding. The other statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.ai-access-requirements",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team", "licensing-billing"],
+      "type": "multi",
+      "prompt": "An IT procurement team reviews how to access Microsoft AI solutions. Which TWO correctly describe access requirements according to Microsoft's CAF?",
+      "options": [
+        { "text": "Microsoft Copilot requires a Microsoft 365 licence plus an additional Copilot licence", "correct": true },
+        { "text": "Microsoft Foundry is accessible through an Azure account, included in Azure AI services", "correct": true },
+        { "text": "Copilot Studio is included at no additional cost in every Microsoft 365 subscription" },
+        { "text": "GitHub Copilot requires a Microsoft 365 Copilot add-on licence as a prerequisite" }
+      ],
+      "hint": {
+        "de": "Copilot = M365 + Add-on; Foundry = Azure-Konto. Die anderen Aussagen beschreiben falsche Lizenzbedingungen.",
+        "en": "Copilot = M365 + add-on; Foundry = Azure account. The other options describe incorrect licensing."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft CAF erfordert Microsoft Copilot eine Microsoft-365-Lizenz mit zusätzlicher Copilot-Lizenz, und Microsoft Foundry ist über ein Azure-Konto zugänglich.",
+          "en": "Correct. Per the Microsoft CAF, Microsoft Copilot requires a Microsoft 365 licence with an additional Copilot licence, and Microsoft Foundry is accessible through an Azure account."
+        },
+        "wrong": {
+          "de": "Richtig sind Microsoft Copilot (M365 + Add-on) und Foundry (Azure-Konto). Copilot Studio hat eigene Lizenzoptionen und ist nicht in M365 enthalten. GitHub Copilot hat unabhängige Lizenzanforderungen und benötigt keine Copilot-Add-on-Lizenz.",
+          "en": "The answers are Microsoft Copilot (M365 + add-on) and Foundry (Azure account). Copilot Studio has its own licence options and is not included in M365. GitHub Copilot has independent licensing and does not require the Copilot add-on."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    }
+  ]
+}

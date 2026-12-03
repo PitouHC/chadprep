@@ -1,0 +1,703 @@
+{
+  "schema": 1,
+  "exam": "ab-731",
+  "caseStudies": [
+    {
+      "id": "ab731.case.tailspin-analytics",
+      "title": "Tailspin Analytics",
+      "sections": [
+        {
+          "heading": "Overview",
+          "text": "Tailspin Analytics is a data and AI consulting firm with 400 specialists. It builds custom AI solutions for clients in finance and legal services.\n\nThe firm uses Azure and Microsoft 365 heavily. Its engineering team is evaluating Microsoft Foundry for new client projects."
+        },
+        {
+          "heading": "Current situation",
+          "text": "- A financial client needs to extract structured data (amounts, dates, counterparties) from thousands of scanned PDF contracts.\n- A legal client wants a knowledge assistant that searches across a large library of legal briefs and case files, combining keyword and semantic search.\n- The engineering team is building a client-facing chatbot that must run on custom code and a custom agent framework; the team needs a managed endpoint and observability, but wants full control over the agent runtime.\n- One high-volume production workload requires consistent, predictable model response times during business hours."
+        },
+        {
+          "heading": "Requirements",
+          "text": "- Select the right Foundry Tool for processing scanned PDF contracts.\n- Select the right Foundry Tool for the legal knowledge assistant.\n- Choose the agent type in Foundry that lets the team bring its own code and framework.\n- Choose the Foundry billing model that best suits the high-volume production workload needing predictable latency."
+        }
+      ]
+    },
+    {
+      "id": "ab731.case.woodcroft-industries",
+      "title": "Woodcroft Industries",
+      "sections": [
+        {
+          "heading": "Overview",
+          "text": "Woodcroft Industries is a mid-sized manufacturer of precision metal components with 1,800 employees across two production sites in Stuttgart and Brno. The company supplies automotive and aerospace clients.\n\nAll office staff use Microsoft 365 E3. The IT department is evaluating AI to address several business challenges."
+        },
+        {
+          "heading": "Current situation",
+          "text": "- One production line has an above-average defect rate. Inspectors check every part visually, which is slow and inconsistent.\n- The customer support team handles about 300 email inquiries per day. Most answers require searching the same set of maintenance manuals and product specifications.\n- The sales team builds demand forecasts manually in Excel by analysing three years of order history. The process takes two days each month and is frequently inaccurate.\n- Incoming customer orders are routed manually to the correct production line by a coordinator, who also triggers three separate ERP updates per order."
+        },
+        {
+          "heading": "Requirements",
+          "text": "- Automate defect detection on the production line using image analysis.\n- Give customer support agents AI assistance for drafting email replies and summarising threads, directly inside Outlook.\n- Classify demand forecasting and order routing as AI use cases and choose the right Microsoft AI category for each.\n- Ensure any document Q&A assistant only surfaces content that the requesting user is authorised to access."
+        }
+      ]
+    },
+    {
+      "id": "ab731.case.northbrook-retail",
+      "title": "Northbrook Retail",
+      "sections": [
+        {
+          "heading": "Overview",
+          "text": "Northbrook Retail is an online and brick-and-mortar retailer with 3,200 employees. It sells home furnishings across Germany and Austria.\n\nAll employees have Microsoft 365 E3 licences. The business is planning a phased Copilot rollout and must choose the right licence tier and experience for different teams."
+        },
+        {
+          "heading": "Current situation",
+          "text": "- The marketing team writes product descriptions, promotional emails, and campaign briefs. They work primarily in Word and Outlook.\n- A category manager compiles weekly meeting notes in OneNote and wants AI to help draft plans and ideas from those notes.\n- The market research team needs to produce comprehensive competitive analysis reports that combine public web data with internal sales notes and category files.\n- The IT team is evaluating whether to build a custom agent for the company's internal product FAQ, to be deployed on the company intranet and in Teams.\n- The compliance team wants confirmation that all Copilot experiences protect data under Microsoft's enterprise agreements."
+        },
+        {
+          "heading": "Requirements",
+          "text": "- Give marketing and category management staff AI assistance grounded automatically in their emails, files, and meetings, without manual uploads.\n- Enable market researchers to produce multi-source, cited competitive analysis reports.\n- Build a custom agent for the product FAQ that can be published to both the intranet website and Teams.\n- Confirm that all Copilot experiences used are covered by Enterprise Data Protection when staff sign in with their Microsoft Entra accounts."
+        }
+      ]
+    },
+    {
+      "id": "ab731.case.meridian-advisory",
+      "title": "Meridian Advisory",
+      "sections": [
+        {
+          "heading": "Overview",
+          "text": "Meridian Advisory is a professional services firm with 2,000 consultants spread across offices in Frankfurt, Amsterdam, and Warsaw. The firm advises mid-market companies on digital strategy, finance, and operations.\n\nAll staff use Microsoft 365 E3. The IT department has started an AI readiness assessment."
+        },
+        {
+          "heading": "Current situation",
+          "text": "- Consultants spend significant time searching internal knowledge bases, previous project reports, and emails to prepare client deliverables.\n- The firm has no structured AI adoption or governance programme.\n- A partner group wants to build a client-facing AI assistant that answers questions about the firm's methodologies using internal documents.\n- The compliance team is concerned about data privacy and responsible AI practices.\n- Two senior analysts want to run deep market research combining public web sources with internal analyst notes."
+        },
+        {
+          "heading": "Requirements",
+          "text": "- Equip all consultants with an AI experience that can automatically draw on their emails, files, and meetings without requiring them to upload files manually.\n- Create a client-facing agent grounded in internal methodology documents, deployable to the firm's website.\n- Enable deep multi-source research for the analyst team.\n- Establish a governance body to oversee AI use and define responsible AI boundaries for all teams.\n- Ensure any AI solution meets Microsoft's responsible AI standards."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "ab731.case.meridian-license",
+      "skill": "microsoft.copilot",
+      "focus": ["copilot-versions", "ms-graph", "meridian-advisory"],
+      "caseStudy": "ab731.case.meridian-advisory",
+      "type": "single",
+      "prompt": "Meridian Advisory wants all consultants to have Copilot automatically draw on their emails, files, and meetings without uploading anything manually. Which Copilot license tier meets this requirement?",
+      "options": [
+        { "text": "Microsoft 365 Copilot add-on (Premium)", "correct": true },
+        { "text": "Copilot Chat (Basic) included with Microsoft 365 E3" },
+        { "text": "Microsoft Copilot Studio per-user license" },
+        { "text": "Microsoft Security Copilot" }
+      ],
+      "hint": {
+        "de": "Automatisches Graph-Grounding ohne manuelles Hochladen von Dateien.",
+        "en": "Automatic Graph grounding without manually uploading files."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Nur das Microsoft-365-Copilot-Add-on (Premium) groundet Antworten automatisch in Organisationsdaten über Microsoft Graph, also E-Mails, Dateien, Meetings und Kalender, ohne dass Nutzer etwas hochladen müssen.",
+          "en": "Correct. Only the Microsoft 365 Copilot add-on (Premium) grounds responses automatically in organisational data through Microsoft Graph — emails, files, meetings, and calendars — without users having to upload anything."
+        },
+        "wrong": {
+          "de": "Richtig ist das Copilot-Add-on. Copilot Chat (Basic) ist im E3 enthalten, hat aber keinen automatischen Graph-Zugriff. Copilot Studio baut Agents, und Security Copilot ist für Security-Teams.",
+          "en": "The answer is the Copilot add-on. Copilot Chat (Basic) is included with E3 but has no automatic Graph access. Copilot Studio builds agents, and Security Copilot is for security teams."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.meridian-client-agent",
+      "skill": "microsoft.copilot",
+      "focus": ["copilot-studio", "build-buy-extend", "meridian-advisory"],
+      "caseStudy": "ab731.case.meridian-advisory",
+      "type": "single",
+      "prompt": "The partner group at Meridian Advisory wants to build a client-facing agent grounded in the firm's internal methodology documents and deploy it to the firm's website. Which tool should they use?",
+      "options": [
+        { "text": "Microsoft Copilot Studio, to build an agent and publish it to the website channel", "correct": true },
+        { "text": "Copilot in Word, to draft client-facing documents automatically" },
+        { "text": "Microsoft Foundry IQ (Azure AI Search), which is the client-facing agent builder" },
+        { "text": "Copilot Chat (Basic), which can be embedded directly on any external website" }
+      ],
+      "hint": {
+        "de": "Low-code Agent-Builder, der in externe Kanäle wie Websites veröffentlicht werden kann.",
+        "en": "Low-code agent builder that can be published to external channels such as websites."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Copilot Studio ist das grafische Low-Code-Studio, um Agents zu bauen und sie über Kanäle wie Websites zu veröffentlichen. Die Agents verbinden sich über Connectors mit internen Datenquellen.",
+          "en": "Correct. Copilot Studio is the graphical low-code studio for building agents and publishing them to channels such as websites. Agents connect to internal data sources through connectors."
+        },
+        "wrong": {
+          "de": "Richtig ist Copilot Studio. Copilot in Word assistiert beim Schreiben, Foundry IQ ist ein Suchdienst, und Copilot Chat (Basic) ist kein einbettbarer Agent-Builder für Websites.",
+          "en": "The answer is Copilot Studio. Copilot in Word assists with writing, Foundry IQ is a search service, and Copilot Chat (Basic) is not an embeddable agent builder for external websites."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.meridian-researcher",
+      "skill": "microsoft.copilot",
+      "focus": ["researcher-analyst", "meridian-advisory"],
+      "caseStudy": "ab731.case.meridian-advisory",
+      "type": "single",
+      "prompt": "Two senior analysts at Meridian Advisory need to combine public web research with internal analyst notes to produce a comprehensive, source-cited market report. Which Copilot capability is best suited?",
+      "options": [
+        { "text": "Researcher agent, which draws from both web and internal work content", "correct": true },
+        { "text": "Standard Copilot chat, optimised for speed on quick daily tasks" },
+        { "text": "GitHub Copilot, designed for writing application code" },
+        { "text": "Copilot in Forms, designed for creating surveys and polls" }
+      ],
+      "hint": {
+        "de": "Tiefes Reasoning, Web und interne Quellen, quellengestützter Bericht.",
+        "en": "Deep reasoning, web and internal sources, source-cited report."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Der Researcher Agent ist für komplexe, mehrstufige Recherche-Aufgaben konzipiert. Er liefert quellengestützte Berichte aus Web-Daten und internen Arbeitsinhalten wie Dateien und Analyst-Notizen.",
+          "en": "Correct. Researcher agent is designed for complex, multi-step research tasks. It delivers source-cited reports from both web data and internal work content such as files and analyst notes."
+        },
+        "wrong": {
+          "de": "Richtig ist der Researcher Agent. Standard-Copilot-Chat ist für schnelle Alltagsaufgaben, GitHub Copilot für Coding, und Copilot in Forms für Umfragen.",
+          "en": "The answer is Researcher agent. Standard Copilot chat is for quick tasks, GitHub Copilot is for coding, and Copilot in Forms is for surveys."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/manage/researcher-agent"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.meridian-governance",
+      "skill": "adopt.responsible",
+      "focus": ["ai-council", "ai-governance", "meridian-advisory"],
+      "caseStudy": "ab731.case.meridian-advisory",
+      "type": "single",
+      "prompt": "Meridian Advisory wants to establish a central body to define responsible AI requirements and set common boundaries for all teams. What does Microsoft call this type of body?",
+      "options": [
+        { "text": "An AI Center of Excellence or equivalent central governance function", "correct": true },
+        { "text": "The external audit committee, which reviews financial controls" },
+        { "text": "The procurement board, which approves software spending" },
+        { "text": "The end-user support desk, which handles AI helpdesk tickets" }
+      ],
+      "hint": {
+        "de": "Eine zentrale Funktion, die Responsible-AI-Anforderungen und gemeinsame Grenzen definiert.",
+        "en": "A central function that defines Responsible AI requirements and common boundaries."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft Cloud Adoption Framework können Organisationen eine zentrale Governance-Funktion wie ein AI Center of Excellence etablieren, das Responsible-AI-Anforderungen und gemeinsame Grenzen definiert.",
+          "en": "Correct. Per the Microsoft Cloud Adoption Framework, organisations can establish a central governance function such as an AI Centre of Excellence that defines Responsible AI requirements and common boundaries."
+        },
+        "wrong": {
+          "de": "Richtig ist das AI Center of Excellence. Externes Audit-Komitee, Einkaufsabteilung und Support-Desk haben andere Mandate und sind nicht für die Definition von KI-Governance-Grenzen zuständig.",
+          "en": "The answer is an AI Centre of Excellence. External audit committee, procurement board, and support desk have different mandates and are not responsible for defining AI governance boundaries."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.meridian-fairness",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards", "meridian-advisory"],
+      "caseStudy": "ab731.case.meridian-advisory",
+      "type": "single",
+      "prompt": "Meridian Advisory's compliance team wants to ensure its AI recommendation tool does not disadvantage consultants from certain backgrounds when suggesting project assignments. Which Responsible AI principle directly addresses this?",
+      "options": [
+        { "text": "Fairness — AI systems should treat all people fairly", "correct": true },
+        { "text": "Reliability — AI systems should perform reliably and safely" },
+        { "text": "Transparency — AI systems should be understandable" },
+        { "text": "Accountability — people should be accountable for AI systems" }
+      ],
+      "hint": {
+        "de": "Gleichbehandlung unabhängig von Hintergrund oder Gruppe.",
+        "en": "Equal treatment regardless of background or group membership."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Das Fairness-Prinzip besagt, dass KI-Systeme alle Menschen fair behandeln sollen. Ein System, das bestimmte Gruppen bei Empfehlungen benachteiligt, verletzt genau dieses Prinzip.",
+          "en": "Correct. The fairness principle states that AI systems should treat all people fairly. A system that disadvantages certain groups in recommendations violates exactly this principle."
+        },
+        "wrong": {
+          "de": "Richtig ist Fairness. Reliability betrifft zuverlässige Funktion, Transparency die Verständlichkeit, und Accountability die menschliche Verantwortung. Ungleiche Behandlung nach Gruppenmerkmalen ist ein Fairness-Problem.",
+          "en": "The answer is fairness. Reliability concerns dependable operation, transparency concerns explainability, and accountability concerns human responsibility. Unequal treatment based on group characteristics is a fairness issue."
+        }
+      },
+      "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.meridian-foundry",
+      "skill": "microsoft.foundry",
+      "focus": ["foundry-platform", "build-buy-extend", "meridian-advisory"],
+      "caseStudy": "ab731.case.meridian-advisory",
+      "type": "single",
+      "prompt": "One Meridian Advisory practice wants to build a custom AI application with full control over model selection, data integration, and application logic — beyond what Copilot Studio's low-code experience offers. Which Microsoft platform should they use?",
+      "options": [
+        { "text": "Microsoft Foundry, the managed Azure platform for building custom AI applications and agents", "correct": true },
+        { "text": "Microsoft Copilot Studio, which is the right tool for all custom AI requirements" },
+        { "text": "GitHub Copilot, which builds enterprise AI platforms" },
+        { "text": "Microsoft 365 Copilot add-on, which adds custom development capabilities" }
+      ],
+      "hint": {
+        "de": "Wenn SaaS-Low-Code nicht reicht: Managed Azure-Plattform für mehr Kontrolle.",
+        "en": "When SaaS low-code is not enough: a managed Azure platform for more control."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Microsoft Foundry ist die managed Azure-Plattform, die man nutzt, wenn man mehr Kontrolle über Modelle, Application Logic und Datenintegration braucht, als Copilot Studio bietet.",
+          "en": "Correct. Microsoft Foundry is the managed Azure platform to use when you need more control over models, application logic, and data integration than Copilot Studio provides."
+        },
+        "wrong": {
+          "de": "Richtig ist Microsoft Foundry. Copilot Studio ist die Low-Code-Option, GitHub Copilot ist ein Coding-Assistent, und das Copilot-Add-on fügt keine Entwicklungsplattform hinzu.",
+          "en": "The answer is Microsoft Foundry. Copilot Studio is the low-code option, GitHub Copilot is a coding assistant, and the Copilot add-on does not add a development platform."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.wc-defect-ai-type",
+      "skill": "value.foundations",
+      "focus": ["genai-vs-ai", "woodcroft-industries"],
+      "caseStudy": "ab731.case.woodcroft-industries",
+      "type": "single",
+      "prompt": "Woodcroft's quality team wants to use AI to automatically detect surface defects on manufactured parts by analysing photos from the production line. Which type of AI is designed for this classification task?",
+      "options": [
+        { "text": "Traditional AI, which analyses data for predictions and classification", "correct": true },
+        { "text": "Generative AI, which creates new content from a user's request" },
+        { "text": "Microsoft Copilot Chat, which answers questions using web data" },
+        { "text": "Agentic AI, which pursues multi-step goals using tools" }
+      ],
+      "hint": {
+        "de": "Klassifizieren von Bilddaten in defekt/nicht defekt ist ein traditioneller KI-Use-Case.",
+        "en": "Classifying image data into defective/not-defective is a traditional AI use case."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Traditionelle (nicht-generative) KI analysiert Daten für einen definierten Zweck wie Vorhersagen, Klassifizierung und Anomalie-Erkennung. Bildklassifizierung für Qualitätskontrolle ist ein typischer Anwendungsfall.",
+          "en": "Correct. Traditional (non-generative) AI analyses data for a defined purpose such as predictions, classification, and anomaly detection. Image classification for quality control is a typical use case."
+        },
+        "wrong": {
+          "de": "Richtig ist traditionelle KI. Generative KI erzeugt Inhalte auf Anfrage, Copilot Chat ist ein Produktivitätsassistent, und Agentic AI verfolgt mehrstufige Ziele.",
+          "en": "The answer is traditional AI. Generative AI creates content on request, Copilot Chat is a productivity assistant, and agentic AI pursues multi-step goals."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.wc-support-copilot",
+      "skill": "microsoft.copilot",
+      "focus": ["copilot-m365", "woodcroft-industries"],
+      "caseStudy": "ab731.case.woodcroft-industries",
+      "type": "single",
+      "prompt": "Woodcroft's customer support agents spend most of their time drafting replies to emails and summarising long conversation threads. The company wants to give them AI assistance inside Outlook without buying additional infrastructure. Which experience fits?",
+      "options": [
+        { "text": "Copilot in Outlook, which drafts emails, summarises threads, and provides coaching tips", "correct": true },
+        { "text": "Microsoft Foundry, the developer platform for building custom Azure AI applications" },
+        { "text": "GitHub Copilot, designed for writing application code" },
+        { "text": "Foundry IQ (Azure AI Search), which indexes and retrieves documents" }
+      ],
+      "hint": {
+        "de": "Copilot direkt in Outlook für E-Mail-Entwürfe und Thread-Zusammenfassungen.",
+        "en": "Copilot directly inside Outlook for email drafting and thread summaries."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Copilot in Outlook kann E-Mails entwerfen, Threads zusammenfassen und Coaching-Tipps zu Klarheit, Stimmung und Ton geben, direkt in der App, ohne zusätzliche Infrastruktur.",
+          "en": "Correct. Copilot in Outlook can draft emails, summarise threads, and provide coaching tips on clarity, sentiment, and tone, directly inside the app without additional infrastructure."
+        },
+        "wrong": {
+          "de": "Richtig ist Copilot in Outlook. Foundry ist eine Entwicklerplattform, GitHub Copilot ist für Code, und Foundry IQ ist ein Suchdienst.",
+          "en": "The answer is Copilot in Outlook. Foundry is a developer platform, GitHub Copilot is for code, and Foundry IQ is a search service."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.wc-usecase-classify",
+      "skill": "adopt.plan",
+      "focus": ["adoption-team", "woodcroft-industries"],
+      "caseStudy": "ab731.case.woodcroft-industries",
+      "type": "single",
+      "prompt": "Woodcroft wants to build an AI system that automatically routes incoming customer orders to the correct production line and triggers updates in three back-end systems. How does the Microsoft CAF classify this use case?",
+      "options": [
+        { "text": "Business automation — it changes how the organisation operates and needs system integration", "correct": true },
+        { "text": "Individual work — it improves how individual employees work in existing tools" },
+        { "text": "Generative AI — it creates new orders based on a user's request" },
+        { "text": "Data analytics — it only produces reports and does not trigger any action" }
+      ],
+      "hint": {
+        "de": "Operative Prozessautomation mit Systemintegration, kein persönliches Produktivitätstool.",
+        "en": "Operational process automation with system integration, not a personal productivity tool."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Business-Automation-Use-Cases verändern, wie die Organisation arbeitet oder Wert liefert, und erfordern oft die Integration mit anderen Systemen. Das trifft auf automatisiertes Routing zu.",
+          "en": "Correct. Business automation use cases change how the organisation operates or delivers value, and often need integration with other systems. Automated order routing fits this definition."
+        },
+        "wrong": {
+          "de": "Richtig ist Business Automation. Individual-Work-Use-Cases verbessern die persönliche Produktivität in bestehenden Apps. Hier geht es um Prozessautomation mit Systemintegration.",
+          "en": "The answer is business automation. Individual work use cases improve personal productivity in existing tools. This is process automation with system integration."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.wc-grounding-facts",
+      "skill": "value.capabilities",
+      "focus": ["grounding-rag", "woodcroft-industries"],
+      "caseStudy": "ab731.case.woodcroft-industries",
+      "type": "yesno",
+      "prompt": "Woodcroft wants an AI assistant that answers questions from its internal maintenance manuals. The team debates how grounding and access control work. Evaluate each statement.",
+      "statements": [
+        { "text": "Using RAG, the assistant grounds its answers in the maintenance manuals rather than only the model's training data.", "answer": true },
+        { "text": "Access control is still required: the retrieval system must only return documents the user is authorised to see.", "answer": true },
+        { "text": "Once documents are indexed for RAG, any user in any organisation can query them without restriction.", "answer": false }
+      ],
+      "hint": {
+        "de": "RAG groundet in eigenen Inhalten, aber Zugriffskontrolle bleibt nötig.",
+        "en": "RAG grounds in your own content, but access control is still required."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. RAG ermöglicht Grounding in eigenen Dokumenten, und Zugriffskontrolle ist weiterhin nötig.",
+          "en": "Judged correctly. RAG enables grounding in your own documents, and access control is still required."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Private Inhalte für ein LLM zu öffnen erfordert granulare Zugriffskontrolle; indizierte Inhalte sind nicht automatisch für alle zugänglich. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: opening private content to an LLM requires granular access control; indexed content is not automatically accessible to everyone. The other statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.nb-license",
+      "skill": "microsoft.copilot",
+      "focus": ["copilot-versions", "ms-graph", "northbrook-retail"],
+      "caseStudy": "ab731.case.northbrook-retail",
+      "type": "single",
+      "prompt": "Northbrook Retail wants marketing and category staff to have Copilot automatically draw on their emails, files, and meetings without uploading anything manually. Which licence tier is required?",
+      "options": [
+        { "text": "Microsoft 365 Copilot add-on (Premium)", "correct": true },
+        { "text": "Copilot Chat (Basic) included with Microsoft 365 E3" },
+        { "text": "Microsoft Copilot Studio standalone licence" },
+        { "text": "GitHub Copilot, which provides AI for all Microsoft 365 tasks" }
+      ],
+      "hint": {
+        "de": "Automatisches Graph-Grounding ohne manuelles Upload erfordert das Add-on.",
+        "en": "Automatic Graph grounding without manual uploads requires the add-on."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Nur das Microsoft-365-Copilot-Add-on (Premium) groundet Antworten automatisch in Organisationsdaten über Microsoft Graph. Copilot Chat (Basic) erfordert manuelles Hochladen.",
+          "en": "Correct. Only the Microsoft 365 Copilot add-on (Premium) grounds responses automatically in organisational data through Microsoft Graph. Copilot Chat (Basic) requires manual uploads."
+        },
+        "wrong": {
+          "de": "Richtig ist das Add-on. Copilot Chat (Basic) hat keinen automatischen Graph-Zugriff, Copilot Studio baut Agents, und GitHub Copilot ist ein Coding-Assistent.",
+          "en": "The answer is the add-on. Copilot Chat (Basic) has no automatic Graph access, Copilot Studio builds agents, and GitHub Copilot is a coding assistant."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.nb-onenote",
+      "skill": "microsoft.copilot",
+      "focus": ["copilot-m365", "northbrook-retail"],
+      "caseStudy": "ab731.case.northbrook-retail",
+      "type": "single",
+      "prompt": "The category manager at Northbrook stores weekly meeting notes in Microsoft OneNote and wants AI to help draft plans and ideas from those notes. What can Copilot in OneNote do?",
+      "options": [
+        { "text": "Draft plans, ideas, and lists", "correct": true },
+        { "text": "Transcribe audio recordings from meetings" },
+        { "text": "Create slide presentations from scratch" },
+        { "text": "Analyse spreadsheet data and generate formulas" }
+      ],
+      "hint": {
+        "de": "Pläne, Ideen und Listen entwerfen.",
+        "en": "Draft plans, ideas, and lists."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Copilot in OneNote kann Pläne, Ideen und Listen entwerfen.",
+          "en": "Correct. Copilot in OneNote can draft plans, ideas, and lists."
+        },
+        "wrong": {
+          "de": "Richtig ist Entwurf von Plänen, Ideen und Listen. Audio-Transkription ist Teams, Präsentationen erstellen ist PowerPoint, und Formeln berechnen ist Excel.",
+          "en": "The answer is drafting plans, ideas, and lists. Audio transcription belongs to Teams, creating presentations to PowerPoint, and formula generation to Excel."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.nb-researcher",
+      "skill": "microsoft.copilot",
+      "focus": ["researcher-analyst", "northbrook-retail"],
+      "caseStudy": "ab731.case.northbrook-retail",
+      "type": "single",
+      "prompt": "Northbrook's market research team needs a comprehensive competitive analysis combining public web data with internal sales notes and category files, delivered as a cited report. Which Copilot capability is designed for this?",
+      "options": [
+        { "text": "Researcher agent, which delivers source-cited reports from both web and work content", "correct": true },
+        { "text": "Standard Copilot chat, optimised for speed on quick daily tasks" },
+        { "text": "Copilot in Forms, which creates surveys and polls" },
+        { "text": "Copilot Chat (Basic), which grounds responses only in public web data" }
+      ],
+      "hint": {
+        "de": "Tiefes Reasoning, Web und interne Quellen, quellengestützter Bericht.",
+        "en": "Deep reasoning, web and internal sources, source-cited report."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Der Researcher Agent ist für komplexe, mehrstufige Recherche-Aufgaben konzipiert. Er liefert quellengestützte Berichte aus Web-Daten und internen Arbeitsinhalten wie Dateien und Analyst-Notizen.",
+          "en": "Correct. Researcher agent is designed for complex, multi-step research tasks. It delivers source-cited reports from both web data and internal work content such as files and analyst notes."
+        },
+        "wrong": {
+          "de": "Richtig ist der Researcher Agent. Standard-Copilot-Chat ist für schnelle Alltagsaufgaben, Copilot in Forms für Umfragen, und Copilot Chat (Basic) hat keinen automatischen Zugriff auf Organisationsdaten.",
+          "en": "The answer is Researcher agent. Standard Copilot chat is for quick tasks, Copilot in Forms is for surveys, and Copilot Chat (Basic) has no automatic access to organisational data."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/manage/researcher-agent"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.nb-custom-agent",
+      "skill": "microsoft.copilot",
+      "focus": ["copilot-studio", "build-buy-extend", "northbrook-retail"],
+      "caseStudy": "ab731.case.northbrook-retail",
+      "type": "single",
+      "prompt": "Northbrook's IT team wants to build a custom product FAQ agent and deploy it to both the company intranet website and Microsoft Teams. Which tool is designed for building and publishing agents to multiple channels?",
+      "options": [
+        { "text": "Microsoft Copilot Studio, which publishes agents to channels including websites and Teams", "correct": true },
+        { "text": "Microsoft Foundry, which is used for custom Azure-hosted AI but does not publish to Teams or websites" },
+        { "text": "Copilot Chat (Basic), which is an end-user chat experience, not an agent builder" },
+        { "text": "GitHub Copilot, which is designed for writing application code" }
+      ],
+      "hint": {
+        "de": "Low-code Agent-Builder, der in externe Kanäle wie Websites und Teams veröffentlicht.",
+        "en": "Low-code agent builder that publishes to external channels such as websites and Teams."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. In Copilot Studio gebaute Agents können über Kanäle wie Teams, Websites und mobile Apps veröffentlicht werden.",
+          "en": "Correct. Agents built in Copilot Studio can be published to channels such as Teams, websites, and mobile apps."
+        },
+        "wrong": {
+          "de": "Richtig ist Copilot Studio. Foundry ist für tief angepasste Azure-Anwendungen ohne nativen Channel-Publish, Copilot Chat ist kein Agent-Builder, und GitHub Copilot ist für Code.",
+          "en": "The answer is Copilot Studio. Foundry is for deeply customised Azure applications without native channel publishing, Copilot Chat is not an agent builder, and GitHub Copilot is for code."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.nb-edp",
+      "skill": "microsoft.copilot",
+      "focus": ["integrated-ai", "copilot-versions", "northbrook-retail"],
+      "caseStudy": "ab731.case.northbrook-retail",
+      "type": "yesno",
+      "prompt": "Northbrook's compliance team verifies data protection for the Copilot rollout. Evaluate each statement.",
+      "statements": [
+        { "text": "Copilot Chat (Basic), Microsoft 365 Copilot (Basic), and Microsoft 365 Copilot (Premium) are all protected by Enterprise Data Protection when users sign in with a Microsoft Entra account.", "answer": true },
+        { "text": "With Enterprise Data Protection, prompts and responses are protected by the same contractual terms Microsoft applies to emails in Exchange and files in SharePoint.", "answer": true },
+        { "text": "Enterprise Data Protection only applies to Microsoft 365 Copilot (Premium) and does not cover Copilot Chat (Basic).", "answer": false }
+      ],
+      "hint": {
+        "de": "EDP gilt für alle Copilot-Erfahrungen, wenn Nutzer sich mit Entra anmelden.",
+        "en": "EDP applies to all Copilot experiences when users sign in with Entra."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. EDP gilt für alle drei Erfahrungen, und Prompts und Antworten werden unter denselben vertraglichen Bedingungen wie Exchange-E-Mails geschützt.",
+          "en": "Judged correctly. EDP applies to all three experiences, and prompts and responses are protected under the same contractual terms as Exchange emails."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: EDP gilt für Copilot Chat (Basic), Microsoft 365 Copilot (Basic) und (Premium) gleichermaßen, sobald Nutzer sich mit einem Microsoft-Entra-Konto anmelden. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: EDP applies to Copilot Chat (Basic), Microsoft 365 Copilot (Basic), and (Premium) equally when users sign in with a Microsoft Entra account. The other statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.ta-azure-vision",
+      "skill": "microsoft.foundry",
+      "focus": ["azure-vision", "tailspin-analytics"],
+      "caseStudy": "ab731.case.tailspin-analytics",
+      "type": "single",
+      "prompt": "Tailspin Analytics needs to extract structured data from thousands of scanned PDF contracts. Which Foundry Tool handles visual content such as images and scanned documents?",
+      "options": [
+        { "text": "Azure Vision in Foundry Tools", "correct": true },
+        { "text": "Foundry IQ (Azure AI Search), which indexes and retrieves text" },
+        { "text": "Microsoft Copilot Chat, which answers questions using web data" },
+        { "text": "Microsoft Foundry's model router, which selects the fastest text model" }
+      ],
+      "hint": {
+        "de": "Visuelle Inhalte aus Bildern und Dokumenten extrahieren.",
+        "en": "Extract visual content from images and documents."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Azure Vision in Foundry Tools verarbeitet visuelle Inhalte und extrahiert Text und Daten aus Bildern und Dokumenten wie gescannten PDFs.",
+          "en": "Correct. Azure Vision in Foundry Tools processes visual content and extracts text and data from images and documents such as scanned PDFs."
+        },
+        "wrong": {
+          "de": "Richtig ist Azure Vision. Foundry IQ indiziert und durchsucht Text, Copilot Chat ist ein Produktivitätsassistent, und der Model Router wählt Textmodelle aus.",
+          "en": "The answer is Azure Vision. Foundry IQ indexes and retrieves text, Copilot Chat is a productivity assistant, and the model router selects text models."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
+        "https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.ta-search-grounding",
+      "skill": "microsoft.foundry",
+      "focus": ["ai-search", "tailspin-analytics"],
+      "caseStudy": "ab731.case.tailspin-analytics",
+      "type": "single",
+      "prompt": "The legal client's knowledge assistant must search a large library of legal briefs using both keyword and semantic matching. Which Foundry Tool provides this hybrid search capability?",
+      "options": [
+        { "text": "Foundry IQ (Azure AI Search), which supports full-text, vector, and hybrid queries", "correct": true },
+        { "text": "Azure Vision in Foundry Tools, which analyses visual content" },
+        { "text": "Microsoft Foundry's billing engine, which meters token consumption" },
+        { "text": "GitHub Copilot, which assists developers writing application code" }
+      ],
+      "hint": {
+        "de": "Volltextsuche plus Vektorsuche in einem Dienst.",
+        "en": "Full-text search plus vector search in one service."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Foundry IQ (Azure AI Search) unterstützt Full-Text-, Vektor-, Hybrid- und Multimodal-Abfragen und verbindet Agents und LLMs mit Unternehmens- und Web-Inhalten.",
+          "en": "Correct. Foundry IQ (Azure AI Search) supports full-text, vector, hybrid, and multimodal queries, connecting agents and LLMs to enterprise and web content."
+        },
+        "wrong": {
+          "de": "Richtig ist Foundry IQ. Azure Vision verarbeitet visuelle Inhalte, die Billing-Engine misst Tokens, und GitHub Copilot ist für Code.",
+          "en": "The answer is Foundry IQ. Azure Vision processes visual content, the billing engine meters tokens, and GitHub Copilot is for code."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.ta-hosted-agent",
+      "skill": "microsoft.foundry",
+      "focus": ["foundry-platform", "tailspin-analytics"],
+      "caseStudy": "ab731.case.tailspin-analytics",
+      "type": "single",
+      "prompt": "The engineering team at Tailspin wants to run its client chatbot on a custom agent framework with full control over the runtime, while still using Foundry's managed endpoint and observability. Which agent type in Foundry supports this?",
+      "options": [
+        { "text": "A hosted agent, where the team brings its own code or framework in a container", "correct": true },
+        { "text": "A prompt agent, which is fully declarative and requires no application code" },
+        { "text": "A batch agent, which only processes large offline jobs with no endpoint" },
+        { "text": "Copilot Chat, which runs on Microsoft's infrastructure with no custom runtime" }
+      ],
+      "hint": {
+        "de": "Eigener Code und Framework, aber Foundry hostet den Endpunkt.",
+        "en": "Your own code and framework, but Foundry hosts the endpoint."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Ein Hosted Agent erlaubt es dem Team, eigenen Code oder ein eigenes Framework als Container mitzubringen; Foundry stellt den managed Endpunkt, Skalierung, Identität und Observability bereit.",
+          "en": "Correct. A hosted agent lets the team bring their own code or framework packaged as a container; Foundry provides the managed endpoint, scaling, identity, and observability."
+        },
+        "wrong": {
+          "de": "Richtig ist der Hosted Agent. Ein Prompt Agent ist deklarativ ohne eigenen Code, Batch verarbeitet Offline-Jobs, und Copilot Chat bietet keinen custom Runtime.",
+          "en": "The answer is the hosted agent. A prompt agent is declarative with no custom code, batch processes offline jobs, and Copilot Chat offers no custom runtime."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.ta-billing",
+      "skill": "microsoft.foundry",
+      "focus": ["foundry-platform", "tailspin-analytics"],
+      "caseStudy": "ab731.case.tailspin-analytics",
+      "type": "single",
+      "prompt": "One of Tailspin's production workloads sends thousands of requests during business hours and requires consistent, predictable model response times. Which Foundry billing model is designed for this?",
+      "options": [
+        { "text": "Provisioned throughput, billed hourly for dedicated capacity", "correct": true },
+        { "text": "Pay-as-you-go token billing, designed for unpredictable or low usage" },
+        { "text": "Commitment tiers, which provide a fixed quota with an overage rate" },
+        { "text": "Batch billing, designed for large jobs with a 24-hour turnaround" }
+      ],
+      "hint": {
+        "de": "Dedizierte Kapazität, voraussehbare Latenz, stündliche Abrechnung.",
+        "en": "Dedicated capacity, predictable latency, hourly billing."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Provisioned Throughput ist für Produktionsworkloads konzipiert, die dedizierte Kapazität und voraussehbare Latenz brauchen. Die Abrechnung erfolgt stündlich pro PTU.",
+          "en": "Correct. Provisioned throughput is designed for production workloads that need dedicated capacity and predictable latency, billed hourly per PTU."
+        },
+        "wrong": {
+          "de": "Richtig ist Provisioned Throughput. Pay-as-you-go eignet sich für unvorhersehbare Nutzung, Commitment Tiers für planbare Volumina ohne dedizierte Kapazität, und Batch für asynchrone Jobs.",
+          "en": "The answer is provisioned throughput. Pay-as-you-go suits unpredictable usage, commitment tiers for predictable volume without dedicated capacity, and batch for asynchronous jobs."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.ta-foundry-facts",
+      "skill": "microsoft.foundry",
+      "focus": ["foundry-platform", "tailspin-analytics"],
+      "caseStudy": "ab731.case.tailspin-analytics",
+      "type": "yesno",
+      "prompt": "Before recommending Foundry to its clients, Tailspin's team reviews key platform facts. Evaluate each statement.",
+      "statements": [
+        { "text": "Microsoft Foundry provides unified role-based access control, networking, and policies under one Azure resource provider.", "answer": true },
+        { "text": "The Foundry Models catalogue includes models from Microsoft, OpenAI, Anthropic, Meta, and others.", "answer": true },
+        { "text": "Provisioned throughput deployments can be paused to stop billing without deleting the deployment.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage behauptet, Provisioned Throughput könne pausiert werden.",
+        "en": "One statement claims provisioned throughput can be paused."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Foundry bietet einheitliches RBAC und Networking, und der Katalog enthält mehr als 10.000 Modelle verschiedener Anbieter.",
+          "en": "Judged correctly. Foundry provides unified RBAC and networking, and the catalogue contains more than 10,000 models from multiple vendors."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Provisioned-Throughput-Deployments können nicht pausiert werden; die Abrechnung stoppt erst beim Löschen des Deployments. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: provisioned throughput deployments cannot be paused; billing stops only when you delete the deployment. The other statements are true."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
+        "https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    }
+  ]
+}

@@ -8,13 +8,20 @@ A static web app for Microsoft 365 certification practice. Owner: Christoph Hoor
 
 ## Hard rules for questions
 
-- Never write or paraphrase real exam questions, and never use braindump sources. Questions come from Microsoft Learn facts only.
+- Never write or paraphrase real exam questions, and never use braindump sources. Questions come from official Microsoft documentation only (learn.microsoft.com and other official Microsoft domains). Forums and community sites are excluded (e.g. techcommunity.microsoft.com, learn.microsoft.com/answers); `tools/validate.py` enforces the allowed hosts.
 - Every question gets at least one `sources` link that actually supports the answer. Check the fact on the page before writing the question. If you can't verify it, don't write the question.
 - Prompts and options in English. Hints and explanations in German and English (`{"de": ..., "en": ...}`). German: natural, direct, "du" form, English technical terms as in the Microsoft docs.
 - `explain.wrong` names the right answer and explains the trap.
 - Ids are permanent. Never rename or reuse an id. New ids: `<exam>.<topic>.<slug>`.
 - `outline` = the exam's current `outline.version`, `reviewed` = today.
 - Run `python tools/validate.py --stats` after every change; it must report 0 errors.
+
+## Adding or extending an exam
+
+- Each exam has `content/<id>/exam.json` (derived from the official study guide, `outline.version` = the "skills measured as of" date), a `plan.json` (target questions per skill), and `questions/` with one file per skill.
+- Questions are written weighted, not by topic preference: `python tools/plan.py <id>` names the next skill, batch size and type mix from the outline weights.
+- The `chadprep-author` skill writes one batch per run (plan → research → write → `tools/add_batch.py`). Run many batches with `pwsh tools/author-loop.ps1 <id>` (fresh session per batch) until `python tools/plan.py <id> --done`; don't use `/loop`, its context grows with every batch.
+- Thin sources: mark a skill `"capped"` in `plan.json` instead of inventing facts; `plan.py` redistributes the remainder to skills with more documented surface.
 
 ## Code
 

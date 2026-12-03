@@ -6,11 +6,16 @@ Thanks for helping. Most contributions are questions, so this guide is mostly ab
 
 Every Microsoft exam starts with an agreement that forbids sharing its questions. That includes questions you remember from your own attempt, rewritten ones, and anything from braindump sites. **Pull requests that contain or paraphrase real exam questions will be closed.**
 
-Write questions from the documentation instead: take a fact from Microsoft Learn, build a realistic admin scenario around it, and link the page.
+Write questions from the documentation instead: take a fact from official Microsoft documentation, build a realistic scenario around it, and link the page.
+
+Sources must be official Microsoft documentation. Forums and community content are **not** allowed, because they carry administrators' assumptions and half-knowledge that lead to inconsistent or wrong questions. `tools/validate.py` enforces this:
+
+- **Allowed hosts:** `learn.microsoft.com`, `microsoft.com`, `azure.microsoft.com`, `adoption.microsoft.com`, `support.microsoft.com`.
+- **Blocked** (even on an allowed host): `learn.microsoft.com/answers` (Q&A), any `/t5/` community thread, `techcommunity.microsoft.com`, and anything outside the allowed Microsoft hosts (Stack Overflow, Reddit, braindump sites …).
 
 ## How a question looks
 
-Questions live in `content/<exam>/questions/*.json`. One file per focus topic is a good size (e.g. `teams-phone.json`). A new file must be listed in `questionFiles` of the exam's `exam.json`.
+Questions live in `content/<exam>/questions/*.json`, and every file must be listed in `questionFiles` of the exam's `exam.json`. New exams use one file per skill (see [Adding an exam](#adding-an-exam)); older exams like MS-700 group by focus topic (e.g. `teams-phone.json`).
 
 ```json
 {
@@ -46,7 +51,7 @@ Questions live in `content/<exam>/questions/*.json`. One file per focus topic is
 | `statements` | For `yesno`: `{ "text": "...", "answer": true }`. The app shuffles them too, so explanations must not refer to "the first/second/third statement". Vary the pattern: not every series should have exactly one "No". |
 | `hint` | Optional. A nudge, not the answer. |
 | `explain` | Required. `correct` is shown after a right answer, `wrong` after a wrong one. `wrong` must say what the right answer is and why the trap is a trap. German and English; one language is fine for a first PR, the app shows a note. |
-| `sources` | At least one link, preferably Microsoft Learn. |
+| `sources` | At least one link to official Microsoft documentation that supports the answer (see the allowed/blocked hosts above). No forums. |
 | `outline` | The `outline.version` of `exam.json` you wrote the question for. When Microsoft updates the outline, the validator lists every question that needs a review. |
 | `reviewed` | Date you last checked the question against its sources. |
 
@@ -77,10 +82,23 @@ Usual sections: Overview, Existing environment, Planned changes, Requirements, P
 
 ## Adding an exam
 
-1. Create `content/<exam-id>/exam.json` (see `schema/exam.schema.json`). Copy domains, weights and skill groups from the official study guide and set `outline.version` to its date.
+1. Create `content/<exam-id>/exam.json` (see `schema/exam.schema.json`). Copy domains, weights and skill groups from the official study guide and set `outline.version` to its "skills measured as of" date.
 2. Add the exam to `content/catalog.json`.
-3. Add question files and list them in `questionFiles`.
+3. Add one question file per skill (`questions/<skill-with-dash>.json`, e.g. `microsoft-copilot.json`) and list them in `questionFiles`. An empty `"questions": []` is fine while the exam is being built.
 4. For a retired exam set `"status": "retired"` and `"successor"` to the new exam's id.
+
+### Writing questions weighted by the outline
+
+So an exam matches its outline from the start (rather than over-investing in one topic), questions are planned, not written ad hoc:
+
+1. `python tools/plan.py <exam> --init 250` writes a `content/<exam>/plan.json` skeleton for a target of 250 questions. Set each skill's `bullets` to the number of sub-bullets it has in the study guide; the target per skill is the domain's weight share split by those bullets. A skill can instead carry an explicit `"target"`, or a `"capped": <n>` ceiling when Microsoft documentation is too thin to fill it honestly — `plan.py` redistributes a capped skill's remainder.
+2. `python tools/plan.py <exam>` shows target vs. actual per skill (actual is counted live from the files, so an interrupted run just continues), the type mix, the case-study count, and the next batch to write.
+3. The `chadprep-author` skill writes one batch per run. To fill an exam automatically, run this in a terminal:
+   ```
+   pwsh tools/author-loop.ps1 <exam-id>
+   ```
+   For example: `pwsh tools/author-loop.ps1 ab-731 -MaxRuns 5`. Every batch runs in a fresh headless Claude Code session, so the context stays small; a single `/loop` session keeps growing and costs many times the tokens. The script stops when `python tools/plan.py <exam> --done` reports complete, after two runs without new questions, or after `-MaxRuns`, and logs token usage per run to `.claude/author-logs/`.
+4. Helpers the skill uses so it never has to read whole files: `python tools/plan.py <exam> --coverage [skill]` (existing questions of a skill, focus gaps, sources used, a style example), `python tools/cache.py <exam> list|show|add` (the research cache of verified facts), and `python tools/add_batch.py <exam> <batch.json>` (adds a whole batch, validates, and writes nothing if there is an error).
 
 ## Before you open a pull request
 

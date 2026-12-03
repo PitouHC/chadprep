@@ -11,6 +11,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -21,6 +22,38 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LANGS = ("de", "en")
 STATUSES = ("active", "beta", "retired")
 TYPES = ("single", "multi", "yesno")
+
+# Sources must be official Microsoft documentation. Forums and community
+# content are excluded: they carry administrators' assumptions and half-knowledge,
+# which lead to inconsistent or wrong questions. See CONTRIBUTING.md.
+ALLOWED_SOURCE_HOSTS = (
+    "learn.microsoft.com",
+    "microsoft.com",
+    "azure.microsoft.com",
+    "adoption.microsoft.com",
+    "support.microsoft.com",
+)
+# Forum / community hosts that sit under an allowed domain (so the suffix match
+# below would otherwise let them through). These are blocked outright.
+BLOCKED_SOURCE_HOSTS = ("techcommunity.microsoft.com", "answers.microsoft.com")
+# Forum / community paths that live on otherwise allowed hosts.
+BLOCKED_SOURCE_PATHS = ("/answers", "/t5/")
+
+
+def source_problem(url):
+    """Return a reason string if the source URL is not acceptable, else None."""
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return f"source is not an https URL: {url}"
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    if any(host == h or host.endswith("." + h) for h in BLOCKED_SOURCE_HOSTS):
+        return f"source is a forum/community page (not allowed): {url}"
+    if not any(host == h or host.endswith("." + h) for h in ALLOWED_SOURCE_HOSTS):
+        return f"source is not official Microsoft documentation: {url}"
+    path = parts.path.lower()
+    if any(b in path for b in BLOCKED_SOURCE_PATHS):
+        return f"source is a forum/community page (not allowed): {url}"
+    return None
 
 QUESTION_KEYS = {"id", "skill", "focus", "type", "prompt", "options", "statements", "shuffle",
                  "hint", "explain", "sources", "outline", "reviewed", "caseStudy"}
@@ -156,11 +189,12 @@ def check_question(where, q, exam, seen_ids, stats):
 
     src = q.get("sources")
     if not isinstance(src, list) or not src:
-        err(where, "sources must list at least one URL (preferably Microsoft Learn)")
+        err(where, "sources must list at least one official Microsoft documentation URL")
     else:
         for u in src:
-            if not isinstance(u, str) or not u.startswith("https://"):
-                err(where, f"source is not an https URL: {u}")
+            problem = source_problem(u)
+            if problem:
+                err(where, problem)
     if not isinstance(q.get("reviewed"), str) or not DATE_RE.match(q["reviewed"]):
         err(where, "reviewed must be a date YYYY-MM-DD")
     if q.get("outline") != exam["outline"]["version"]:
@@ -240,7 +274,7 @@ def check_exam(entry, seen_ids):
     exam["_skills"], exam["_focus"] = skills, focus
     stats = {"questions": 0, "missing_de": 0, "missing_en": 0, "stale": 0,
              "domain": {d.get("id"): 0 for d in domains}, "skill": {s: 0 for s in skills},
-             "focus": {f: 0 for f in focus}}
+             "focus": {f: 0 for f in focus}, "type": {t: 0 for t in TYPES}}
     files = []
     for qf in exam.get("questionFiles") or []:
         qpath = path.parent / qf
@@ -272,13 +306,15 @@ def check_exam(entry, seen_ids):
         if data.get("exam") != eid:
             err(qwhere, f'exam must be "{eid}"')
         qs = data.get("questions")
-        if not isinstance(qs, list) or not qs:
-            err(qwhere, "questions are missing")
+        if not isinstance(qs, list):
+            err(qwhere, "questions must be a list (an empty list is allowed while an exam is being built)")
             continue
         for i, q in enumerate(qs):
             check_question(f"{qwhere} #{i + 1}", q, exam, seen_ids, stats)
             if isinstance(q, dict):
                 stats["questions"] += 1
+                if q.get("type") in stats["type"]:
+                    stats["type"][q["type"]] += 1
                 if q.get("caseStudy") in exam["_cases"]:
                     exam["_cases"][q["caseStudy"]] += 1
                 if q.get("skill") in skills:
@@ -324,6 +360,7 @@ def main():
                 print(f'  {d["id"]:<10} {st["domain"][d["id"]]:>4}  {d["title"]} ({d["weight"][0]}-{d["weight"][1]} %)')
                 for s in d.get("skills", []):
                     print(f'    {s["id"]:<22} {st["skill"][s["id"]]:>4}  {s["title"]}')
+            print("  types: " + ", ".join(f"{t} {st['type'][t]}" for t in TYPES))
             print("  focus areas:")
             for f, n in st["focus"].items():
                 print(f"    {f:<22} {n:>4}")

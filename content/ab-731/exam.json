@@ -1,0 +1,327 @@
+{
+  "$schema": "../../schema/exam.schema.json",
+  "schema": 1,
+  "id": "ab-731",
+  "code": "AB-731",
+  "title": "AI Transformation Leader",
+  "certification": "Microsoft Certified: AI Transformation Leader",
+  "status": "active",
+  "successor": null,
+  "outline": {
+    "version": "2027-01-11",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-731"
+  },
+  "simulation": {
+    "questions": 50,
+    "minutes": 100,
+    "passingScore": 700
+  },
+  "domains": [
+    {
+      "id": "value",
+      "title": "Identify the business value of generative AI solutions",
+      "weight": [
+        35,
+        40
+      ],
+      "skills": [
+        {
+          "id": "value.foundations",
+          "title": "Identify the foundational concepts of generative AI"
+        },
+        {
+          "id": "value.capabilities",
+          "title": "Identify benefits and capabilities of generative AI solutions"
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "title": "Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services",
+      "weight": [
+        35,
+        40
+      ],
+      "skills": [
+        {
+          "id": "microsoft.copilot",
+          "title": "Identify benefits and capabilities of Microsoft Copilot"
+        },
+        {
+          "id": "microsoft.foundry",
+          "title": "Identify benefits and capabilities of Foundry Tools"
+        }
+      ]
+    },
+    {
+      "id": "adopt",
+      "title": "Identify an implementation and adoption strategy for Microsoft's AI apps and services",
+      "weight": [
+        20,
+        25
+      ],
+      "skills": [
+        {
+          "id": "adopt.responsible",
+          "title": "Align an AI strategy with Microsoft responsible AI policies"
+        },
+        {
+          "id": "adopt.plan",
+          "title": "Plan for AI adoption across the organization"
+        }
+      ]
+    }
+  ],
+  "focusAreas": [
+    {
+      "id": "genai-foundations",
+      "title": "Generative AI foundations",
+      "description": {
+        "de": "Grundlagen generativer KI: Abgrenzung zu anderer KI, Modelltypen, Kostentreiber, Risiken und Business Value.",
+        "en": "Generative AI basics: how it differs from other AI, model types, cost drivers, risks and business value."
+      }
+    },
+    {
+      "id": "genai-vs-ai",
+      "parent": "genai-foundations",
+      "title": "Generative AI vs. other AI"
+    },
+    {
+      "id": "model-types",
+      "parent": "genai-foundations",
+      "title": "Pretrained vs. fine-tuned models"
+    },
+    {
+      "id": "tokens-roi",
+      "parent": "genai-foundations",
+      "title": "Cost drivers: tokens & ROI"
+    },
+    {
+      "id": "genai-risks",
+      "parent": "genai-foundations",
+      "title": "Fabrications, reliability & bias"
+    },
+    {
+      "id": "genai-value",
+      "parent": "genai-foundations",
+      "title": "Business value: scalability & automation"
+    },
+    {
+      "id": "select-solution",
+      "parent": "genai-foundations",
+      "title": "Selecting a generative AI solution"
+    },
+    {
+      "id": "genai-capabilities",
+      "title": "Generative AI capabilities",
+      "description": {
+        "de": "Prompt Engineering, Grounding und RAG, Datenqualität, sichere KI und der Machine-Learning-Lebenszyklus.",
+        "en": "Prompt engineering, grounding and RAG, data quality, secure AI and the machine learning lifecycle."
+      }
+    },
+    {
+      "id": "prompt-engineering",
+      "parent": "genai-capabilities",
+      "title": "Prompt engineering"
+    },
+    {
+      "id": "grounding-rag",
+      "parent": "genai-capabilities",
+      "title": "Grounding & retrieval-augmented generation"
+    },
+    {
+      "id": "data-quality",
+      "parent": "genai-capabilities",
+      "title": "Data type, quality & representative datasets"
+    },
+    {
+      "id": "ml-lifecycle",
+      "parent": "genai-capabilities",
+      "title": "Machine learning lifecycle & when ML adds value"
+    },
+    {
+      "id": "ai-security",
+      "parent": "genai-capabilities",
+      "title": "Secure AI: application, data & authentication"
+    },
+    {
+      "id": "copilot",
+      "title": "Microsoft Copilot",
+      "description": {
+        "de": "Copilot-Varianten, Copilot Chat, Copilot in Microsoft 365, Copilot Studio, Microsoft Graph und Erweiterbarkeit.",
+        "en": "Copilot versions, Copilot Chat, Copilot in Microsoft 365, Copilot Studio, Microsoft Graph and extensibility."
+      }
+    },
+    {
+      "id": "copilot-versions",
+      "parent": "copilot",
+      "title": "Differences between versions of Copilot"
+    },
+    {
+      "id": "copilot-chat",
+      "parent": "copilot",
+      "title": "Copilot Chat (web & mobile)"
+    },
+    {
+      "id": "copilot-m365",
+      "parent": "copilot",
+      "title": "Copilot in Microsoft 365 apps"
+    },
+    {
+      "id": "copilot-studio",
+      "parent": "copilot",
+      "title": "Microsoft Copilot Studio"
+    },
+    {
+      "id": "ms-graph",
+      "parent": "copilot",
+      "title": "Microsoft Graph"
+    },
+    {
+      "id": "researcher-analyst",
+      "parent": "copilot",
+      "title": "Researcher & Analyst"
+    },
+    {
+      "id": "build-buy-extend",
+      "parent": "copilot",
+      "title": "Build, buy or extend & the extensibility framework"
+    },
+    {
+      "id": "integrated-ai",
+      "parent": "copilot",
+      "title": "Integrated Microsoft AI: risk mitigation & safety"
+    },
+    {
+      "id": "foundry",
+      "title": "Foundry Tools",
+      "description": {
+        "de": "Microsoft Foundry und Foundry Tools: Azure AI Search, Azure Vision, Modellauswahl, Skalierbarkeit und Sicherheit.",
+        "en": "Microsoft Foundry and Foundry Tools: Azure AI Search, Azure Vision, model selection, scalability and security."
+      }
+    },
+    {
+      "id": "foundry-platform",
+      "parent": "foundry",
+      "title": "Microsoft Foundry platform"
+    },
+    {
+      "id": "ai-search",
+      "parent": "foundry",
+      "title": "Azure AI Search"
+    },
+    {
+      "id": "azure-vision",
+      "parent": "foundry",
+      "title": "Azure Vision in Foundry Tools"
+    },
+    {
+      "id": "model-matching",
+      "parent": "foundry",
+      "title": "Matching an AI model to a business need"
+    },
+    {
+      "id": "responsible-ai",
+      "title": "Responsible AI",
+      "description": {
+        "de": "Responsible-AI-Prinzipien, Governance, AI Council und die Microsoft-Responsible-AI-Standards.",
+        "en": "Responsible AI principles, governance, the AI council and the Microsoft responsible AI standards."
+      }
+    },
+    {
+      "id": "rai-importance",
+      "parent": "responsible-ai",
+      "title": "Importance of responsible AI"
+    },
+    {
+      "id": "ai-governance",
+      "parent": "responsible-ai",
+      "title": "Governance principles for AI use"
+    },
+    {
+      "id": "ai-council",
+      "parent": "responsible-ai",
+      "title": "AI council"
+    },
+    {
+      "id": "rai-standards",
+      "parent": "responsible-ai",
+      "title": "Responsible AI standards (fairness, reliability, privacy, …)"
+    },
+    {
+      "id": "adoption",
+      "title": "AI adoption",
+      "description": {
+        "de": "Adoption-Team, Barrieren, Champions-Programm sowie Lizenz-, Billing- und Preismodelle für Copilot und Foundry.",
+        "en": "Adoption team, barriers, champions program and the licensing, billing and pricing models for Copilot and Foundry."
+      }
+    },
+    {
+      "id": "adoption-team",
+      "parent": "adoption",
+      "title": "Adoption team"
+    },
+    {
+      "id": "adoption-barriers",
+      "parent": "adoption",
+      "title": "Common barriers to adoption"
+    },
+    {
+      "id": "champions",
+      "parent": "adoption",
+      "title": "AI champions program"
+    },
+    {
+      "id": "adoption-impacts",
+      "parent": "adoption",
+      "title": "Impacts to data, security, privacy & cost"
+    },
+    {
+      "id": "licensing-billing",
+      "parent": "adoption",
+      "title": "Copilot licensing & billing options"
+    },
+    {
+      "id": "foundry-pricing",
+      "parent": "adoption",
+      "title": "Foundry Tools subscription models"
+    },
+    {
+      "id": "case-studies",
+      "title": "Case studies",
+      "description": {
+        "de": "Business-Szenarien: ein Unternehmen mit Geschäftszielen, mehrere Fragen über alle Domänen.",
+        "en": "Business scenarios: one company with business goals, several questions across all domains."
+      }
+    },
+    {
+      "id": "meridian-advisory",
+      "parent": "case-studies",
+      "title": "Meridian Advisory (AI adoption in professional services)"
+    },
+    {
+      "id": "woodcroft-industries",
+      "parent": "case-studies",
+      "title": "Woodcroft Industries (AI selection for manufacturing)"
+    },
+    {
+      "id": "northbrook-retail",
+      "parent": "case-studies",
+      "title": "Northbrook Retail (Copilot adoption in retail)"
+    },
+    {
+      "id": "tailspin-analytics",
+      "parent": "case-studies",
+      "title": "Tailspin Analytics (Foundry Tools selection and billing)"
+    }
+  ],
+  "questionFiles": [
+    "questions/value-foundations.json",
+    "questions/value-capabilities.json",
+    "questions/microsoft-copilot.json",
+    "questions/microsoft-foundry.json",
+    "questions/adopt-responsible.json",
+    "questions/adopt-plan.json",
+    "questions/case-studies.json"
+  ]
+}

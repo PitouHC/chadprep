@@ -1,0 +1,161 @@
+# Research cache: AB-731
+# Auto-maintained by chadprep-author skill. Append only — never edit existing entries.
+
+## URL: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note
+Date: 2026-12-03
+- Tokens: words or chunks of characters the model splits text into; both input and output tokens are billed
+- Fabrication: models can generate plausible-sounding but factually inaccurate content; Azure OpenAI does not fact-check
+- Bias types: allocation (e.g. hiring), stereotyping (translation), quality-of-service (non-English worse), demeaning
+- Quality-of-service bias: non-English languages may perform worse; models trained primarily on English data
+- High-stakes domains (healthcare, legal, financial): require human oversight; autonomous decisions not recommended
+- Recency limitation: not suitable for up-to-date info without grounding to current sources
+- Scalability and automation: core business value of generative AI — produce content at high volume without proportional manual effort
+- Autoregressive architecture: predicts most probable next token based on prior context (not rule-based)
+
+## URL: https://learn.microsoft.com/en-us/azure/foundry-classic/concepts/fine-tuning-overview
+Date: 2026-12-03
+- Use cases: Domain Specialization, Task Performance, Style and Tone, Instruction Following, Compliance and Safety, Language/Cultural Adaptation
+- Start with 50–100 high-quality examples for initial testing; 500+ for production
+- Three techniques: SFT (broadest use cases), DPO (style/preference), RFT (objective domains like math — o4-mini only)
+- Fine-tuning vs scratch: fine-tuning avoids high cost and complexity of training from scratch
+- Remove PII and sensitive information from training data
+- Serverless option: consumption-based pricing starting at $1.70/M input tokens; no GPU quota needed
+- Managed compute: bring own VMs, wider model range but more operational responsibility
+
+## URL: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy
+Date: 2026-12-03
+- Three AI types: Traditional AI (predictions, classification, anomaly detection); Generative AI (creates content on request); Agentic AI (uses models + tools to pursue a goal)
+- AI types can work together: e.g. agentic AI uses generative AI to interpret requests and traditional AI for predictions
+- Two broad adoption purposes: enhance individual efficiency; automate business functionality
+- Decision tree: M365 Copilot for individual productivity; Copilot Studio (SaaS) for agents with low-code; Foundry (PaaS) for custom AI apps
+- Extensibility tools: use when already on M365 Copilot and need specialised knowledge/agents
+- Without a clear strategy: teams experiment without producing value; AI investment becomes fragmented
+- AI access requirements: Microsoft Copilot = M365 licence + Copilot licence; Foundry = Azure account; Copilot Studio = standalone or add-on licence
+
+## URL: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan
+Date: 2026-12-03
+- First step in AI adoption: use case identification (not technology selection)
+- Use case types: individual work (aligns to Copilot); business automation (needs system integration)
+- AI maturity levels: Level 1 = any Copilot; Level 2 = fine-tuning + simple custom apps; Level 3 = RAG in Foundry; Level 4 = large models on VMs/AKS
+- AI maturity mismatch is a named cause of project failure
+- Data quality directly impacts model performance and determines which use cases are feasible
+- Three ways to build AI skills: develop internally (AI learning hub), recruit externally, use Microsoft partners
+- PoC: start with internal, non-customer-facing projects; use results to refine use case priorities; document lessons learned
+- Timeline planning: add 20–30% contingency buffer; Copilots deliver ROI in days–weeks; custom Azure AI/ML workloads take weeks–months
+- Responsible AI: embed from the beginning — not after go-live
+- GenAIOps/MLOps: implement for deployment tracking and performance monitoring of AI workloads
+
+## URL: https://learn.microsoft.com/en-us/copilot/plan/copilot-overview
+Date: 2026-12-03
+- License tiers: Copilot Chat (Basic) — web data, included with eligible M365; M365 Copilot (Basic) — in-app without add-on; M365 Copilot (Premium) — full add-on with auto Graph grounding
+- Copilot Chat (Basic): web data only by default; to use org data must upload file or use pay-as-you-go agent
+- M365 Copilot (Premium): automatically grounds in Microsoft Graph + Work IQ; includes Purview, SAM, semantic indexing
+- Enterprise Data Protection (EDP): applies to ALL licence tiers when signed in with Entra accounts
+- European Union Data Boundary (EUDB): available for all Copilot licences for EU users
+- Work IQ: intelligence layer enabling agents to reason over org data; can be turned on or off; when off, responses not enriched with emails/files/meetings
+- Microsoft Purview (Premium): classifies data by sensitivity, prevents unauthorised sharing, reviews Copilot prompts and responses
+- SharePoint Advanced Management (SAM) (Premium): reduces oversharing, cleans up inactive sites, improves Copilot response quality
+- Declarative agents grounded in public websites: included with Copilot Chat at no extra cost
+- Agents using org data: pay-as-you-go only
+- Copilot Cowork: carries out tasks across M365 environment on user's behalf; usage-based billing, requires Premium
+- Model selection: Auto (router); Quick response (simple questions, speed); Think deeper (complex questions, advanced reasoning model)
+- Copilot Chat usage report: total/daily active users, prompts, 7/30/90/180-day views
+- Microsoft Security Copilot: independently licensed; incident response, threat hunting, intelligence gathering
+- GitHub Copilot: independently licensed; coding assistant
+
+## URL: https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview
+Date: 2026-12-03
+- RAG challenges: query understanding, multi-source data access, token constraints, response time, security and governance
+- Token constraints: LLMs accept limited tokens; retrieval must return relevant, concise results — not full document dumps
+- Security/governance: opening private content to LLM requires granular access control
+- Multi-source: enterprise content spans SharePoint, databases, blob storage — RAG creates unified search corpus
+- Content preparation: RAG quality depends on how content is prepared for retrieval (chunking + vectorisation)
+- Chunking: subdivides large documents so portions can be matched independently
+- Vectorisation step: creates embeddings used for vector queries
+- Hybrid search: combines keyword and vector search for maximum recall across terminology differences
+- Access control: users and agents must only retrieve content they are authorised to see
+
+## URL: https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
+Date: 2026-12-03
+- Copilot Studio: graphical, low-code studio for building agents and workflows; usable without extensive technical background
+- Building blocks: Agents (AI assistants handling conversations and tasks), Workflows (drag-and-drop automation), Agent flows (established flow format)
+- Channels: Teams, Microsoft Copilot, websites, mobile apps, and other channels
+- Three harnesses: Microsoft Copilot harness (reasoning-heavy, multi-step, complex business processes); Customer Conversation harness (voice/chat, defined topics + escalation); Standard harness (rule-based, NLU topics)
+- Build with natural language (preview): describe the goal, Copilot Studio determines the right agent/workflow combination
+- Not intended for medical device use or emergency calls
+
+## URL: https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts
+Date: 2026-12-03
+- Pay-as-you-go: billed by token usage, no commitment, suited for unpredictable or low usage
+- Provisioned throughput: dedicated capacity, billed hourly per PTU whether or not requests are processed; suited for high-volume production with predictable latency
+- Commitment tiers: fixed fee for committed usage level, overage billed at extra rate; suited for steady predictable volume
+- Batch processing: for large, non-time-sensitive jobs; not for interactive/low-latency workloads
+
+## URL: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering
+Date: 2026-12-03
+- Prompt components: Instructions (most important), Primary content (main text to transform), Supporting content (contextual extras like date/preferences), Examples (few-shot), Cue (output primer at end of prompt)
+- System message: in Chat Completion API, instructions take the form of the system message
+- Zero-shot: no examples in prompt; one-shot: one example; few-shot: multiple examples (conditions model for current inference only — no permanent change)
+- Temperature: higher (e.g. 0.7) = more random/divergent; lower (e.g. 0.2) = more focused/concrete
+- Instructions placement: tell the model the task at the beginning, before context and examples
+- Recency bias: information at end of prompt may have more influence; mitigate by repeating instructions at end
+- Cue/output primer: a few words at end of prompt that jumpstart the model's output format
+- Break task down: LLMs perform better when complex tasks are split into smaller steps
+- Chain of thought: instruct model to proceed step-by-step, present all steps — reduces inaccuracy for complex reasoning
+- Grounding + citations: asking model to cite sources makes statements more likely correct (requires two errors to fabricate)
+
+## URL: https://learn.microsoft.com/en-us/azure/well-architected/ai/design-principles
+Date: 2026-12-03
+- No anonymous endpoints: require authentication for all inferencing endpoints including system-to-system
+- Protect the model: trained on sensitive data → model itself can leak training data; needs highest protection
+- RBAC: implement for both control and data planes, covering user and system-to-system communication
+- Security layers: application security (early in lifecycle), data security (encrypt at rest and in transit by sensitivity)
+- Automate model decay detection: monitoring alerts when responses deviate; retrain as needed
+- MLOps practices: CI/CD for model pipelines; automated monitoring with logging, auditability, actionable alerts
+
+## URL: https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai
+Date: 2026-12-03
+- Prompt injection / jailbreaking: recognised concern for AI workloads; some users try to misuse model for unintended purposes
+- Content inspection: apply to BOTH user inputs and model responses; filter inappropriate content in both directions
+- User data encryption: encrypt at every stage of the data processing pipeline from the moment user enters data
+
+## URL: https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview (addendum)
+Date: 2026-12-03
+- Agentic retrieval: use when client is an agent/chatbot, highest relevance needed, queries are complex or conversational, structured responses with citations wanted, building new RAG implementations
+- Classic RAG: use when simplicity and speed are priorities, no knowledge-base orchestration needed, existing orchestration code to preserve, fine-grained control over query pipeline needed
+
+## URL: https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry
+Date: 2026-12-03
+- Foundry: unified platform for agents, models, and tools with built-in enterprise capabilities (tracing, monitoring, evaluations, RBAC, networking, policies)
+- Model catalog: access to 10,000+ models from Microsoft, OpenAI, Anthropic, Meta, and others
+- Two agent types: prompt agent (declarative, Foundry hosts it, no code/containers needed) vs hosted agent (bring own code/framework in a container, maximum control)
+- Build spectrum: start declarative with prompt agents, move to hosted agents (full code) as needs grow
+- Enterprise features: Observability (tracing, evaluation, monitoring dashboards), Governance & Security (Entra RBAC, content filters, network isolation, Azure Policy), one management plane
+- Foundry portal: for prototyping prompts and building prompt agents without writing code; also supports SDKs (Python, C#, JavaScript, Java)
+- Foundry Tools = former Azure AI Services (rebranded)
+- For simple/focused tasks (classification, sentiment): start with smaller, cost-effective mini models
+- For complex/sophisticated tasks (language translation, domain adaptation): start with larger models like GPT-4.1
+
+## URL: https://adoption.microsoft.com/en-us/copilot/define-your-ai-champion-role-and-charter/
+Date: 2026-12-03
+- Champions: trusted changemakers who experiment with AI, demonstrate its value, make adoption approachable
+- Champions complement IT/compliance/adoption teams — do not replace them
+- Role must be defined with clear expectations and a reason to participate; enthusiasm alone is not enough
+- Champions connect organisation-wide adoption efforts with day-to-day work of individual teams
+
+## URL: https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens
+Date: 2026-12-03
+- A tokenizer splits text into tokens: words, character sets, or combinations of words and punctuation
+- Token limit covers input and output together (combined context window)
+- Smaller tokens (character/subword) mean more tokens, more processing, less room under a fixed limit
+- Token-based pricing: request cost depends on number of input and output tokens; they can be priced differently
+- Generative AI services enforce a tokens-per-minute (TPM) limit; can vary by region and model
+
+## URL: https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview
+Date: 2026-12-03
+- Catalog has 10,000+ models: foundation, reasoning, small language, multimodal, domain-specific, industry
+- Two categories: Foundry Models sold by Azure, and models from partners and community
+- Choosing a model depends on use case/requirements, support expectations, innovation or specialization needs
+- Azure-sold models: hosted and sold by Microsoft under Microsoft Product Terms, with Microsoft support and enterprise SLAs
+- Partner/community models: developed and supported by external providers, vast majority of catalog, billed through Azure Marketplace
+- Serverless deployments typically billed per token; managed compute billed by VM core hours

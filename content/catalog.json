@@ -4,6 +4,10 @@
     {
       "id": "ms-700",
       "path": "ms-700/exam.json"
+    },
+    {
+      "id": "ab-731",
+      "path": "ab-731/exam.json"
     }
   ]
 }

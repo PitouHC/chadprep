@@ -1,0 +1,575 @@
+{
+  "schema": 1,
+  "exam": "ab-731",
+  "questions": [
+    {
+      "id": "ab731.rai.fairness-scenario",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards", "rai-importance"],
+      "type": "single",
+      "prompt": "An AI-powered hiring tool at Contoso consistently ranks candidates from certain demographic groups lower than others with equivalent qualifications. Which Microsoft Responsible AI principle is being violated?",
+      "options": [
+        { "text": "Fairness — AI systems should treat all people fairly", "correct": true },
+        { "text": "Transparency — AI systems should be understandable" },
+        { "text": "Accountability — people should be accountable for AI systems" },
+        { "text": "Reliability — AI systems should perform reliably and safely" }
+      ],
+      "hint": {
+        "de": "Das System behandelt vergleichbare Kandidaten ungleich aufgrund ihrer Zugehörigkeit zu einer Gruppe.",
+        "en": "The system treats comparable candidates unequally based on their group membership."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Das Fairness-Prinzip besagt, dass KI-Systeme alle Menschen fair behandeln sollen. Ein System, das bestimmte demografische Gruppen benachteiligt, verletzt genau dieses Prinzip.",
+          "en": "Correct. The fairness principle states that AI systems should treat all people fairly. A system that disadvantages certain demographic groups violates exactly this principle."
+        },
+        "wrong": {
+          "de": "Richtig ist Fairness. Transparenz betrifft die Verständlichkeit des Systems, Accountability die menschliche Verantwortung, und Reliability die zuverlässige und sichere Funktion. Der Kern des Problems hier ist die ungleiche Behandlung nach Gruppenmerkmalen.",
+          "en": "The answer is fairness. Transparency concerns how understandable the system is, accountability concerns human responsibility, and reliability concerns dependable and safe operation. The core issue here is unequal treatment based on group membership."
+        }
+      },
+      "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.transparency-scenario",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards"],
+      "type": "single",
+      "prompt": "Users of Fabrikam's AI recommendation system do not understand why they are shown certain content, and the company provides no explanation of how the algorithm works. Which Responsible AI principle requires addressing this gap?",
+      "options": [
+        { "text": "Transparency — AI systems should be understandable", "correct": true },
+        { "text": "Inclusiveness — AI systems should empower everyone regardless of background" },
+        { "text": "Privacy and security — AI systems should be secure and respect privacy" },
+        { "text": "Fairness — AI systems should treat all people fairly" }
+      ],
+      "hint": {
+        "de": "Nutzer sollen verstehen, wie das System Entscheidungen trifft.",
+        "en": "Users should be able to understand how the system makes decisions."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Das Transparenz-Prinzip besagt, dass KI-Systeme verständlich sein sollen. Klare Erklärungen dazu, wie Empfehlungsalgorithmen funktionieren, und Einblicke in die Datennutzung und algorithmische Entscheidungsfindung stärken das Vertrauen der Nutzer.",
+          "en": "Correct. The transparency principle states that AI systems should be understandable. Providing clear explanations of how recommendation algorithms work and giving users insights into data usage and algorithmic decision-making builds user trust."
+        },
+        "wrong": {
+          "de": "Richtig ist Transparenz. Inklusivität betrifft den Zugang für alle, Datenschutz/Sicherheit betrifft den Umgang mit Nutzerdaten, und Fairness betrifft die Gleichbehandlung. Das Kernanliegen hier ist die fehlende Erklärbarkeit.",
+          "en": "The answer is transparency. Inclusiveness concerns access for all, privacy and security concern how user data is handled, and fairness concerns equal treatment. The core issue here is the lack of explainability."
+        }
+      },
+      "sources": [
+        "https://www.microsoft.com/en-us/ai/principles-and-approach",
+        "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.accountability-scenario",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards", "ai-governance"],
+      "type": "single",
+      "prompt": "After an AI system makes an incorrect credit decision that harms a customer, the company claims no one is responsible because the decision was made by the model. Which Responsible AI principle is this approach failing to uphold?",
+      "options": [
+        { "text": "Accountability — people should be accountable for AI systems", "correct": true },
+        { "text": "Reliability — AI systems should perform reliably and safely" },
+        { "text": "Inclusiveness — AI systems should empower everyone regardless of background" },
+        { "text": "Transparency — AI systems should be understandable" }
+      ],
+      "hint": {
+        "de": "Menschen, nicht Modelle, tragen die Verantwortung für KI-Entscheidungen.",
+        "en": "People, not models, bear responsibility for AI decisions."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Das Accountability-Prinzip besagt, dass Menschen für KI-Systeme verantwortlich sein sollen. Die Verantwortung auf das Modell zu schieben verletzt genau dieses Prinzip.",
+          "en": "Correct. The accountability principle states that people should be accountable for AI systems. Deflecting responsibility onto the model violates exactly this principle."
+        },
+        "wrong": {
+          "de": "Richtig ist Accountability. Reliability betrifft die technische Zuverlässigkeit, Inclusiveness den gleichberechtigten Zugang, und Transparency die Verständlichkeit. Das Problem hier ist der fehlende menschliche Verantwortungsträger.",
+          "en": "The answer is accountability. Reliability concerns technical dependability, inclusiveness concerns equal access, and transparency concerns explainability. The issue here is the absence of a human responsible party."
+        }
+      },
+      "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.governance-council",
+      "skill": "adopt.responsible",
+      "focus": ["ai-council", "ai-governance"],
+      "type": "single",
+      "prompt": "Tailspin Toys establishes a central AI governance function to define Responsible AI requirements and set common boundaries that all business groups must work within. What does Microsoft's Cloud Adoption Framework call this type of body?",
+      "options": [
+        { "text": "An AI Center of Excellence (or equivalent central governance function)", "correct": true },
+        { "text": "The IT help desk, which handles all AI-related support tickets" },
+        { "text": "The procurement team, which approves AI software purchases" },
+        { "text": "The external audit committee, which reviews financial statements" }
+      ],
+      "hint": {
+        "de": "Eine zentrale Funktion, die Responsible-AI-Anforderungen definiert und gemeinsame Grenzen setzt.",
+        "en": "A central function that defines Responsible AI requirements and sets common boundaries."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft Cloud Adoption Framework können erfolgreiche Organisationen eine zentrale Governance-Funktion wie ein AI Center of Excellence etablieren, das Responsible-AI-Anforderungen und gemeinsame Grenzen definiert. Businessbereiche können dann innerhalb dieser Grenzen KI-Möglichkeiten verfolgen.",
+          "en": "Correct. Per the Microsoft Cloud Adoption Framework, successful organisations can establish a central governance function such as an AI Centre of Excellence that defines Responsible AI requirements and common boundaries, within which business groups can pursue AI opportunities."
+        },
+        "wrong": {
+          "de": "Richtig ist das AI Center of Excellence bzw. eine zentrale Governance-Funktion. IT-Helpdesk, Einkauf und externer Prüfungsausschuss haben andere Aufgaben und sind nicht für die Definition von KI-Governance-Grenzen zuständig.",
+          "en": "The answer is an AI Centre of Excellence or equivalent central governance function. IT help desk, procurement, and external audit committee have different mandates and are not responsible for defining AI governance boundaries."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.council-approval",
+      "skill": "adopt.responsible",
+      "focus": ["ai-council", "ai-governance"],
+      "type": "single",
+      "prompt": "Woodgrove Bank is deploying a new AI-based loan assessment system. Its governance council must review the design before launch. According to Microsoft's Well-Architected Framework guidance, why should the governance council approve workload designs?",
+      "options": [
+        { "text": "To avoid costly redesigns and mitigate safety or privacy concerns before the system is built", "correct": true },
+        { "text": "Because regulators require the council to sign every model's training weights" },
+        { "text": "To generate marketing materials for the AI product launch" },
+        { "text": "To replace the engineering team's code review with an executive sign-off" }
+      ],
+      "hint": {
+        "de": "Frühe Genehmigung verhindert teure Nacharbeiten.",
+        "en": "Early approval prevents costly rework."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Die Governance-Genehmigung von Workload-Designs hilft dabei, Redesigns zu vermeiden und Sicherheits- oder Datenschutzbedenken zu mindern. Die Organisation könnte mehrere Genehmigungsebenen durchlaufen müssen.",
+          "en": "Correct. Having the governance council approve workload designs helps avoid redesigns and mitigate safety or privacy concerns. The organisation may need to go through multiple layers of approval."
+        },
+        "wrong": {
+          "de": "Richtig ist das Vermeiden von Redesigns und das frühe Erkennen von Sicherheits-/Datenschutzproblemen. Trainingsdaten werden nicht unterschrieben, Governance-Gremien erstellen kein Marketing, und Code Reviews ersetzen sie nicht.",
+          "en": "The answer is avoiding redesigns and catching safety/privacy issues early. Training weights are not signed off, governance bodies do not produce marketing, and they do not replace engineering code reviews."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.three-roles",
+      "skill": "adopt.responsible",
+      "focus": ["ai-governance"],
+      "type": "single",
+      "prompt": "Microsoft's responsible AI framework identifies three key implementation roles in an organisation. Which role is specifically responsible for conducting risk discovery by consulting guidelines, laws, and known red-team tactics?",
+      "options": [
+        { "text": "The research team", "correct": true },
+        { "text": "The policy team" },
+        { "text": "The engineering team" },
+        { "text": "The procurement team" }
+      ],
+      "hint": {
+        "de": "Risikoerkennung durch Konsultation von Richtlinien, Gesetzen und bekannten Angriffstaktiken.",
+        "en": "Risk discovery through consulting guidelines, laws, and known attack tactics."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Das Forschungsteam führt die Risikoerkennung durch, indem es Organisationsrichtlinien, Branchenstandards, Gesetze, Vorschriften und bekannte Red-Team-Taktiken konsultiert.",
+          "en": "Correct. The research team conducts risk discovery by consulting organisational guidelines, industry standards, laws, regulations, and known red-team tactics."
+        },
+        "wrong": {
+          "de": "Richtig ist das Forschungsteam. Das Policy-Team entwickelt spezifische Richtlinien für den Workload. Das Engineering-Team implementiert diese Richtlinien. Das Procurement-Team ist keine der drei Rollen in diesem Framework.",
+          "en": "The answer is the research team. The policy team develops workload-specific policies. The engineering team implements those policies. The procurement team is not one of the three roles in this framework."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.principles-match",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards"],
+      "type": "multi",
+      "prompt": "Microsoft's Responsible AI principles include six named principles. Which TWO of the following are among the six?",
+      "options": [
+        { "text": "Inclusiveness — AI systems should empower everyone regardless of background", "correct": true },
+        { "text": "Accountability — people should be accountable for AI systems", "correct": true },
+        { "text": "Profitability — AI systems should maximise return on investment" },
+        { "text": "Speed — AI systems should respond as fast as possible" }
+      ],
+      "hint": {
+        "de": "Zwei der sechs offiziellen Prinzipien, die Microsoft veröffentlicht hat.",
+        "en": "Two of the six official principles Microsoft has published."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Zu den sechs Responsible-AI-Prinzipien von Microsoft gehören Fairness, Reliability and Safety, Privacy and Security, Inclusiveness, Transparency und Accountability.",
+          "en": "Correct. Microsoft's six responsible AI principles are: fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability."
+        },
+        "wrong": {
+          "de": "Richtig sind Inclusiveness und Accountability. Profitability und Speed sind keine Responsible-AI-Prinzipien von Microsoft.",
+          "en": "The answers are inclusiveness and accountability. Profitability and speed are not Microsoft responsible AI principles."
+        }
+      },
+      "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.governance-importance",
+      "skill": "adopt.responsible",
+      "focus": ["ai-governance", "rai-importance"],
+      "type": "multi",
+      "prompt": "A business leader asks why centralising AI governance matters before broad deployment. Which TWO outcomes does Microsoft's Cloud Adoption Framework cite as reasons to centralise AI governance?",
+      "options": [
+        { "text": "To define Responsible AI requirements that apply consistently across the organisation", "correct": true },
+        { "text": "To set common boundaries within which individual business groups can pursue AI opportunities", "correct": true },
+        { "text": "To transfer all AI-related liability to a third-party auditor" },
+        { "text": "To block individual teams from using any AI tool until a central team finishes its own AI project" }
+      ],
+      "hint": {
+        "de": "Einheitliche Anforderungen und gemeinsame Grenzen für alle Bereiche.",
+        "en": "Consistent requirements and common boundaries for all teams."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft CAF definiert eine zentrale Governance-Funktion Responsible-AI-Anforderungen und gemeinsame Grenzen, innerhalb derer Businessbereiche KI-Möglichkeiten verfolgen können.",
+          "en": "Correct. Per the Microsoft CAF, a central governance function defines Responsible AI requirements and common boundaries, within which business groups can pursue AI opportunities."
+        },
+        "wrong": {
+          "de": "Richtig sind einheitliche Anforderungen und gemeinsame Grenzen. Haftung wird nicht an Dritte übertragen, und Governance soll Teams ermächtigen, nicht blockieren.",
+          "en": "The answers are consistent requirements and common boundaries. Liability is not transferred to third parties, and governance is meant to empower teams, not block them."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.principles-facts",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards"],
+      "type": "yesno",
+      "prompt": "A business leader reviews Microsoft's Responsible AI principles before an AI rollout. Evaluate each statement.",
+      "statements": [
+        { "text": "Fairness requires that AI systems treat all people fairly, regardless of demographic group.", "answer": true },
+        { "text": "Privacy and security means AI systems should be secure and respect privacy.", "answer": true },
+        { "text": "Microsoft's Responsible AI framework lists seven core principles, with 'profitability' as the seventh.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage erfindet ein Prinzip, das nicht in Microsofts Framework steht.",
+        "en": "One statement invents a principle not in Microsoft's framework."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Fairness und Privacy/Security sind echte Prinzipien. Microsoft hat sechs Prinzipien, nicht sieben, und Profitability gehört nicht dazu.",
+          "en": "Judged correctly. Fairness and privacy/security are real principles. Microsoft has six principles, not seven, and profitability is not one of them."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Microsoft definiert sechs Responsible-AI-Prinzipien (Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, Accountability). Profitability ist kein Prinzip. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: Microsoft defines six responsible AI principles (fairness, reliability & safety, privacy & security, inclusiveness, transparency, accountability). Profitability is not one. The other statements are true."
+        }
+      },
+      "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.governance-facts",
+      "skill": "adopt.responsible",
+      "focus": ["ai-governance", "ai-council"],
+      "type": "yesno",
+      "prompt": "A project manager describes the responsible AI governance approach at their organisation. Evaluate each statement.",
+      "statements": [
+        { "text": "The engineering team's role is to implement responsible AI policies into processes and deliverables.", "answer": true },
+        { "text": "The workload team must be accountable for its own documented responsible AI practices.", "answer": true },
+        { "text": "Once a governance council approves a workload design, no further responsible AI review is ever needed.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage behauptet, Governance ende nach einer einmaligen Genehmigung.",
+        "en": "One statement claims governance ends after a single approval."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Das Engineering-Team implementiert die Richtlinien, und das Workload-Team bleibt für seine eigenen dokumentierten Praktiken verantwortlich.",
+          "en": "Judged correctly. The engineering team implements the policies, and the workload team remains accountable for its own documented practices."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Responsible AI ist ein fortlaufender Prozess über den gesamten Lebenszyklus, keine einmalige Genehmigung. Die Guidance betont, dass angemessene Wachsamkeit unabdingbar und nicht verhandelbar ist. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: responsible AI is an ongoing process across the entire life cycle, not a one-time approval. The guidance emphasises that maintaining appropriate vigilance is essential and non-negotiable. The other statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.reliability-safety",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards"],
+      "type": "single",
+      "prompt": "An AI-based medical scheduling tool occasionally produces incorrect appointment times that cause patients to miss critical follow-ups. Which Responsible AI principle does this failure most directly violate?",
+      "options": [
+        { "text": "Reliability and safety — AI systems should perform reliably and safely", "correct": true },
+        { "text": "Inclusiveness — AI systems should empower everyone regardless of background" },
+        { "text": "Transparency — AI systems should be understandable" },
+        { "text": "Accountability — people should be accountable for AI systems" }
+      ],
+      "hint": {
+        "de": "Das System versagt bei der zuverlässigen und sicheren Funktion.",
+        "en": "The system fails to perform reliably and safely."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Das Reliability-and-Safety-Prinzip besagt, dass KI-Systeme zuverlässig und sicher funktionieren sollen. Ein System, das regelmäßig falsche Termine produziert und Patienten gefährdet, verletzt dieses Prinzip direkt.",
+          "en": "Correct. The reliability and safety principle states that AI systems should perform reliably and safely. A system that regularly produces incorrect appointments and endangers patients violates this principle directly."
+        },
+        "wrong": {
+          "de": "Richtig ist Reliability and Safety. Inclusiveness betrifft gleichberechtigten Zugang, Transparency die Verständlichkeit, und Accountability die menschliche Verantwortung. Das Kernproblem hier ist die fehlerhafte zuverlässige Funktion.",
+          "en": "The answer is reliability and safety. Inclusiveness concerns equal access, transparency concerns explainability, and accountability concerns human responsibility. The core issue here is unreliable performance."
+        }
+      },
+      "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.privacy-security",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards"],
+      "type": "single",
+      "prompt": "A company's AI assistant sends a user's personal health information to an unauthorised third party because access controls were not implemented properly. Which Responsible AI principle is violated?",
+      "options": [
+        { "text": "Privacy and security — AI systems should be secure and respect privacy", "correct": true },
+        { "text": "Reliability and safety — AI systems should perform reliably and safely" },
+        { "text": "Fairness — AI systems should treat all people fairly" },
+        { "text": "Inclusiveness — AI systems should empower everyone regardless of background" }
+      ],
+      "hint": {
+        "de": "Datenweitergabe ohne Berechtigung verstößt gegen Datenschutz und Sicherheit.",
+        "en": "Sharing data without authorisation violates privacy and security."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Das Privacy-and-Security-Prinzip besagt, dass KI-Systeme sicher sein und die Privatsphäre respektieren sollen. Eine unerlaubte Datenweitergabe verletzt genau dieses Prinzip.",
+          "en": "Correct. The privacy and security principle states that AI systems should be secure and respect privacy. Unauthorised disclosure of personal data violates exactly this principle."
+        },
+        "wrong": {
+          "de": "Richtig ist Privacy and Security. Reliability betrifft zuverlässige Funktion, Fairness die Gleichbehandlung, und Inclusiveness den Zugang für alle. Das Problem hier ist die unbefugte Datenweitergabe.",
+          "en": "The answer is privacy and security. Reliability concerns dependable performance, fairness concerns equal treatment, and inclusiveness concerns access for all. The issue here is unauthorised data disclosure."
+        }
+      },
+      "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.inclusiveness-scenario",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards"],
+      "type": "single",
+      "prompt": "A company's AI assistant only works well in English and fails to respond helpfully to employees who prefer other languages. Which Responsible AI principle does this gap illustrate?",
+      "options": [
+        { "text": "Inclusiveness — AI systems should empower everyone regardless of background", "correct": true },
+        { "text": "Transparency — AI systems should be understandable" },
+        { "text": "Accountability — people should be accountable for AI systems" },
+        { "text": "Reliability and safety — AI systems should perform reliably and safely" }
+      ],
+      "hint": {
+        "de": "Alle Menschen sollen befähigt werden, unabhängig von ihrer Herkunft.",
+        "en": "All people should be empowered regardless of their background."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Das Inclusiveness-Prinzip besagt, dass KI-Systeme alle Menschen befähigen und alle einbeziehen sollen, unabhängig von ihrem Hintergrund. Ein System, das bestimmte Sprachgruppen ausschließt, verletzt dieses Prinzip.",
+          "en": "Correct. The inclusiveness principle states that AI systems should empower everyone and engage all people, regardless of their backgrounds. A system that excludes certain language groups violates this principle."
+        },
+        "wrong": {
+          "de": "Richtig ist Inclusiveness. Transparency betrifft die Verständlichkeit, Accountability die Verantwortung, und Reliability die zuverlässige Funktion. Das Kernproblem ist der ungleiche Zugang.",
+          "en": "The answer is inclusiveness. Transparency concerns explainability, accountability concerns responsibility, and reliability concerns performance. The core issue is unequal access."
+        }
+      },
+      "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.brand-risk",
+      "skill": "adopt.responsible",
+      "focus": ["rai-importance"],
+      "type": "single",
+      "prompt": "Microsoft's responsible AI guidance gives an example where a company fails to implement responsible AI and a bad actor manipulates the AI model to recommend harmful content. What are the stated consequences for the organisation?",
+      "options": [
+        { "text": "Brand damage, unsafe environments, and legal problems", "correct": true },
+        { "text": "Only increased server costs with no reputational effect" },
+        { "text": "Automatic fines imposed by Microsoft on the tenant" },
+        { "text": "The AI licence is revoked with no other impact" }
+      ],
+      "hint": {
+        "de": "Markenimage, Sicherheit der Umgebung und rechtliche Probleme.",
+        "en": "Brand image, safety of the environment, and legal exposure."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsofts Well-Architected Framework für KI kann unzureichend implementierte Responsible AI, wenn ein Bad Actor das Modell manipuliert, zu Markenimage-Schäden, unsicheren Umgebungen und rechtlichen Problemen führen.",
+          "en": "Correct. Per Microsoft's Well-Architected Framework for AI, insufficient responsible AI implementation, when a bad actor manipulates the model, can result in brand damage, unsafe environments, and legal problems."
+        },
+        "wrong": {
+          "de": "Richtig sind Markenschäden, Sicherheitsprobleme und rechtliche Folgen. Höhere Serverkosten, automatische Microsoft-Bußgelder und einfaches Lizenz-Entzug werden nicht als Konsequenzen genannt.",
+          "en": "The answer is brand damage, unsafe environments, and legal problems. Higher server costs, automatic Microsoft fines, and simple licence revocation are not stated consequences."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.policy-team-workload",
+      "skill": "adopt.responsible",
+      "focus": ["ai-governance"],
+      "type": "single",
+      "prompt": "In Microsoft's responsible AI framework, the policy team develops policies for a specific AI workload. Where do these policies come from, and who has final accountability?",
+      "options": [
+        { "text": "They incorporate organisational guidelines and regulations; the workload team is accountable", "correct": true },
+        { "text": "They are generated automatically by Azure without any team involvement" },
+        { "text": "The engineering team writes all policies; the policy team just reviews them" },
+        { "text": "Policies are set once at organisation level and never customised per workload" }
+      ],
+      "hint": {
+        "de": "Organisationsrichtlinien + Vorschriften, Workload-Team bleibt verantwortlich.",
+        "en": "Organisational guidelines + regulations; workload team remains accountable."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Das Policy-Team entwickelt Richtlinien, die Vorgaben der übergeordneten Organisation und gesetzliche Vorschriften einbeziehen. Das Workload-Team bleibt für seine eigenen dokumentierten Praktiken verantwortlich.",
+          "en": "Correct. The policy team develops workload-specific policies incorporating guidelines from the parent organisation and government regulations. The workload team must be accountable for its own documented practices."
+        },
+        "wrong": {
+          "de": "Richtig ist Policy-Team mit Org-/Regulierungsrichtlinien und Workload-Team-Verantwortlichkeit. Azure erzeugt keine Richtlinien automatisch, das Engineering-Team implementiert sie, und Richtlinien müssen workload-spezifisch angepasst werden.",
+          "en": "The answer is the policy team incorporating org/regulatory guidelines with workload team accountability. Azure does not generate policies automatically, the engineering team implements them, and policies must be customised per workload."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.rai-early-integration",
+      "skill": "adopt.responsible",
+      "focus": ["rai-importance", "ai-governance"],
+      "type": "single",
+      "prompt": "A project manager asks why responsible AI practices should be introduced at the start of an AI project rather than added after deployment. What does Microsoft's guidance say?",
+      "options": [
+        { "text": "Early integration prevents costly redesigns and builds stakeholder trust", "correct": true },
+        { "text": "It makes no difference when responsible AI is introduced in the lifecycle" },
+        { "text": "It is cheaper to fix responsible AI issues in production than in design" },
+        { "text": "Stakeholders only care about responsible AI during the marketing phase" }
+      ],
+      "hint": {
+        "de": "Früh einbauen verhindert teure Nacharbeiten und stärkt das Vertrauen.",
+        "en": "Early integration prevents costly rework and builds trust."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Laut Microsoft verhindert die frühzeitige Integration von Responsible AI kostspielige Redesigns und stärkt das Vertrauen der Stakeholder.",
+          "en": "Correct. Per Microsoft, early integration of responsible AI prevents costly redesigns and builds stakeholder trust."
+        },
+        "wrong": {
+          "de": "Richtig ist frühzeitige Integration. Es macht einen erheblichen Unterschied, wann Responsible AI eingeführt wird. Nachträgliche Korrekturen sind teurer, und Stakeholder interessieren sich nicht nur in der Marketingphase dafür.",
+          "en": "The answer is early integration. It makes a significant difference when responsible AI is introduced. Retroactive fixes are more expensive, and stakeholders care throughout the project, not just during marketing."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.six-principles-facts",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards"],
+      "type": "yesno",
+      "prompt": "A training facilitator reviews Microsoft's Responsible AI principles. Evaluate each statement.",
+      "statements": [
+        { "text": "Reliability and safety is one of Microsoft's six responsible AI principles.", "answer": true },
+        { "text": "Inclusiveness is one of Microsoft's six responsible AI principles.", "answer": true },
+        { "text": "Profitability and speed are among the six Microsoft responsible AI principles.", "answer": false }
+      ],
+      "hint": {
+        "de": "Zwei echte Prinzipien, eine erfundene Kombination.",
+        "en": "Two real principles, one invented combination."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Reliability & Safety und Inclusiveness sind zwei der sechs offiziellen Prinzipien.",
+          "en": "Judged correctly. Reliability & Safety and Inclusiveness are two of the six official principles."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Profitability und Speed sind keine Responsible-AI-Prinzipien von Microsoft. Die sechs Prinzipien sind: Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency und Accountability. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: profitability and speed are not Microsoft responsible AI principles. The six principles are: fairness, reliability & safety, privacy & security, inclusiveness, transparency, and accountability. The other statements are true."
+        }
+      },
+      "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.rai-implementation-facts",
+      "skill": "adopt.responsible",
+      "focus": ["ai-governance", "rai-importance"],
+      "type": "yesno",
+      "prompt": "A project team reviews responsible AI implementation. Evaluate each statement.",
+      "statements": [
+        { "text": "Inadequate responsible AI implementation can result in brand damage, unsafe environments, and legal problems.", "answer": true },
+        { "text": "The engineering team's role is to implement the responsible AI policies into processes and deliverables.", "answer": true },
+        { "text": "Responsible AI only applies to externally facing AI products; internal tools are exempt.", "answer": false }
+      ],
+      "hint": {
+        "de": "Eine Aussage behauptet, interne Tools seien ausgenommen.",
+        "en": "One statement claims internal tools are exempt."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Markenschäden als Konsequenz und die Rolle des Engineering-Teams sind dokumentierte Fakten.",
+          "en": "Judged correctly. Brand damage as a consequence and the engineering team's role are documented facts."
+        },
+        "wrong": {
+          "de": "Falsch ist die dritte Aussage: Responsible AI gilt für alle KI-Systeme, nicht nur für externe Produkte. Maintaining appropriate vigilance throughout the system's life cycle is essential and non-negotiable. Die anderen Aussagen stimmen.",
+          "en": "The third statement is false: responsible AI applies to all AI systems, not just external products. Maintaining appropriate vigilance throughout the system's life cycle is essential and non-negotiable. The other statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.rai-scenarios-match",
+      "skill": "adopt.responsible",
+      "focus": ["rai-standards"],
+      "type": "multi",
+      "prompt": "A training team presents scenarios and asks which Responsible AI principle each violates. Which TWO pairings are correct?",
+      "options": [
+        { "text": "An AI granting higher loan approval rates to some demographic groups than to equally qualified others → Fairness", "correct": true },
+        { "text": "An AI assistant that shares user personal data without authorisation → Privacy and security", "correct": true },
+        { "text": "An AI that sometimes produces incorrect answers → Inclusiveness" },
+        { "text": "An AI with no explanation of how it makes decisions → Reliability and safety" }
+      ],
+      "hint": {
+        "de": "Zwei richtige Paarungen, zwei vertauschen die Prinzipien.",
+        "en": "Two correct pairings, two swap the principles."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Ungleiche Behandlung von Gruppen verletzt Fairness, und unbefugte Datenweitergabe verletzt Privacy and Security.",
+          "en": "Correct. Unequal treatment of groups violates fairness, and unauthorised data disclosure violates privacy and security."
+        },
+        "wrong": {
+          "de": "Richtig sind Fairness für ungleiche Behandlung und Privacy/Security für Datenweitergabe. Falsche Antworten verletzen Reliability, und fehlende Erklärbarkeit verletzt Transparency (nicht Inclusiveness oder Reliability).",
+          "en": "The answers are fairness for unequal treatment and privacy/security for data disclosure. Incorrect answers violate reliability, and lack of explainability violates transparency (not inclusiveness or reliability)."
+        }
+      },
+      "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    }
+  ]
+}
