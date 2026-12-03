@@ -1604,6 +1604,128 @@
       ],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.secure.entra-for-production",
+      "skill": "value.capabilities",
+      "focus": ["ai-security"],
+      "type": "single",
+      "prompt": "A prototype built on Microsoft Foundry signs in with a shared API key. Before going live, the company must be able to attribute requests to users and apply least-privilege access. What should it use?",
+      "options": [
+        { "text": "Microsoft Entra ID authentication", "correct": true },
+        { "text": "A separate API key for each department" },
+        { "text": "The same API key, rotated every month" },
+        { "text": "A system message that asks users for their name" }
+      ],
+      "hint": {
+        "de": "Überleg, welche Methode überhaupt weiß, wer die Anfrage stellt.",
+        "en": "Think about which method actually knows who is making the request."
+      },
+      "explain": {
+        "correct": {
+          "de": "Microsoft empfiehlt Microsoft Entra ID für produktive Workloads. Damit bekommst du Nutzerzuordnung pro Anfrage, RBAC nach dem Least-Privilege-Prinzip und managed identities.",
+          "en": "Microsoft recommends Microsoft Entra ID for production workloads. It provides per-request user attribution, least-privilege RBAC and managed identities."
+        },
+        "wrong": {
+          "de": "Richtig ist Microsoft Entra ID. Mehr Keys pro Abteilung oder regelmäßiges Rotieren klingt sicherer, aber ein API key kann keine Nutzeridentität abbilden und lässt sich schwer eingrenzen und auditieren. Eine system message ist keine Authentifizierung.",
+          "en": "The right answer is Microsoft Entra ID. Per-department keys or monthly rotation sound safer, but an API key cannot express user identity and is hard to scope and audit. A system message is not authentication."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.gencap.finetune-not-retrieval",
+      "skill": "value.capabilities",
+      "focus": ["model-types", "grounding-rag"],
+      "type": "single",
+      "prompt": "A retailer has fine-tuned a model on its brand voice. Management now wants the assistant to answer with prices and stock levels that change daily. What should the team do?",
+      "options": [
+        { "text": "Add retrieval of the current data to the solution", "correct": true },
+        { "text": "Rely on the fine-tuned model to know the new values" },
+        { "text": "Add more brand voice examples to the training data" },
+        { "text": "Write a system message that demands current prices" }
+      ],
+      "hint": {
+        "de": "Woher soll das Modell Werte kennen, die sich erst nach dem Training ändern?",
+        "en": "How would the model know values that change after training?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Training ersetzt kein Retrieval für aktuelle Informationen. Tagesaktuelle Preise und Bestände müssen zur Laufzeit abgerufen und dem Modell mitgegeben werden.",
+          "en": "Training does not replace retrieval for current information. Daily prices and stock levels have to be retrieved at runtime and supplied to the model."
+        },
+        "wrong": {
+          "de": "Richtig ist, Retrieval der aktuellen Daten zu ergänzen. Die Falle: Ein fine-tuned model wirkt wie ein Modell, das dein Business kennt, aber sein Wissen aktualisiert sich nicht von selbst. Weitere Stilbeispiele oder eine strenge system message liefern keine neuen Daten.",
+          "en": "The right answer is to add retrieval of the current data. The trap: a fine-tuned model seems to know your business, but its knowledge does not update itself. More style examples or a strict system message provide no new data."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.gencap.finetune-prompt-overhead",
+      "skill": "value.capabilities",
+      "focus": ["model-types", "prompt-engineering"],
+      "type": "multi",
+      "prompt": "A team puts many examples into every prompt and considers fine-tuning the model instead. Which TWO potential benefits does Microsoft's training guidance name?",
+      "options": [
+        { "text": "Shorter prompts, which can lower token cost and latency", "correct": true },
+        { "text": "Learning from more examples than fit into a prompt", "correct": true },
+        { "text": "Automatic updates when business data changes" },
+        { "text": "No further need for application safety controls" },
+        { "text": "Guaranteed accuracy gains without any evaluation" }
+      ],
+      "hint": {
+        "de": "Beim Training werden die Gewichte angepasst. Was muss dann nicht mehr in jeden Prompt?",
+        "en": "Training adjusts the weights. What then no longer has to go into every prompt?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Training passt die Gewichte an, statt jedem Prompt Beispiele mitzugeben. So kann das Modell aus mehr Beispielen lernen, und kürzere Prompts können Token-Kosten und Latenz senken.",
+          "en": "Training adjusts the model's weights instead of adding examples to each prompt. The model can learn from more examples, and shorter prompts can lower token cost and latency."
+        },
+        "wrong": {
+          "de": "Richtig sind kürzere Prompts und das Lernen aus mehr Beispielen, als in einen Prompt passen. Training liefert keine automatischen Datenupdates, ersetzt keine Safety Controls in der Anwendung, und Verbesserungen sind nicht garantiert, sondern müssen per Evaluation belegt werden.",
+          "en": "The right answers are shorter prompts and learning from more examples than fit into a prompt. Training gives no automatic data updates, does not replace application safety controls, and gains are not guaranteed but must be shown by evaluation."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.gencap.finetune-expectations-facts",
+      "skill": "value.capabilities",
+      "focus": ["model-types", "ml-lifecycle"],
+      "type": "yesno",
+      "prompt": "A steering committee reviews a proposal to fine-tune a model. Evaluate each statement based on Microsoft's training guidance.",
+      "statements": [
+        { "text": "The fine-tuned model should be compared with a baseline on data held out from training.", "answer": true },
+        { "text": "The budget only needs to cover a single training run, with no hosting costs.", "answer": false },
+        { "text": "Overfitting is one of the challenges the team should plan for.", "answer": true }
+      ],
+      "hint": {
+        "de": "Denk an Training als iterativen Prozess: Was kostet er, und wie belegst du den Nutzen?",
+        "en": "Think of training as an iterative process: what does it cost, and how do you prove the benefit?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Vorteile sind nicht garantiert, deshalb vergleichst du mit einer Baseline auf zurückgehaltenen Daten. Overfitting, Datenqualität und das Budget für wiederholte Läufe gehören zu den Herausforderungen.",
+          "en": "Benefits are not guaranteed, so you compare against a baseline on held-out data. Overfitting, data quality and budgeting for repeated runs are among the challenges."
+        },
+        "wrong": {
+          "de": "Richtig ist: Ja, Nein, Ja. Die Falle ist die zweite Aussage: Neben dem Training fallen Hosting-Kosten an, und weil Training iterativ ist, solltest du mehrere Läufe einplanen.",
+          "en": "The right answer is yes, no, yes. The trap is the second statement: hosting costs come on top of training, and because training is iterative you should budget for repeated runs."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
     }
   ]
 }

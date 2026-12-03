@@ -570,6 +570,70 @@
       "sources": ["https://www.microsoft.com/en-us/ai/principles-and-approach"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.high-stakes-oversight",
+      "skill": "adopt.responsible",
+      "focus": ["rai-importance", "ai-governance"],
+      "type": "single",
+      "prompt": "A healthcare provider wants a generative AI model to recommend treatments for patients. Which approach is consistent with Microsoft's guidance for high-stakes domains?",
+      "options": [
+        { "text": "Keep qualified people overseeing outputs before any decision is made", "correct": true },
+        { "text": "Let the model decide autonomously once a short pilot phase has passed" },
+        { "text": "Rely on the model alone for routine cases and skip any further review" },
+        { "text": "Ask patients to check the model's recommendations for errors themselves" }
+      ],
+      "hint": {
+        "de": "Überleg, wer bei Entscheidungen mit schweren Folgen das letzte Wort haben sollte.",
+        "en": "Think about who should have the final say when decisions carry serious consequences."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. In High-Stakes-Bereichen wie Healthcare braucht es laut Microsoft menschliche Aufsicht. Autonome Entscheidungen durch das Modell werden nicht empfohlen.",
+          "en": "Correct. Microsoft says high-stakes domains such as healthcare require human oversight. Autonomous decisions by the model are not recommended."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass qualifizierte Personen die Outputs vor jeder Entscheidung prüfen. Die Falle: Eine Pilotphase oder die Beschränkung auf Routinefälle ersetzt die Aufsicht nicht, und Patienten kann man diese Verantwortung nicht zuschieben.",
+          "en": "The answer is to keep qualified people overseeing outputs before any decision. The trap: a pilot phase or limiting the model to routine cases does not replace oversight, and the responsibility cannot be shifted to patients."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.rai.risk-awareness-facts",
+      "skill": "adopt.responsible",
+      "focus": ["rai-importance"],
+      "type": "yesno",
+      "prompt": "A leadership team discusses risks to address before releasing a customer-facing generative AI assistant built with Azure OpenAI. Evaluate each statement.",
+      "statements": [
+        { "text": "The model can produce content that sounds plausible but is factually inaccurate.", "answer": true },
+        { "text": "Azure OpenAI fact-checks every response before it reaches the customer.", "answer": false },
+        { "text": "The team should expect that some users will try to misuse the model, for example through jailbreaking.", "answer": true }
+      ],
+      "hint": {
+        "de": "Frag dich bei jeder Aussage, welche Absicherung die Plattform wirklich übernimmt und was bei dir bleibt.",
+        "en": "For each statement, ask which safeguard the platform really provides and what remains your job."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Modelle können plausibel klingende, aber falsche Inhalte erzeugen, und Azure OpenAI führt keinen Faktencheck durch. Prompt Injection und Jailbreaking sind bekannte Risiken für AI Workloads.",
+          "en": "Correct. Models can generate plausible but inaccurate content, and Azure OpenAI does not fact-check it. Prompt injection and jailbreaking are recognised concerns for AI workloads."
+        },
+        "wrong": {
+          "de": "Richtig ist: Aussage 1 Ja, Aussage 2 Nein, Aussage 3 Ja. Die Falle ist Aussage 2: Azure OpenAI prüft Antworten nicht auf Fakten. Dafür musst du selbst Maßnahmen wie Grounding und menschliche Prüfung einplanen. Und Missbrauchsversuche durch Nutzer solltest du von Anfang an mitdenken.",
+          "en": "The answer is: statement 1 yes, statement 2 no, statement 3 yes. The trap is statement 2: Azure OpenAI does not fact-check responses, so you need to plan measures such as grounding and human review. Misuse attempts by users should also be expected from the start."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note",
+        "https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
     }
   ]
 }

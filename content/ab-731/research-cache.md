@@ -200,3 +200,34 @@ Date: 2026-12-03
 - Champions do not own IT support, licensing, security and compliance approvals, formal training, adoption strategy or business outcomes
 - No single champion profile; strong candidates are curious, credible early adopters with peers' trust who learn by doing
 - Charter contents include role purpose, value for champions, responsibilities, what champions do not own, support and escalation paths, development and recognition, participation expectations (time commitment, frequency)
+
+## URL: https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry
+Date: 2026-12-03
+- Foundry supports two authentication methods: Microsoft Entra ID and API keys
+- Use Microsoft Entra ID for production workloads (conditional access, managed identities, least-privilege RBAC)
+- API keys: for rapid prototyping and isolated tests; cannot express user identity, hard to scope and audit
+- Entra ID only: Agents service, Evaluations, managed identity, least-privilege RBAC, per-request user attribution
+- Managed identities (system or user-assigned) are Entra ID only and enable secretless auth
+
+## URL: https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview
+Date: 2026-12-03
+- Training adjusts the model's weights rather than adding examples to each prompt
+- Benefits: better accuracy from more examples than fit in a prompt, less prompt overhead (lower token cost and latency), consistent style and structure, better tool use
+- Benefits are not guaranteed; compare the fine-tuned model with a baseline using held-out evaluation
+- Costs: training and hosting; training does not replace retrieval for current information or application-level safety controls
+- Challenges: data quality, overfitting, budgeting for repeated runs; training is iterative
+
+## URL: https://learn.microsoft.com/en-us/microsoftsearch/semantic-index-for-copilot
+Date: 2026-12-03
+- Semantic index is generated from content in Microsoft Graph; finds related results beyond exact keyword matches
+- Tenant-level index is generated from text-based SharePoint Online files; only surfaces results to users who already have access
+- Indexing does not change access permissions; honors user identity-based access boundaries
+- No admin setup needed: indexing is enabled automatically and cannot be disabled
+- Admins can exclude a SharePoint site via "Allow this site to appear in search results" = No (removes it from Microsoft Search and semantic index)
+
+## URL: https://learn.microsoft.com/en-us/copilot/microsoft-365/manage-public-web-access
+Date: 2026-12-03
+- Web search: Copilot generates a short search query and sends it to Bing; full prompt, entire M365 files and Entra identifiers are not included
+- Generated queries are not used to improve Bing, create ad profiles or train foundation models
+- Admin control: "Allow web search in Copilot" policy in Cloud Policy service; enabled everywhere, disabled everywhere, or disabled in Work mode only
+- User control: "Web content" toggle, on by default when web search is enabled

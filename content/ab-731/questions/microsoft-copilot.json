@@ -1688,6 +1688,126 @@
       ],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.semantic-index-value",
+      "skill": "microsoft.copilot",
+      "focus": ["ms-graph"],
+      "type": "single",
+      "prompt": "A knowledge manager asks what value the semantic index adds to Microsoft 365 Copilot, since employees rarely remember the exact words used in a document. Which answer is correct?",
+      "options": [
+        { "text": "It finds related content beyond exact keyword matches", "correct": true },
+        { "text": "It retrains the foundation model on the company's documents" },
+        { "text": "It rewrites older documents so they share the same wording" },
+        { "text": "It gives every employee read access to all indexed files" }
+      ],
+      "hint": {
+        "de": "Denk daran, wie sich eine semantische Suche von einer reinen Stichwortsuche unterscheidet.",
+        "en": "Think about how semantic search differs from plain keyword search."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Der semantic index wird aus Inhalten in Microsoft Graph erzeugt und findet verwandte Ergebnisse auch ohne exakte Stichworttreffer.",
+          "en": "Correct. The semantic index is generated from content in Microsoft Graph and finds related results beyond exact keyword matches."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass der semantic index verwandte Inhalte über exakte Stichworttreffer hinaus findet. Die Falle: Indexieren ist kein Training des Modells. Es ändert weder Dokumente noch Zugriffsrechte.",
+          "en": "The answer is that the semantic index finds related content beyond exact keyword matches. The trap: indexing is not model training. It changes neither documents nor access permissions."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/microsoftsearch/semantic-index-for-copilot"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.semantic-index-permissions",
+      "skill": "microsoft.copilot",
+      "focus": ["ms-graph", "integrated-ai"],
+      "type": "single",
+      "prompt": "A finance director worries that the semantic index will let employees see confidential SharePoint files they could not open before. What should you tell the director?",
+      "options": [
+        { "text": "Results only surface to users who already have access", "correct": true },
+        { "text": "Indexed files become readable to everyone in the tenant" },
+        { "text": "Access is rebuilt by an AI model that predicts who needs a file" },
+        { "text": "Permissions are suspended until an admin reapproves each site" }
+      ],
+      "hint": {
+        "de": "Überlege, ob das Indexieren an den bestehenden Berechtigungen etwas ändert.",
+        "en": "Consider whether indexing changes anything about existing permissions."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Der semantic index respektiert die identitätsbasierten Zugriffsgrenzen: Ergebnisse sehen nur Nutzer, die bereits Zugriff haben. Das Indexieren ändert keine Berechtigungen.",
+          "en": "Correct. The semantic index honors identity-based access boundaries: results only surface to users who already have access. Indexing doesn't change permissions."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass Ergebnisse nur bei Nutzern auftauchen, die bereits Zugriff haben. Die Falle ist die Annahme, ein Index würde Rechte erweitern, neu berechnen oder aussetzen. Zu weit vergebene Berechtigungen solltest du trotzdem separat prüfen.",
+          "en": "The answer is that results only surface to users who already have access. The trap is assuming an index widens, recalculates, or suspends permissions. Overly broad permissions should still be reviewed separately."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/microsoftsearch/semantic-index-for-copilot"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.web-search-query",
+      "skill": "microsoft.copilot",
+      "focus": ["copilot-chat", "integrated-ai"],
+      "type": "single",
+      "prompt": "A privacy officer asks what Microsoft 365 Copilot Chat passes to the Bing search service when web search is used to answer a prompt. Which statement is correct?",
+      "options": [
+        { "text": "A short search query that Copilot generates from the request", "correct": true },
+        { "text": "The full prompt together with every file the user has attached" },
+        { "text": "The user's Microsoft Entra identifiers along with the full prompt" },
+        { "text": "A copy of the user's mailbox so that results can be personalized" }
+      ],
+      "hint": {
+        "de": "Denk an Datensparsamkeit: Was braucht eine Suchmaschine mindestens?",
+        "en": "Think data minimization: what does a search engine need at minimum?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Copilot erzeugt eine kurze Suchanfrage und sendet diese an Bing. Der vollständige Prompt, ganze Microsoft 365-Dateien und Entra identifiers werden nicht mitgeschickt.",
+          "en": "Correct. Copilot generates a short search query and sends that to Bing. The full prompt, entire Microsoft 365 files, and Entra identifiers are not included."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass Copilot eine kurze, selbst erzeugte Suchanfrage an Bing sendet. Die Falle ist die Annahme, der Prompt würde einfach komplett weitergereicht, samt Dateien oder Entra identifiers. Genau das passiert nicht.",
+          "en": "The answer is that Copilot sends Bing a short query it generates. The trap is assuming the prompt is simply forwarded in full, with files or Entra identifiers. That is not what happens."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/microsoft-365/manage-public-web-access"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.web-search-work-mode",
+      "skill": "microsoft.copilot",
+      "focus": ["copilot-chat", "copilot-versions"],
+      "type": "single",
+      "prompt": "A regulated company wants employees to keep web search in Copilot generally, but not while they work in Work mode. What can the organization do?",
+      "options": [
+        { "text": "Set the web search policy to disable it in Work mode only", "correct": true },
+        { "text": "Ask each employee to sign a pledge to avoid web results" },
+        { "text": "Turn off the semantic index for every SharePoint site" },
+        { "text": "Nothing, since web search can only be on or off everywhere" }
+      ],
+      "hint": {
+        "de": "Überlege, wie fein sich web search zentral steuern lässt.",
+        "en": "Consider how granular the central control over web search is."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Die Policy \"Allow web search in Copilot\" kann web search überall aktivieren, überall deaktivieren oder nur in Work mode deaktivieren.",
+          "en": "Correct. The \"Allow web search in Copilot\" policy can enable web search everywhere, disable it everywhere, or disable it in Work mode only."
+        },
+        "wrong": {
+          "de": "Richtig ist, die Policy so zu setzen, dass web search nur in Work mode deaktiviert ist. Die Falle ist \"nur ganz an oder ganz aus\": Es gibt eine dritte Option. Eine Selbstverpflichtung erzwingt nichts, und der semantic index steuert web search nicht.",
+          "en": "The answer is to set the policy to disable web search in Work mode only. The trap is \"all on or all off\": there is a third option. A pledge enforces nothing, and the semantic index doesn't control web search."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/microsoft-365/manage-public-web-access"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
     }
   ]
 }
