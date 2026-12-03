@@ -1381,6 +1381,313 @@
       "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.connector-external-data",
+      "skill": "microsoft.copilot",
+      "focus": ["build-buy-extend", "ms-graph"],
+      "type": "single",
+      "prompt": "A company keeps support tickets in a third-party line-of-business system. It wants employees to search and reason over this content in Microsoft 365 Copilot. What should the company use?",
+      "options": [
+        { "text": "A Copilot connector that brings the external data into Copilot", "correct": true },
+        { "text": "A sensitivity label that classifies the tickets in the external system" },
+        { "text": "The Think deeper model option when employees ask about tickets" },
+        { "text": "A Copilot usage report that tracks which tickets employees mention" }
+      ],
+      "hint": {
+        "de": "Überlege, was Daten von außerhalb von Microsoft 365 für Copilot erreichbar macht.",
+        "en": "Think about what makes data from outside Microsoft 365 reachable for Copilot."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Copilot connectors bringen externe Line-of-business-Daten in Microsoft 365 Copilot, sodass du sie durchsuchen und darüber Fragen stellen kannst.",
+          "en": "Correct. Copilot connectors bring external line-of-business data into Microsoft 365 Copilot so users can search and reason over it."
+        },
+        "wrong": {
+          "de": "Richtig ist ein Copilot connector. Sensitivity labels klassifizieren und schützen Inhalte, binden aber kein Fremdsystem an. Think deeper ändert nur das Modell, und Usage reports messen die Nutzung.",
+          "en": "The answer is a Copilot connector. Sensitivity labels classify and protect content but do not connect an external system. Think deeper only changes the model, and usage reports measure adoption."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-copilot-connector"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.connector-federated",
+      "skill": "microsoft.copilot",
+      "focus": ["build-buy-extend", "ms-graph"],
+      "type": "single",
+      "prompt": "A financial firm wants Microsoft 365 Copilot to use data from an external system, but the data must be retrieved at query time and must not be copied into Microsoft Graph. Which approach fits?",
+      "options": [
+        { "text": "A federated Copilot connector", "correct": true },
+        { "text": "A synced Copilot connector" },
+        { "text": "A manual weekly upload to SharePoint" },
+        { "text": "A fine-tuned model trained on the data" }
+      ],
+      "hint": {
+        "de": "Es gibt zwei Connector-Arten. Eine davon indexiert Inhalte, die andere nicht.",
+        "en": "There are two kinds of connectors. One indexes content, the other does not."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Federated connectors holen Inhalte über MCP in Echtzeit zur Abfrage. Es wird nichts nach Microsoft Graph synchronisiert oder dort gespeichert.",
+          "en": "Correct. Federated connectors retrieve content in real time at query time using MCP. Nothing is synced to or stored in Microsoft Graph."
+        },
+        "wrong": {
+          "de": "Richtig ist der federated connector. Die Falle ist der synced connector: Er nimmt externe Inhalte auf und indexiert sie in Microsoft Graph. Ein Upload nach SharePoint oder Fine-tuning kopiert die Daten ebenfalls.",
+          "en": "The answer is a federated connector. The trap is the synced connector, which ingests and indexes external content into Microsoft Graph. A SharePoint upload or fine-tuning also copies the data."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-copilot-connector"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.privacy-no-training",
+      "skill": "microsoft.copilot",
+      "focus": ["integrated-ai"],
+      "type": "single",
+      "prompt": "Before approving Microsoft 365 Copilot, a board member asks whether employee prompts and the company data accessed through Microsoft Graph will train the underlying foundation models. What is the correct answer?",
+      "options": [
+        { "text": "No, neither prompts, responses nor Graph data train foundation models", "correct": true },
+        { "text": "Yes, all prompts train the foundation models unless users delete them" },
+        { "text": "Yes, Graph data trains the models, but typed prompts are always excluded" },
+        { "text": "No, but only if every employee declines to send any product feedback" }
+      ],
+      "hint": {
+        "de": "Denk an die Datenschutzzusage von Microsoft für Organisationsdaten.",
+        "en": "Think about Microsoft's privacy commitment for organizational data."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Prompts, Antworten und über Microsoft Graph abgerufene Daten werden nicht zum Training von Foundation LLMs verwendet.",
+          "en": "Correct. Prompts, responses and data accessed through Microsoft Graph are not used to train foundation LLMs."
+        },
+        "wrong": {
+          "de": "Richtig ist: Nein, nichts davon trainiert die Foundation Models. Das hängt weder vom Löschen der Activity history ab noch vom Verzicht auf Feedback. Feedback ist optional und wird auch nicht zum Training der Foundation LLMs genutzt.",
+          "en": "The answer is no, none of it trains foundation models. This does not depend on deleting activity history or withholding feedback. Feedback is optional and is not used to train foundation LLMs either."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.privacy-facts",
+      "skill": "microsoft.copilot",
+      "focus": ["integrated-ai"],
+      "type": "yesno",
+      "prompt": "A works council reviews how Microsoft 365 Copilot handles data. Evaluate each statement.",
+      "statements": [
+        { "text": "Copilot only surfaces organizational data that the individual user has at least permission to view.", "answer": true },
+        { "text": "Administrators can use Microsoft Purview to set retention policies for stored Copilot interaction data.", "answer": true },
+        { "text": "Users have no way to delete their own Copilot activity history.", "answer": false },
+        { "text": "Stored prompts and responses are encrypted while at rest.", "answer": true }
+      ],
+      "hint": {
+        "de": "Prüfe jede Aussage getrennt: Berechtigungen, Aufbewahrung, Löschen, Verschlüsselung.",
+        "en": "Check each statement on its own: permissions, retention, deletion, encryption."
+      },
+      "explain": {
+        "correct": {
+          "de": "Copilot respektiert View-Berechtigungen, speichert die Activity history verschlüsselt, und Admins können mit Purview Retention policies setzen.",
+          "en": "Copilot respects view permissions, stores activity history encrypted, and admins can set retention policies with Purview."
+        },
+        "wrong": {
+          "de": "Falsch ist nur die Aussage zum Löschen: Nutzer können ihre Copilot activity history im My Account portal löschen. Die anderen drei Aussagen stimmen.",
+          "en": "Only the deletion statement is false: users can delete their Copilot activity history in the My Account portal. The other three statements are true."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.agent-declarative-fit",
+      "skill": "microsoft.copilot",
+      "focus": ["build-buy-extend"],
+      "type": "single",
+      "prompt": "A department wants an agent with its own instructions and knowledge that runs on Copilot's orchestrator and models, without any additional hosting. Which type of agent fits?",
+      "options": [
+        { "text": "A declarative agent", "correct": true },
+        { "text": "A custom engine agent" },
+        { "text": "A self-hosted LangChain agent" },
+        { "text": "A newly fine-tuned model" }
+      ],
+      "hint": {
+        "de": "Entscheidend ist, wessen Orchestrator und Modelle genutzt werden.",
+        "en": "The deciding point is whose orchestrator and models are used."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Declarative agents nutzen deine Instruktionen, Knowledge und Actions zusammen mit Orchestrator und Modellen von Copilot. Zusätzliches Hosting ist nicht nötig.",
+          "en": "Correct. Declarative agents use your instructions, knowledge and actions with Copilot's orchestrator and models. No additional hosting is required."
+        },
+        "wrong": {
+          "de": "Richtig ist der declarative agent. Custom engine agents, etwa auf Basis von LangChain, bringen einen eigenen Orchestrator und eigene Modelle mit und brauchen zusätzliches Hosting. Fine-tuning ergibt noch keinen Agent.",
+          "en": "The answer is a declarative agent. Custom engine agents, for example built with LangChain, bring their own orchestrator and models and need additional hosting. Fine-tuning alone does not produce an agent."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.agent-custom-engine-fit",
+      "skill": "microsoft.copilot",
+      "focus": ["build-buy-extend", "copilot-studio"],
+      "type": "single",
+      "prompt": "A logistics company needs an agent that proactively messages dispatchers when a shipment is delayed and uses the company's own choice of AI model. Which type of agent should it plan for?",
+      "options": [
+        { "text": "A custom engine agent", "correct": true },
+        { "text": "A declarative agent" },
+        { "text": "The built-in Researcher agent" },
+        { "text": "Copilot Chat without any agent" }
+      ],
+      "hint": {
+        "de": "Zwei Anforderungen: selbst aktiv werden und ein eigenes Modell.",
+        "en": "Two requirements: acting proactively and using an own model."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Custom engine agents bringen eigenen Orchestrator und eigene Modelle mit und unterstützen proactive messaging.",
+          "en": "Correct. Custom engine agents bring their own orchestrator and models and support proactive messaging."
+        },
+        "wrong": {
+          "de": "Richtig ist der custom engine agent. Der declarative agent ist verlockend, nutzt aber die Modelle von Copilot und unterstützt keine proaktiven Interaktionen. Researcher ist für Recherchen gedacht, und Copilot Chat allein benachrichtigt niemanden von sich aus.",
+          "en": "The answer is a custom engine agent. A declarative agent is tempting but uses Copilot's models and does not support proactive interactions. Researcher is for research tasks, and Copilot Chat alone does not meet the proactive requirement."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.agent-custom-engine-implications",
+      "skill": "microsoft.copilot",
+      "focus": ["build-buy-extend"],
+      "type": "multi",
+      "prompt": "A steering committee is budgeting for a custom engine agent instead of a declarative agent. Which TWO implications should it consider?",
+      "options": [
+        { "text": "It needs hosting outside Microsoft 365, which adds cost", "correct": true },
+        { "text": "The team is responsible for bringing an orchestrator and models", "correct": true },
+        { "text": "It can only be built by writing code in Visual Studio" },
+        { "text": "It can only be used by one individual at a time, never by groups" },
+        { "text": "It must run on Copilot's orchestrator and foundation model" }
+      ],
+      "hint": {
+        "de": "Was musst du selbst mitbringen und betreiben, wenn die Engine deine eigene ist?",
+        "en": "What do you have to bring and run yourself when the engine is your own?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Custom engine agents bringen eigenen Orchestrator und eigene Modelle mit und brauchen zusätzliches Hosting außerhalb von Microsoft 365, typischerweise Cloud-Dienste wie Azure, zu Zusatzkosten.",
+          "en": "Correct. Custom engine agents bring their own orchestrator and models and require additional hosting outside Microsoft 365, typically cloud services such as Azure, at additional cost."
+        },
+        "wrong": {
+          "de": "Richtig sind zusätzliches Hosting und eigener Orchestrator samt Modellen. Code ist nicht zwingend, denn Copilot Studio ist eine Low-code-Option. Custom engine agents unterstützen auch Zusammenarbeit in Gruppen, und Copilots Orchestrator ist das Merkmal von declarative agents.",
+          "en": "The answers are additional hosting and bringing your own orchestrator and models. Code is not mandatory because Copilot Studio is a low-code option. Custom engine agents also support group collaboration, and Copilot's orchestrator is what declarative agents use."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.researcher-good-practice",
+      "skill": "microsoft.copilot",
+      "focus": ["researcher-analyst"],
+      "type": "multi",
+      "prompt": "Employees get unfocused reports from the Researcher agent. Which TWO practices should an adoption lead recommend?",
+      "options": [
+        { "text": "Write specific prompts that describe the research task", "correct": true },
+        { "text": "State whether to search work content, the web, or both", "correct": true },
+        { "text": "Keep prompts to one or two keywords to leave the topic open" },
+        { "text": "Expect an instant reply and cancel runs that take longer" },
+        { "text": "Ignore clarifying questions so the agent can decide alone" }
+      ],
+      "hint": {
+        "de": "Gute Ergebnisse hängen davon ab, wie klar der Auftrag ist.",
+        "en": "Good results depend on how clear the assignment is."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Microsoft empfiehlt, im Prompt konkret zu sein und den Suchbereich festzulegen: Arbeitsressourcen, Web oder beides.",
+          "en": "Correct. Microsoft recommends being specific in prompts and defining the search scope: workplace resources, web, or both."
+        },
+        "wrong": {
+          "de": "Richtig sind konkrete Prompts und ein klarer Suchbereich. Stichworte lassen zu viel offen. Researcher ist auf tieferes Reasoning ausgelegt und braucht länger, und seine Rückfragen helfen, den Auftrag zu schärfen.",
+          "en": "The answers are specific prompts and a defined search scope. Keywords leave too much open. Researcher is designed for deeper reasoning and takes longer, and its clarifying questions help sharpen the task."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/manage/researcher-agent"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.agent-admin-control",
+      "skill": "microsoft.copilot",
+      "focus": ["integrated-ai"],
+      "type": "single",
+      "prompt": "A risk manager worries that employees could use any agent they like with Microsoft 365 Copilot. Which statement describes the control the organization has?",
+      "options": [
+        { "text": "Admins decide which agents are allowed in the organization", "correct": true },
+        { "text": "Each employee alone decides which agents the company permits" },
+        { "text": "Agents are always enabled and can only be monitored afterwards" },
+        { "text": "Only Microsoft can block an agent after the customer files a request" }
+      ],
+      "hint": {
+        "de": "Überlege, wer in der Organisation die Verfügbarkeit steuert.",
+        "en": "Consider who in the organization governs availability."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Admins haben volle Kontrolle darüber, welche Agents in der Organisation erlaubt sind. Nutzer erreichen nur erlaubte Agents, die sie installiert oder zugewiesen bekommen haben.",
+          "en": "Correct. Admins have full control over which agents are allowed. Users can only access agents that the admin allows and that they installed or were assigned."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass Admins entscheiden, welche Agents erlaubt sind. Nutzer können nur innerhalb dieser Freigabe installieren. Agents sind nicht zwangsweise aktiv, und du brauchst keine Anfrage an Microsoft, um einen zu sperren.",
+          "en": "The answer is that admins decide which agents are allowed. Users can only install within that allowance. Agents are not forced on, and no request to Microsoft is needed to block one."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.connector-facts",
+      "skill": "microsoft.copilot",
+      "focus": ["ms-graph", "build-buy-extend"],
+      "type": "yesno",
+      "prompt": "An enterprise architect explains Copilot connectors to business stakeholders. Evaluate each statement.",
+      "statements": [
+        { "text": "Synced connectors index external content into Microsoft Graph.", "answer": true },
+        { "text": "Federated connectors store a full copy of the external content in Microsoft Graph.", "answer": false },
+        { "text": "Content from connectors is limited to Microsoft 365 Copilot Chat and cannot be used by the Researcher agent.", "answer": false }
+      ],
+      "hint": {
+        "de": "Unterscheide synced und federated und denk daran, welche Experiences Connectors nutzen.",
+        "en": "Distinguish synced from federated, and think about which experiences use connectors."
+      },
+      "explain": {
+        "correct": {
+          "de": "Synced connectors nehmen externe Inhalte auf und indexieren sie in Microsoft Graph. Federated connectors holen sie erst zur Abfragezeit.",
+          "en": "Synced connectors ingest and index external content into Microsoft Graph. Federated connectors retrieve it only at query time."
+        },
+        "wrong": {
+          "de": "Richtig ist nur die Aussage zu synced connectors. Federated connectors speichern nichts in Microsoft Graph. Connectors versorgen außerdem mehrere Experiences, darunter Microsoft Search, Copilot in Excel und den Researcher agent.",
+          "en": "Only the statement about synced connectors is true. Federated connectors store nothing in Microsoft Graph. Connectors also power several experiences, including Microsoft Search, Copilot in Excel and the Researcher agent."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-copilot-connector"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
     }
   ]
 }

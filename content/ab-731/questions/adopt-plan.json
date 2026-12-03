@@ -866,6 +866,158 @@
       "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.champions-escalation",
+      "skill": "adopt.plan",
+      "focus": ["champions"],
+      "type": "single",
+      "prompt": "A colleague asks an AI champion to give security and compliance approval for a new way of using Copilot with customer data. According to Microsoft's champion guidance, what should the champion do?",
+      "options": [
+        { "text": "Connect the colleague with the experts and approved resources responsible", "correct": true },
+        { "text": "Grant the approval, because champions have the most hands-on Copilot experience" },
+        { "text": "Approve a time-limited pilot and report the outcome to the compliance team later" },
+        { "text": "Decline to get involved, because champions only deliver formal product training" }
+      ],
+      "hint": {
+        "de": "Überleg, was ein Champion verantwortet und was bei anderen Teams bleibt.",
+        "en": "Think about what a champion owns and what stays with other teams."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Champions sind nicht für Security- und Compliance-Freigaben zuständig. Sie verbinden Kolleginnen und Kollegen mit den passenden Experten und freigegebenen Ressourcen.",
+          "en": "Correct. Champions don't own security and compliance approvals. They connect teammates with the right experts and approved resources."
+        },
+        "wrong": {
+          "de": "Richtig ist, an die zuständigen Experten und freigegebenen Ressourcen zu verweisen. Die Falle: Viel Praxiserfahrung gibt dir keine Freigabebefugnis, auch nicht für einen befristeten Pilot. Formales Training gehört ebenfalls nicht zur Champion-Rolle.",
+          "en": "The answer is to connect them with the responsible experts and approved resources. The trap: hands-on experience gives no approval authority, not even for a time-limited pilot. Formal training isn't owned by champions either."
+        }
+      },
+      "sources": ["https://adoption.microsoft.com/en-us/copilot/define-your-ai-champion-role-and-charter/"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.champions-responsibilities",
+      "skill": "adopt.plan",
+      "focus": ["champions"],
+      "type": "multi",
+      "prompt": "A company is writing a charter for its Copilot champions. Which TWO responsibilities fit the champion role described in Microsoft's guidance?",
+      "options": [
+        { "text": "Create and share reusable prompts and workflow examples", "correct": true },
+        { "text": "Gather feedback on colleagues' questions and blockers", "correct": true },
+        { "text": "Own IT support tickets and Copilot license assignment" },
+        { "text": "Be accountable for the organisation's AI adoption strategy" }
+      ],
+      "hint": {
+        "de": "Champions wirken nah am Arbeitsalltag ihrer Teams, nicht in zentralen Funktionen.",
+        "en": "Champions work close to their teams' daily tasks, not in central functions."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Champions erstellen und teilen wiederverwendbare Prompts und Workflow-Beispiele und sammeln Feedback zu Fragen und Hindernissen.",
+          "en": "Correct. Champions create and share reusable prompts and workflow examples and gather feedback on questions and blockers."
+        },
+        "wrong": {
+          "de": "Richtig sind das Teilen von Prompts und Workflows sowie das Sammeln von Feedback. IT-Support, Lizenzen und die Adoption-Strategie liegen laut Leitfaden nicht bei den Champions, auch wenn sie eng mit diesen Bereichen zusammenarbeiten.",
+          "en": "The answers are sharing prompts and workflows and gathering feedback. According to the guidance, champions don't own IT support, licensing or adoption strategy, even though they work alongside those areas."
+        }
+      },
+      "sources": ["https://adoption.microsoft.com/en-us/copilot/define-your-ai-champion-role-and-charter/"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.copilot-history-retention",
+      "skill": "adopt.plan",
+      "focus": ["adoption-impacts"],
+      "type": "single",
+      "prompt": "Before approving a Microsoft 365 Copilot rollout, a compliance officer requires that stored Copilot prompts and responses follow a company retention period. What meets this requirement?",
+      "options": [
+        { "text": "Set retention policies for Copilot interactions with Microsoft Purview", "correct": true },
+        { "text": "Ask every user to delete their activity history in the My Account portal" },
+        { "text": "Do nothing, because Copilot never stores any prompts or responses" },
+        { "text": "Turn off Work IQ so that Copilot interactions follow the retention period" }
+      ],
+      "hint": {
+        "de": "Gesucht ist eine zentrale, vom Admin gesteuerte Lösung.",
+        "en": "Look for a central control that admins manage."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Prompts und Antworten werden als Copilot activity history gespeichert. Admins können dafür mit Microsoft Purview Retention Policies festlegen.",
+          "en": "Correct. Prompts and responses are stored as Copilot activity history, and admins can set retention policies for it with Microsoft Purview."
+        },
+        "wrong": {
+          "de": "Richtig sind Retention Policies in Microsoft Purview. Das Löschen im My Account portal ist eine Aktion einzelner User und keine Unternehmensrichtlinie. Copilot speichert Interaktionen sehr wohl, und Work IQ steuert das Grounding, nicht die Aufbewahrung.",
+          "en": "The answer is retention policies in Microsoft Purview. Deleting history in the My Account portal is an individual user action, not a company policy. Copilot does store interactions, and Work IQ controls grounding, not retention."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy",
+        "https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"
+      ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.copilot-user-admin-control-facts",
+      "skill": "adopt.plan",
+      "focus": ["adoption-impacts"],
+      "type": "yesno",
+      "prompt": "A works council asks who controls what in Microsoft 365 Copilot before agreeing to the rollout. Evaluate each statement.",
+      "statements": [
+        { "text": "Admins control which agents are allowed in the organisation.", "answer": true },
+        { "text": "Users can delete their own Copilot activity history.", "answer": true },
+        { "text": "Optional customer feedback from users is used to train the foundation models.", "answer": false }
+      ],
+      "hint": {
+        "de": "Denk daran, was Microsoft zum Training der Foundation Models zusagt.",
+        "en": "Remember what Microsoft commits to about training foundation models."
+      },
+      "explain": {
+        "correct": {
+          "de": "Admins steuern, welche Agents erlaubt sind, und User können ihre Copilot activity history löschen. Feedback ist optional und wird nicht zum Training der Foundation Models verwendet.",
+          "en": "Admins control which agents are allowed, and users can delete their Copilot activity history. Feedback is optional and isn't used to train the foundation models."
+        },
+        "wrong": {
+          "de": "Richtig ist: ja, ja, nein. Die Falle ist die dritte Aussage: Feedback zu geben ist freiwillig, und Microsoft nutzt es nicht, um die Foundation Models zu trainieren.",
+          "en": "The answer is yes, yes, no. The trap is the third statement: giving feedback is optional, and Microsoft doesn't use it to train the foundation models."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.adopt.foundry-batch",
+      "skill": "adopt.plan",
+      "focus": ["foundry-pricing"],
+      "type": "single",
+      "prompt": "A publisher wants to use a Microsoft Foundry model to summarise a large archive of documents. Nobody is waiting for the results, so immediate responses aren't needed. Which processing option fits this workload?",
+      "options": [
+        { "text": "Batch processing for large jobs that aren't time-sensitive", "correct": true },
+        { "text": "Provisioned throughput for predictable low-latency responses" },
+        { "text": "An interactive deployment tuned for real-time chat sessions" },
+        { "text": "A Microsoft 365 Copilot license for each archived document" }
+      ],
+      "hint": {
+        "de": "Entscheidend ist, dass die Aufgabe groß ist, aber nicht eilt.",
+        "en": "The key is that the job is large but not urgent."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Batch processing ist für große, nicht zeitkritische Aufgaben gedacht.",
+          "en": "Correct. Batch processing is meant for large jobs that aren't time-sensitive."
+        },
+        "wrong": {
+          "de": "Richtig ist Batch processing. Provisioned throughput reserviert Kapazität für hohe Last mit planbarer Latency und wird auch ohne Requests berechnet. Echtzeit-Verarbeitung braucht hier niemand, und Copilot-Lizenzen gelten für User, nicht für Dokumente.",
+          "en": "The answer is batch processing. Provisioned throughput reserves capacity for high volume with predictable latency and is billed even without requests. Nobody needs real-time processing here, and Copilot licenses are for users, not documents."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
     }
   ]
 }

@@ -159,3 +159,44 @@ Date: 2026-12-03
 - Azure-sold models: hosted and sold by Microsoft under Microsoft Product Terms, with Microsoft support and enterprise SLAs
 - Partner/community models: developed and supported by external providers, vast majority of catalog, billed through Azure Marketplace
 - Serverless deployments typically billed per token; managed compute billed by VM core hours
+
+## URL: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-copilot-connector
+Date: 2026-12-03
+- Copilot connectors bring external line-of-business data into Microsoft 365 Copilot so users can search and reason over more enterprise content
+- Synced connectors ingest and index external content into Microsoft Graph, with semantic indexing
+- Federated connectors use MCP to retrieve content in real time at query time; no content is synced or stored in Microsoft Graph
+- Connectors power Microsoft 365 Copilot and other experiences, including Microsoft Search, Copilot in Excel and the Researcher agent
+- Synced connectors: AI administrator registers an app and grants admin consent
+
+## URL: https://learn.microsoft.com/en-us/copilot/manage/researcher-agent
+Date: 2026-12-03
+- Researcher handles complex, multi-step research tasks and delivers comprehensive, source-cited reports with visuals, charts and organized sections
+- Draws on web and work content (files, emails, meetings, chats the user has access to); respects existing permissions, policies and compliance
+- Designed for deeper reasoning; takes longer than standard Copilot, which is optimized for speed
+- Found under Agents in Chat in the Microsoft Copilot app
+- Tips: be specific in prompts; define search scope (workplace, web or both); Researcher may ask clarifying questions
+
+## URL: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy
+Date: 2026-12-03
+- Copilot only surfaces organizational data the individual user has at least view permissions to
+- Prompts, responses and Microsoft Graph data are not used to train foundation LLMs
+- Prompts and responses incl. citations are stored as Copilot activity history, encrypted at rest, not used for training
+- Admins can view/manage stored data with Content search or Purview and set retention policies with Purview
+- Users can delete their Copilot activity history in the My Account portal
+- Admins control which agents are allowed in the organization; users can only access agents the admin allows and that they installed or were assigned
+- Customer feedback is optional and not used to train foundation LLMs
+
+## URL: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview
+Date: 2026-12-03
+- Agents are specialized AI assistants for specific domains; can retrieve information, summarize data or take actions
+- Declarative agents use your instructions, knowledge and actions with Copilot's orchestrator and models; no additional hosting; low-code Agent Builder
+- Custom engine agents bring your own orchestrator and models; need additional hosting outside Microsoft 365 (e.g. Azure) at additional cost
+- Custom engine agents built with Copilot Studio (low-code) or pro-code (Visual Studio, VS Code, Agents Toolkit)
+- Custom engine agents support proactive messaging; declarative agents do not
+
+## URL: https://adoption.microsoft.com/en-us/copilot/define-your-ai-champion-role-and-charter/
+Date: 2026-12-03
+- Champion responsibilities: model responsible Copilot use, create and share reusable prompts and workflow examples, gather feedback on questions and blockers, facilitate conversations and demos, connect teammates with experts and approved resources
+- Champions do not own IT support, licensing, security and compliance approvals, formal training, adoption strategy or business outcomes
+- No single champion profile; strong candidates are curious, credible early adopters with peers' trust who learn by doing
+- Charter contents include role purpose, value for champions, responsibilities, what champions do not own, support and escalation paths, development and recognition, participation expectations (time commitment, frequency)
