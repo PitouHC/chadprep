@@ -12,6 +12,7 @@ A static web app for Microsoft 365 certification practice. Owner: Christoph Hoor
 - Every question gets at least one `sources` link that actually supports the answer. Check the fact on the page before writing the question. If you can't verify it, don't write the question.
 - Prompts and options in English. Hints and explanations in German and English (`{"de": ..., "en": ...}`). German: natural, direct, "du" form, English technical terms as in the Microsoft docs.
 - `explain.wrong` names the right answer and explains the trap.
+- No give-aways: the correct option is not routinely the longest, yes/no series vary their pattern (including all yes and all no), and explanations and hints never refer to a statement by position. Check with `python tools/quality.py`.
 - Ids are permanent. Never rename or reuse an id. New ids: `<exam>.<topic>.<slug>`.
 - `outline` = the exam's current `outline.version`, `reviewed` = today.
 - Run `python tools/validate.py --stats` after every change; it must report 0 errors.

@@ -83,8 +83,8 @@
           "en": "Judged correctly. The add-on grounds in web and organizational data, and both experiences are under Enterprise Data Protection once you sign in with your Entra account."
         },
         "wrong": {
-          "de": "Falsch ist die erste Aussage: Die enthaltene Copilot-Chat-Erfahrung nutzt Web-Daten und kann Organisationsinhalte nur verwenden, wenn du sie mitgibst. Automatisches Graph-Grounding gibt es erst mit dem Add-on. Die anderen beiden Aussagen stimmen.",
-          "en": "The first statement is false: the included Copilot Chat uses web data and can only use organizational content you provide. Automatic Graph grounding comes only with the add-on. The other two statements are true."
+          "de": "Falsch ist die Aussage zum automatischen Graph-Grounding der enthaltenen Chat-Erfahrung: Die enthaltene Copilot-Chat-Erfahrung nutzt Web-Daten und kann Organisationsinhalte nur verwenden, wenn du sie mitgibst. Automatisches Graph-Grounding gibt es erst mit dem Add-on. Die anderen beiden Aussagen stimmen.",
+          "en": "The false statement is the one about automatic Graph grounding in the included chat: the included Copilot Chat uses web data and can only use organizational content you provide. Automatic Graph grounding comes only with the add-on. The other two statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
@@ -152,36 +152,6 @@
       "reviewed": "2026-12-03"
     },
     {
-      "id": "ab731.copilot.security-copilot-fit",
-      "skill": "microsoft.copilot",
-      "focus": ["copilot-versions", "integrated-ai"],
-      "type": "single",
-      "prompt": "A security operations team wants an AI assistant specifically for incident response and threat hunting. Which Microsoft Copilot product fits this need?",
-      "options": [
-        { "text": "Microsoft Security Copilot", "correct": true },
-        { "text": "Copilot in PowerPoint for building slide decks" },
-        { "text": "Microsoft Copilot Chat for drafting marketing content" },
-        { "text": "GitHub Copilot for writing application code" }
-      ],
-      "hint": {
-        "de": "Ein eigenständig lizenziertes Produkt für Security-Profis.",
-        "en": "A separately licensed product for security professionals."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Microsoft Security Copilot unterstützt Security-Profis bei Incident Response, Threat Hunting, Threat Intelligence und Posture Management. Es ist eigenständig lizenziert und setzt kein Microsoft-365-Copilot-Add-on voraus.",
-          "en": "Correct. Microsoft Security Copilot helps security professionals with incident response, threat hunting, intelligence gathering, and posture management. It is independently licensed and does not require a Microsoft 365 Copilot add-on."
-        },
-        "wrong": {
-          "de": "Richtig ist Security Copilot. GitHub Copilot ist ein Coding-Assistent, die anderen Optionen sind Produktivitäts- oder Chat-Erfahrungen und nicht auf Security-Arbeit ausgelegt.",
-          "en": "The answer is Security Copilot. GitHub Copilot is a coding assistant, and the other options are productivity or chat experiences not built for security work."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
-    },
-    {
       "id": "ab731.copilot.graph-data-types",
       "skill": "microsoft.copilot",
       "focus": ["ms-graph"],
@@ -234,8 +204,8 @@
           "en": "Judged correctly. Copilot Studio is low-code, connects to data sources through connectors, and some agents get their own account to work proactively."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Agents schlussfolgern, nutzen Tools, um zu handeln, und automatisieren ganze Geschäftsprozesse wie Help Desk oder Change Management. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: agents reason, use tools to take action, and automate entire business processes such as help desk or change management. The other statements are true."
+          "de": "Falsch ist die Aussage dass Copilot Studio nur FAQ-Chatbots baut: Agents schlussfolgern, nutzen Tools, um zu handeln, und automatisieren ganze Geschäftsprozesse wie Help Desk oder Change Management. Die anderen Aussagen stimmen.",
+          "en": "The false statement is the one that Copilot Studio only builds FAQ chatbots: agents reason, use tools to take action, and automate entire business processes such as help desk or change management. The other statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"],
@@ -299,36 +269,6 @@
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
-    },
-    {
-      "id": "ab731.copilot.researcher-complex",
-      "skill": "microsoft.copilot",
-      "focus": ["researcher-analyst"],
-      "type": "single",
-      "prompt": "A strategy team needs a comprehensive, source-cited report drawing on both web research and internal company files, emails, and meetings. Which Copilot capability is designed for this?",
-      "options": [
-        { "text": "Researcher agent, designed for deeper reasoning across multiple sources", "correct": true },
-        { "text": "Standard Copilot chat, optimised for speed on quick daily tasks" },
-        { "text": "Copilot in Excel, which analyses numbers from spreadsheets" },
-        { "text": "Copilot Chat (Basic), which grounds responses only in public web data" }
-      ],
-      "hint": {
-        "de": "Tiefes Reasoning, mehrere Quellen, strukturierter Bericht mit Quellenangaben.",
-        "en": "Deep reasoning, multiple sources, structured report with citations."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Der Researcher Agent ist für komplexe, mehrstufige Recherche-Aufgaben konzipiert. Er liefert umfassende, quellengestützte Berichte aus Web-Daten und internen Arbeitsinhalten wie Dateien, E-Mails, Meetings und Chats.",
-          "en": "Correct. Researcher agent is designed for complex, multi-step research tasks. It delivers comprehensive, source-cited reports from both web and work content including files, emails, meetings, and chats."
-        },
-        "wrong": {
-          "de": "Richtig ist der Researcher Agent. Standard-Copilot-Chat ist für schnelle Alltagsaufgaben, Copilot in Excel für numerische Analysen, und Copilot Chat (Basic) hat keinen automatischen Zugriff auf Organisationsdaten.",
-          "en": "The answer is Researcher agent. Standard Copilot chat is for quick everyday tasks, Copilot in Excel for numerical analysis, and Copilot Chat (Basic) has no automatic access to organisational data."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/copilot/manage/researcher-agent"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -400,7 +340,7 @@
       "prompt": "An administrator turns Work IQ off for a Microsoft 365 Copilot (Premium) user. What effect does this have on that user's Copilot responses?",
       "options": [
         { "text": "Responses are no longer enriched with the user's emails, files, or meetings", "correct": true },
-        { "text": "The user loses all access to Copilot and cannot send any prompts" },
+        { "text": "The user loses access to Copilot and cannot send prompts until it is turned on again" },
         { "text": "Copilot starts using data from other users' mailboxes instead" },
         { "text": "The Microsoft 365 Copilot add-on licence is automatically cancelled" }
       ],
@@ -430,21 +370,21 @@
       "prompt": "A business team reviews Copilot capabilities across Microsoft 365 apps. Evaluate each statement.",
       "statements": [
         { "text": "Copilot in Word can draft, rewrite, and summarise documents.", "answer": true },
-        { "text": "Copilot in Outlook can draft emails, summarise threads, and provide coaching tips on clarity and tone.", "answer": true },
+        { "text": "Copilot in Outlook can summarise email threads but cannot draft new emails.", "answer": false },
         { "text": "Copilot in Teams can only transcribe meetings but cannot summarise them or capture action items.", "answer": false }
       ],
       "hint": {
-        "de": "Eine Aussage beschränkt die Teams-Fähigkeiten zu stark.",
-        "en": "One statement understates the Teams capabilities."
+        "de": "Überlege bei jeder App, ob eine Fähigkeit zu stark eingeschränkt wird.",
+        "en": "For each app, check whether a capability is described too narrowly."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Word und Outlook-Fähigkeiten stimmen wie angegeben.",
-          "en": "Judged correctly. Word and Outlook capabilities are as stated."
+          "de": "Richtig beurteilt. Copilot in Word kann Dokumente entwerfen, umschreiben und zusammenfassen.",
+          "en": "Judged correctly. Copilot in Word can draft, rewrite and summarise documents."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Copilot in Teams kann Meetings zusammenfassen (bis zu 30 Tage) und transkribieren sowie Action Items erfassen, nicht nur transkribieren. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: Copilot in Teams can summarise (up to 30 days) and transcribe meetings and capture action items, not just transcribe. The other statements are true."
+          "de": "Richtig ist nur die Aussage zu Word. Copilot in Outlook kann E-Mails auch entwerfen. Und Copilot in Teams transkribiert nicht nur, sondern fasst Meetings zusammen und erfasst Action Items.",
+          "en": "Only the statement about Word is true. Copilot in Outlook can draft emails as well. And Copilot in Teams does more than transcribe: it summarises meetings and captures action items."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
@@ -459,21 +399,21 @@
       "prompt": "A team lead evaluates the Researcher agent in Microsoft Copilot before recommending it to their team. Evaluate each statement.",
       "statements": [
         { "text": "Researcher agent draws insights from both the web and your work content, including files, emails, meetings, and chats.", "answer": true },
-        { "text": "Researcher agent deliberately takes longer than standard Copilot chat to deliver a more in-depth analysis.", "answer": true },
+        { "text": "Researcher agent is designed to answer faster than standard Copilot chat by skipping in-depth analysis.", "answer": false },
         { "text": "Researcher agent is best suited for quick tasks like drafting a short email reply.", "answer": false }
       ],
       "hint": {
-        "de": "Eine Aussage verwechselt den Researcher-Anwendungsfall mit dem des Standard-Chats.",
-        "en": "One statement confuses the Researcher use case with standard chat."
+        "de": "Überlege, wofür Researcher gedacht ist: Tempo oder Tiefe?",
+        "en": "Think about what Researcher is for: speed or depth?"
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Researcher zieht aus Web und Arbeitsinhalten und braucht bewusst mehr Zeit für tiefere Analyse.",
-          "en": "Judged correctly. Researcher draws from web and work content and deliberately takes more time for deeper analysis."
+          "de": "Richtig beurteilt. Researcher zieht Erkenntnisse aus dem Web und aus deinen Arbeitsinhalten.",
+          "en": "Judged correctly. Researcher draws insights from the web and your work content."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Researcher ist für komplexe Aufgaben mit mehreren Quellen und strukturierten Berichten. Für schnelle Aufgaben wie kurze E-Mail-Antworten ist Standard-Copilot-Chat die richtige Wahl. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: Researcher is for complex multi-source tasks and structured reports. Standard Copilot chat is the right choice for quick tasks like short email replies. The other statements are true."
+          "de": "Richtig ist nur die Aussage zu Web und Arbeitsinhalten. Researcher nimmt sich bewusst mehr Zeit für eine tiefere Analyse. Für schnelle Aufgaben wie eine kurze E-Mail-Antwort ist der Standard-Chat die richtige Wahl.",
+          "en": "Only the statement about web and work content is true. Researcher deliberately takes longer for deeper analysis. For quick tasks such as a short email reply, standard Copilot chat is the right choice."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/copilot/manage/researcher-agent"],
@@ -489,7 +429,7 @@
       "options": [
         { "text": "Catching up on a missed Teams meeting → Copilot in Teams", "correct": true },
         { "text": "Producing a cited research report from web sources and internal emails → Researcher agent", "correct": true },
-        { "text": "Analysing sales spreadsheet data → Researcher agent" },
+        { "text": "Analysing the monthly sales figures in a spreadsheet and charting the trends → Researcher agent" },
         { "text": "Drafting a short email reply → Researcher agent" }
       ],
       "hint": {
@@ -539,7 +479,7 @@
           "en": "The answers are declarative agents and connectors/plugins. Replacing Copilot with an on-premises LLM or rebuilding everything in Foundry is not part of the extensibility framework."
         }
       },
-      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "sources": ["https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview", "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -574,36 +514,6 @@
       "reviewed": "2026-12-03"
     },
     {
-      "id": "ab731.copilot.integrated-safety",
-      "skill": "microsoft.copilot",
-      "focus": ["integrated-ai", "copilot-versions"],
-      "type": "single",
-      "prompt": "A risk officer asks what advantage a fully integrated Microsoft AI solution offers compared to assembling separate AI tools from multiple vendors. What does Microsoft highlight?",
-      "options": [
-        { "text": "Risk mitigation and safety benefits from a unified security and compliance framework", "correct": true },
-        { "text": "Lower total cost because Microsoft AI is always the cheapest option available" },
-        { "text": "Elimination of all data privacy regulations that would otherwise apply" },
-        { "text": "Automatic replacement of all existing Microsoft 365 licences with free tiers" }
-      ],
-      "hint": {
-        "de": "Ein integrierter Ansatz bringt einheitliche Sicherheit und Compliance.",
-        "en": "An integrated approach brings unified security and compliance."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Laut Microsoft umfassen die Vorteile einer integrierten Microsoft-KI-Lösung Risikominderung und Sicherheitsvorteile durch ein einheitliches Sicherheits- und Compliance-Framework.",
-          "en": "Correct. Per Microsoft, the benefits of an integrated Microsoft AI solution include risk mitigation and safety benefits from a unified security and compliance framework."
-        },
-        "wrong": {
-          "de": "Richtig sind Risikominderung und Sicherheit. Microsoft KI ist nicht grundsätzlich günstiger, Datenschutzvorschriften gelten weiterhin, und bestehende Lizenzen werden nicht automatisch ersetzt.",
-          "en": "The answer is risk mitigation and safety. Microsoft AI is not inherently the cheapest option, data privacy regulations still apply, and existing licences are not automatically replaced."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
-    },
-    {
       "id": "ab731.copilot.graph-role",
       "skill": "microsoft.copilot",
       "focus": ["ms-graph"],
@@ -611,7 +521,7 @@
       "prompt": "A business architect asks what role Microsoft Graph plays in Microsoft 365 Copilot. How does Microsoft describe it?",
       "options": [
         { "text": "It brings personalised organisational context into the prompt", "correct": true },
-        { "text": "It is the AI model that generates Copilot responses" },
+        { "text": "It is the large language model that generates the wording of every Copilot response" },
         { "text": "It is the billing engine that tracks token consumption" },
         { "text": "It replaces SharePoint as the file storage system" }
       ],
@@ -641,7 +551,7 @@
       "prompt": "A company needs to automate a business process and is deciding between Microsoft Copilot Studio and Microsoft Foundry. When should it choose Copilot Studio over Foundry?",
       "options": [
         { "text": "When a managed low-code or natural-language development platform is enough for the agent or workflow", "correct": true },
-        { "text": "When the team needs full control over model weights and must train their own AI from scratch" },
+        { "text": "When the team needs full control over model selection, orchestration logic and custom application code" },
         { "text": "When the company requires GPU infrastructure management and custom containerised runtimes" },
         { "text": "When the application demands higher customisation than any managed platform can provide" }
       ],
@@ -671,7 +581,7 @@
       "prompt": "An HR team wants to use Copilot in Microsoft Forms to build a staff satisfaction survey more quickly. What can Copilot in Forms do?",
       "options": [
         { "text": "Draft questions for surveys, polls, and forms", "correct": true },
-        { "text": "Transcribe meeting recordings into text" },
+        { "text": "Transcribe recorded interviews with staff into form entries" },
         { "text": "Analyse spreadsheet pivot tables" },
         { "text": "Build multi-step approval workflows" }
       ],
@@ -744,8 +654,8 @@
           "en": "Judged correctly. The baseline experience is included, and the add-on delivers deep integration and Graph grounding."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Das Microsoft-365-Copilot-Add-on ist ein kostenpflichtiges Add-on und nicht automatisch im Microsoft-365-E3-Abo enthalten. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: the Microsoft 365 Copilot add-on is a paid add-on and not automatically included with a Microsoft 365 E3 subscription. The other statements are true."
+          "de": "Falsch ist die Aussage zu Microsoft 365 E3: Das Microsoft-365-Copilot-Add-on ist ein kostenpflichtiges Add-on und nicht automatisch im Microsoft-365-E3-Abo enthalten. Die anderen Aussagen stimmen.",
+          "en": "The false statement is the one about Microsoft 365 E3: the Microsoft 365 Copilot add-on is a paid add-on and not automatically included with a Microsoft 365 E3 subscription. The other statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
@@ -761,7 +671,7 @@
       "options": [
         { "text": "Preparing a draft presentation for a client meeting → Copilot in PowerPoint", "correct": true },
         { "text": "Drafting a quick survey for team feedback → Copilot in Forms", "correct": true },
-        { "text": "Analysing sales trends in a spreadsheet → Copilot in Teams" },
+        { "text": "Analysing quarterly sales trends in a large spreadsheet with formulas → Copilot in Teams" },
         { "text": "Transcribing a customer call → Copilot in OneNote" }
       ],
       "hint": {
@@ -783,36 +693,6 @@
       "reviewed": "2026-12-03"
     },
     {
-      "id": "ab731.copilot.integrated-risk",
-      "skill": "microsoft.copilot",
-      "focus": ["integrated-ai"],
-      "type": "multi",
-      "prompt": "A risk committee asks why choosing an integrated Microsoft AI solution — rather than assembling tools from multiple vendors — reduces risk. Which TWO benefits does Microsoft highlight?",
-      "options": [
-        { "text": "A unified security and compliance framework that protects data across all experiences", "correct": true },
-        { "text": "Built-in Enterprise Data Protection covering prompts and responses", "correct": true },
-        { "text": "Elimination of all data privacy regulations that would otherwise apply to the company" },
-        { "text": "A guarantee that the AI will never produce a fabricated response" }
-      ],
-      "hint": {
-        "de": "Einheitliche Sicherheit und EDP — beide von Microsoft dokumentiert.",
-        "en": "Unified security and EDP — both documented by Microsoft."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Ein integrierter Microsoft-KI-Ansatz bietet Risikominderung und Sicherheitsvorteile, darunter ein einheitliches Sicherheits- und Compliance-Framework sowie Enterprise Data Protection für Prompts und Antworten.",
-          "en": "Correct. An integrated Microsoft AI approach provides risk mitigation and safety benefits, including a unified security and compliance framework and Enterprise Data Protection covering prompts and responses."
-        },
-        "wrong": {
-          "de": "Richtig sind einheitliche Sicherheit und EDP. Datenschutzvorschriften gelten weiterhin, und Halluzinationen werden nicht garantiert eliminiert.",
-          "en": "The answers are unified security and EDP. Data privacy regulations still apply, and fabrications are not guaranteed to be eliminated."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
-    },
-    {
       "id": "ab731.copilot.edge-capability",
       "skill": "microsoft.copilot",
       "focus": ["copilot-chat"],
@@ -820,7 +700,7 @@
       "prompt": "A content manager wants to quickly summarise a competitor's website while browsing in Microsoft Edge without switching tools. Which Copilot experience supports this directly in the browser?",
       "options": [
         { "text": "Copilot Chat in Edge, which can summarise website content displayed in the browser", "correct": true },
-        { "text": "Researcher agent, which requires a standalone app outside the browser" },
+        { "text": "Researcher agent, used in a separate app with the website content pasted in by the user" },
         { "text": "Copilot in OneNote, which only works inside the OneNote app" },
         { "text": "GitHub Copilot, designed for writing code inside a code editor" }
       ],
@@ -851,7 +731,7 @@
       "options": [
         { "text": "The AI Administrator role, which provides least-privilege access to manage Copilot features", "correct": true },
         { "text": "The Global Administrator role, which is always required for Copilot management" },
-        { "text": "The Billing Administrator role, which controls all Microsoft 365 AI settings" },
+        { "text": "The Billing Administrator role, which manages Copilot licences and therefore all AI settings in Microsoft 365" },
         { "text": "There is no dedicated role; all Copilot settings require Global Admin" }
       ],
       "hint": {
@@ -969,22 +849,22 @@
       "type": "yesno",
       "prompt": "A Copilot adoption lead evaluates the two Copilot usage reports in the Microsoft 365 admin centre. Evaluate each statement.",
       "statements": [
-        { "text": "The Copilot Chat usage report applies to all Copilot licence tiers, including Copilot Chat (Basic).", "answer": true },
+        { "text": "The Copilot Chat usage report covers only users who hold the Microsoft 365 Copilot add-on license.", "answer": false },
         { "text": "The Microsoft Copilot usage report focuses on in-app usage in Microsoft 365 apps like Teams, Outlook, and Word.", "answer": true },
         { "text": "Both reports show identical data and can be used interchangeably.", "answer": false }
       ],
       "hint": {
-        "de": "Zwei verschiedene Berichte mit unterschiedlichem Scope.",
-        "en": "Two different reports with different scopes."
+        "de": "Überlege, welchen Scope jeder der beiden Berichte hat.",
+        "en": "Think about the scope of each of the two reports."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Der Chat-Bericht gilt für alle Lizenzstufen, der App-Bericht für In-App-Nutzung in M365-Apps.",
-          "en": "Judged correctly. The chat report covers all licence tiers, the app report covers in-app usage in M365 apps."
+          "de": "Richtig beurteilt. Der Microsoft-Copilot-Nutzungsbericht konzentriert sich auf die Nutzung innerhalb der Microsoft-365-Apps.",
+          "en": "Judged correctly. The Microsoft Copilot usage report focuses on in-app usage in Microsoft 365 apps."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Beide Berichte haben unterschiedliche Scopes und ergänzen einander. Der Chat-Bericht zeigt Chat-Engagement, der App-Bericht In-App-Nutzung. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: the two reports have different scopes and complement each other. The chat report shows chat engagement, the app report shows in-app usage. The other statements are true."
+          "de": "Richtig ist nur die Aussage zur In-App-Nutzung. Der Copilot-Chat-Nutzungsbericht gilt für alle Lizenzstufen, nicht nur für das Add-on. Und die beiden Berichte sind nicht austauschbar, sie haben unterschiedliche Scopes.",
+          "en": "Only the statement about in-app usage is true. The Copilot Chat usage report applies to all licence tiers, not just the add-on. And the two reports are not interchangeable; they have different scopes."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
@@ -1000,20 +880,20 @@
       "statements": [
         { "text": "Copilot Chat (Basic) uses web data by default and can use organisational content when you explicitly provide it.", "answer": true },
         { "text": "The Microsoft 365 Copilot add-on (Premium) includes advanced management controls and analytics for admins that are not available with the basic experience.", "answer": true },
-        { "text": "Copilot Chat (Basic) automatically indexes the user's SharePoint files for use in every prompt.", "answer": false }
+        { "text": "With Copilot Chat (Basic), there is no automatic Microsoft Graph access to the user's SharePoint files.", "answer": true }
       ],
       "hint": {
-        "de": "Eine Aussage behauptet, Copilot Chat (Basic) indexiere SharePoint automatisch.",
-        "en": "One statement claims Copilot Chat (Basic) automatically indexes SharePoint."
+        "de": "Überlege, was die Basiserfahrung automatisch sieht und was erst das Add-on bringt.",
+        "en": "Think about what the basic experience sees automatically and what the add-on adds."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Copilot Chat (Basic) nutzt Web-Daten und akzeptiert manuell bereitgestellte Inhalte, das Premium-Add-on bietet erweiterte Admin-Kontrollen.",
-          "en": "Judged correctly. Copilot Chat (Basic) uses web data and accepts manually provided content, the Premium add-on provides advanced admin controls."
+          "de": "Richtig beurteilt. Die Basiserfahrung nutzt Web-Daten und bereitgestellte Inhalte ohne automatischen Graph-Zugriff, das Add-on bringt erweiterte Admin-Kontrollen.",
+          "en": "Judged correctly. The basic experience uses web data and provided content without automatic Graph access; the add-on brings advanced admin controls."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Copilot Chat (Basic) hat keinen automatischen Zugriff auf Microsoft Graph. Nutzer müssen Inhalte manuell hochladen oder mit offenen Inhalten in Teams/Outlook arbeiten. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: Copilot Chat (Basic) has no automatic access to Microsoft Graph. Users must upload content manually or work with open content in Teams/Outlook. The other statements are true."
+          "de": "Alle drei Aussagen stimmen. Copilot Chat (Basic) nutzt standardmäßig Web-Daten und Inhalte, die du selbst mitgibst, hat aber keinen automatischen Graph-Zugriff. Erweiterte Management-Kontrollen und Analysen gehören zum Add-on.",
+          "en": "All three statements are true. Copilot Chat (Basic) uses web data by default plus content you provide, but has no automatic Graph access. Advanced management controls and analytics come with the add-on."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
@@ -1029,7 +909,7 @@
       "options": [
         { "text": "A sales rep needing a quick email draft → standard Copilot chat (speed, lightweight)", "correct": true },
         { "text": "A strategy analyst needing a cited multi-source competitive report → Researcher agent", "correct": true },
-        { "text": "A support agent drafting replies → Microsoft Security Copilot" },
+        { "text": "A support agent who needs to draft replies to routine customer emails all day → Microsoft Security Copilot" },
         { "text": "A category manager reviewing meeting notes → GitHub Copilot" }
       ],
       "hint": {
@@ -1208,7 +1088,7 @@
       "skill": "microsoft.copilot",
       "focus": ["copilot-versions"],
       "type": "single",
-      "prompt": "An employee wants a Copilot capability that can actively carry out tasks across their Microsoft 365 environment on their behalf, without requiring them to prompt it each time. Which capability does this describe?",
+      "prompt": "An employee wants a Copilot capability that carries out tasks across their Microsoft 365 environment on their behalf, instead of only answering questions. Which capability does this describe?",
       "options": [
         { "text": "Copilot Cowork, which carries out tasks across the Microsoft 365 environment on behalf of users", "correct": true },
         { "text": "Copilot Chat (Basic), which answers questions only when actively prompted by the user" },
@@ -1314,8 +1194,8 @@
           "en": "Judged correctly. Copilot Studio is a low-code tool usable without an extensive technical background, and agents can be published to multiple channels."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Copilot Studio ist Low-Code und ist darauf ausgelegt, auch ohne umfangreiche technische Kenntnisse nutzbar zu sein. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: Copilot Studio is low-code and designed to be usable without an extensive technical background. The other statements are true."
+          "de": "Falsch ist die Aussage zu den nötigen Coding-Kenntnissen: Copilot Studio ist Low-Code und ist darauf ausgelegt, auch ohne umfangreiche technische Kenntnisse nutzbar zu sein. Die anderen Aussagen stimmen.",
+          "en": "The false statement is the one about required coding expertise: Copilot Studio is low-code and designed to be usable without an extensive technical background. The other statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"],
@@ -1806,6 +1686,126 @@
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/copilot/microsoft-365/manage-public-web-access"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.restricted-discovery",
+      "skill": "microsoft.copilot",
+      "focus": ["integrated-ai", "copilot-versions"],
+      "type": "single",
+      "prompt": "An IT team is still reviewing permissions on a few sensitive SharePoint sites. In the meantime, content from these sites shouldn't be discoverable in Microsoft Copilot responses. Which capability fits?",
+      "options": [
+        { "text": "Restricted content discovery for those specific sites", "correct": true },
+        { "text": "A higher temperature setting for all Copilot responses" },
+        { "text": "The Think deeper model option for users of those sites" },
+        { "text": "The Copilot Chat usage report filtered to those sites" }
+      ],
+      "hint": {
+        "de": "Gesucht ist etwas, das die Auffindbarkeit einzelner Sites während einer Prüfung begrenzt.",
+        "en": "Look for something that limits discovery of single sites while a review is running."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Restricted content discovery begrenzt, dass Inhalte aus bestimmten SharePoint-Sites in der organisationsweiten Suche und in Copilot-Antworten gefunden werden, solange die Prüfung läuft.",
+          "en": "Correct. Restricted content discovery limits discovery of content from specific SharePoint sites in organization-wide search and Copilot responses while reviews take place."
+        },
+        "wrong": {
+          "de": "Richtig ist Restricted content discovery. Temperature und Modellauswahl ändern nicht, welche Inhalte auffindbar sind, und ein Nutzungsbericht misst nur die Nutzung.",
+          "en": "The answer is restricted content discovery. Temperature and model choice don't change which content can be discovered, and a usage report only measures usage."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.model-selector-settings",
+      "skill": "microsoft.copilot",
+      "focus": ["integrated-ai", "copilot-versions"],
+      "type": "single",
+      "prompt": "A risk officer asks what happens to the organization's security, compliance, and privacy settings when a user picks a different model with the model selector in Microsoft Copilot. What does Microsoft state?",
+      "options": [
+        { "text": "Choosing another model doesn't change those settings", "correct": true },
+        { "text": "Each model has to be given its own settings by the user" },
+        { "text": "The settings are suspended until an admin approves them" },
+        { "text": "Only the default Auto mode applies any of those settings" }
+      ],
+      "hint": {
+        "de": "Denk daran, was die integrierte Lösung beim Modellwechsel gleich hält.",
+        "en": "Think about what the integrated solution keeps stable when the model changes."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Microsoft beschreibt, dass du verschiedene Modelle wählen kannst, ohne deine Security-, Compliance- und Privacy-Einstellungen zu ändern.",
+          "en": "Correct. Microsoft states that you can select different models without changing your security, compliance, and privacy settings."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass die Einstellungen unverändert bleiben. Nutzer müssen sie nicht pro Modell neu setzen, nichts wird bis zu einer Freigabe ausgesetzt, und das gilt nicht nur für Auto.",
+          "en": "The answer is that the settings stay unchanged. Users don't configure them per model, nothing is suspended pending approval, and this isn't limited to Auto."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.built-in-protections",
+      "skill": "microsoft.copilot",
+      "focus": ["integrated-ai"],
+      "type": "multi",
+      "prompt": "A security board asks which protections Microsoft Copilot itself operates with. Which TWO does Microsoft name?",
+      "options": [
+        { "text": "Blocking prompt injections, also known as jailbreak attacks", "correct": true },
+        { "text": "Detecting protected material such as copyrighted text", "correct": true },
+        { "text": "Guaranteeing that every generated answer is factually correct" },
+        { "text": "Replacing the permission model that is configured in SharePoint" }
+      ],
+      "hint": {
+        "de": "Zwei Optionen sind Schutzmechanismen, zwei versprechen zu viel.",
+        "en": "Two options are protections; two promise too much."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Microsoft nennt unter anderem das Blockieren schädlicher Inhalte, die Erkennung von protected material und das Blockieren von Prompt Injections.",
+          "en": "Correct. Microsoft names, among others, blocking harmful content, detecting protected material, and blocking prompt injections."
+        },
+        "wrong": {
+          "de": "Richtig sind das Blockieren von Prompt Injections und die Erkennung von protected material. Eine Garantie für korrekte Antworten gibt es nicht, und Copilot ersetzt keine SharePoint-Berechtigungen, sondern respektiert sie.",
+          "en": "The answers are blocking prompt injections and detecting protected material. There is no guarantee of correct answers, and Copilot doesn't replace SharePoint permissions but respects them."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.copilot.researcher-search-scope",
+      "skill": "microsoft.copilot",
+      "focus": ["researcher-analyst"],
+      "type": "single",
+      "prompt": "A product manager wants a Researcher report that is based only on workplace resources, not on web results. What does Microsoft recommend for getting a targeted report?",
+      "options": [
+        { "text": "Define the search scope: workplace resources, web, or both", "correct": true },
+        { "text": "Raise the temperature so Researcher ignores web results" },
+        { "text": "Nothing can be done, because Researcher always uses both" },
+        { "text": "Rebuild Researcher as a hosted agent in Microsoft Foundry" }
+      ],
+      "hint": {
+        "de": "Du kannst Researcher sagen, wo er suchen soll.",
+        "en": "You can tell Researcher where to look."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Microsoft empfiehlt, den Suchumfang festzulegen: Arbeitsressourcen, Web oder beides. So wird der Bericht gezielter.",
+          "en": "Correct. Microsoft recommends defining your search scope: workplace resources, the web, or both. This helps create a more targeted report."
+        },
+        "wrong": {
+          "de": "Richtig ist, den Suchumfang festzulegen. Researcher muss nicht immer beides nutzen, eine Temperature-Einstellung steuert keine Quellen, und ein Neubau in Foundry ist nicht nötig.",
+          "en": "The answer is to define the search scope. Researcher doesn't have to use both, temperature doesn't control sources, and there is no need to rebuild it in Foundry."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/manage/researcher-agent"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     }

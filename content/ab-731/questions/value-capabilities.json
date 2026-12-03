@@ -71,7 +71,7 @@
       "options": [
         { "text": "LLMs accept a limited number of tokens, so the retrieval system returns only the most relevant, concise results", "correct": true },
         { "text": "LLMs have no token limit, so the only downside is that pasting the text takes longer to type" },
-        { "text": "The documents must first be used to retrain the base model before any question can be answered" },
+        { "text": "The documents exceed what a model can read, so the retrieval system first retrains the base model on them and then answers from memory" },
         { "text": "RAG permanently uploads all of the documents into the model's training data for reuse" }
       ],
       "hint": {
@@ -131,7 +131,7 @@
       "prompt": "A company opens its private content to an LLM through RAG. A finance report must not be returned to an employee who is not authorized to see it, even if they ask the chatbot. What does Microsoft's guidance say the retrieval system must do?",
       "options": [
         { "text": "Enforce granular access control so users and agents retrieve only authorized content", "correct": true },
-        { "text": "Make all indexed content available to everyone so answers stay complete" },
+        { "text": "Index everything for all users and tell the model in the system message to withhold secrets" },
         { "text": "Turn off security checks during queries to keep responses fast" },
         { "text": "Copy the finance report into the model's training data for everyone" }
       ],
@@ -161,7 +161,7 @@
       "prompt": "A security review of a company's AI application asks how the model's inferencing endpoint should be exposed. Per Microsoft's AI workload security principles, what should the organization do?",
       "options": [
         { "text": "Require authentication for all inferencing endpoints and avoid anonymous endpoints", "correct": true },
-        { "text": "Leave the inferencing endpoint anonymous so any client can call it easily" },
+        { "text": "Allow anonymous calls for easy integration and monitor the traffic afterwards for misuse" },
         { "text": "Allow only unauthenticated system-to-system calls to the endpoint" },
         { "text": "Expose the endpoint publicly with no access management at all" }
       ],
@@ -191,7 +191,7 @@
       "prompt": "A company trains a model on sensitive production data. According to Microsoft's AI security guidance, why does the model itself need the highest level of protection?",
       "options": [
         { "text": "To prevent attackers from extracting the sensitive information used during training", "correct": true },
-        { "text": "Because models can never be encrypted at rest under any circumstances" },
+        { "text": "To satisfy a rule that models can never be encrypted at rest and therefore have to be guarded in other ways" },
         { "text": "Because authentication becomes unnecessary once a model is trained" },
         { "text": "Because training data loses all sensitivity once the model is built" }
       ],
@@ -296,8 +296,8 @@
           "en": "Judged correctly. Grounding plus citations reduce fabricated answers, and even with a good prompt you must validate the output."
         },
         "wrong": {
-          "de": "Falsch sind die letzten beiden: Eine höhere Temperature macht die Ausgabe zufälliger und divergenter, nicht fokussierter; eine niedrige ist fokussiert. Und Instruktionen sind die wichtigste Prompt-Komponente, sie wegzulassen hilft nicht.",
-          "en": "The last two are false: a higher temperature makes output more random and divergent, not more focused; a low value is focused. And instructions are the most important prompt component, so removing them does not help."
+          "de": "Falsch sind die Aussagen zur Temperature und zum Entfernen von Instruktionen: Eine höhere Temperature macht die Ausgabe zufälliger und divergenter, nicht fokussierter; eine niedrige ist fokussiert. Und Instruktionen sind die wichtigste Prompt-Komponente, sie wegzulassen hilft nicht.",
+          "en": "The false statements are about temperature and removing instructions: a higher temperature makes output more random and divergent, not more focused; a low value is focused. And instructions are the most important prompt component, so removing them does not help."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"],
@@ -313,7 +313,7 @@
       "options": [
         { "text": "It makes the output more random and produces more divergent responses", "correct": true },
         { "text": "It makes the output more focused and deterministic" },
-        { "text": "It increases the maximum token length the model can process" },
+        { "text": "It increases the maximum number of tokens the model can accept and return in a single request" },
         { "text": "It enables the model to access real-time web data" }
       ],
       "hint": {
@@ -494,7 +494,7 @@
         { "text": "Implement RBAC for both control and data planes to cover user and system-to-system communication", "correct": true },
         { "text": "Grant all users full access to all data so the model has the richest context possible" },
         { "text": "Disable identity management so the model can retrieve any data it needs" },
-        { "text": "Use only network firewalls and skip identity-based access controls for AI systems" }
+        { "text": "Rely on network firewalls and perimeter controls, since requests that originate inside the network need no identity-based checks" }
       ],
       "hint": {
         "de": "Rollenbasierte Zugriffskontrolle für Steuer- und Datenebene.",
@@ -521,22 +521,22 @@
       "type": "yesno",
       "prompt": "A project team prepares content for a RAG solution. Evaluate each statement about content preparation.",
       "statements": [
-        { "text": "Chunking large documents during indexing allows portions to be matched independently.", "answer": true },
+        { "text": "Large documents should be indexed as single units, because chunking prevents relevant portions from being matched.", "answer": false },
         { "text": "Including a vectorisation step creates embeddings that enable vector queries.", "answer": true },
         { "text": "RAG quality is independent of how content is prepared; only the LLM matters.", "answer": false }
       ],
       "hint": {
-        "de": "Eine Aussage ignoriert die Bedeutung der Content-Vorbereitung.",
-        "en": "One statement dismisses the importance of content preparation."
+        "de": "Überlege, wie die Vorbereitung der Inhalte das Retrieval beeinflusst.",
+        "en": "Think about how content preparation affects retrieval."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Chunking und Vektorisierung sind entscheidende Schritte für die Retrieval-Qualität.",
-          "en": "Judged correctly. Chunking and vectorisation are critical steps for retrieval quality."
+          "de": "Richtig beurteilt. Ein Vektorisierungsschritt erzeugt Embeddings, die Vektorabfragen ermöglichen.",
+          "en": "Judged correctly. A vectorisation step creates embeddings that enable vector queries."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: RAG-Qualität hängt davon ab, wie die Inhalte für den Abruf vorbereitet werden. Der LLM allein bestimmt die Qualität nicht. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: RAG quality depends on how content is prepared for retrieval. The LLM alone does not determine the quality. The other statements are true."
+          "de": "Richtig ist nur die Aussage zur Vektorisierung. Chunking sorgt gerade dafür, dass Teile eines Dokuments einzeln gefunden werden können. Und die RAG-Qualität hängt stark von der Aufbereitung der Inhalte ab, nicht nur vom LLM.",
+          "en": "Only the statement about vectorisation is true. Chunking is what allows portions of a document to be matched independently. And RAG quality depends heavily on content preparation, not only on the LLM."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"],
@@ -552,8 +552,8 @@
       "options": [
         { "text": "Application security: securing the application design from early in the lifecycle", "correct": true },
         { "text": "Data security: encrypting data at rest and in transit according to sensitivity requirements", "correct": true },
-        { "text": "Colour scheme security: ensuring the AI dashboard uses approved brand colours" },
-        { "text": "Font security: restricting which typefaces the AI can render in responses" }
+        { "text": "Perimeter-only security: protecting the network edge so inner layers need no controls" },
+        { "text": "Release-day security: applying all controls once, shortly before the application goes live" }
       ],
       "hint": {
         "de": "Zwei echte Sicherheitsebenen, zwei erfundene.",
@@ -565,8 +565,8 @@
           "en": "Correct. Per the Microsoft Well-Architected Framework for AI, security measures include implementing secure application design early in the lifecycle and encrypting data both at rest and in transit."
         },
         "wrong": {
-          "de": "Richtig sind Application Security und Data Security. Farb- und Schriftsicherheit sind keine Sicherheitsebenen.",
-          "en": "The answers are application security and data security. Colour scheme and font security are not security layers."
+          "de": "Richtig sind Application Security und Data Security. Nur den Netzwerkrand zu schützen oder Kontrollen erst kurz vor dem Go-live anzuwenden widerspricht dem Ansatz, alle Ebenen früh abzusichern.",
+          "en": "The answers are application security and data security. Protecting only the network edge, or applying controls just before go-live, contradicts securing all layers early."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/well-architected/ai/design-principles"],
@@ -600,36 +600,6 @@
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
-    },
-    {
-      "id": "ab731.gencap.representative-data",
-      "skill": "value.capabilities",
-      "focus": ["data-quality"],
-      "type": "single",
-      "prompt": "A data scientist notices that an AI model trained on historical hiring data shows biased results for certain demographic groups. What is the root cause according to Microsoft's documentation?",
-      "options": [
-        { "text": "Societal biases in the training data are reflected in the model's outputs", "correct": true },
-        { "text": "The model is too small and needs more parameters to avoid bias" },
-        { "text": "Bias only occurs in models trained on more than one million records" },
-        { "text": "The API has a known bug that randomly introduces bias into outputs" }
-      ],
-      "hint": {
-        "de": "Die Trainingsdaten spiegeln gesellschaftliche Vorurteile wider.",
-        "en": "Training data reflects societal biases."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Öffentlich verfügbare Daten enthalten gesellschaftliche Vorurteile in Bezug auf Rasse, Geschlecht, Religion und andere Gruppen, und diese spiegeln sich in den Verteilungen von Wörtern, Phrasen und Strukturen des Modells wider.",
-          "en": "Correct. Publicly available data contains societal biases relating to race, gender, religion, and other groups, and these biases are reflected in the distributions of words, phrases, and structures in the model."
-        },
-        "wrong": {
-          "de": "Richtig sind die Vorurteile in den Trainingsdaten. Modellgröße, Datenmenge und API-Bugs erklären dieses Muster nicht. Die Datenqualität und Repräsentativität sind entscheidend.",
-          "en": "The answer is biases in the training data. Model size, data volume, and API bugs do not explain this pattern. Data quality and representativeness are what matter."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -672,20 +642,20 @@
       "statements": [
         { "text": "Societal biases in training data are reflected in the model's outputs.", "answer": true },
         { "text": "Fine-tuning should start with 50 to 100 high-quality examples before scaling to production.", "answer": true },
-        { "text": "Any amount of data, regardless of quality, produces equivalent model performance.", "answer": false }
+        { "text": "A large dataset can still produce poor or biased results if its quality is poor.", "answer": true }
       ],
       "hint": {
-        "de": "Eine Aussage ignoriert, dass Qualität wichtiger ist als rohe Datenmenge.",
-        "en": "One statement ignores that quality matters more than raw data volume."
+        "de": "Überlege, welche Rolle Qualität und Bias der Daten spielen.",
+        "en": "Think about the role of data quality and bias."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Bias aus Trainingsdaten und die Wichtigkeit hochwertiger Startbeispiele sind belegte Fakten.",
-          "en": "Judged correctly. Bias from training data and the importance of high-quality starting examples are documented facts."
+          "de": "Richtig beurteilt. Bias aus den Daten schlägt durch, Fine-Tuning startet mit wenigen guten Beispielen, und Menge ersetzt keine Qualität.",
+          "en": "Judged correctly. Bias in data carries through, fine-tuning starts with a few good examples, and volume does not replace quality."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Datenqualität ist entscheidend für die Modellleistung. Schlechte oder verzerrte Daten führen zu schlechten oder verzerrten Ergebnissen, unabhängig von der Datenmenge. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: data quality is critical for model performance. Poor or biased data leads to poor or biased results regardless of data volume. The other statements are true."
+          "de": "Alle drei Aussagen stimmen. Gesellschaftliche Verzerrungen in den Trainingsdaten zeigen sich in den Ausgaben, für Fine-Tuning startest du mit 50 bis 100 hochwertigen Beispielen, und auch große Datensätze liefern bei schlechter Qualität schlechte Ergebnisse.",
+          "en": "All three statements are true. Societal biases in training data show up in outputs, fine-tuning starts with 50 to 100 high-quality examples, and large datasets of poor quality still give poor results."
         }
       },
       "sources": [
@@ -704,7 +674,7 @@
       "options": [
         { "text": "Predicting equipment failures based on historical sensor readings", "correct": true },
         { "text": "Detecting fraudulent transactions by classifying patterns in financial data", "correct": true },
-        { "text": "Drafting a personalised email response to a customer inquiry" },
+        { "text": "Drafting a personalised email response to a customer inquiry in a friendly and natural tone of voice" },
         { "text": "Generating product marketing copy from a brief description" }
       ],
       "hint": {
@@ -763,7 +733,7 @@
       "prompt": "A product manager includes the current date and their team's preferred language in every AI prompt to steer the response. What type of prompt component is this, according to Microsoft's prompt engineering guidance?",
       "options": [
         { "text": "Supporting content, which the model uses to influence the output without being the main task", "correct": true },
-        { "text": "Primary content, which is the main text the model must transform or summarise" },
+        { "text": "Primary content, which is the main text the model is asked to transform, summarise or translate as the core of the task" },
         { "text": "A cue, which is a prefix that jumpstarts the model's output format" },
         { "text": "A system message, which must be sent in a separate API call" }
       ],
@@ -793,7 +763,7 @@
       "prompt": "A security review of a new AI assistant notes that some users try to include hidden instructions in their input to make the model behave in unintended ways. What is this type of attack called, and is it a recognised AI security concern?",
       "options": [
         { "text": "Prompt injection, a recognised concern for AI workloads where users try to misuse the model", "correct": true },
-        { "text": "SQL injection, only relevant to database queries and unrelated to AI prompts" },
+        { "text": "SQL injection, a concern that only applies to database queries and has no relevance for natural-language prompts" },
         { "text": "Token overflow, which only occurs when inputs exceed the context window" },
         { "text": "Fabrication, which is the model making up facts rather than a user attack" }
       ],
@@ -883,21 +853,21 @@
       "prompt": "A security architect reviews AI system security practices. Evaluate each statement.",
       "statements": [
         { "text": "Prompt injection attacks are a recognised security concern for AI workloads.", "answer": true },
-        { "text": "Content inspection should be applied to both incoming user inputs and outgoing model responses.", "answer": true },
+        { "text": "Content inspection only needs to be applied to model responses; incoming user input doesn't need to be checked.", "answer": false },
         { "text": "Encrypting user data only at the storage layer is sufficient for a secure AI pipeline.", "answer": false }
       ],
       "hint": {
-        "de": "Eine Aussage beschränkt die Verschlüsselung fälschlicherweise auf die Speicherebene.",
-        "en": "One statement incorrectly limits encryption to the storage layer."
+        "de": "Überlege, an welchen Stellen der Pipeline Schutz nötig ist.",
+        "en": "Think about where in the pipeline protection is needed."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Prompt Injection ist bekannt, und Prüfung gilt in beide Richtungen.",
-          "en": "Judged correctly. Prompt injection is recognised, and inspection applies in both directions."
+          "de": "Richtig beurteilt. Prompt Injection ist ein anerkanntes Sicherheitsrisiko für AI Workloads.",
+          "en": "Judged correctly. Prompt injection is a recognised security concern for AI workloads."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Nutzerdaten müssen in jeder Phase der Pipeline verschlüsselt werden, nicht nur im Speicher. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: user data must be encrypted at every stage of the pipeline, not just in storage. The other statements are true."
+          "de": "Richtig ist nur die Aussage zu Prompt Injection. Content Inspection gilt für Eingaben und Antworten. Und Nutzerdaten müssen in jeder Phase der Pipeline verschlüsselt werden, nicht nur im Speicher.",
+          "en": "Only the statement about prompt injection is true. Content inspection applies to both input and responses. And user data must be encrypted at every stage of the pipeline, not only in storage."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/well-architected/ai/responsible-ai"],
@@ -1075,8 +1045,8 @@
           "en": "Judged correctly. A cue jumpstarts the output at the end of the prompt, and system messages carry instructions in the Chat Completion API."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Zero-Shot Learning bedeutet, dass im Prompt keine Beispiele enthalten sind. Es geht nicht darum, das Modell dauerhaft zu trainieren. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: zero-shot learning means the prompt contains no examples — it does not involve permanently training the model. The other statements are true."
+          "de": "Falsch ist die Aussage zu Zero-Shot Learning: Zero-Shot Learning bedeutet, dass im Prompt keine Beispiele enthalten sind. Es geht nicht darum, das Modell dauerhaft zu trainieren. Die anderen Aussagen stimmen.",
+          "en": "The false statement is the one about zero-shot learning: zero-shot learning means the prompt contains no examples — it does not involve permanently training the model. The other statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"],
@@ -1093,7 +1063,7 @@
         { "text": "Hybrid search, which combines keyword and vector search to maximise recall across terminology", "correct": true },
         { "text": "Increasing the total number of indexed documents regardless of their relevance" },
         { "text": "Lowering the model's temperature parameter to make it ignore unfamiliar terminology" },
-        { "text": "Rewriting all existing documents to match the precise wording used in user queries" }
+        { "text": "Rewriting all existing documents so that they use the same wording that users type in queries" }
       ],
       "hint": {
         "de": "Keyword-Suche plus Vektorsuche zusammen decken mehr ab als jede Methode allein.",
@@ -1122,7 +1092,7 @@
       "options": [
         { "text": "Multi-source data access; RAG creates a unified search corpus across those diverse sources", "correct": true },
         { "text": "Token overflow; RAG solves it by reducing all documents to fit within one prompt" },
-        { "text": "Temperature drift; RAG adjusts the model's temperature dynamically per data source" },
+        { "text": "Temperature drift; RAG adjusts the model's temperature separately for each of the data sources" },
         { "text": "Fine-tuning obsolescence; RAG permanently trains the model on all combined data" }
       ],
       "hint": {
@@ -1240,22 +1210,22 @@
       "type": "yesno",
       "prompt": "A project team reviews data preparation requirements for AI solutions. Evaluate each statement.",
       "statements": [
-        { "text": "Chunking and vectorisation during indexing both contribute to RAG retrieval quality.", "answer": true },
-        { "text": "Training data for AI models should be diverse, balanced, and representative to reduce biased outputs.", "answer": true },
+        { "text": "Chunking and vectorisation during indexing have no effect on RAG retrieval quality.", "answer": false },
+        { "text": "Training data only needs to be large; whether it is balanced and representative has no effect on biased outputs.", "answer": false },
         { "text": "Using a larger dataset always eliminates data quality problems regardless of what the data contains.", "answer": false }
       ],
       "hint": {
-        "de": "Eine Aussage verwechselt Datenmenge mit Datenqualität.",
-        "en": "One statement confuses data volume with data quality."
+        "de": "Prüfe jede Aussage einzeln. Es muss keine davon stimmen.",
+        "en": "Check each statement on its own. There need not be any true one."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Chunking und Vektorisierung verbessern RAG-Qualität, und diverse, ausgewogene Daten reduzieren Bias.",
-          "en": "Judged correctly. Chunking and vectorisation improve RAG quality, and diverse, balanced data reduces bias."
+          "de": "Richtig beurteilt. Keine der Aussagen stimmt: Aufbereitung und Datenqualität zählen.",
+          "en": "Judged correctly. None of the statements is true: preparation and data quality matter."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Datenqualität ist entscheidend. Schlechte oder verzerrte Daten führen zu schlechten oder verzerrten Ergebnissen, unabhängig von der Datenmenge. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: data quality is critical. Poor or biased data produces poor or biased results regardless of data volume. The other statements are true."
+          "de": "Alle drei Aussagen sind falsch. Chunking und Vektorisierung verbessern die Retrieval-Qualität. Trainingsdaten sollen vielfältig, ausgewogen und repräsentativ sein, um Bias zu verringern. Und ein größerer Datensatz behebt schlechte Datenqualität nicht automatisch.",
+          "en": "All three statements are false. Chunking and vectorisation improve retrieval quality. Training data should be diverse, balanced and representative to reduce bias. And a larger dataset does not automatically fix poor data quality."
         }
       },
       "sources": [
@@ -1338,7 +1308,7 @@
         { "text": "AI projects typically require multiple development cycles to refine the approach and achieve the desired outcomes", "correct": true },
         { "text": "Microsoft mandates a minimum of twelve sprints before any AI model can be deployed to production" },
         { "text": "AI projects cannot use Agile methodologies and must follow a waterfall process exclusively" },
-        { "text": "AI models are always deployed directly to production in a single step, skipping any iterative testing" }
+        { "text": "AI models are normally released to production after a single iteration, so a sprint of two weeks is far longer than such a project ever needs" }
       ],
       "hint": {
         "de": "Laut Microsoft CAF sollten mehrere Entwicklungszyklen eingeplant werden.",
@@ -1426,7 +1396,7 @@
       "prompt": "A fraud detection model is trained on a dataset where 99% of records are legitimate transactions and only 1% are fraudulent. After deployment it rarely flags actual fraud. What data quality issue does this illustrate?",
       "options": [
         { "text": "Class imbalance; a training dataset not balanced across categories skews the model toward the majority class", "correct": true },
-        { "text": "Token overflow; the model's context window is too small to process full transaction histories" },
+        { "text": "Token overflow; the model's context window is too small to process full transaction histories, so the rare fraud records are cut off" },
         { "text": "Fine-tuning failure; the model was not retrained on a sufficient number of transaction sequences" },
         { "text": "Data governance violation; fraud transaction data cannot legally be used for model training" }
       ],
@@ -1436,15 +1406,15 @@
       },
       "explain": {
         "correct": {
-          "de": "Richtig. Ein unausgewogenes Dataset führt dazu, dass das Modell die Mehrheitsklasse bevorzugt. Microsoft betont, dass Trainingsdaten divers, ausgewogen und repräsentativ sein müssen, um verzerrte Ausgaben zu vermeiden.",
-          "en": "Correct. An imbalanced dataset causes the model to favour the majority class. Microsoft emphasises that training data must be diverse, balanced, and representative to avoid biased outputs."
+          "de": "Richtig. Unausgewogene Datensätze können zu verzerrten Modellen führen. Sammle genug repräsentative Daten, etwa durch Oversampling der seltenen Klasse.",
+          "en": "Correct. Imbalanced datasets can lead to biased models. Collect enough representative data, for example by oversampling the minority class."
         },
         "wrong": {
           "de": "Richtig ist Class Imbalance. Token-Overflow, Fine-Tuning-Fehler und rechtliche Governance sind andere Probleme, die kein systematisches Verfehlen der Minderheitsklasse verursachen.",
           "en": "The answer is class imbalance. Token overflow, fine-tuning failures, and legal governance are different issues that do not cause systematic failure to detect the minority class."
         }
       },
-      "sources": ["https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note"],
+      "sources": ["https://learn.microsoft.com/en-us/azure/well-architected/ai/training-data-design"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -1456,7 +1426,7 @@
       "prompt": "A team builds a customer chatbot that handles complex, multi-turn conversations where users ask natural-language follow-up questions requiring context from earlier in the conversation. Which RAG approach does Microsoft recommend?",
       "options": [
         { "text": "Agentic retrieval, designed for complex, conversational queries requiring high relevance and structured responses", "correct": true },
-        { "text": "Classic RAG, which is recommended for all chatbot scenarios due to its lower architectural complexity" },
+        { "text": "Classic RAG, which is recommended for every chatbot scenario because its simpler architecture handles follow-up questions and context best" },
         { "text": "Keyword search only, which provides the most reliable retrieval for natural-language queries" },
         { "text": "Batch processing, which queues queries and returns results after all are processed together" }
       ],
@@ -1486,21 +1456,21 @@
       "prompt": "A project manager reviews Microsoft's CAF guidance on the AI development lifecycle. Evaluate each statement.",
       "statements": [
         { "text": "AI projects often benefit from multiple development cycles to refine the approach based on observed outcomes.", "answer": true },
-        { "text": "Model performance should be monitored continuously after deployment, not only at the point of initial release.", "answer": true },
+        { "text": "Model performance only needs to be measured at initial release; monitoring after deployment adds no value.", "answer": false },
         { "text": "A model that performs well in initial testing will maintain that same level of accuracy in production indefinitely.", "answer": false }
       ],
       "hint": {
-        "de": "Eine Aussage ignoriert, dass Modelle über die Zeit driften können.",
-        "en": "One statement ignores that models can drift over time."
+        "de": "Überlege, was nach dem ersten Release mit einem Modell passiert.",
+        "en": "Think about what happens to a model after its first release."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Mehrere Entwicklungszyklen und kontinuierliches Monitoring sind explizite CAF-Empfehlungen.",
-          "en": "Judged correctly. Multiple development cycles and continuous monitoring are explicit CAF recommendations."
+          "de": "Richtig beurteilt. AI-Projekte profitieren oft von mehreren Entwicklungszyklen.",
+          "en": "Judged correctly. AI projects often benefit from multiple development cycles."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Modelle können nach dem Deployment durch Model Decay schlechter werden, wenn sich reale Bedingungen von den Trainingsdaten entfernen. Kontinuierliches Monitoring ist deshalb notwendig. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: models can degrade after deployment through model decay when real-world conditions drift from the training data. Continuous monitoring is therefore necessary. The other statements are true."
+          "de": "Richtig ist nur die Aussage zu mehreren Entwicklungszyklen. Modelle können durch Model Decay schlechter werden, wenn sich die Realität von den Trainingsdaten entfernt. Deshalb ist Monitoring auch nach dem Deployment nötig.",
+          "en": "Only the statement about multiple development cycles is true. Models can degrade through model decay when reality drifts from the training data. That is why monitoring is needed after deployment too."
         }
       },
       "sources": [
@@ -1519,20 +1489,20 @@
       "statements": [
         { "text": "A model fine-tuned on data that over-represents one demographic group may produce unfair outputs for underrepresented groups.", "answer": true },
         { "text": "Using a larger, more varied training dataset helps produce a model that generalises better across different inputs.", "answer": true },
-        { "text": "Data quality issues only affect initial model training; a deployed model cannot degrade due to data problems over time.", "answer": false }
+        { "text": "A deployed model's performance can degrade when its training data no longer represents real-world conditions.", "answer": true }
       ],
       "hint": {
-        "de": "Eine Aussage behauptet, Datenprobleme hören nach dem Deployment auf.",
-        "en": "One statement claims data problems stop mattering after deployment."
+        "de": "Überlege, wie Daten das Modell vor und nach dem Deployment beeinflussen.",
+        "en": "Think about how data affects the model before and after deployment."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Überrepräsentation erzeugt unfaire Ausgaben, und vielfältigere Daten verbessern die Generalisierung.",
-          "en": "Judged correctly. Over-representation produces unfair outputs, and more varied data improves generalisation."
+          "de": "Richtig beurteilt. Überrepräsentation führt zu Unfairness, vielfältige Daten helfen bei der Generalisierung, und Modelle können nach dem Deployment nachlassen.",
+          "en": "Judged correctly. Over-representation leads to unfairness, varied data helps generalisation, and models can degrade after deployment."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Model Decay zeigt, dass sich Datenprobleme auch nach dem Deployment auswirken — wenn Trainingsdaten nicht mehr repräsentativ für die reale Welt sind, verschlechtert sich die Modellleistung. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: model decay shows that data problems continue to matter after deployment — when training data no longer represents the real world, model performance degrades. The other statements are true."
+          "de": "Alle drei Aussagen stimmen. Überrepräsentierte Gruppen verzerren das Modell, größere und vielfältigere Daten verbessern die Generalisierung, und durch Model Decay lässt die Leistung auch nach dem Deployment nach.",
+          "en": "All three statements are true. Over-represented groups skew the model, larger and more varied data improves generalisation, and model decay reduces performance after deployment too."
         }
       },
       "sources": [
@@ -1551,7 +1521,7 @@
       "options": [
         { "text": "Agent-based chatbot with complex, conversational queries requiring high relevance → agentic retrieval", "correct": true },
         { "text": "Simple lookup system where speed is the priority and no advanced orchestration is needed → classic RAG", "correct": true },
-        { "text": "Any RAG implementation → classic RAG is always the right choice regardless of query complexity" },
+        { "text": "Any chatbot with complex, conversational queries → classic RAG, since its simpler pipeline always gives the most relevant answers" },
         { "text": "Any scenario with SharePoint content → agentic retrieval is required regardless of query needs" }
       ],
       "hint": {
@@ -1579,7 +1549,7 @@
       "type": "multi",
       "prompt": "A business analyst identifies characteristics that make a task well-suited for machine learning. Which TWO best indicate that ML is likely to deliver measurable value?",
       "options": [
-        { "text": "The task is performed repeatedly at high volume, making automation and scale financially worthwhile", "correct": true },
+        { "text": "The task happens often enough to justify the investment in automating it", "correct": true },
         { "text": "Historical data with clear patterns exists and consistent, repeatable outputs are required", "correct": true },
         { "text": "The task requires human judgment in novel situations that have no historical precedent or defined outcome" },
         { "text": "The goal is to generate new creative content such as personalised marketing copy or emails" }
@@ -1590,18 +1560,15 @@
       },
       "explain": {
         "correct": {
-          "de": "Richtig. Generative KI liefert Mehrwert durch Skalierbarkeit und Automatisierung bei repetitiven Aufgaben; traditionelle KI (ML) liefert Mehrwert bei strukturierten Daten mit klaren Mustern, die konsistente Ergebnisse erfordern.",
-          "en": "Correct. Generative AI delivers value through scalability and automation on repetitive tasks; traditional AI (ML) delivers value on structured data with clear patterns where consistent, repeatable outputs are required."
+          "de": "Richtig. Die Tätigkeit sollte oft genug vorkommen, um die Investition zu rechtfertigen. Nongenerative AI passt, wenn aus strukturierten Eingaben konsistente, wiederholbare Ergebnisse entstehen sollen.",
+          "en": "Correct. The activity should happen often enough to justify the investment. Nongenerative AI fits when structured inputs should produce consistent, repeatable outputs."
         },
         "wrong": {
-          "de": "Richtig sind Wiederholbarkeit/Skalierung und strukturierte historische Muster. Neuartige Situationen ohne Präzedenzfall erfordern menschliches Urteil, und das Erstellen neuer kreativer Inhalte ist ein Anwendungsfall für generative KI.",
-          "en": "The answers are repeatability/scale and structured historical patterns. Novel situations requiring judgment are better suited for humans, and creating new creative content is a generative AI use case."
+          "de": "Richtig sind ausreichende Häufigkeit sowie historische Muster mit geforderten konsistenten Ergebnissen. Neuartige Ermessensfälle ohne definiertes Ergebnis eignen sich nicht, und kreative Inhalte sind ein Fall für generative AI.",
+          "en": "The answers are sufficient frequency, and historical patterns with a need for consistent outputs. Novel judgment calls without a defined outcome don't fit, and creative content is a generative AI case."
         }
       },
-      "sources": [
-        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy",
-        "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note"
-      ],
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -1719,11 +1686,43 @@
           "en": "Benefits are not guaranteed, so you compare against a baseline on held-out data. Overfitting, data quality and budgeting for repeated runs are among the challenges."
         },
         "wrong": {
-          "de": "Richtig ist: Ja, Nein, Ja. Die Falle ist die zweite Aussage: Neben dem Training fallen Hosting-Kosten an, und weil Training iterativ ist, solltest du mehrere Läufe einplanen.",
-          "en": "The right answer is yes, no, yes. The trap is the second statement: hosting costs come on top of training, and because training is iterative you should budget for repeated runs."
+          "de": "Falsch ist nur die Budget-Aussage: Neben dem Training fallen Hosting-Kosten an, und weil Training iterativ ist, solltest du mehrere Läufe einplanen. Der Baseline-Vergleich und Overfitting als Herausforderung stimmen.",
+          "en": "Only the budget statement is false: hosting costs come on top of training, and because training is iterative you should budget for repeated runs. The baseline comparison and overfitting as a challenge are correct."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.gencap.finetune-narrow-data",
+      "skill": "value.capabilities",
+      "focus": ["data-quality", "ml-lifecycle"],
+      "type": "single",
+      "prompt": "After fine-tuning a model only on sports content, a team finds that it now struggles with questions on other topics. Which risk does this illustrate?",
+      "options": [
+        { "text": "Overly narrow training data can reduce robustness and generalization", "correct": true },
+        { "text": "Fine-tuning always deletes the base model for every other customer" },
+        { "text": "The context window shrinks to the size of the training data set" },
+        { "text": "The model was given too much diverse data from too many domains" }
+      ],
+      "hint": {
+        "de": "Schau auf die Breite der Trainingsdaten.",
+        "en": "Look at the breadth of the training data."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Sind die Daten zu eng oder speziell, kann das Modell überanpassen und allgemeines Wissen und Fähigkeiten verlieren.",
+          "en": "Correct. If the data is too narrow or specific, the model can overfit and lose some general knowledge and capabilities."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass zu enge Daten Robustheit und Generalisierung verringern. Das Basismodell anderer Kunden wird nicht gelöscht, das Context Window ändert sich dadurch nicht, und zu viel Vielfalt ist hier nicht das Problem.",
+          "en": "The answer is that overly narrow data reduces robustness and generalization. Other customers' base model isn't deleted, the context window doesn't change, and too much diversity isn't the problem here."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note"
+      ],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     }

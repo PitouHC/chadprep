@@ -48,7 +48,7 @@ Questions live in `content/<exam>/questions/*.json`, and every file must be list
 | `type` | `single` (exactly one correct), `multi` (two or more correct; the app tells the user how many), `yesno` (2 to 5 statements, see below). |
 | `prompt`, options, statements | English, like the real exam. |
 | `options` | Mark right answers with `"correct": true`, leave it out on wrong ones. The app shuffles; set `"shuffle": false` if the order matters. |
-| `statements` | For `yesno`: `{ "text": "...", "answer": true }`. The app shuffles them too, so explanations must not refer to "the first/second/third statement". Vary the pattern: not every series should have exactly one "No". |
+| `statements` | For `yesno`: `{ "text": "...", "answer": true }`. The app shuffles them too, so explanations and hints must not refer to "the first/second/third statement". Vary the pattern, including all yes and all no: not every series should have exactly one "No". |
 | `hint` | Optional. A nudge, not the answer. |
 | `explain` | Required. `correct` is shown after a right answer, `wrong` after a wrong one. `wrong` must say what the right answer is and why the trap is a trap. German and English; one language is fine for a first PR, the app shows a note. |
 | `sources` | At least one link to official Microsoft documentation that supports the answer (see the allowed/blocked hosts above). No forums. |

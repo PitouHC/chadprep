@@ -160,7 +160,7 @@
       "prompt": "A company currently uses a rule-based system to route customer support tickets using fixed if-then logic. It considers switching to a generative AI approach. What is the fundamental difference in how a generative AI model produces its output?",
       "options": [
         { "text": "It predicts the most probable next token based on the input, rather than following explicit rules", "correct": true },
-        { "text": "It searches a database for a pre-written answer that matches a keyword in the ticket" },
+        { "text": "It searches a database of pre-written answers and returns the entry whose keywords best match the wording of the ticket" },
         { "text": "It runs a predefined decision tree and returns a fixed category for each input" },
         { "text": "It applies statistical regression to assign a numeric score to each ticket" }
       ],
@@ -204,8 +204,8 @@
           "en": "Judged correctly. Fine-tuning customises an existing pretrained model; it is not training from scratch, and it can significantly improve a smaller model's performance on a specific task."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Fine-Tuning startet von einem vortrainierten Modell und fügt weiteres Training hinzu, es baut das Modell nicht von Grund auf neu. Die anderen drei Aussagen stimmen.",
-          "en": "The third statement is false: fine-tuning starts from a pretrained model and adds further training — it does not build the model from scratch. The other three statements are true."
+          "de": "Falsch ist die Aussage zum Training von Grund auf: Fine-Tuning startet von einem vortrainierten Modell und fügt weiteres Training hinzu, es baut das Modell nicht von Grund auf neu. Die anderen drei Aussagen stimmen.",
+          "en": "The false statement is the one about training from scratch: fine-tuning starts from a pretrained model and adds further training — it does not build the model from scratch. The other three statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/foundry-classic/concepts/fine-tuning-overview"],
@@ -233,8 +233,8 @@
           "en": "Judged correctly. The model can produce fabrications, and societal biases from training data are reflected in its behaviour."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Azure OpenAI prüft keine Inhalte auf Richtigkeit und blockiert keine falschen Antworten automatisch. Ohne eingebaute Mitigationen kann das Modell falsche Informationen produzieren.",
-          "en": "The third statement is false: Azure OpenAI does not fact-check content or automatically block inaccurate answers. Without built-in mitigations, the model can produce false information."
+          "de": "Falsch ist die Aussage zum automatischen Faktencheck: Azure OpenAI prüft keine Inhalte auf Richtigkeit und blockiert keine falschen Antworten automatisch. Ohne eingebaute Mitigationen kann das Modell falsche Informationen produzieren.",
+          "en": "The false statement is the one about automatic fact-checking: Azure OpenAI does not fact-check content or automatically block inaccurate answers. Without built-in mitigations, the model can produce false information."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note"],
@@ -248,10 +248,10 @@
       "type": "single",
       "prompt": "A retail company wants to generate thousands of personalised product descriptions daily, tailored to different customer segments. The task changes constantly as inventory updates. Which characteristic of generative AI makes it a good fit for this scenario?",
       "options": [
-        { "text": "Scalability: the model produces varied content at high volume without retraining per product", "correct": true },
+        { "text": "It creates content from varying inputs, and some variation in output is acceptable", "correct": true },
         { "text": "It guarantees factually accurate descriptions because it was trained on retail data" },
         { "text": "It eliminates the need for any human review once deployed" },
-        { "text": "It runs entirely on the company's local hardware with no cloud dependency" }
+        { "text": "Locality: the model runs entirely on the company's own hardware, so no data reaches the cloud" }
       ],
       "hint": {
         "de": "Viele Variationen ohne manuellen Aufwand je Produkt.",
@@ -259,15 +259,15 @@
       },
       "explain": {
         "correct": {
-          "de": "Richtig. Skalierbarkeit und Automatisierung sind zentrale Gründe für den Einsatz generativer KI: Das Modell erzeugt Inhalte in großem Umfang, ohne für jedes neue Element neu trainiert oder manuell konfiguriert werden zu müssen.",
-          "en": "Correct. Scalability and automation are central reasons to use generative AI: the model produces content at high volume without needing to be retrained or manually configured for each new item."
+          "de": "Richtig. Generative AI erzeugt neue Inhalte aus einer Anfrage und ihrem Kontext. Sie passt, wenn Eingaben variieren, der Ablauf nicht starr ist und Unterschiede in der Ausgabe akzeptabel sind.",
+          "en": "Correct. Generative AI creates new content from a request and its context. It fits when inputs vary, the workflow isn't fixed, and some variation in output is acceptable."
         },
         "wrong": {
-          "de": "Richtig ist die Skalierbarkeit. Generative KI garantiert keine Faktengenauigkeit, erfordert weiterhin menschliche Aufsicht und läuft typischerweise in der Cloud, nicht lokal.",
-          "en": "The answer is scalability. Generative AI does not guarantee factual accuracy, still requires human oversight, and typically runs in the cloud, not locally."
+          "de": "Richtig ist das Erzeugen von Inhalten aus wechselnden Eingaben. Generative AI garantiert keine korrekten Fakten, ersetzt nicht jede Prüfung und läuft nicht automatisch auf eigener Hardware.",
+          "en": "The answer is creating content from varying inputs. Generative AI doesn't guarantee accurate facts, doesn't remove every review, and doesn't automatically run on your own hardware."
         }
       },
-      "sources": ["https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note"],
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan", "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -280,7 +280,7 @@
       "options": [
         { "text": "Teaching a model to follow the company's specific formatting requirements and multi-step instructions", "correct": true },
         { "text": "Adapting a model for a language or cultural context not well represented in its training data", "correct": true },
-        { "text": "Reducing the number of API calls made by the application each month" },
+        { "text": "Giving the model access to inventory figures that change every few minutes, without having to send them in any of the prompts" },
         { "text": "Preventing the model from ever producing a fabricated answer" }
       ],
       "hint": {
@@ -310,7 +310,7 @@
       "options": [
         { "text": "Agentic AI, which uses models with instructions and tools to pursue a goal", "correct": true },
         { "text": "Traditional AI, which classifies data into predefined categories" },
-        { "text": "Generative AI, which creates new content based on a user's request" },
+        { "text": "Generative AI, which creates new content such as summaries from each user request" },
         { "text": "Discriminative AI, which predicts a label from a fixed set" }
       ],
       "hint": {
@@ -368,7 +368,7 @@
       "type": "single",
       "prompt": "A customer service team manually drafts replies to 500 support tickets per day. A manager asks when generative AI would add clear business value here. What is the most direct answer?",
       "options": [
-        { "text": "When scaling the task with automation reduces manual effort at high volume", "correct": true },
+        { "text": "When the repeated manual effort is frequent enough to justify the investment", "correct": true },
         { "text": "Only when the team already has fewer than 10 agents who send replies" },
         { "text": "Only if the company retains the existing team and bans all automation" },
         { "text": "GenAI does not add value to repetitive text tasks" }
@@ -379,15 +379,15 @@
       },
       "explain": {
         "correct": {
-          "de": "Richtig. Generative KI liefert Geschäftswert insbesondere durch Skalierbarkeit und Automatisierung: Das Modell kann eine Aufgabe in großem Umfang bearbeiten, ohne proportional mehr manuellen Aufwand zu erfordern.",
-          "en": "Correct. Generative AI provides business value through scalability and automation: the model can handle a task at high volume without requiring proportionally more manual effort."
+          "de": "Richtig. Wiederholter manueller Aufwand ist ein klares Signal für einen Use Case, und die Tätigkeit sollte oft genug vorkommen, um die Investition zu rechtfertigen.",
+          "en": "Correct. Repeated manual effort is a clear signal for a use case, and the activity should happen often enough to justify the investment."
         },
         "wrong": {
-          "de": "Richtig ist Skalierung durch Automatisierung. Teamgröße, vollständiges Automatisierungsverbot oder die Annahme, GenAI helfe nicht bei Texten, sind falsche Einschränkungen.",
-          "en": "The answer is scaling through automation. Team size, banning automation entirely, or assuming GenAI does not help with text tasks are incorrect constraints."
+          "de": "Richtig ist: wenn der wiederholte manuelle Aufwand häufig genug ist. Die Teamgröße oder ein Automatisierungsverbot sind keine Kriterien, und Textentwürfe gehören zu den typischen Einsätzen generativer AI.",
+          "en": "The answer is when the repeated manual effort is frequent enough. Team size or banning automation aren't criteria, and drafting text is a common use of generative AI."
         }
       },
-      "sources": ["https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note"],
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan", "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -412,8 +412,8 @@
           "en": "Judged correctly. Traditional AI analyses data for defined purposes, generative AI creates content on request."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Agentic AI nutzt Modelle mit Anweisungen und Tools, um Ziele zu verfolgen und Aktionen in verbundenen Systemen auszuführen. Es ist kein Subtyp traditioneller KI und beschränkt sich nicht auf Klassifizierung. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: agentic AI uses models with instructions and tools to pursue goals and take actions in connected systems. It is not a subtype of traditional AI and is not limited to classification. The other statements are true."
+          "de": "Falsch ist die Aussage zu Agentic AI: Agentic AI nutzt Modelle mit Anweisungen und Tools, um Ziele zu verfolgen und Aktionen in verbundenen Systemen auszuführen. Es ist kein Subtyp traditioneller KI und beschränkt sich nicht auf Klassifizierung. Die anderen Aussagen stimmen.",
+          "en": "The false statement is the one about agentic AI: agentic AI uses models with instructions and tools to pursue goals and take actions in connected systems. It is not a subtype of traditional AI and is not limited to classification. The other statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
@@ -427,22 +427,22 @@
       "type": "yesno",
       "prompt": "A project team lists challenges of generative AI before a deployment decision. Evaluate each statement.",
       "statements": [
-        { "text": "Reliability is a named challenge: generative AI models can produce incorrect or inconsistent outputs.", "answer": true },
-        { "text": "Bias from training data is a recognised challenge for generative AI.", "answer": true },
+        { "text": "Reliability is not a concern for generative AI, because its models return consistent and correct outputs.", "answer": false },
+        { "text": "Bias in training data is a challenge only for traditional AI, not for generative AI.", "answer": false },
         { "text": "Once a generative AI model is deployed, it cannot produce a fabricated response under any circumstances.", "answer": false }
       ],
       "hint": {
-        "de": "Eine Aussage behauptet, Fabrications seien nach Deployment unmöglich.",
-        "en": "One statement claims fabrications are impossible after deployment."
+        "de": "Prüfe jede Aussage einzeln. Es muss keine davon stimmen.",
+        "en": "Check each statement on its own. There need not be any true one."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Reliability und Bias sind bekannte Herausforderungen.",
-          "en": "Judged correctly. Reliability and bias are recognised challenges."
+          "de": "Richtig beurteilt. Keine der Aussagen stimmt: Zuverlässigkeit und Bias bleiben Herausforderungen.",
+          "en": "Judged correctly. None of the statements is true: reliability and bias remain challenges."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Generative KI kann auch nach dem Deployment Inhalte erfinden oder ungenau antworten. Ohne eingebaute Mitigationen kann das Modell falsche Informationen produzieren. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: generative AI can still produce fabricated or inaccurate content after deployment. Without built-in mitigations the model can produce false information. The other statements are true."
+          "de": "Alle drei Aussagen sind falsch. Generative Modelle können falsche oder inkonsistente Ausgaben liefern. Bias aus Trainingsdaten betrifft auch generative AI. Und Fabrications sind auch nach dem Deployment möglich.",
+          "en": "All three statements are false. Generative models can produce incorrect or inconsistent outputs. Bias from training data affects generative AI too. And fabrications remain possible after deployment."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note"],
@@ -470,8 +470,8 @@
           "en": "Judged correctly. Performance improvement on specific tasks and compliance training are explicit fine-tuning goals."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Fine-Tuning schränkt das Modell nicht dauerhaft auf ein Themengebiet ein. Es passt das Verhalten an, löscht aber nicht grundlegende Fähigkeiten. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: fine-tuning does not permanently restrict the model to a single domain. It adjusts behaviour but does not delete foundational capabilities. The other statements are true."
+          "de": "Falsch ist die Aussage zur dauerhaften Einschränkung des Modells: Fine-Tuning schränkt das Modell nicht dauerhaft auf ein Themengebiet ein. Es passt das Verhalten an, löscht aber nicht grundlegende Fähigkeiten. Die anderen Aussagen stimmen.",
+          "en": "The false statement is the one about permanently restricting the model: fine-tuning does not permanently restrict the model to a single domain. It adjusts behaviour but does not delete foundational capabilities. The other statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/foundry-classic/concepts/fine-tuning-overview"],
@@ -517,8 +517,8 @@
       "options": [
         { "text": "Token consumption: the volume of tokens processed for inputs and outputs", "correct": true },
         { "text": "Return-on-investment considerations: whether the value delivered justifies the spend", "correct": true },
-        { "text": "The colour scheme chosen for the AI application's user interface" },
-        { "text": "The number of images used in the application's marketing brochure" }
+        { "text": "The number of languages offered in the application's user interface menus" },
+        { "text": "The number of employees who have read the project's AI strategy document" }
       ],
       "hint": {
         "de": "Zwei echte Kostentreiber, zwei erfundene.",
@@ -530,14 +530,11 @@
           "en": "Correct. Token consumption is the direct billing driver (input and output tokens), and return-on-investment considerations determine whether the value justifies the spend."
         },
         "wrong": {
-          "de": "Richtig sind Token-Verbrauch und ROI-Überlegungen. UI-Farbschema und Marketing-Bilder sind keine Kostentreiber für KI-Nutzung.",
-          "en": "The answers are token consumption and ROI considerations. UI colour scheme and marketing images are not cost drivers for AI usage."
+          "de": "Richtig sind Token-Verbrauch und die ROI-Betrachtung. Die Sprachen der Oberfläche oder die Zahl der Leser eines Strategiepapiers treiben die Nutzungskosten nicht.",
+          "en": "The answers are token consumption and ROI considerations. Interface menu languages or the number of readers of a strategy document don't drive usage cost."
         }
       },
-      "sources": [
-        "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note",
-        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"
-      ],
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts", "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -559,15 +556,15 @@
       },
       "explain": {
         "correct": {
-          "de": "Richtig. Beide Szenarien nutzen Skalierbarkeit und Automatisierung: viele Papiere zusammenfassen und individuelle Dokumente im großen Maßstab erstellen, ohne manuelle Arbeit je Einheit.",
-          "en": "Correct. Both scenarios leverage scalability and automation: summarising many papers and generating individualised documents at scale without manual effort per item."
+          "de": "Richtig. Zusammenfassen und Entwerfen von Inhalten gehören zu den typischen Einsätzen generativer AI.",
+          "en": "Correct. Summarizing information and drafting content are common uses of generative AI."
         },
         "wrong": {
-          "de": "Richtig sind Zusammenfassungen im Maßstab und individuelle Dokumente. Datenbankbackups brauchen keine KI, und identische Massen-E-Mails nutzen keine generativen Fähigkeiten.",
-          "en": "The answers are summarising at scale and generating individual documents. Database backups need no AI, and identical mass emails do not leverage generative capabilities."
+          "de": "Richtig sind das Zusammenfassen der Forschungsarbeiten und das Erstellen individueller Onboarding-Dokumente. Ein Datenbank-Backup braucht keine AI, und eine vorgefertigte identische E-Mail erzeugt nichts Neues.",
+          "en": "The answers are summarizing the research papers and generating individual onboarding documents. A database backup needs no AI, and a pre-written identical email creates nothing new."
         }
       },
-      "sources": ["https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note"],
+      "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -579,7 +576,7 @@
       "prompt": "A hospital plans to deploy a generative AI assistant that sends medication dosage recommendations directly to nursing staff without requiring a clinical review step. The compliance team asks whether Microsoft documents a risk specific to this scenario.",
       "options": [
         { "text": "High-stakes domains like healthcare require human oversight because models can produce incorrect outputs", "correct": true },
-        { "text": "Fine-tuning the model on medical records makes it safe for fully autonomous clinical decisions" },
+        { "text": "Fine-tuning the model on the hospital's medical records makes its dosage recommendations safe enough to be used without clinical review" },
         { "text": "The main risk is high token cost, since medical documents tend to generate very long prompts" },
         { "text": "Grounding the model on hospital documentation makes it safe for autonomous medical decisions" }
       ],
@@ -611,7 +608,7 @@
         { "text": "Enhancing individual efficiency and automating business functionality", "correct": true },
         { "text": "Reducing IT headcount and replacing legacy software systems" },
         { "text": "Managing data compliance and securing the network perimeter" },
-        { "text": "Training machine learning models and storing AI model weights" }
+        { "text": "Training custom machine learning models and hosting the resulting model weights securely" }
       ],
       "hint": {
         "de": "Microsoft unterscheidet zwischen persönlicher Produktivität und Prozessautomatisierung.",
@@ -639,21 +636,21 @@
       "prompt": "A team prepares training data for a fine-tuning project. Evaluate each statement about data preparation requirements.",
       "statements": [
         { "text": "Starting with 50 to 100 high-quality examples is recommended for initial fine-tuning testing.", "answer": true },
-        { "text": "Personally identifiable information should be removed from fine-tuning training data.", "answer": true },
+        { "text": "Personally identifiable information should be kept in fine-tuning training data so that the model learns from realistic examples.", "answer": false },
         { "text": "A fine-tuned model requires at least 10,000 training examples before it can outperform a general-purpose model.", "answer": false }
       ],
       "hint": {
-        "de": "Eine Aussage übertreibt die Mindestmenge an Trainingsbeispielen.",
-        "en": "One statement overstates the minimum number of training examples required."
+        "de": "Überlege, was in Trainingsdaten gehört und wie viel du zum Start brauchst.",
+        "en": "Think about what belongs in training data and how much you need to start."
       },
       "explain": {
         "correct": {
-          "de": "Richtig beurteilt. Microsoft empfiehlt 50–100 qualitativ hochwertige Beispiele für erste Tests und das Entfernen von personenbezogenen Daten aus den Trainingsdaten.",
-          "en": "Judged correctly. Microsoft recommends starting with 50 to 100 high-quality examples for initial testing and removing personally identifiable information from training data."
+          "de": "Richtig beurteilt. Für erste Tests werden 50 bis 100 hochwertige Beispiele empfohlen.",
+          "en": "Judged correctly. 50 to 100 high-quality examples are recommended for initial testing."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Microsoft gibt 50–100 Beispiele als Startpunkt an, nicht 10.000. Für Produktionsmodelle empfiehlt Microsoft 500 oder mehr. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: Microsoft gives 50 to 100 examples as the starting point, not 10,000. For production models, 500 or more examples are recommended. The other statements are true."
+          "de": "Richtig ist nur die Aussage zu 50 bis 100 Beispielen als Start. Personenbezogene Daten solltest du aus den Trainingsdaten entfernen. Und 10.000 Beispiele sind keine Mindestmenge; für Produktionsmodelle werden 500 oder mehr empfohlen.",
+          "en": "Only the statement about starting with 50 to 100 examples is true. Personally identifiable information should be removed from training data. And 10,000 examples are not a minimum; 500 or more are recommended for production models."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/foundry-classic/concepts/fine-tuning-overview"],
@@ -669,7 +666,7 @@
       "options": [
         { "text": "Models are not suitable for scenarios requiring current, accurate information without grounded sources", "correct": true },
         { "text": "The model is working as designed; it only summarises historical market data by definition" },
-        { "text": "This is a tokenisation error because financial documents exceed the model's context window" },
+        { "text": "This is a tokenisation error: long financial documents exceed the context window, so the model silently falls back to older information" },
         { "text": "Discriminative models always have up-to-date knowledge and should be used instead" }
       ],
       "hint": {
@@ -711,8 +708,8 @@
           "en": "Judged correctly. Microsoft explicitly states that AI types can work together; for example, agentic AI can use generative AI to interpret requests and traditional AI to make predictions before taking action."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Microsoft empfiehlt keine Beschränkung auf einen KI-Typ pro Prozess. Die Typen können kombiniert werden, solange Governance-Anforderungen erfüllt sind. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: Microsoft does not recommend limiting a process to one AI type. The types can be combined while still meeting governance requirements. The other statements are true."
+          "de": "Falsch ist die Aussage zur Beschränkung auf einen AI-Typ: Microsoft empfiehlt keine Beschränkung auf einen KI-Typ pro Prozess. Die Typen können kombiniert werden, solange Governance-Anforderungen erfüllt sind. Die anderen Aussagen stimmen.",
+          "en": "The false statement is the one about using only one AI type: Microsoft does not recommend limiting a process to one AI type. The types can be combined while still meeting governance requirements. The other statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"],
@@ -775,10 +772,7 @@
           "en": "The answer is that both input and output tokens contribute to billing. It is not only output tokens that are charged. File format and API authentication retries are not token cost drivers."
         }
       },
-      "sources": [
-        "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/transparency-note",
-        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy"
-      ],
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts", "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -792,7 +786,7 @@
         { "text": "A low-code SaaS platform such as Copilot Studio that allows agent creation without custom code", "correct": true },
         { "text": "Azure Machine Learning to train a custom model on the company's returns workflow" },
         { "text": "A traditional rule-based chatbot until the company can hire dedicated AI engineers" },
-        { "text": "An API-driven custom application built on a PaaS platform for maximum flexibility" }
+        { "text": "An API-driven custom application built on a PaaS platform, which gives the operations team maximum flexibility from the start" }
       ],
       "hint": {
         "de": "Microsoft empfiehlt den Ansatz mit dem geringsten Betriebsaufwand, der den Anforderungen genügt.",
@@ -963,36 +957,6 @@
       "reviewed": "2026-12-03"
     },
     {
-      "id": "ab731.genai.billing-batch-nightly",
-      "skill": "value.foundations",
-      "focus": ["tokens-roi", "genai-value"],
-      "type": "single",
-      "prompt": "An insurer wants to summarise a large archive of old claim files with generative AI. Results are not needed immediately. Which processing option suits this workload?",
-      "options": [
-        { "text": "Batch processing for large jobs that are not time-sensitive", "correct": true },
-        { "text": "Provisioned throughput to guarantee low latency for each file" },
-        { "text": "An interactive chat session in which staff paste in each file" },
-        { "text": "Fine-tuning a model on the archive so no processing is needed" }
-      ],
-      "hint": {
-        "de": "Zeitdruck gibt es hier nicht.",
-        "en": "There is no time pressure here."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Batch processing ist für große, nicht zeitkritische Jobs gedacht, nicht für interaktive Workloads.",
-          "en": "Correct. Batch processing is intended for large, non-time-sensitive jobs, not for interactive workloads."
-        },
-        "wrong": {
-          "de": "Richtig ist Batch processing. Provisioned throughput bezahlt für planbare Latenz, die hier niemand braucht. Manuelles Einfügen skaliert nicht, und Fine-tuning erzeugt keine Zusammenfassungen der einzelnen Akten.",
-          "en": "The answer is batch processing. Provisioned throughput pays for predictable latency nobody needs here. Manual pasting does not scale, and fine-tuning does not produce summaries of the individual files."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
-    },
-    {
       "id": "ab731.genai.azure-vs-partner-models",
       "skill": "value.foundations",
       "focus": ["model-types", "select-solution"],
@@ -1044,8 +1008,8 @@
           "en": "Cost depends on input and output tokens, which can be priced differently. Tokens can be words, character sets or combinations with punctuation, so tokenization determines the count."
         },
         "wrong": {
-          "de": "Richtig ist: Aussage 1 und 2 stimmen, 3 und 4 nicht. Die Falle ist die Gleichung „Token = Wort“. Je kleiner die Tokens, desto mehr entstehen aus demselben Text.",
-          "en": "The answer: statements 1 and 2 are true, 3 and 4 are false. The trap is equating a token with a word. The smaller the tokens, the more of them the same text produces."
+          "de": "Die Kosten hängen von Input- und Output-Tokens ab, die unterschiedlich bepreist sein können. Falsch sind die Gleichung „Token = Wort“ und die Behauptung, die Tokenisierung ändere nichts an der Anzahl. Je kleiner die Tokens, desto mehr entstehen aus demselben Text.",
+          "en": "Cost depends on input and output tokens, which can be priced differently. It is false that one token always equals one word, and that tokenization doesn't change the count. The smaller the tokens, the more of them the same text produces."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens"],
@@ -1073,8 +1037,8 @@
           "en": "The catalog contains many model types, and selection depends on use case, requirements, support expectations and specialization needs. Partner and community models are developed and supported by external providers."
         },
         "wrong": {
-          "de": "Richtig ist: Aussage 1 und 3 stimmen, 2 nicht. Die Falle: Nur weil ein Modell im Microsoft-Katalog steht, supportet Microsoft es nicht automatisch.",
-          "en": "The answer: statements 1 and 3 are true, 2 is false. The trap: a model being listed in Microsoft's catalog does not mean Microsoft supports it."
+          "de": "Der Katalog enthält viele Modellarten, und die Wahl hängt vom Use Case ab. Falsch ist, dass Microsoft Partner- und Community-Modelle entwickelt und supportet: Das tun externe Anbieter.",
+          "en": "The catalog contains many model types, and the choice depends on the use case. It is false that Microsoft develops and supports partner and community models: external providers do."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview"],
@@ -1105,6 +1069,36 @@
         "wrong": {
           "de": "Richtig sind dedizierte Kapazität mit planbarer Latenz und die stündliche Abrechnung. Nur verbrauchte Tokens zu zahlen beschreibt Pay-as-you-go, und große, nicht zeitkritische Jobs sind ein Fall für Batch processing.",
           "en": "The answers are dedicated capacity with predictable latency and hourly billing. Paying only for used tokens describes pay-as-you-go, and large non-urgent jobs belong to batch processing."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.genai.finetune-hosting-fee",
+      "skill": "value.foundations",
+      "focus": ["tokens-roi"],
+      "type": "single",
+      "prompt": "A team deploys a fine-tuned model on a Standard deployment that has an hourly hosting fee, then hardly uses it for a month. How does this affect cost?",
+      "options": [
+        { "text": "The hosting fee accrues while the model stays deployed", "correct": true },
+        { "text": "There is no charge at all until the first request arrives" },
+        { "text": "Only the training run is billed, and hosting is always free" },
+        { "text": "The fee stops automatically after one day without requests" }
+      ],
+      "hint": {
+        "de": "Manche Deployments kosten, solange sie existieren.",
+        "en": "Some deployments cost money for as long as they exist."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Bei Deployment-Typen mit stündlicher Hosting-Gebühr läuft die Gebühr, solange das Modell bereitgestellt ist, auch ohne Nutzung. Entferne, was du nicht brauchst.",
+          "en": "Correct. On deployment types with an hourly hosting fee, charges accrue while the model is deployed, even if unused. Remove deployments you don't need."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass die Hosting-Gebühr weiterläuft. Sie hängt nicht an Anfragen, stoppt nicht von selbst, und Hosting ist hier nicht kostenlos.",
+          "en": "The answer is that the hosting fee keeps accruing. It doesn't depend on requests, doesn't stop by itself, and hosting isn't free here."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"],

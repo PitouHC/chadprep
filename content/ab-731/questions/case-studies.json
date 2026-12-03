@@ -12,11 +12,11 @@
         },
         {
           "heading": "Current situation",
-          "text": "- A financial client needs to extract structured data (amounts, dates, counterparties) from thousands of scanned PDF contracts.\n- A legal client wants a knowledge assistant that searches across a large library of legal briefs and case files, combining keyword and semantic search.\n- The engineering team is building a client-facing chatbot that must run on custom code and a custom agent framework; the team needs a managed endpoint and observability, but wants full control over the agent runtime.\n- One high-volume production workload requires consistent, predictable model response times during business hours."
+          "text": "- A financial client needs to extract structured data (amounts, dates, counterparties) from thousands of scanned images of contract pages.\n- A legal client wants a knowledge assistant that searches across a large library of legal briefs and case files, combining keyword and semantic search.\n- The engineering team is building a client-facing chatbot that must run on custom code and a custom agent framework; the team needs a managed endpoint and observability, but wants full control over the agent runtime.\n- One high-volume production workload requires consistent, predictable model response times during business hours."
         },
         {
           "heading": "Requirements",
-          "text": "- Select the right Foundry Tool for processing scanned PDF contracts.\n- Select the right Foundry Tool for the legal knowledge assistant.\n- Choose the agent type in Foundry that lets the team bring its own code and framework.\n- Choose the Foundry billing model that best suits the high-volume production workload needing predictable latency."
+          "text": "- Select the right Foundry Tool for processing scanned contract images.\n- Select the right Foundry Tool for the legal knowledge assistant.\n- Choose the agent type in Foundry that lets the team bring its own code and framework.\n- Choose the Foundry billing model that best suits the high-volume production workload needing predictable latency."
         }
       ]
     },
@@ -147,7 +147,7 @@
       "prompt": "Two senior analysts at Meridian Advisory need to combine public web research with internal analyst notes to produce a comprehensive, source-cited market report. Which Copilot capability is best suited?",
       "options": [
         { "text": "Researcher agent, which draws from both web and internal work content", "correct": true },
-        { "text": "Standard Copilot chat, optimised for speed on quick daily tasks" },
+        { "text": "Standard Copilot chat, optimised for quick answers to everyday questions and short tasks" },
         { "text": "GitHub Copilot, designed for writing application code" },
         { "text": "Copilot in Forms, designed for creating surveys and polls" }
       ],
@@ -242,7 +242,7 @@
         { "text": "Microsoft Foundry, the managed Azure platform for building custom AI applications and agents", "correct": true },
         { "text": "Microsoft Copilot Studio, which is the right tool for all custom AI requirements" },
         { "text": "GitHub Copilot, which builds enterprise AI platforms" },
-        { "text": "Microsoft 365 Copilot add-on, which adds custom development capabilities" }
+        { "text": "Microsoft 365 Copilot add-on, which gives every licensed user full control over model selection and custom application logic" }
       ],
       "hint": {
         "de": "Wenn SaaS-Low-Code nicht reicht: Managed Azure-Plattform für mehr Kontrolle.",
@@ -271,7 +271,7 @@
       "prompt": "Woodcroft's quality team wants to use AI to automatically detect surface defects on manufactured parts by analysing photos from the production line. Which type of AI is designed for this classification task?",
       "options": [
         { "text": "Traditional AI, which analyses data for predictions and classification", "correct": true },
-        { "text": "Generative AI, which creates new content from a user's request" },
+        { "text": "Generative AI, which creates new content such as images and text in response to a user's request" },
         { "text": "Microsoft Copilot Chat, which answers questions using web data" },
         { "text": "Agentic AI, which pursues multi-step goals using tools" }
       ],
@@ -333,7 +333,7 @@
       "prompt": "Woodcroft wants to build an AI system that automatically routes incoming customer orders to the correct production line and triggers updates in three back-end systems. How does the Microsoft CAF classify this use case?",
       "options": [
         { "text": "Business automation — it changes how the organisation operates and needs system integration", "correct": true },
-        { "text": "Individual work — it improves how individual employees work in existing tools" },
+        { "text": "Individual work — it improves how individual employees handle their own tasks inside the productivity tools they already use" },
         { "text": "Generative AI — it creates new orders based on a user's request" },
         { "text": "Data analytics — it only produces reports and does not trigger any action" }
       ],
@@ -377,42 +377,11 @@
           "en": "Judged correctly. RAG enables grounding in your own documents, and access control is still required."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Private Inhalte für ein LLM zu öffnen erfordert granulare Zugriffskontrolle; indizierte Inhalte sind nicht automatisch für alle zugänglich. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: opening private content to an LLM requires granular access control; indexed content is not automatically accessible to everyone. The other statements are true."
+          "de": "Falsch ist die Aussage zum uneingeschränkten Zugriff: Private Inhalte für ein LLM zu öffnen erfordert granulare Zugriffskontrolle; indizierte Inhalte sind nicht automatisch für alle zugänglich. Die anderen Aussagen stimmen.",
+          "en": "The false statement is the one about unrestricted querying: opening private content to an LLM requires granular access control; indexed content is not automatically accessible to everyone. The other statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
-    },
-    {
-      "id": "ab731.case.nb-license",
-      "skill": "microsoft.copilot",
-      "focus": ["copilot-versions", "ms-graph", "northbrook-retail"],
-      "caseStudy": "ab731.case.northbrook-retail",
-      "type": "single",
-      "prompt": "Northbrook Retail wants marketing and category staff to have Copilot automatically draw on their emails, files, and meetings without uploading anything manually. Which licence tier is required?",
-      "options": [
-        { "text": "Microsoft 365 Copilot add-on (Premium)", "correct": true },
-        { "text": "Copilot Chat (Basic) included with Microsoft 365 E3" },
-        { "text": "Microsoft Copilot Studio standalone licence" },
-        { "text": "GitHub Copilot, which provides AI for all Microsoft 365 tasks" }
-      ],
-      "hint": {
-        "de": "Automatisches Graph-Grounding ohne manuelles Upload erfordert das Add-on.",
-        "en": "Automatic Graph grounding without manual uploads requires the add-on."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Nur das Microsoft-365-Copilot-Add-on (Premium) groundet Antworten automatisch in Organisationsdaten über Microsoft Graph. Copilot Chat (Basic) erfordert manuelles Hochladen.",
-          "en": "Correct. Only the Microsoft 365 Copilot add-on (Premium) grounds responses automatically in organisational data through Microsoft Graph. Copilot Chat (Basic) requires manual uploads."
-        },
-        "wrong": {
-          "de": "Richtig ist das Add-on. Copilot Chat (Basic) hat keinen automatischen Graph-Zugriff, Copilot Studio baut Agents, und GitHub Copilot ist ein Coding-Assistent.",
-          "en": "The answer is the add-on. Copilot Chat (Basic) has no automatic Graph access, Copilot Studio builds agents, and GitHub Copilot is a coding assistant."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -444,37 +413,6 @@
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
-    },
-    {
-      "id": "ab731.case.nb-researcher",
-      "skill": "microsoft.copilot",
-      "focus": ["researcher-analyst", "northbrook-retail"],
-      "caseStudy": "ab731.case.northbrook-retail",
-      "type": "single",
-      "prompt": "Northbrook's market research team needs a comprehensive competitive analysis combining public web data with internal sales notes and category files, delivered as a cited report. Which Copilot capability is designed for this?",
-      "options": [
-        { "text": "Researcher agent, which delivers source-cited reports from both web and work content", "correct": true },
-        { "text": "Standard Copilot chat, optimised for speed on quick daily tasks" },
-        { "text": "Copilot in Forms, which creates surveys and polls" },
-        { "text": "Copilot Chat (Basic), which grounds responses only in public web data" }
-      ],
-      "hint": {
-        "de": "Tiefes Reasoning, Web und interne Quellen, quellengestützter Bericht.",
-        "en": "Deep reasoning, web and internal sources, source-cited report."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Der Researcher Agent ist für komplexe, mehrstufige Recherche-Aufgaben konzipiert. Er liefert quellengestützte Berichte aus Web-Daten und internen Arbeitsinhalten wie Dateien und Analyst-Notizen.",
-          "en": "Correct. Researcher agent is designed for complex, multi-step research tasks. It delivers source-cited reports from both web data and internal work content such as files and analyst notes."
-        },
-        "wrong": {
-          "de": "Richtig ist der Researcher Agent. Standard-Copilot-Chat ist für schnelle Alltagsaufgaben, Copilot in Forms für Umfragen, und Copilot Chat (Basic) hat keinen automatischen Zugriff auf Organisationsdaten.",
-          "en": "The answer is Researcher agent. Standard Copilot chat is for quick tasks, Copilot in Forms is for surveys, and Copilot Chat (Basic) has no automatic access to organisational data."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/copilot/manage/researcher-agent"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -531,8 +469,8 @@
           "en": "Judged correctly. EDP applies to all three experiences, and prompts and responses are protected under the same contractual terms as Exchange emails."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: EDP gilt für Copilot Chat (Basic), Microsoft 365 Copilot (Basic) und (Premium) gleichermaßen, sobald Nutzer sich mit einem Microsoft-Entra-Konto anmelden. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: EDP applies to Copilot Chat (Basic), Microsoft 365 Copilot (Basic), and (Premium) equally when users sign in with a Microsoft Entra account. The other statements are true."
+          "de": "Falsch ist die Aussage dass EDP nur für Premium gilt: EDP gilt für Copilot Chat (Basic), Microsoft 365 Copilot (Basic) und (Premium) gleichermaßen, sobald Nutzer sich mit einem Microsoft-Entra-Konto anmelden. Die anderen Aussagen stimmen.",
+          "en": "The false statement is the one that EDP applies only to Premium: EDP applies to Copilot Chat (Basic), Microsoft 365 Copilot (Basic), and (Premium) equally when users sign in with a Microsoft Entra account. The other statements are true."
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
@@ -545,7 +483,7 @@
       "focus": ["azure-vision", "tailspin-analytics"],
       "caseStudy": "ab731.case.tailspin-analytics",
       "type": "single",
-      "prompt": "Tailspin Analytics needs to extract structured data from thousands of scanned PDF contracts. Which Foundry Tool handles visual content such as images and scanned documents?",
+      "prompt": "Tailspin Analytics needs to extract printed text from thousands of scanned images of contract pages. Which Foundry Tool handles text in images?",
       "options": [
         { "text": "Azure Vision in Foundry Tools", "correct": true },
         { "text": "Foundry IQ (Azure AI Search), which indexes and retrieves text" },
@@ -558,18 +496,15 @@
       },
       "explain": {
         "correct": {
-          "de": "Richtig. Azure Vision in Foundry Tools verarbeitet visuelle Inhalte und extrahiert Text und Daten aus Bildern und Dokumenten wie gescannten PDFs.",
-          "en": "Correct. Azure Vision in Foundry Tools processes visual content and extracts text and data from images and documents such as scanned PDFs."
+          "de": "Richtig. Azure Vision in Foundry Tools enthält OCR, das gedruckten und handschriftlichen Text aus Bildern extrahiert.",
+          "en": "Correct. Azure Vision in Foundry Tools includes OCR, which extracts printed and handwritten text from images."
         },
         "wrong": {
           "de": "Richtig ist Azure Vision. Foundry IQ indiziert und durchsucht Text, Copilot Chat ist ein Produktivitätsassistent, und der Model Router wählt Textmodelle aus.",
           "en": "The answer is Azure Vision. Foundry IQ indexes and retrieves text, Copilot Chat is a productivity assistant, and the model router selects text models."
         }
       },
-      "sources": [
-        "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
-        "https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"
-      ],
+      "sources": ["https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     },
@@ -583,7 +518,7 @@
       "options": [
         { "text": "Foundry IQ (Azure AI Search), which supports full-text, vector, and hybrid queries", "correct": true },
         { "text": "Azure Vision in Foundry Tools, which analyses visual content" },
-        { "text": "Microsoft Foundry's billing engine, which meters token consumption" },
+        { "text": "Microsoft Foundry's billing engine, which meters token consumption for every query and document" },
         { "text": "GitHub Copilot, which assists developers writing application code" }
       ],
       "hint": {
@@ -641,7 +576,7 @@
       "focus": ["foundry-platform", "tailspin-analytics"],
       "caseStudy": "ab731.case.tailspin-analytics",
       "type": "single",
-      "prompt": "One of Tailspin's production workloads sends thousands of requests during business hours and requires consistent, predictable model response times. Which Foundry billing model is designed for this?",
+      "prompt": "One of Tailspin's production workloads sends thousands of requests during business hours and needs dedicated capacity with predictable latency. Which Foundry billing model is designed for this?",
       "options": [
         { "text": "Provisioned throughput, billed hourly for dedicated capacity", "correct": true },
         { "text": "Pay-as-you-go token billing, designed for unpredictable or low usage" },
@@ -688,14 +623,76 @@
           "en": "Judged correctly. Foundry provides unified RBAC and networking, and the catalogue contains more than 10,000 models from multiple vendors."
         },
         "wrong": {
-          "de": "Falsch ist die dritte Aussage: Provisioned-Throughput-Deployments können nicht pausiert werden; die Abrechnung stoppt erst beim Löschen des Deployments. Die anderen Aussagen stimmen.",
-          "en": "The third statement is false: provisioned throughput deployments cannot be paused; billing stops only when you delete the deployment. The other statements are true."
+          "de": "Falsch ist die Aussage zum Pausieren von Deployments: Provisioned-Throughput-Deployments können nicht pausiert werden; die Abrechnung stoppt erst beim Löschen des Deployments. Die anderen Aussagen stimmen.",
+          "en": "The false statement is the one about pausing deployments: provisioned throughput deployments cannot be paused; billing stops only when you delete the deployment. The other statements are true."
         }
       },
       "sources": [
         "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
         "https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"
       ],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.nb-researcher-permissions",
+      "skill": "microsoft.copilot",
+      "focus": ["researcher-analyst", "northbrook-retail"],
+      "type": "single",
+      "prompt": "Before the market research team starts using Researcher, Northbrook's compliance team asks which work content it can respect and how readers can check a report. What is correct?",
+      "caseStudy": "ab731.case.northbrook-retail",
+      "options": [
+        { "text": "It follows existing permissions and cites its sources", "correct": true },
+        { "text": "It reads all category files and leaves the sources out" },
+        { "text": "It needs every file to be made public before a search" },
+        { "text": "It skips permissions whenever web sources are included" }
+      ],
+      "hint": {
+        "de": "Denk an Berechtigungen und Nachvollziehbarkeit.",
+        "en": "Think about permissions and traceability."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Researcher respektiert bei der Arbeit dieselben Berechtigungen, Richtlinien und Compliance-Vorgaben und zeigt Quellen, damit du Ergebnisse prüfen kannst.",
+          "en": "Correct. At work, Researcher respects the same permissions, policies, and compliance you already rely on, and it shows sources so you can verify findings."
+        },
+        "wrong": {
+          "de": "Richtig ist: bestehende Berechtigungen gelten und Quellen werden angegeben. Dateien müssen nicht öffentlich werden, und Web-Quellen heben keine Berechtigungen auf.",
+          "en": "The answer is that existing permissions apply and sources are cited. Files don't need to become public, and web sources don't lift permissions."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/manage/researcher-agent"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "id": "ab731.case.nb-open-content",
+      "skill": "microsoft.copilot",
+      "focus": ["copilot-chat", "northbrook-retail"],
+      "type": "single",
+      "prompt": "During the phased rollout, a Northbrook marketer without the add-on license has a long email thread open in Outlook and wants Copilot Chat to work with it. What is correct?",
+      "caseStudy": "ab731.case.northbrook-retail",
+      "options": [
+        { "text": "Copilot Chat in Outlook can use the content that is open", "correct": true },
+        { "text": "Copilot Chat can never work with any organizational content" },
+        { "text": "Copilot Chat searches the whole mailbox through Microsoft Graph" },
+        { "text": "The thread must first be published on a public website" }
+      ],
+      "hint": {
+        "de": "Ohne Add-on zählt, welchen Inhalt du selbst in den Kontext bringst.",
+        "en": "Without the add-on, what counts is the content you bring into context."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. In ausgewählten Microsoft-365-Apps wie Outlook und Teams kennt Copilot Chat den geöffneten Inhalt und kann ihn nutzen, ohne dass du ihn kopieren oder hochladen musst.",
+          "en": "Correct. In select Microsoft 365 apps such as Outlook and Teams, Copilot Chat is aware of your open content and can use it without copying or uploading."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass Copilot Chat in Outlook den geöffneten Inhalt nutzen kann. Organisationsinhalte sind also nicht ausgeschlossen, aber ein automatischer Zugriff über Microsoft Graph auf das ganze Postfach gehört nicht dazu.",
+          "en": "The answer is that Copilot Chat in Outlook can use the open content. Organizational content isn't ruled out, but automatic access to the whole mailbox through Microsoft Graph isn't included."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/copilot/plan/copilot-overview"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-03"
     }
