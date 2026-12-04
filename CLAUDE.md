@@ -19,6 +19,7 @@ A static web app for Microsoft 365 certification practice. Owner: Christoph Hoor
 
 ## Adding or extending an exam
 
+- New exam: `pwsh tools/author-loop.ps1 <id>` sets it up first if `content/<id>/exam.json` is missing (skill init mode → `outline-draft.json` → `tools/new_exam.py`, plus `content/<id>/question-style.md` for the exam's question style), then writes batches; `-SetupOnly` stops after the setup.
 - Each exam has `content/<id>/exam.json` (derived from the official study guide, `outline.version` = the "skills measured as of" date), a `plan.json` (target questions per skill), and `questions/` with one file per skill.
 - Questions are written weighted, not by topic preference: `python tools/plan.py <id>` names the next skill, batch size and type mix from the outline weights.
 - The `chadprep-author` skill writes one batch per run (plan → research → write → `tools/add_batch.py`). Run many batches with `pwsh tools/author-loop.ps1 <id>` (fresh session per batch) until `python tools/plan.py <id> --done`; don't use `/loop`, its context grows with every batch.
