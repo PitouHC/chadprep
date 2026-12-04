@@ -231,3 +231,21 @@ Date: 2026-12-03
 - Generated queries are not used to improve Bing, create ad profiles or train foundation models
 - Admin control: "Allow web search in Copilot" policy in Cloud Policy service; enabled everywhere, disabled everywhere, or disabled in Work mode only
 - User control: "Web content" toggle, on by default when web search is enabled
+
+## URL: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+Date: 2026-12-04
+- Content reaches an index either pushed directly or pulled with an indexer or logic app
+- Indexer sources include Blob Storage, Cosmos DB, SharePoint and OneLake, among others
+- AI enrichment during indexing can chunk text, generate vectors and apply other transformations
+- Knowledge sources can be indexed or remote; remote sources bypass indexing and are queried live
+- Choose indexed or remote access based on freshness, latency and compliance needs
+
+## URL: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview
+Date: 2026-12-04
+- Image Analysis 4.0 service is deprecated and will be retired on September 25, 2028; calls fail afterwards, Microsoft points to a migration guide
+- OCR Read API extracts printed and handwritten text from photos and documents
+
+## URL: https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview
+Date: 2026-12-04
+- Managed compute: model weights deployed to dedicated virtual machines, billed by VM core hours, requires VM quota
+- Serverless deployment: Microsoft hosts the model behind an API, billed for inputs and outputs, typically in tokens

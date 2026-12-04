@@ -8,3 +8,4 @@ content/*/batch.json
 .claude/author-logs/
 .claude/scheduled_tasks.lock
 troubleshooting/
+chris_notizen.md

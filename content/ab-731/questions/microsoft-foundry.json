@@ -7,12 +7,12 @@
       "skill": "microsoft.foundry",
       "focus": ["foundry-platform"],
       "type": "single",
-      "prompt": "A company wants a single platform to build, manage, and deploy AI agents with enterprise-grade security, monitoring, and access control. Which Microsoft platform is designed for this?",
+      "prompt": "A company's developers want to build and deploy AI agents in their own code using SDKs. Agents, models and tools should be managed as one Azure resource with shared access control, networking and policies. Which Microsoft platform is designed for this?",
       "options": [
-        { "text": "Microsoft Foundry, which unifies agents, models and tools under one Azure resource", "correct": true },
-        { "text": "Microsoft Copilot Studio, a managed low-code platform for business makers" },
-        { "text": "Microsoft 365 Copilot, an AI assistant inside the Microsoft 365 productivity apps" },
-        { "text": "Azure Machine Learning, a service centered on building and operating ML models" }
+        { "text": "Microsoft Foundry", "correct": true },
+        { "text": "Microsoft Copilot Studio" },
+        { "text": "Microsoft 365 Copilot" },
+        { "text": "Azure Machine Learning" }
       ],
       "hint": {
         "de": "Achte darauf, wer baut und was zentral verwaltet werden soll.",
@@ -24,11 +24,14 @@
           "en": "Correct. Microsoft Foundry unifies agents, models, and tools under a single management grouping with built-in enterprise-readiness capabilities including tracing, monitoring, evaluations, and customisable enterprise setup configurations."
         },
         "wrong": {
-          "de": "Richtig ist Microsoft Foundry. Copilot Studio ist die Low-Code-Option für Business-Maker, Microsoft 365 Copilot ist ein fertiger Assistent, und Azure Machine Learning dreht sich um den ML-Lebenszyklus eigener Modelle statt um eine Agent-Plattform.",
-          "en": "The answer is Microsoft Foundry. Copilot Studio is the low-code option for business makers, Microsoft 365 Copilot is a ready-made assistant, and Azure Machine Learning centers on the ML lifecycle rather than being an agent platform."
+          "de": "Richtig ist Microsoft Foundry. Copilot Studio ist die grafische Low-Code-Umgebung, hier arbeiten aber Developer mit eigenem Code und SDKs. Microsoft 365 Copilot ist ein fertiger Assistent, und Azure Machine Learning dreht sich um den ML-Lebenszyklus eigener Modelle statt um eine Agent-Plattform.",
+          "en": "The answer is Microsoft Foundry. Copilot Studio is the graphical low-code studio, but here developers work in their own code with SDKs. Microsoft 365 Copilot is a ready-made assistant, and Azure Machine Learning centers on the ML lifecycle rather than being an agent platform."
         }
       },
-      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"],
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"
+      ],
       "outline": "2027-01-11",
       "reviewed": "2026-12-04"
     },
@@ -51,7 +54,7 @@
       "explain": {
         "correct": {
           "de": "Richtig. Der Foundry-Models-Katalog bietet Zugriff auf mehr als 10.000 Modelle von Microsoft, OpenAI, Anthropic, Meta und anderen.",
-          "en": "Correct. The Foundry Models catalogue provides access to more than 10,000 models from Microsoft, OpenAI, Anthropic, Meta, and others."
+          "en": "Correct. The Foundry Models catalog provides access to more than 10,000 models from Microsoft, OpenAI, Anthropic, Meta, and others."
         },
         "wrong": {
           "de": "Richtig ist der Foundry-Models-Katalog. Vorlagen in Copilot Studio sind keine Modellauswahl, das Admin-Center verwaltet Lizenzen, und ein eigenes SaaS-Abo je Anbieter erfüllt die Frage nach dem Zugang in Foundry nicht.",
@@ -59,66 +62,6 @@
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-04"
-    },
-    {
-      "id": "ab731.foundry.agent-types",
-      "skill": "microsoft.foundry",
-      "focus": ["foundry-platform"],
-      "type": "single",
-      "prompt": "A developer wants to build a Foundry agent quickly without writing application code or managing containers, while keeping the option to move to full code later. Which agent type should they start with?",
-      "options": [
-        { "text": "A prompt agent, where instructions, model and tools are set up declaratively", "correct": true },
-        { "text": "A hosted agent, where the team packages its own framework in a container" },
-        { "text": "A single model call from the team's own application, without an agent" },
-        { "text": "A voice-based prompt agent, set up for real-time spoken conversations" }
-      ],
-      "hint": {
-        "de": "Wie viel will das Team am Anfang selbst betreiben?",
-        "en": "How much does the team want to run itself at the start?"
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Ein Prompt Agent ist die deklarative Option: Anweisungen angeben, ein Modell wählen und Tools anhängen, im Portal oder per SDK. Foundry hostet und betreibt den Agent, ohne dass Application-Code oder Container nötig sind. Man kann später zu einem Hosted Agent wechseln, wenn mehr Kontrolle gebraucht wird.",
-          "en": "Correct. A prompt agent is the declarative option: specify instructions, choose a model, and attach tools in the portal or SDK. Foundry hosts and runs the agent with no application code or containers to maintain. You can move to a hosted agent later if you need more control."
-        },
-        "wrong": {
-          "de": "Richtig ist der Prompt Agent. Ein Hosted Agent verlangt eigenen Code im Container, ein einzelner Model Call ist kein Agent und braucht eine eigene Anwendung, und der voice-based prompt agent ist für gesprochene Echtzeit-Dialoge gedacht, die hier niemand verlangt.",
-          "en": "The answer is the prompt agent. A hosted agent needs your own code in a container, a single model call isn't an agent and needs your own application, and a voice-based prompt agent targets real-time speech, which nobody asked for."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-04"
-    },
-    {
-      "id": "ab731.foundry.ai-search-purpose",
-      "skill": "microsoft.foundry",
-      "focus": ["ai-search"],
-      "type": "single",
-      "prompt": "A company builds an AI assistant that must answer questions using the company's own documents, rather than only the AI model's training knowledge. Which Foundry Tool is specifically designed to connect enterprise data to AI for grounded answers?",
-      "options": [
-        { "text": "Foundry IQ (Azure AI Search)", "correct": true },
-        { "text": "Azure Language in Foundry Tools" },
-        { "text": "Azure Vision in Foundry Tools" },
-        { "text": "Azure Speech in Foundry Tools" }
-      ],
-      "hint": {
-        "de": "Bevor das Modell antworten kann, müssen die passenden Passagen gefunden werden.",
-        "en": "Before the model can answer, the relevant passages have to be found."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Foundry IQ (Azure AI Search) ist ein vollständig verwalteter, Cloud-gehosteter Dienst, der Daten mit KI verbindet. Agents und LLMs nutzen Unternehmens- und Web-Inhalte, um gegrundete Antworten zu liefern.",
-          "en": "Correct. Foundry IQ (Azure AI Search) is a fully managed, cloud-hosted service that connects data to AI. Agents and large language models use enterprise and web content to produce grounded answers."
-        },
-        "wrong": {
-          "de": "Richtig ist Foundry IQ. Azure Language analysiert Text, Azure Vision verarbeitet Bilder und Azure Speech gesprochene Sprache. Keiner davon ist der Dienst, der Unternehmensdaten für gegroundete Antworten durchsuchbar macht.",
-          "en": "The answer is Foundry IQ. Azure Language analyzes text, Azure Vision processes images and Azure Speech handles spoken language. None of them is the service that makes enterprise data retrievable for grounded answers."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-04"
     },
@@ -151,36 +94,6 @@
       "sources": ["https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-04"
-    },
-    {
-      "id": "ab731.foundry.classic-vs-agentic",
-      "skill": "microsoft.foundry",
-      "focus": ["ai-search", "foundry-platform"],
-      "type": "single",
-      "prompt": "A team builds a traditional customer search page that sends a single query to an index and displays ranked results instantly. Another team builds a complex AI assistant that reasons across multiple knowledge sources. Which Foundry IQ retrieval mode fits each scenario?",
-      "options": [
-        { "text": "Classic search for the search page; agentic retrieval for the AI assistant", "correct": true },
-        { "text": "Agentic retrieval for the search page (more accurate); classic search for the AI assistant (simpler)" },
-        { "text": "Both scenarios use agentic retrieval because classic search is deprecated" },
-        { "text": "Both scenarios use classic search because agentic retrieval requires a separate product licence" }
-      ],
-      "hint": {
-        "de": "Klassische Suche: ein Index, kein LLM. Agentic Retrieval: mehrere Quellen, LLM-gestützte Planung.",
-        "en": "Classic search: one index, no LLM. Agentic retrieval: multiple sources, LLM-assisted planning."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Classic Search zielt auf einen einzigen vordefinierten Index ab und liefert in einem Anfrage-Antwort-Zyklus ohne LLM-Planung. Agentic Retrieval ist eine Multi-Query-Pipeline für komplexe Agent-Workflows über mehrere Knowledge-Quellen.",
-          "en": "Correct. Classic search targets a single predefined index and returns results in one request–response cycle with no LLM-assisted planning. Agentic retrieval is a multi-query pipeline designed for complex agent-to-agent workflows across multiple knowledge sources."
-        },
-        "wrong": {
-          "de": "Richtig ist Classic Search für die Suchseite und Agentic Retrieval für den KI-Assistenten. Classic Search ist nicht veraltet, und Agentic Retrieval ist kein separates Produkt, sondern Teil von Foundry IQ.",
-          "en": "The answer is classic search for the search page and agentic retrieval for the AI assistant. Classic search is not deprecated, and agentic retrieval is not a separate product — it is part of Foundry IQ."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search"],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
     },
     {
       "id": "ab731.foundry.ai-search-facts",
@@ -216,9 +129,9 @@
       "skill": "microsoft.foundry",
       "focus": ["model-matching"],
       "type": "yesno",
-      "prompt": "A business leader reviews AI model selection principles in Microsoft Foundry. Evaluate each statement.",
+      "prompt": "A business leader reviews the model and agent choices in Microsoft Foundry. Evaluate each statement.",
       "statements": [
-        { "text": "The Foundry Models catalogue lets organisations compare and choose models from multiple vendors before committing to one.", "answer": true },
+        { "text": "The Foundry Models catalog lets organizations compare and choose models from multiple vendors before committing to one.", "answer": true },
         { "text": "A team that starts with a prompt agent has to leave Foundry once it wants to run its own code.", "answer": false },
         { "text": "A hosted agent is the option with the least to manage, because the team brings no code of its own.", "answer": false }
       ],
@@ -245,7 +158,7 @@
       "skill": "microsoft.foundry",
       "focus": ["ai-search", "azure-vision", "model-matching"],
       "type": "multi",
-      "prompt": "A company uses Foundry Tools to build an AI solution that must search its document archive using natural language and also extract text from scanned invoices. Which TWO Foundry Tools are needed?",
+      "prompt": "A company builds an AI solution on Azure that must search its document archive using natural language and also extract text from scanned invoices. Which TWO services are needed?",
       "options": [
         { "text": "Foundry IQ (Azure AI Search) for natural-language retrieval across the document archive", "correct": true },
         { "text": "Azure Vision in Foundry Tools for extracting text and data from scanned invoices", "correct": true },
@@ -253,8 +166,8 @@
         { "text": "Azure DevOps for indexing the document archive into a search corpus" }
       ],
       "hint": {
-        "de": "Zwei Foundry Tools für zwei verschiedene Fähigkeiten: Suche und Bildverarbeitung.",
-        "en": "Two Foundry Tools for two distinct capabilities: search and image processing."
+        "de": "Zwei Dienste für zwei verschiedene Fähigkeiten: Suche und Bildverarbeitung.",
+        "en": "Two services for two distinct capabilities: search and image processing."
       },
       "explain": {
         "correct": {
@@ -271,14 +184,14 @@
         "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"
       ],
       "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
+      "reviewed": "2026-12-04"
     },
     {
       "id": "ab731.foundry.azure-vision-business",
       "skill": "microsoft.foundry",
       "focus": ["azure-vision"],
       "type": "single",
-      "prompt": "A logistics company wants to automatically extract shipper names, weights, and tracking numbers from photographs of shipping labels. Which Foundry Tool should it use?",
+      "prompt": "A logistics company photographs shipping labels and needs the printed and handwritten text on them as machine-readable text, which its own system then processes. Which Foundry Tool should it use?",
       "options": [
         { "text": "Azure Vision in Foundry Tools", "correct": true },
         { "text": "Azure Speech in Foundry Tools" },
@@ -401,7 +314,7 @@
       "prompt": "A solution architect reviews the benefits of Microsoft Foundry before recommending it to a client. Evaluate each statement.",
       "statements": [
         { "text": "Foundry includes built-in enterprise security: unified RBAC, networking, and content filters.", "answer": true },
-        { "text": "The Foundry Models catalogue offers more than 10,000 models from multiple vendors.", "answer": true },
+        { "text": "The Foundry Models catalog offers more than 10,000 models from multiple vendors.", "answer": true },
         { "text": "Provisioned throughput deployments are billed hourly per PTU, regardless of how much they are used.", "answer": true }
       ],
       "hint": {
@@ -422,36 +335,6 @@
         "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
         "https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"
       ],
-      "outline": "2027-01-11",
-      "reviewed": "2026-12-03"
-    },
-    {
-      "id": "ab731.foundry.model-catalog-access",
-      "skill": "microsoft.foundry",
-      "focus": ["foundry-platform", "model-matching"],
-      "type": "single",
-      "prompt": "A developer wants access to AI models from multiple providers — Microsoft, OpenAI, Anthropic, and Meta — through a single managed Azure platform. Which offering provides this?",
-      "options": [
-        { "text": "Microsoft Foundry", "correct": true },
-        { "text": "Microsoft Copilot Studio" },
-        { "text": "Microsoft 365 Copilot" },
-        { "text": "GitHub Copilot" }
-      ],
-      "hint": {
-        "de": "Gesucht ist eine Entwicklerplattform, kein fertiger Assistent.",
-        "en": "Look for a developer platform, not a ready-made assistant."
-      },
-      "explain": {
-        "correct": {
-          "de": "Richtig. Microsoft Foundry bietet über den Modell-Katalog Zugang zu mehr als 10.000 Modellen von Anbietern wie Microsoft, OpenAI, Anthropic, Meta und anderen.",
-          "en": "Correct. Microsoft Foundry provides access to more than 10,000 models from providers including Microsoft, OpenAI, Anthropic, Meta, and others through its model catalog."
-        },
-        "wrong": {
-          "de": "Richtig ist Microsoft Foundry. Copilot Studio ist die Low-Code-Plattform für Agents, Microsoft 365 Copilot ein Assistent für die Produktivitäts-Apps und GitHub Copilot ein Coding-Assistent.",
-          "en": "The answer is Microsoft Foundry. Copilot Studio is the low-code agent platform, Microsoft 365 Copilot is an assistant for the productivity apps, and GitHub Copilot is a coding assistant."
-        }
-      },
-      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-04"
     },
@@ -630,6 +513,125 @@
         }
       },
       "sources": ["https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "ab731.foundry.knowledge-source-remote",
+      "skill": "microsoft.foundry",
+      "focus": ["ai-search"],
+      "type": "single",
+      "prompt": "A company wants an agent grounded in records that change throughout the day. Compliance rules say the records should stay in their source system, and answers should reflect their current state. Which approach in Foundry IQ fits?",
+      "options": [
+        { "text": "A remote knowledge source for the source system", "correct": true },
+        { "text": "An indexed knowledge source for the source system" },
+        { "text": "A search index refreshed by a nightly indexer run" },
+        { "text": "A model fine-tuned on a weekly export of the records" }
+      ],
+      "hint": {
+        "de": "Prüfe bei jedem Ansatz, wo eine Kopie der Daten entsteht und wie alt sie sein kann.",
+        "en": "For each approach, check where a copy of the data comes into being and how old it can be."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Eine Remote Knowledge Source umgeht die Indexierung und wird live abgefragt. Ob indexiert oder remote, entscheidest du nach Aktualität, Latenz und Compliance.",
+          "en": "Correct. A remote knowledge source bypasses indexing and is queried live. You choose between indexed and remote access based on freshness, latency and compliance needs."
+        },
+        "wrong": {
+          "de": "Richtig ist die Remote Knowledge Source. Eine Indexed Knowledge Source und ein nächtlich befüllter Index arbeiten mit indexierten Inhalten außerhalb des Quellsystems, und ein Fine-Tuning auf Exporten ist weder aktuell noch Retrieval.",
+          "en": "The answer is the remote knowledge source. An indexed knowledge source and a nightly refreshed index work on content indexed outside the source system, and fine-tuning on exports is neither current nor retrieval."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "ab731.foundry.search-ingestion-facts",
+      "skill": "microsoft.foundry",
+      "focus": ["ai-search"],
+      "type": "yesno",
+      "prompt": "A project lead asks how company content gets into a Foundry IQ (Azure AI Search) index. Evaluate each statement.",
+      "statements": [
+        { "text": "An indexer can pull content from supported data sources such as Azure Blob Storage.", "answer": true },
+        { "text": "AI enrichment during indexing can split text into chunks and generate vectors for it.", "answer": true },
+        { "text": "An application that produces its own documents has to save them to a storage service first, because an index accepts pulled content.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überlege, auf welchen Wegen Inhalte ankommen können und was unterwegs mit ihnen passieren kann.",
+        "en": "Think about the routes content can take to arrive and what can happen to it on the way."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig beurteilt. Indexer holen Inhalte aus unterstützten Datenquellen, AI Enrichment kann dabei chunken und vektorisieren, und Anwendungen können Dokumente auch direkt in den Index pushen.",
+          "en": "Judged correctly. Indexers pull content from supported data sources, AI enrichment can chunk and vectorize it on the way, and applications can also push documents straight into an index."
+        },
+        "wrong": {
+          "de": "Falsch ist die Aussage zum Umweg über einen Storage-Dienst: Inhalte kannst du auch direkt in den Index pushen. Dass Indexer aus Quellen wie Blob Storage ziehen und AI Enrichment chunken und Vektoren erzeugen kann, stimmt.",
+          "en": "The false statement is the detour through a storage service: content can also be pushed straight into the index. It is true that indexers pull from sources such as Blob Storage and that AI enrichment can chunk text and generate vectors."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "ab731.foundry.managed-compute-billing",
+      "skill": "microsoft.foundry",
+      "focus": ["model-matching"],
+      "type": "single",
+      "prompt": "A team picks a model in the Foundry catalog and deploys it with the managed compute option. The finance lead wants to forecast the cost of running it. What is the billing based on?",
+      "options": [
+        { "text": "The core hours of the virtual machines hosting the model", "correct": true },
+        { "text": "The input and output tokens that the model processes" },
+        { "text": "The number of employees who are licensed to send prompts" },
+        { "text": "The number of requests that the application sends per month" }
+      ],
+      "hint": {
+        "de": "Vergleiche, was bei dieser Deployment-Art bereitgestellt wird, mit dem Fall, dass Microsoft das Modell hinter einer API betreibt.",
+        "en": "Compare what gets provisioned with this deployment option to the case where Microsoft runs the model behind an API."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Bei Managed Compute werden die Model Weights auf dedizierte virtuelle Maschinen deployt, abgerechnet wird nach VM Core Hours. Dafür brauchst du auch VM-Quota.",
+          "en": "Correct. With managed compute the model weights are deployed to dedicated virtual machines and billed by VM core hours. You also need VM quota for it."
+        },
+        "wrong": {
+          "de": "Richtig sind die Core Hours der virtuellen Maschinen. Die Abrechnung nach Input- und Output-Tokens gehört typischerweise zum Serverless Deployment. Nutzerlizenzen oder die Anzahl der Requests sind nicht die Basis bei Managed Compute.",
+          "en": "The answer is the core hours of the virtual machines. Billing for input and output tokens is typical of serverless deployment. User licenses or request counts aren't the basis for managed compute."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview"],
+      "outline": "2027-01-11",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "ab731.foundry.image-analysis-retirement",
+      "skill": "microsoft.foundry",
+      "focus": ["azure-vision"],
+      "type": "single",
+      "prompt": "A business plans a new product that is meant to run for many years on the Image Analysis 4.0 service of Azure Vision. What should the decision-makers factor in?",
+      "options": [
+        { "text": "The service is deprecated and has a retirement date, so plan a migration", "correct": true },
+        { "text": "The service is still in preview, so wait for general availability before launch" },
+        { "text": "The service is the long-term successor to older APIs, so budget no replacement" },
+        { "text": "The service is moving into Azure Speech, so plan to buy that service instead" }
+      ],
+      "hint": {
+        "de": "Bei einer Laufzeit von vielen Jahren zählt, in welcher Lebensphase ein Dienst steckt.",
+        "en": "With a lifetime of many years, what matters is which lifecycle stage a service is in."
+      },
+      "explain": {
+        "correct": {
+          "de": "Richtig. Image Analysis 4.0 ist deprecated und wird am 25. September 2028 eingestellt, danach schlagen Aufrufe fehl. Microsoft verweist auf einen Migration Guide.",
+          "en": "Correct. Image Analysis 4.0 is deprecated and will be retired on September 25, 2028, after which calls fail. Microsoft points to a migration guide."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass der Dienst deprecated ist und ein Retirement-Datum hat. Er ist weder eine Preview noch die langfristige Nachfolge, und ein Umzug zu Azure Speech ist nicht der Weg, denn Speech arbeitet mit gesprochener Sprache.",
+          "en": "The answer is that the service is deprecated with a retirement date. It is neither a preview nor the long-term successor, and moving to Azure Speech isn't the path, since Speech deals with spoken language."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"],
       "outline": "2027-01-11",
       "reviewed": "2026-12-04"
     }
