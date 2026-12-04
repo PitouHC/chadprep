@@ -1,0 +1,584 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.images.generalize-effects",
+      "skill": "infrastructure.images",
+      "focus": ["manual-image"],
+      "type": "yesno",
+      "prompt": "A technician prepares a Windows virtual machine in Azure as the source for a session host image. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "After the virtual machine is marked as generalized in Azure, it can be started again to install a missed update.", "answer": false },
+        { "text": "A custom answer file passed to Sysprep with the /unattend switch is supported for this preparation.", "answer": false },
+        { "text": "Azure Compute Gallery can also hold an image taken from a virtual machine that was not generalized.", "answer": true }
+      ],
+      "hint": {
+        "de": "Unterscheide, was Sysprep und der Azure-Status mit der Quell-VM machen und welche Arten von Images eine Gallery kennt.",
+        "en": "Separate what Sysprep and the Azure state do to the source machine from the kinds of images a gallery knows."
+      },
+      "explain": {
+        "correct": {
+          "de": "Eine Gallery unterstützt neben generalized auch specialized Images, dafür musst du die VM nicht generalisieren.",
+          "en": "Besides generalized images a gallery also supports specialized ones, which don't require generalizing the machine."
+        },
+        "wrong": {
+          "de": "Eine als generalized markierte VM lässt sich nicht mehr starten, und der Schritt ist nicht umkehrbar. Soll das Original weiterlaufen, sicherst du vorher einen Snapshot der OS-Disk. Eigene Answer Files über /unattend werden nicht unterstützt. Richtig ist nur die Aussage zum nicht generalisierten Image.",
+          "en": "A machine marked as generalized can't be started again and the step is irreversible. If the original must keep working, take an OS disk snapshot first. Custom answer files via /unattend aren't supported. The correct statement is the one about the image from a machine that wasn't generalized."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/generalize"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.sysprep-prerequisites",
+      "skill": "infrastructure.images",
+      "focus": ["manual-image"],
+      "type": "multi",
+      "prompt": "Sysprep must generalize a hardened Windows virtual machine that will become a session host image. Which TWO conditions should you make sure of before you run it?",
+      "options": [
+        { "text": "Encrypted drives on the machine are decrypted", "correct": true },
+        { "text": "The virtual CD/DVD-ROM device is enabled", "correct": true },
+        { "text": "The machine remains joined to the AD DS domain" },
+        { "text": "The Azure Virtual Desktop agent is registered" },
+        { "text": "Unified Write Filter protects the system volume" }
+      ],
+      "hint": {
+        "de": "Hardening kann am Rechner Dinge verändern, die das Generalisieren selbst braucht. Denk auch daran, was nicht ins Image gehört.",
+        "en": "Hardening can change things on the computer that generalizing depends on. Also think about what doesn't belong in an image."
+      },
+      "explain": {
+        "correct": {
+          "de": "Vor Sysprep müssen die Laufwerke entschlüsselt und das CD/DVD-ROM-Laufwerk aktiviert sein.",
+          "en": "Before Sysprep the drives must be decrypted and the CD/DVD-ROM device must be enabled."
+        },
+        "wrong": {
+          "de": "Richtig sind entschlüsselte Laufwerke und ein aktiviertes CD/DVD-ROM-Gerät. Die VM nimmst du vor Sysprep aus der Domain. Den AVD Agent installierst du nicht im Golden Image, und Unified Write Filter wird auf Session Hosts nicht unterstützt.",
+          "en": "The right answers are decrypted drives and an enabled CD/DVD-ROM device. Remove the machine from the domain before Sysprep. Don't install the AVD agent in the golden image, and Unified Write Filter isn't supported on session hosts."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/generalize",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-golden-image"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.gallery-replica-count",
+      "skill": "infrastructure.images",
+      "focus": ["compute-gallery"],
+      "type": "single",
+      "prompt": "A rollout creates 100 session hosts at the same time in one region from a single image version in Azure Compute Gallery. Following Microsoft's scaling recommendation, how many replicas should the version have in that region?",
+      "options": [
+        { "text": "5 replicas", "correct": true },
+        { "text": "1 replica" },
+        { "text": "3 replicas" },
+        { "text": "100 replicas" }
+      ],
+      "hint": {
+        "de": "Es geht um das Verhältnis zwischen gleichzeitig erstellten VMs und Kopien des Images, nicht um das Minimum für Produktion allein.",
+        "en": "This is about the ratio between machines created concurrently and image copies, not just the production minimum."
+      },
+      "explain": {
+        "correct": {
+          "de": "Empfohlen ist ein Replica pro 20 gleichzeitig erstellter VMs, bei 100 VMs also 5.",
+          "en": "The recommendation is one replica for every 20 VMs created concurrently, so 100 VMs need 5."
+        },
+        "wrong": {
+          "de": "Richtig sind 5 Replicas. 3 ist nur das empfohlene Minimum für Produktion und reicht bei dieser Parallelität nicht. 100 ist die Obergrenze pro Version, kein Bedarfswert.",
+          "en": "The answer is 5 replicas. 3 is merely the recommended production minimum and falls short for this concurrency. 100 is the maximum per version, not a sizing value."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/azure-compute-gallery"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.definition-os-state",
+      "skill": "infrastructure.images",
+      "focus": ["compute-gallery"],
+      "type": "single",
+      "prompt": "Your gallery has an image definition for generalized Windows images. A colleague now wants to publish an image from a virtual machine that keeps its computer name and accounts because it was not run through Sysprep. What should you do?",
+      "options": [
+        { "text": "Create a separate image definition with the specialized OS state", "correct": true },
+        { "text": "Add it as a new version under the existing generalized definition" },
+        { "text": "Add it to the existing definition and exclude it from latest" },
+        { "text": "Create a second gallery and reuse the definition settings unchanged" }
+      ],
+      "hint": {
+        "de": "Überlege, welche Eigenschaft einer Definition festlegt, welche Versionen darunter passen.",
+        "en": "Consider which property of a definition decides what kind of versions fit under it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der OS state gehört zur Image Definition. Ein nicht generalisiertes Image braucht deshalb eine Definition mit specialized.",
+          "en": "OS state belongs to the image definition, so an image that wasn't generalized needs a definition set to specialized."
+        },
+        "wrong": {
+          "de": "Richtig ist eine eigene Definition mit specialized OS state. Eine neue Version oder Exclude from latest unter der generalized Definition ändert den OS state nicht. Eine zweite Gallery mit denselben Einstellungen hätte denselben Konflikt. Die neue Definition braucht eine eindeutige Kombination aus publisher, offer und SKU.",
+          "en": "The right answer is a separate definition with the specialized OS state. A new version or exclude from latest under the generalized definition doesn't change the OS state. A second gallery with the same settings has the same mismatch. The new definition needs a unique publisher, offer and SKU combination."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/shared-image-galleries"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.version-settings-after-publish",
+      "skill": "infrastructure.images",
+      "focus": ["compute-gallery", "image-lifecycle"],
+      "type": "yesno",
+      "prompt": "An image version for session hosts has already been published to Azure Compute Gallery. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "You can add another target region to this version without publishing a new version.", "answer": true },
+        { "text": "You can raise the replica count of this version afterwards.", "answer": true },
+        { "text": "Once the version's end-of-life date has passed, deploying VMs from it is blocked.", "answer": false }
+      ],
+      "hint": {
+        "de": "Trenne Einstellungen zur Verteilung von reinen Informationsfeldern.",
+        "en": "Separate distribution settings from fields that are there for information."
+      },
+      "explain": {
+        "correct": {
+          "de": "Zielregionen und Replica-Anzahl kannst du bei einer bestehenden Version ändern.",
+          "en": "Target regions and replica count can be changed on an existing version."
+        },
+        "wrong": {
+          "de": "Das End-of-life-Datum ist rein informativ: Man kann die Version danach trotzdem deployen. Neue Regionen und mehr Replicas sind dagegen ohne neue Version möglich.",
+          "en": "The end-of-life date is informational: the version can still be deployed after it. Adding regions and replicas, by contrast, works without a new version."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/shared-image-galleries"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.template-custom-script-location",
+      "skill": "infrastructure.images",
+      "focus": ["image-builder"],
+      "type": "single",
+      "prompt": "You create a custom image template in Azure Virtual Desktop and want it to run your own PowerShell script. The script currently sits on an on-premises file server. What do you need to do so that the template can use it?",
+      "options": [
+        { "text": "Host the script at a publicly available URI and reference it", "correct": true },
+        { "text": "Copy the script to the C: drive of an existing session host" },
+        { "text": "Reference the file server's UNC path in the template" },
+        { "text": "Save the script as a version in the Azure Compute Gallery" }
+      ],
+      "hint": {
+        "de": "Die Build-VM ist eine temporäre Maschine in Azure. Überlege, woher sie Inhalte laden kann.",
+        "en": "The build machine is a temporary one in Azure. Think about where it can load content from."
+      },
+      "explain": {
+        "correct": {
+          "de": "Eigene Skripte in Custom Image Templates müssen unter einer öffentlich erreichbaren URI liegen, zum Beispiel auf einem Webdienst.",
+          "en": "Your own scripts in custom image templates must be at a publicly available URI, for example a web service."
+        },
+        "wrong": {
+          "de": "Richtig ist die öffentlich erreichbare URI. Ein bestehender Session Host oder ein UNC-Pfad on-premises ist keine unterstützte Skriptquelle für das Template. Eine Gallery speichert Images, keine Skripte.",
+          "en": "The answer is a publicly available URI. An existing session host or an on-premises UNC path isn't a supported script source for the template. A gallery stores images, not scripts."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/custom-image-templates"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.builder-windows-update-restart",
+      "skill": "infrastructure.images",
+      "focus": ["image-builder"],
+      "type": "single",
+      "prompt": "An Azure VM Image Builder template installs software with a PowerShell customizer and then runs the WindowsUpdate customizer. The update step fails with error 0x80240016 because a restart is still pending. What should you change?",
+      "options": [
+        { "text": "Add a WindowsRestart customizer before the update step", "correct": true },
+        { "text": "Move the WindowsUpdate customizer ahead of the software installation step" },
+        { "text": "Raise buildTimeoutInMinutes so that the update has more time" },
+        { "text": "Replace the PowerShell customizer with a File customizer" }
+      ],
+      "hint": {
+        "de": "Der Fehler nennt eine Ursache im Zustand der Maschine. Customizer laufen in der Reihenfolge des Templates.",
+        "en": "The error points to a cause in the machine's state. Customizers run in template order."
+      },
+      "explain": {
+        "correct": {
+          "de": "Ein WindowsRestart vor dem Update schließt den ausstehenden Neustart ab, bevor WindowsUpdate läuft.",
+          "en": "A WindowsRestart before the update completes the pending restart before WindowsUpdate runs."
+        },
+        "wrong": {
+          "de": "Richtig ist ein WindowsRestart davor. Mehr Build-Zeit löst den ausstehenden Neustart nicht aus. Update ganz an den Anfang zu ziehen, lässt die später installierte Software ohne Updates. Ein File customizer kopiert Dateien und ersetzt keine Installation.",
+          "en": "The answer is a WindowsRestart beforehand. More build time doesn't perform the pending restart. Moving updates to the very start leaves later software unpatched. A File customizer copies files and doesn't replace an installation."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/linux/image-builder-json"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.builder-error-handling",
+      "skill": "infrastructure.images",
+      "focus": ["image-builder"],
+      "type": "single",
+      "prompt": "A customizer in your Azure VM Image Builder template fails intermittently. When it fails, you want the build resources to remain so that you can investigate them, and you accept cleaning them up yourself. What should you configure?",
+      "options": [
+        { "text": "Set onCustomizerError to abort in errorHandling", "correct": true },
+        { "text": "Set onCustomizerError to cleanup in errorHandling" },
+        { "text": "Set onValidationError to cleanup in errorHandling" },
+        { "text": "Set buildTimeoutInMinutes to its maximum value" }
+      ],
+      "hint": {
+        "de": "Achte darauf, bei welcher Fehlerart die Reaktion greifen soll und was mit den Ressourcen passieren soll.",
+        "en": "Watch which kind of failure the reaction applies to and what should happen to the resources."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit abort für Customizer-Fehler bleiben die Ressourcen zur Fehlersuche stehen, und du räumst selbst auf.",
+          "en": "With abort for customizer errors the resources stay for troubleshooting, and you clean them up yourself."
+        },
+        "wrong": {
+          "de": "Richtig ist onCustomizerError auf abort. cleanup räumt auf, statt die Umgebung zu erhalten. onValidationError betrifft Validierungsfehler, nicht Customizer. Ein längeres Timeout ändert nichts am Verhalten nach einem Fehler.",
+          "en": "The answer is onCustomizerError set to abort. cleanup removes things instead of keeping the environment. onValidationError applies to validation failures, not customizers. A longer timeout doesn't change what happens after a failure."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/linux/image-builder-json"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.language-pack-cleanup",
+      "skill": "infrastructure.images",
+      "focus": ["manual-image", "image-lifecycle"],
+      "type": "single",
+      "prompt": "You add several languages to a Windows 11 Enterprise image for session hosts. You want to prevent Windows from removing the added language packs as unused. What should you do before installing them?",
+      "options": [
+        { "text": "Disable the language pack cleanup tasks and block that cleanup", "correct": true },
+        { "text": "Run Sysprep with /generalize and capture the image first" },
+        { "text": "Remove the unneeded packs with Remove-AppxPackage" },
+        { "text": "Enable time zone redirection for the session hosts" }
+      ],
+      "hint": {
+        "de": "Frage dich, welcher Mechanismus im Betriebssystem ungenutzte Sprachen wieder entfernt und wann du eingreifen musst.",
+        "en": "Ask which mechanism in the operating system removes unused languages again and when you have to act."
+      },
+      "explain": {
+        "correct": {
+          "de": "Vor der Installation deaktivierst du die Cleanup-Tasks für Language Packs und setzt BlockCleanupOfUnusedPreinstalledLangPacks.",
+          "en": "Before installing, you disable the language pack cleanup tasks and set BlockCleanupOfUnusedPreinstalledLangPacks."
+        },
+        "wrong": {
+          "de": "Richtig ist, die Cleanup-Tasks zu deaktivieren und das Aufräumen zu blockieren. Sysprep und Capture kommen erst nach der Installation. Remove-AppxPackage entfernt Pakete und schützt nichts. Time zone redirection hat mit Sprachen nichts zu tun.",
+          "en": "The answer is to disable the cleanup tasks and block the cleanup. Sysprep and capture come after installation. Remove-AppxPackage removes packages and protects nothing. Time zone redirection has nothing to do with languages."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-11-language-packs"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.update-disk-size-limit",
+      "skill": "infrastructure.images",
+      "focus": ["image-deployment", "image-lifecycle"],
+      "type": "single",
+      "prompt": "A pooled host pool uses a session host configuration. You are planning a session host update that rolls out a new custom image together with other changes. Which of the following changes cannot be made through this update?",
+      "options": [
+        { "text": "A larger OS disk size", "correct": true },
+        { "text": "A different VM size" },
+        { "text": "A different OS disk type" },
+        { "text": "New local administrator credentials" }
+      ],
+      "hint": {
+        "de": "Die VMs werden neu erstellt, trotzdem gibt es eine Grenze bei dem, was sich dabei ändern darf.",
+        "en": "The machines are recreated, yet there is still a limit on what may change along the way."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Größe der OS-Disk lässt sich per session host update nicht ändern.",
+          "en": "The OS disk size can't be changed through session host update."
+        },
+        "wrong": {
+          "de": "Richtig ist die größere OS-Disk. VM-Größe, Disk-Typ und lokale Admin-Anmeldedaten gehören zu den Eigenschaften, die ein session host update ändern kann.",
+          "en": "The answer is the larger OS disk. VM size, disk type and local administrator credentials are among the properties a session host update can change."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.template-build-logs",
+      "skill": "infrastructure.images",
+      "focus": ["image-builder"],
+      "type": "single",
+      "prompt": "A build of a custom image template in Azure Virtual Desktop fails while one of your scripts is running. You want to read the detailed build log. Where should you look?",
+      "options": [
+        { "text": "In a storage account inside the build's IT_ resource group", "correct": true },
+        { "text": "In a storage account in the destination gallery's resource group" },
+        { "text": "In the activity log entries of the custom image template resource" },
+        { "text": "In the boot diagnostics of the virtual machine that ran the build" }
+      ],
+      "hint": {
+        "de": "Überlege, wohin der Dienst die Ausgabe seiner eigenen Arbeitsschritte schreibt und was davon einen Lauf überdauert.",
+        "en": "Think about where the service writes the output of its own work steps and what of that outlasts a run."
+      },
+      "explain": {
+        "correct": {
+          "de": "Zum Build gehört eine Resource Group IT_<RG>_<Template>_<GUID> mit einem Storage Account, in dem die Build-Logs (packerlogs) liegen. Build VM, Netzwerk und Disk werden nach dem Lauf gelöscht, Resource Group und Storage Account bleiben.",
+          "en": "The build has a resource group named IT_<RG>_<Template>_<GUID> with a storage account that holds the build logs (packerlogs). The build VM, network and disk are deleted after the run, while the resource group and storage account remain."
+        },
+        "wrong": {
+          "de": "Richtig ist der Storage Account in der IT_ Resource Group des Builds. Die Resource Group der Ziel-Gallery ist nicht der Ablageort der Build-Logs. Das Activity log zeigt Verwaltungsvorgänge statt der Skriptausgabe, und Boot Diagnostics betreffen den Startvorgang einer VM, nicht das detaillierte Build-Log.",
+          "en": "The answer is the storage account in the build's IT_ resource group. The destination gallery's resource group isn't where build logs are stored. The activity log shows management operations rather than script output, and boot diagnostics cover a VM's startup, not the detailed build log."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/custom-image-templates",
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.template-existing-vnet",
+      "skill": "infrastructure.images",
+      "focus": ["image-builder"],
+      "type": "multi",
+      "prompt": "The build virtual machine of a custom image template must run in an existing virtual network. Which TWO actions should you perform?",
+      "options": [
+        { "text": "Grant the template's managed identity access to that virtual network", "correct": true },
+        { "text": "Disable the private service policy on the subnet that is used", "correct": true },
+        { "text": "Delegate the subnet that is used to the Azure Virtual Desktop service" },
+        { "text": "Create a private endpoint for the host pool in the same subnet" },
+        { "text": "Deploy Azure Bastion into the virtual network for the build" }
+      ],
+      "hint": {
+        "de": "Frag dich, wer den Build in deinem Netz ausführt und welche Einstellung am Subnetz ihm im Weg stehen kann.",
+        "en": "Ask who carries out the build inside your network and which setting on the subnet could get in its way."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Managed Identity braucht Zugriff auf das virtuelle Netz, und auf dem Subnetz muss die private service policy deaktiviert sein.",
+          "en": "The managed identity needs access to the virtual network, and the private service policy must be disabled on the subnet."
+        },
+        "wrong": {
+          "de": "Richtig sind der Zugriff für die Managed Identity und die deaktivierte private service policy. Eine Delegation an AVD, ein Private Endpoint für den Host Pool und Azure Bastion betreffen den Betrieb oder die Verwaltung von Session Hosts, sie sind keine Voraussetzung für den Build.",
+          "en": "The right answers are access for the managed identity and the disabled private service policy. Delegation to Azure Virtual Desktop, a host pool private endpoint and Azure Bastion relate to running or administering session hosts and aren't prerequisites for the build."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/create-custom-image-templates"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.template-gallery-preparation",
+      "skill": "infrastructure.images",
+      "focus": ["image-builder", "compute-gallery"],
+      "type": "yesno",
+      "prompt": "You prepare an Azure Compute Gallery as the destination for a new custom image template in Azure Virtual Desktop. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "An image definition that you create beforehand should have the same VM generation as the source image.", "answer": true },
+        { "text": "You have to create the image version in that definition yourself before the template is built.", "answer": false },
+        { "text": "A customization step that uninstalls the Microsoft Store app is a supported way to slim down the image.", "answer": false }
+      ],
+      "hint": {
+        "de": "Trenne, was du vorbereitest, von dem, was der Build selbst erzeugt, und denk an Grenzen beim Anpassen von Windows.",
+        "en": "Separate what you prepare from what the build produces itself, and think about limits on changing Windows."
+      },
+      "explain": {
+        "correct": {
+          "de": "Legst du die Image Definition vorab an, muss ihre Generation zum Source Image passen.",
+          "en": "If you create the image definition in advance, its generation has to match the source image."
+        },
+        "wrong": {
+          "de": "Die Image Version legst du nicht selbst an, das übernimmt Azure Virtual Desktop. Das Entfernen oder Deinstallieren der Microsoft Store App wird nicht unterstützt. Zutreffend ist die Aussage zur passenden VM-Generation.",
+          "en": "You don't create the image version yourself; Azure Virtual Desktop does that. Removing or uninstalling the Microsoft Store app isn't supported. The statement about the matching VM generation is the correct one."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/create-custom-image-templates"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.language-iso-files",
+      "skill": "infrastructure.images",
+      "focus": ["manual-image"],
+      "type": "multi",
+      "prompt": "You plan to add several display languages to a Windows 11 Enterprise image for session hosts by following Microsoft's manual procedure. Which TWO ISO files do you need in versions that match the operating system?",
+      "options": [
+        { "text": "Languages and Optional Features ISO", "correct": true },
+        { "text": "Inbox Apps ISO", "correct": true },
+        { "text": "Windows Assessment and Deployment Kit ISO" },
+        { "text": "Windows Preinstallation Environment add-on ISO" },
+        { "text": "Windows 11 Enterprise installation media ISO" }
+      ],
+      "hint": {
+        "de": "Neben den Sprachinhalten selbst müssen auch die mitgelieferten Anwendungen in der neuen Sprache erscheinen können.",
+        "en": "Besides the language content itself, the applications shipped with Windows have to be able to show up in the new language."
+      },
+      "explain": {
+        "correct": {
+          "de": "Du brauchst das Languages and Optional Features ISO und das Inbox Apps ISO, jeweils passend zur OS-Version.",
+          "en": "You need the Languages and Optional Features ISO and the Inbox Apps ISO, each matching the OS version."
+        },
+        "wrong": {
+          "de": "Richtig sind Languages and Optional Features ISO und Inbox Apps ISO. Das ADK und der WinPE-Zusatz dienen der Bereitstellung von Windows, und das Installationsmedium ersetzt die beiden Pakete in diesem Verfahren nicht.",
+          "en": "The right answers are the Languages and Optional Features ISO and the Inbox Apps ISO. The ADK and the WinPE add-on serve Windows deployment, and the installation media doesn't replace those two in this procedure."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-11-language-packs"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.update-initial-host-failure",
+      "skill": "infrastructure.images",
+      "focus": ["image-deployment", "image-lifecycle"],
+      "type": "single",
+      "prompt": "You start a session host update that rolls out a new image to a pooled host pool. The new image is faulty, and the first session host that gets updated fails. What happens next?",
+      "options": [
+        { "text": "The update stops before the remaining batches are processed", "correct": true },
+        { "text": "The update continues with the next batch and skips the failed host" },
+        { "text": "The service switches the whole host pool to the latest earlier image version" },
+        { "text": "The service retries with a smaller batch size until a host succeeds" }
+      ],
+      "hint": {
+        "de": "Überlege, welchen Zweck es hat, dass ein einzelner Host vor allen anderen an die Reihe kommt.",
+        "en": "Consider why a single host gets its turn ahead of all the others."
+      },
+      "explain": {
+        "correct": {
+          "de": "Zuerst wird ein initialer Host als Test aktualisiert. Schlägt das fehl, stoppt das Update.",
+          "en": "An initial host is updated first as a test. If that fails, the update stops."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass das Update vor den weiteren Batches stoppt. Es läuft nicht mit dem nächsten Batch weiter, stellt den Pool nicht selbst auf ein früheres Image um und verkleinert auch nicht die Batch-Größe für neue Versuche.",
+          "en": "The answer is that the update stops before further batches. It doesn't move on to the next batch, doesn't switch the pool to an earlier image by itself and doesn't shrink the batch size to try again."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update-configure"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.gallery-definition-rules",
+      "skill": "infrastructure.images",
+      "focus": ["compute-gallery"],
+      "type": "yesno",
+      "prompt": "You design image definitions and versions in Azure Compute Gallery for session host images. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "If a version is not excluded from latest in general but is excluded for West Europe, a request for latest in West Europe skips it.", "answer": true },
+        { "text": "Two image definitions can share the same publisher, offer and SKU if their OS states differ.", "answer": false },
+        { "text": "A single image definition can hold both Hyper-V generation 1 and generation 2 versions.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überlege, welche Merkmale eine Definition eindeutig machen, welche sie festschreibt und welche Ebene bei Regionen gewinnt.",
+        "en": "Consider what makes a definition unique, what it fixes for its versions and which level wins for a region."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die regionale Einstellung regionalExcludeFromLatest hat Vorrang vor der Einstellung für die gesamte Version.",
+          "en": "The regional setting regionalExcludeFromLatest takes precedence over the version-wide setting."
+        },
+        "wrong": {
+          "de": "Publisher, offer und SKU müssen zusammen je Definition eindeutig sein, auch bei unterschiedlichem OS state. Die Hyper-V generation gehört zu den Eigenschaften der Definition, deshalb passen nicht beide Generationen darunter. Zutreffend ist die Aussage zum Ausschluss in West Europe.",
+          "en": "Publisher, offer and SKU together have to be unique per definition, even with different OS states. Hyper-V generation is a property of the definition, so both generations don't fit under one. The statement about the West Europe exclusion is correct."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/azure-compute-gallery",
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/shared-image-galleries"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.gallery-zone-resilience",
+      "skill": "infrastructure.images",
+      "focus": ["compute-gallery"],
+      "type": "single",
+      "prompt": "Session hosts are created in a region with availability zones. The replicas of your image version in that region must remain usable if one zone fails. Which setting should you choose for the version?",
+      "options": [
+        { "text": "Zone-redundant storage (ZRS) as the storage account type", "correct": true },
+        { "text": "Locally redundant storage (LRS) with a higher replica count" },
+        { "text": "Premium locally redundant storage (Premium LRS) as the account type" },
+        { "text": "An additional target region that uses locally redundant storage" }
+      ],
+      "hint": {
+        "de": "Achte darauf, dass die Anforderung innerhalb derselben Region gilt, und darauf, wo die Kopien physisch liegen.",
+        "en": "Note that the requirement applies within the same region, and think about where the copies physically sit."
+      },
+      "explain": {
+        "correct": {
+          "de": "ZRS verteilt die gespeicherten Daten über Availability Zones und wird für Image Versions empfohlen, wo es verfügbar ist.",
+          "en": "ZRS spreads the stored data across availability zones and is recommended for image versions where available."
+        },
+        "wrong": {
+          "de": "Richtig ist ZRS. Mehr Replicas mit LRS oder Premium LRS verbessern Skalierung oder Performance, bieten aber keine Zonenredundanz. Eine zusätzliche Zielregion hilft nicht den Replicas in der geforderten Region.",
+          "en": "The answer is ZRS. More LRS replicas or Premium LRS help with scale or performance but give no zone redundancy. An extra target region doesn't protect the replicas in the required region."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/azure-compute-gallery"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.gallery-protect-regions",
+      "skill": "infrastructure.images",
+      "focus": ["compute-gallery", "image-lifecycle"],
+      "type": "single",
+      "prompt": "Session hosts in three regions are built from one image version in Azure Compute Gallery. You want to prevent an administrator from accidentally removing one of the regions where the version is replicated. What should you configure on the version?",
+      "options": [
+        { "text": "Set allowDeletionOfReplicatedLocations to false", "correct": true },
+        { "text": "Set excludeFromLatest to true for the version" },
+        { "text": "Set an end-of-life date far in the future" },
+        { "text": "Set a higher replica count in each of the regions" }
+      ],
+      "hint": {
+        "de": "Gesucht ist eine Schutzeinstellung, keine, die Auswahl, Kapazität oder Dokumentation betrifft.",
+        "en": "Look for a protective setting, not one that concerns selection, capacity or documentation."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit allowDeletionOfReplicatedLocations=false verhinderst du, dass replizierte Regionen versehentlich gelöscht werden.",
+          "en": "Setting allowDeletionOfReplicatedLocations to false prevents accidental deletion of replicated regions."
+        },
+        "wrong": {
+          "de": "Richtig ist allowDeletionOfReplicatedLocations auf false. excludeFromLatest steuert nur die Auswahl über latest, das End-of-life-Datum ist informativ, und mehr Replicas verhindern nicht, dass jemand eine Region entfernt.",
+          "en": "The answer is allowDeletionOfReplicatedLocations set to false. excludeFromLatest only controls selection through latest, the end-of-life date is informational, and more replicas don't stop someone from removing a region."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/azure-compute-gallery"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.template-generalize-step",
+      "skill": "infrastructure.images",
+      "focus": ["image-builder"],
+      "type": "single",
+      "prompt": "You define the customizations of a custom image template in Azure Virtual Desktop. The resulting image must be generalized. What should you do about generalization?",
+      "options": [
+        { "text": "Add no step, because the build runs Sysprep itself", "correct": true },
+        { "text": "Add a custom script that runs Sysprep as the final customization" },
+        { "text": "Connect to the build VM through Azure Bastion and run Sysprep" },
+        { "text": "Mark the build VM as generalized with Azure PowerShell afterwards" }
+      ],
+      "hint": {
+        "de": "Vergleiche, welche Handgriffe beim manuellen Erstellen anfallen und was ein verwalteter Build-Dienst davon übernimmt.",
+        "en": "Compare the manual steps of building an image with what a managed build service takes over."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei custom image templates generalisiert der Dienst das Image selbst mit Sysprep.",
+          "en": "With custom image templates the service generalizes the image with Sysprep itself."
+        },
+        "wrong": {
+          "de": "Richtig ist, keinen eigenen Schritt hinzuzufügen. Ein eigenes Sysprep-Skript, ein manueller Lauf über Bastion oder das Markieren per PowerShell gehören zum manuellen Weg und sind hier nicht nötig.",
+          "en": "The right answer is to add no step of your own. A Sysprep script, a manual run through Bastion or marking the VM with PowerShell belong to the manual route and aren't needed here."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/custom-image-templates"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

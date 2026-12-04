@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.fslogix.odfc-with-other-roaming",
+      "skill": "environments.fslogix",
+      "focus": ["odfc-container"],
+      "type": "single",
+      "prompt": "Users on a pooled host pool already roam their Windows profiles with a third-party solution that you must keep. Outlook and OneDrive data must now roam in FSLogix. What should you configure?",
+      "options": [
+        { "text": "An ODFC container, with the Office data excluded from the other solution", "correct": true },
+        { "text": "A profile container next to the other solution, with both roaming the profile" },
+        { "text": "Cloud Cache without a container type, pointing to the other solution's share" },
+        { "text": "A redirections.xml file that moves the Outlook and OneDrive folders to a share" }
+      ],
+      "hint": {
+        "de": "Ein Teil des Profils ist schon versorgt. Überlege, welcher Umfang noch fehlt und wer welche Daten anfassen darf.",
+        "en": "Part of the profile is already taken care of. Think about which scope is still missing and who should handle which data."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der ODFC Container enthält nur Office-Daten und wird meist zusammen mit einer anderen Roaming-Lösung eingesetzt. Diese muss die ODFC-Daten ausschließen.",
+          "en": "The ODFC container holds only Office data and is most often used alongside another roaming solution, which must exclude the ODFC data."
+        },
+        "wrong": {
+          "de": "Richtig ist ein ODFC Container mit Ausschluss der Office-Daten in der anderen Lösung. Ein Profile Container würde das ganze Profil übernehmen, das schon die andere Lösung verwaltet. Cloud Cache ist kein Container-Typ, und redirections.xml schließt Inhalte aus einem Container aus.",
+          "en": "The answer is an ODFC container with the Office data excluded from the other solution. A profile container would take over the whole profile the other solution already manages. Cloud Cache is not a container type, and redirections.xml excludes content from a container."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/fslogix/concepts-container-types"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.fslogix.separate-office-container",
+      "skill": "environments.fslogix",
+      "focus": ["fslogix-design", "odfc-container"],
+      "type": "single",
+      "prompt": "FSLogix will manage the whole user profile. Office data must be stored in a different location than the remaining profile, with its own size limit, so that damage to one disk doesn't affect the other. What should you deploy?",
+      "options": [
+        { "text": "A profile container together with an ODFC container", "correct": true },
+        { "text": "A single profile container with a larger maximum size" },
+        { "text": "An ODFC container as the one container for each user" },
+        { "text": "A profile container with two entries in VHDLocations" }
+      ],
+      "hint": {
+        "de": "Zähle, wie viele getrennte Datenträger die Anforderungen brauchen und was jeder davon enthalten muss.",
+        "en": "Count how many separate disks the requirements call for and what each of them has to contain."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit beiden Containern speicherst du Office-Daten getrennt, kannst unterschiedliche Größen festlegen und isolierst sie vor Beschädigung oder Verlust.",
+          "en": "Using both containers stores Office data separately, allows different sizes and isolates it from corruption or loss."
+        },
+        "wrong": {
+          "de": "Richtig sind Profile Container und ODFC Container zusammen. Ein einzelner Profile Container ist zwar die empfohlene Standardkonfiguration, trennt aber nichts. Ein ODFC Container allein deckt nur Office-Daten ab, und mehrere VHDLocations teilen das Profil nicht auf.",
+          "en": "The answer is a profile container together with an ODFC container. A single profile container is the recommended default but separates nothing. An ODFC container alone covers just Office data, and several VHDLocations entries don't split the profile."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/fslogix/concepts-container-types",
+        "https://learn.microsoft.com/en-us/fslogix/concepts-configuration-examples"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.fslogix.cloud-cache-io-behaviour",
+      "skill": "environments.fslogix",
+      "focus": ["cloud-cache"],
+      "type": "yesno",
+      "prompt": "You plan to configure FSLogix Cloud Cache with two providers listed in CCDLocations. Judge each statement.",
+      "statements": [
+        { "text": "Session reads and writes are served by a cache on the session host, and changes reach the providers asynchronously.", "answer": true },
+        { "text": "Changes are written to the first provider in the list, and the second one receives them after a failover.", "answer": false },
+        { "text": "Sizing the session host disks has to account for the extra capacity and I/O of the local cache.", "answer": true }
+      ],
+      "hint": {
+        "de": "Verfolge den Weg einer Änderung von der Session bis zum Remote-Speicher.",
+        "en": "Follow the path of a change from the session to the remote storage."
+      },
+      "explain": {
+        "correct": {
+          "de": "Cloud Cache arbeitet mit einem lokalen Cache auf der VM und überträgt Änderungen asynchron. Dafür braucht die VM zusätzlichen Platz und I/O-Leistung.",
+          "en": "Cloud Cache works against a local cache on the VM and flushes changes asynchronously. The VM needs extra space and I/O performance for it."
+        },
+        "wrong": {
+          "de": "Richtig sind die Aussagen zum lokalen Cache und zur Dimensionierung der Datenträger. Falsch ist die Idee eines reinen Failover-Ziels: Geschrieben wird in sämtliche Provider, zum Hydrieren des Caches wird einer verwendet.",
+          "en": "The statements about the local cache and disk sizing are correct. The idea of a pure failover target is wrong: writes go to every provider, while one provider is used to hydrate the cache."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/fslogix/concepts-fslogix-cloud-cache"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.fslogix.clear-cache-on-logoff",
+      "skill": "environments.fslogix",
+      "focus": ["cloud-cache"],
+      "type": "single",
+      "prompt": "Pooled session hosts use FSLogix Cloud Cache. Disks fill up because users' local cache files remain after their sessions end. Which setting should you enable?",
+      "options": [
+        { "text": "ClearCacheOnLogoff", "correct": true },
+        { "text": "DeleteLocalProfileWhenVHDShouldApply" },
+        { "text": "HealthyProvidersRequiredForRegister" },
+        { "text": "PreventLoginWithTempProfile" }
+      ],
+      "hint": {
+        "de": "Entscheidend ist, zu welchem Zeitpunkt etwas passieren soll und welche Datei gemeint ist.",
+        "en": "What matters is at which moment something should happen and which file is meant."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit ClearCacheOnLogoff = 1 löscht FSLogix die lokale Cache-VHD(x) beim Abmelden. Der Standardwert ist 0.",
+          "en": "With ClearCacheOnLogoff set to 1, FSLogix deletes the local cache VHD(x) at sign-out. The default is 0."
+        },
+        "wrong": {
+          "de": "Richtig ist ClearCacheOnLogoff. DeleteLocalProfileWhenVHDShouldApply entfernt ein vorhandenes lokales Windows-Profil, nicht den Cache. Die beiden anderen Einstellungen regeln das Verhalten beim Anmelden.",
+          "en": "The answer is ClearCacheOnLogoff. DeleteLocalProfileWhenVHDShouldApply removes an existing local Windows profile, not the cache. The other two settings govern behaviour at sign-in."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/fslogix/reference-configuration-settings",
+        "https://learn.microsoft.com/en-us/fslogix/concepts-configuration-examples"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.fslogix.require-healthy-provider",
+      "skill": "environments.fslogix",
+      "focus": ["cloud-cache"],
+      "type": "multi",
+      "prompt": "With Cloud Cache, users must not get a working session when no storage provider is healthy at sign-in. Which TWO settings should you configure?",
+      "options": [
+        { "text": "Set HealthyProvidersRequiredForRegister to 1", "correct": true },
+        { "text": "Set PreventLoginWithFailure to 1", "correct": true },
+        { "text": "Set ClearCacheOnLogoff to 1" },
+        { "text": "Set DeleteLocalProfileWhenVHDShouldApply to 1" },
+        { "text": "Set ProfileType to 3" }
+      ],
+      "hint": {
+        "de": "Du brauchst eine Bedingung, die geprüft wird, und eine Reaktion, wenn sie nicht erfüllt ist.",
+        "en": "You need a condition that is checked and a reaction for when it is not met."
+      },
+      "explain": {
+        "correct": {
+          "de": "HealthyProvidersRequiredForRegister legt fest, wie viele Provider gesund sein müssen. Werte über 0 brauchen PreventLoginWithFailure und/oder PreventLoginWithTempProfile; dann kann sich der Benutzer nur noch abmelden.",
+          "en": "HealthyProvidersRequiredForRegister sets how many providers must be healthy. Values above 0 require PreventLoginWithFailure and/or PreventLoginWithTempProfile, which leaves the user with the option to sign out."
+        },
+        "wrong": {
+          "de": "Richtig sind HealthyProvidersRequiredForRegister = 1 und PreventLoginWithFailure = 1. ClearCacheOnLogoff räumt beim Abmelden auf, DeleteLocalProfileWhenVHDShouldApply entfernt lokale Profile, und ProfileType steuert Lese-/Schreibzugriff bei gleichzeitigen Verbindungen.",
+          "en": "The answers are HealthyProvidersRequiredForRegister set to 1 and PreventLoginWithFailure set to 1. ClearCacheOnLogoff cleans up at sign-out, DeleteLocalProfileWhenVHDShouldApply removes local profiles, and ProfileType controls read/write access for concurrent connections."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/fslogix/reference-configuration-settings",
+        "https://learn.microsoft.com/en-us/fslogix/concepts-configuration-examples"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.fslogix.existing-local-profile",
+      "skill": "environments.fslogix",
+      "focus": ["profile-container"],
+      "type": "single",
+      "prompt": "You enable profile containers on session hosts where some users already have local profiles. The existing local profiles are no longer needed, and FSLogix should remove a matching one so that the container applies. Which setting should you set to 1?",
+      "options": [
+        { "text": "DeleteLocalProfileWhenVHDShouldApply", "correct": true },
+        { "text": "PreventLoginWithTempProfile" },
+        { "text": "FlipFlopProfileDirectoryName" },
+        { "text": "HealthyProvidersRequiredForRegister" }
+      ],
+      "hint": {
+        "de": "Gesucht ist eine Einstellung, die auf Altlasten auf der VM wirkt, nicht auf Namen oder Anmeldesperren.",
+        "en": "Look for a setting that acts on leftovers on the VM, not on naming or sign-in blocking."
+      },
+      "explain": {
+        "correct": {
+          "de": "DeleteLocalProfileWhenVHDShouldApply = 1 löscht ein vorhandenes lokales Profil, das zum Container passt, dauerhaft.",
+          "en": "DeleteLocalProfileWhenVHDShouldApply set to 1 permanently deletes an existing local profile that matches the container."
+        },
+        "wrong": {
+          "de": "Richtig ist DeleteLocalProfileWhenVHDShouldApply. PreventLoginWithTempProfile sperrt die Sitzung bei einem temporären Profil, FlipFlopProfileDirectoryName betrifft den Ordnernamen im Share, und HealthyProvidersRequiredForRegister gehört zum Cloud Cache.",
+          "en": "The answer is DeleteLocalProfileWhenVHDShouldApply. PreventLoginWithTempProfile blocks the session for a temporary profile, FlipFlopProfileDirectoryName concerns the folder name on the share, and HealthyProvidersRequiredForRegister belongs to Cloud Cache."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/fslogix/reference-configuration-settings"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.fslogix.folder-naming-change",
+      "skill": "environments.fslogix",
+      "focus": ["profile-container", "fslogix-design"],
+      "type": "single",
+      "prompt": "After a change to the FSLogix settings of a production host pool, users sign in to new, empty profiles. Their old VHDX files are still on the file share. Which change most likely caused this?",
+      "options": [
+        { "text": "FlipFlopProfileDirectoryName was changed", "correct": true },
+        { "text": "SizeInMBs was raised to allow larger containers" },
+        { "text": "DeleteLocalProfileWhenVHDShouldApply was enabled" },
+        { "text": "PreventLoginWithFailure was enabled" }
+      ],
+      "hint": {
+        "de": "Die Dateien existieren noch. Frag dich, welche Änderung beeinflusst, wo FSLogix nach ihnen sucht.",
+        "en": "The files still exist. Ask which change affects where FSLogix looks for them."
+      },
+      "explain": {
+        "correct": {
+          "de": "Änderst du FlipFlopProfileDirectoryName in einer bestehenden Umgebung, passt der Pfad nicht mehr. FSLogix findet die alten Container nicht und legt neue, leere Profile an.",
+          "en": "Changing FlipFlopProfileDirectoryName in an existing deployment changes the expected path. FSLogix doesn't find the old containers and creates new empty profiles."
+        },
+        "wrong": {
+          "de": "Richtig ist die Änderung an FlipFlopProfileDirectoryName. Ein größeres SizeInMBs ändert den Pfad nicht. DeleteLocalProfileWhenVHDShouldApply löscht lokale Profile auf der VM, und PreventLoginWithFailure würde die Sitzung sperren statt ein neues Profil anzulegen.",
+          "en": "The answer is the change to FlipFlopProfileDirectoryName. A larger SizeInMBs doesn't change the path. DeleteLocalProfileWhenVHDShouldApply deletes local profiles on the VM, and PreventLoginWithFailure would block the session instead of creating a new profile."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/fslogix/concepts-configuration-examples"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.fslogix.container-size-changes",
+      "skill": "environments.fslogix",
+      "focus": ["profile-container"],
+      "type": "yesno",
+      "prompt": "Profile containers use the default values for SizeInMBs and IsDynamic. Judge each statement.",
+      "statements": [
+        { "text": "You can raise SizeInMBs later if users need more profile space.", "answer": true },
+        { "text": "Lowering SizeInMBs later reduces the maximum size of existing containers.", "answer": false },
+        { "text": "Because the disks are dynamic, a container can keep growing beyond the SizeInMBs value.", "answer": false }
+      ],
+      "hint": {
+        "de": "Unterscheide zwischen dem Wachstum der Datei und der festgelegten Obergrenze, und überlege, in welche Richtung sie sich ändern lässt.",
+        "en": "Separate how the file grows from the configured ceiling, and consider in which direction that ceiling can move."
+      },
+      "explain": {
+        "correct": {
+          "de": "SizeInMBs (Standard 30000) ist die maximale Containergröße. Du kannst sie erhöhen, aber nicht verringern. Dynamische Disks wachsen nur bis zu diesem Wert.",
+          "en": "SizeInMBs (default 30000) is the maximum container size. You can increase it but not decrease it. Dynamic disks grow only up to that value."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass du SizeInMBs später erhöhen kannst. Eine Verringerung wirkt nicht auf die maximale Größe, und IsDynamic erlaubt kein Wachstum über SizeInMBs hinaus.",
+          "en": "What is correct is that you can raise SizeInMBs later. Lowering it doesn't reduce the maximum size, and IsDynamic doesn't allow growth past SizeInMBs."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/fslogix/reference-configuration-settings"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.fslogix.masking-specify-value",
+      "skill": "environments.fslogix",
+      "focus": ["app-masking"],
+      "type": "single",
+      "prompt": "An application reads its license server from a value under HKEY_LOCAL_MACHINE. On shared session hosts, members of one AD group need a different value than other users. Which FSLogix rule type should you use?",
+      "options": [
+        { "text": "Specify value rule", "correct": true },
+        { "text": "Hiding rule" },
+        { "text": "Redirection rule" },
+        { "text": "App container (VHD) rule" }
+      ],
+      "hint": {
+        "de": "Der Schlüssel soll sichtbar bleiben und am selben Ort liegen. Nur sein Inhalt hängt davon ab, wer sich anmeldet.",
+        "en": "The key should stay visible and in the same place. Just its content depends on who signs in."
+      },
+      "explain": {
+        "correct": {
+          "de": "Eine specify value rule setzt beim Anmelden einen Registry-Wert für einen Benutzer oder eine Gruppe, typischerweise HKLM-Werte, die je Benutzer abweichen.",
+          "en": "A specify value rule sets a registry value at sign-in for a user or group, typically HKLM values that vary by signed-in user."
+        },
+        "wrong": {
+          "de": "Richtig ist die specify value rule. Eine hiding rule blendet Objekte aus, eine redirection rule leitet Daten um, und app container (VHD) rules sind eingestellt.",
+          "en": "The answer is the specify value rule. A hiding rule conceals objects, a redirection rule redirects data, and app container (VHD) rules are retired."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/fslogix/concepts-fslogix-apps-rule-editor-rule-sets"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.fslogix.masking-deploy-rule-set",
+      "skill": "environments.fslogix",
+      "focus": ["app-masking"],
+      "type": "multi",
+      "prompt": "You created a new App Masking rule set in the FSLogix Apps RuleEditor to hide an application from contractors. Which TWO actions are needed so that it takes effect for them on the session hosts?",
+      "options": [
+        { "text": "Edit the assignments so that the rule set applies to the contractor group", "correct": true },
+        { "text": "Copy the rule and assignment files to the FSLogix Apps Rules folder on each host", "correct": true },
+        { "text": "Place the rule files in the FSLogix Apps CompiledRules folder on each host" },
+        { "text": "Store the rule files in the folder referenced by RedirXMLSourceFolder" },
+        { "text": "Keep the default assignment so that the rule set covers everyone who signs in" }
+      ],
+      "hint": {
+        "de": "Denk an zwei Dinge: für wen das Regelwerk gilt und wo der Dienst auf der VM Eingaben erwartet.",
+        "en": "Think of two things: whom the rule set targets and where the service on the VM expects its input."
+      },
+      "explain": {
+        "correct": {
+          "de": "Neue Rule Sets stehen für Everyone auf „gilt nicht“, du musst also die Zuweisung ändern. Regel- und Assignment-Datei gehören auf jeder VM nach %ProgramFiles%\\FSLogix\\Apps\\Rules.",
+          "en": "New rule sets are set to not apply for Everyone, so you must change the assignments. The rule and assignment files belong in %ProgramFiles%\\FSLogix\\Apps\\Rules on each VM."
+        },
+        "wrong": {
+          "de": "Richtig sind das Ändern der Zuweisung und das Kopieren in den Rules-Ordner. CompiledRules enthält die vom Dienst erzeugte Ausgabe, RedirXMLSourceFolder gehört zu redirections.xml, und die Standardzuweisung wendet das Rule Set auf niemanden an.",
+          "en": "The answers are changing the assignments and copying the files to the Rules folder. CompiledRules holds the output the service generates, RedirXMLSourceFolder belongs to redirections.xml, and the default assignment applies the rule set to no one."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/fslogix/troubleshooting-app-rule-sets",
+        "https://learn.microsoft.com/en-us/fslogix/tutorial-application-rule-sets"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

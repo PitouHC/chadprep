@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.implement-hosts.management-approach-facts",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["host-settings", "automation"],
+      "type": "yesno",
+      "prompt": "You compare the two host pool management approaches before you create new host pools. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "A session host configuration can be added later to a host pool that was created with standard management.", "answer": false },
+        { "text": "Autoscale can be used with a host pool that uses standard management.", "answer": true },
+        { "text": "A personal host pool can be created with a session host configuration.", "answer": false },
+        { "text": "With standard management, your own pipelines or scripts can create and update the session hosts.", "answer": true }
+      ],
+      "hint": {
+        "de": "Überlege, wann die Entscheidung über den Verwaltungsansatz fällt, für welche Art von Host Pool er gedacht ist und welche Funktionen unabhängig davon sind.",
+        "en": "Think about when the management approach is decided, which kind of host pool it is meant for, and which features don't depend on it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Den Verwaltungsansatz legst du beim Erstellen fest. Session host configuration gibt es für pooled Host Pools. Mit standard management kümmerst du dich selbst um Erstellen und Aktualisieren der Hosts, Autoscale funktioniert aber trotzdem.",
+          "en": "The management approach is set at creation. Session host configuration is for pooled host pools. With standard management you handle creating and updating hosts yourself, but autoscale still works."
+        },
+        "wrong": {
+          "de": "Richtig sind die Aussagen zu Autoscale mit standard management und zu eigenen Pipelines oder Scripts. Ein nachträgliches Hinzufügen einer session host configuration geht nicht, und personal Host Pools unterstützen sie nicht. Die Falle ist, den Ansatz für eine später änderbare Einstellung zu halten.",
+          "en": "The correct statements are autoscale with standard management and your own pipelines or scripts. You can't add a session host configuration afterwards, and personal host pools don't support it. The trap is treating the approach as a setting you can change later."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/host-pool-management-approaches"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.config-pool-add-hosts",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["portal-deployment"],
+      "type": "single",
+      "prompt": "A pooled host pool uses a session host configuration. You need five additional session hosts that match the existing ones. What should you do?",
+      "options": [
+        { "text": "In the portal, select Add under Session hosts and enter the number of hosts", "correct": true },
+        { "text": "Generate a registration key and install the agent on five new virtual machines" },
+        { "text": "Run an Azure PowerShell script that creates and registers five new session hosts" },
+        { "text": "Schedule a session host update and raise its batch size by five virtual machines" }
+      ],
+      "hint": {
+        "de": "Der Host Pool kennt bereits die Vorlage für seine Hosts. Überlege, welcher Weg diese Vorlage nutzt und ob Aktualisieren dasselbe ist wie Vergrößern.",
+        "en": "The host pool already holds the definition of its hosts. Think about which route uses it, and whether updating is the same as growing."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei einem Host Pool mit session host configuration fügst du Hosts im Portal hinzu und gibst die gewünschte Anzahl an. Die Konfiguration beschreibt, wie sie aussehen.",
+          "en": "For a host pool with a session host configuration, you add hosts in the portal and enter the number you want. The configuration defines what they look like."
+        },
+        "wrong": {
+          "de": "Richtig ist Add unter Session hosts im Portal. Registration Keys gehören zu standard management, PowerShell kann in solchen Pools derzeit keine Hosts hinzufügen, und session host update ändert vorhandene Hosts, statt den Pool zu vergrößern.",
+          "en": "The answer is Add under Session hosts in the portal. Registration keys belong to standard management, PowerShell can't currently add hosts to such pools, and session host update changes existing hosts rather than growing the pool."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/add-session-hosts-host-pool",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/host-pool-management-approaches"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.post-creation-hold",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["host-settings", "portal-deployment"],
+      "type": "single",
+      "prompt": "You add session hosts to a host pool that uses a session host configuration. A script must finish on each new host before any user can sign in to it. What should you set while adding the hosts?",
+      "options": [
+        { "text": "The drain mode policy, so that new hosts stay in drain mode", "correct": true },
+        { "text": "The failed session host cleanup policy, so that failed hosts remain" },
+        { "text": "The validation environment property, so that it is set to Yes" },
+        { "text": "The load-balancing algorithm, so that it uses depth-first order" }
+      ],
+      "hint": {
+        "de": "Gesucht ist eine Einstellung, die steuert, ob ein frisch erstellter Host schon neue Sitzungen annimmt.",
+        "en": "You need a setting that controls whether a freshly created host already accepts new sessions."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die drain mode policy legt fest, ob neu erstellte Hosts für Nacharbeiten im drain mode bleiben, bevor sich Benutzer anmelden können.",
+          "en": "The drain mode policy decides whether newly created hosts stay in drain mode for post-creation actions before users can sign in."
+        },
+        "wrong": {
+          "de": "Richtig ist die drain mode policy. Die failed session host cleanup policy regelt, was mit Hosts passiert, deren Erstellung fehlschlägt. Validation environment betrifft Service-Updates, und depth-first verteilt Sitzungen nur anders, ohne neue Hosts zu sperren.",
+          "en": "The answer is the drain mode policy. The failed session host cleanup policy handles hosts whose creation fails. The validation environment property concerns service updates, and depth-first just distributes sessions differently without holding back new hosts."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/add-session-hosts-host-pool"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.early-service-updates",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["host-settings"],
+      "type": "single",
+      "prompt": "Your company wants to find problems caused by Azure Virtual Desktop service updates before those updates reach the production host pools. What should you do?",
+      "options": [
+        { "text": "Create a similar host pool with Validation environment set to Yes", "correct": true },
+        { "text": "Set a weekend maintenance window for agent updates on production" },
+        { "text": "Keep two production session hosts in drain mode as a reserve group" },
+        { "text": "Create a scaling plan that excludes a tagged group of session hosts" }
+      ],
+      "hint": {
+        "de": "Es geht nicht darum, wann Updates in der Produktion laufen, sondern wo sie früher ankommen und von echten Nutzern ausprobiert werden können.",
+        "en": "The point isn't when updates run in production, but where they arrive earlier and can be tried by real users."
+      },
+      "explain": {
+        "correct": {
+          "de": "Ein validation host pool bekommt Service-Updates vor den Standard-Host-Pools. Er sollte der Produktion möglichst ähnlich sein und regelmäßig genutzt werden.",
+          "en": "A validation host pool receives service updates before standard host pools do. It should closely match production and be used regularly."
+        },
+        "wrong": {
+          "de": "Richtig ist ein ähnlicher Host Pool mit Validation environment auf Yes. Ein maintenance window verschiebt nur den Zeitpunkt von Agent-Updates, drain mode sperrt neue Sitzungen, und ein Exclusion Tag betrifft autoscale.",
+          "en": "The answer is a similar host pool with Validation environment set to Yes. A maintenance window only shifts when agent updates happen, drain mode blocks new sessions, and an exclusion tag concerns autoscale."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-validation-environment"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.agent-update-local-time",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["host-settings"],
+      "type": "multi",
+      "prompt": "Session hosts created in the Azure portal serve users in several countries, with one host pool per country. Azure Virtual Desktop Agent updates must run at 02:00 in each country's time. Which TWO actions should you take?",
+      "options": [
+        { "text": "Enable Scheduled Agent Updates and select the session host local time option", "correct": true },
+        { "text": "Set the time zone on the session hosts to the zone of their country", "correct": true },
+        { "text": "Create each host pool object in an Azure region close to that country" },
+        { "text": "Add a scaling plan to each host pool that uses the country's time zone" },
+        { "text": "Set Windows Update active hours on the hosts to end at 02:00 local time" }
+      ],
+      "hint": {
+        "de": "Prüfe, welche Funktion die Agent-Updates steuert und welche Uhr die virtuellen Maschinen nach der Bereitstellung im Portal verwenden.",
+        "en": "Check which feature controls agent updates, and which clock the virtual machines use after a portal deployment."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit Scheduled Agent Updates legst du ein maintenance window fest und kannst die lokale Zeit der Session Hosts verwenden. Im Portal erstellte VMs stehen standardmäßig auf UTC, deshalb musst du ihre Zeitzone anpassen.",
+          "en": "With Scheduled Agent Updates you define a maintenance window and can use the session hosts' local time. VMs created in the portal default to UTC, so you must change their time zone."
+        },
+        "wrong": {
+          "de": "Richtig sind Scheduled Agent Updates mit session host local time und die passende Zeitzone auf den Hosts. Die Region des Host-Pool-Objekts, ein scaling plan und Windows Update active hours steuern die Agent-Updates nicht.",
+          "en": "The answers are Scheduled Agent Updates with session host local time and the matching time zone on the hosts. The region of the host pool object, a scaling plan and Windows Update active hours don't control agent updates."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/scheduled-agent-updates"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.agent-maintenance-windows",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["host-settings"],
+      "type": "yesno",
+      "prompt": "You plan Scheduled Agent Updates for a host pool. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "A second maintenance window can be defined in addition to the first one.", "answer": true },
+        { "text": "A maintenance window can be extended to six hours for slow session hosts.", "answer": false },
+        { "text": "A critical agent update waits until the next maintenance window begins.", "answer": false }
+      ],
+      "hint": {
+        "de": "Denke an die festen Grenzen der Funktion und daran, was bei besonders dringenden Updates Vorrang hat.",
+        "en": "Consider the fixed limits of the feature, and what takes priority for urgent updates."
+      },
+      "explain": {
+        "correct": {
+          "de": "Du kannst bis zu zwei maintenance windows mit je zwei Stunden festlegen. Kritische Agent-Updates werden unabhängig vom Fenster erzwungen.",
+          "en": "You can define up to two maintenance windows of two hours each. Critical agent updates are forced regardless of the window."
+        },
+        "wrong": {
+          "de": "Richtig ist nur das zweite Fenster. Die Länge ist mit zwei Stunden vorgegeben, und kritische Updates warten nicht. Die Falle ist, das Fenster als Garantie zu sehen, dass außerhalb davon nie aktualisiert wird.",
+          "en": "The correct statement is the one about a second window. The length is fixed at two hours, and critical updates don't wait. The trap is reading the window as a guarantee that nothing is updated outside it."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/scheduled-agent-updates"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.rdp-property-script",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["automation", "host-settings"],
+      "type": "single",
+      "prompt": "A host pool has several custom RDP properties. A script must add one more property with Update-AzWvdHostPool and keep the existing ones. What should the script do?",
+      "options": [
+        { "text": "Read the current string, append the new entry and write the result back", "correct": true },
+        { "text": "Pass the new entry alone to the CustomRdpProperty parameter of the cmdlet" },
+        { "text": "Pass an empty string first and then pass the new entry in a second call" },
+        { "text": "Run the cmdlet once per application group and pass the new entry each time" }
+      ],
+      "hint": {
+        "de": "Überlege, wie der Parameter mit dem bisherigen Inhalt umgeht und auf welcher Ebene die Eigenschaften gespeichert sind.",
+        "en": "Think about how the parameter treats the previous content, and at which level the properties are stored."
+      },
+      "explain": {
+        "correct": {
+          "de": "-CustomRdpProperty ersetzt die gesamte Zeichenfolge. Du liest daher den aktuellen Wert, hängst den neuen Eintrag an und schreibst alles zurück.",
+          "en": "-CustomRdpProperty replaces the whole string. You therefore read the current value, append the new entry and write it all back."
+        },
+        "wrong": {
+          "de": "Richtig ist Lesen, Anhängen und Zurückschreiben. Nur den neuen Eintrag zu übergeben, überschreibt die vorhandenen. Ein leerer String löscht alle custom properties, und die Eigenschaften gehören zum Host Pool, nicht zu den application groups.",
+          "en": "The answer is to read, append and write back. Passing the new entry alone overwrites the others. An empty string removes all custom properties, and the properties belong to the host pool, not to application groups."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/customize-rdp-properties"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.workspace-registration",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["portal-deployment", "host-settings"],
+      "type": "single",
+      "prompt": "You created a host pool in the portal and skipped the optional workspace step. Users are assigned to the desktop application group, but no desktop appears in their client. What should you do?",
+      "options": [
+        { "text": "Register the desktop application group with a workspace", "correct": true },
+        { "text": "Create a second desktop application group for the pool" },
+        { "text": "Change the preferred application group type to RemoteApp" },
+        { "text": "Set the Validation environment property of the pool to Yes" }
+      ],
+      "hint": {
+        "de": "Verfolge, über welches Objekt der Client die veröffentlichten Ressourcen eines Benutzers findet.",
+        "en": "Trace which object the client goes through to find a user's published resources."
+      },
+      "explain": {
+        "correct": {
+          "de": "Jede application group muss mit einem workspace verknüpft sein, damit Benutzer die veröffentlichten Desktops und Apps sehen.",
+          "en": "Each application group must be associated with a workspace for users to see the published desktops and apps."
+        },
+        "wrong": {
+          "de": "Richtig ist, die desktop application group bei einem workspace zu registrieren. Ein Host Pool erlaubt nur eine desktop application group, der Typ RemoteApp würde den Desktop nicht bevorzugen, und Validation environment betrifft Service-Updates.",
+          "en": "The answer is to register the desktop application group with a workspace. A host pool allows just one desktop application group, preferring RemoteApp wouldn't surface the desktop, and the validation setting concerns service updates."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/terminology",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/deploy-azure-virtual-desktop"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.personal-pool-powershell",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["automation"],
+      "type": "single",
+      "prompt": "You script a new host pool with New-AzWvdHostPool. Each user must get a dedicated desktop that the service assigns at first connection. Which parameter values should you use?",
+      "options": [
+        { "text": "HostPoolType Personal, LoadBalancerType Persistent, assignment type Automatic", "correct": true },
+        { "text": "HostPoolType Personal, LoadBalancerType Persistent, assignment type Direct" },
+        { "text": "HostPoolType Pooled, LoadBalancerType Persistent, assignment type Automatic" },
+        { "text": "HostPoolType Pooled, LoadBalancerType BreadthFirst, with MaxSessionLimit 1" }
+      ],
+      "hint": {
+        "de": "Prüfe zwei Anforderungen getrennt: Bleibt der Desktop dem Benutzer zugeordnet, und wer nimmt die Zuordnung vor?",
+        "en": "Check two requirements separately: does the desktop stay tied to the user, and who makes that assignment?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Ein personal Host Pool nutzt den load balancer type Persistent. Mit PersonalDesktopAssignmentType Automatic weist der Dienst beim ersten Verbinden einen Desktop zu.",
+          "en": "A personal host pool uses the Persistent load balancer type. With PersonalDesktopAssignmentType Automatic, the service assigns a desktop at first connection."
+        },
+        "wrong": {
+          "de": "Richtig ist Personal, Persistent und Automatic. Bei Direct weist ein Admin die Desktops zu. Pooled Host Pools geben Benutzern keinen fest zugeordneten Desktop, auch nicht mit einem session limit von 1.",
+          "en": "The answer is Personal, Persistent and Automatic. With Direct, an admin assigns the desktops. Pooled host pools don't give users a dedicated desktop, not even with a session limit of 1."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/deploy-azure-virtual-desktop",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.server-host-licensing",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["license-config"],
+      "type": "single",
+      "prompt": "You deploy Windows Server session hosts in Azure for internal users who hold the required client access licenses. What must you provide for Remote Desktop licensing on these hosts?",
+      "options": [
+        { "text": "A Remote Desktop Services license server that the hosts can reach", "correct": true },
+        { "text": "A license type of Windows_Client on each of the session host VMs" },
+        { "text": "An enrollment of the subscription in per-user access pricing" },
+        { "text": "A Windows Enterprise E3 license assigned to each of these users" }
+      ],
+      "hint": {
+        "de": "Server-Betriebssysteme folgen dem klassischen Lizenzmodell für Remotedesktop. Überlege, welche Komponente dabei die Lizenzen verwaltet.",
+        "en": "Server operating systems follow the classic remote desktop licensing model. Think about which component manages the licenses there."
+      },
+      "explain": {
+        "correct": {
+          "de": "Windows Server Session Hosts brauchen einen erreichbaren Remote Desktop Services license server. Er kann on-premises oder in Azure laufen.",
+          "en": "Windows Server session hosts need a reachable Remote Desktop Services license server. It can run on-premises or in Azure."
+        },
+        "wrong": {
+          "de": "Richtig ist ein erreichbarer RDS license server. Windows_Client ist der License Type für Client-VMs, per-user access pricing gilt für externe Nutzung und nicht für Windows Server, und Windows Enterprise E3 deckt Client-Betriebssysteme ab.",
+          "en": "The answer is a reachable RDS license server. Windows_Client is the license type for client VMs, per-user access pricing is for external use and not for Windows Server, and Windows Enterprise E3 covers client operating systems."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/apply-windows-license",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/licensing"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

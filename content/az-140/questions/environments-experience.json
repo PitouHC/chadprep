@@ -1,0 +1,629 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.experience.universal-print",
+      "skill": "environments.experience",
+      "focus": ["printing"],
+      "type": "single",
+      "prompt": "Users in Azure Virtual Desktop sessions print to shared office printers. You must retire the print servers, avoid maintaining printer drivers, and control printer access with Microsoft Entra identities. What should you use?",
+      "options": [
+        { "text": "Universal Print", "correct": true },
+        { "text": "A Windows Server print server on an Azure VM" },
+        { "text": "Printer redirection from the local devices" },
+        { "text": "Point and Print connections deployed by Group Policy" }
+      ],
+      "hint": {
+        "de": "Prüfe jede Variante gegen alle drei Vorgaben: Server, Treiber und Identität.",
+        "en": "Check each approach against all three requirements: servers, drivers and identity."
+      },
+      "explain": {
+        "correct": {
+          "de": "Universal Print ist ein Cloud-Druckdienst ohne Print Server und ohne Druckertreiber. Die Identitäten verwaltest du in Microsoft Entra ID.",
+          "en": "Universal Print is a cloud print service without print servers or printer drivers. Identities are managed in Microsoft Entra ID."
+        },
+        "wrong": {
+          "de": "Richtig ist Universal Print. Ein Print Server auf einer Azure VM ist weiterhin ein Print Server. Printer redirection reicht die Drucker des lokalen Geräts durch, steuert aber den Zugriff auf Bürodrucker nicht zentral. Point and Print setzt auf Print Server und Treiber.",
+          "en": "The answer is Universal Print. A print server on an Azure VM is still a print server. Printer redirection passes through the printers of the local device but doesn't centrally control access to office printers. Point and Print relies on print servers and drivers."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/universal-print/fundamentals/universal-print-whatis"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.disconnected-limit",
+      "skill": "environments.experience",
+      "focus": ["session-timeouts", "user-settings"],
+      "type": "single",
+      "prompt": "In a pooled host pool, many users close the client window without signing out. Their sessions keep occupying host capacity for the rest of the day. Users who lose the network briefly must still be able to resume their work. What should you configure on the session hosts?",
+      "options": [
+        { "text": "Set time limit for disconnected sessions, with a value of one hour", "correct": true },
+        { "text": "Set time limit for active but idle sessions, with a value of one minute" },
+        { "text": "Drain mode on the session hosts during the afternoon" },
+        { "text": "A lower max session limit in the host pool load balancing settings" }
+      ],
+      "hint": {
+        "de": "Überlege, in welchem Zustand die Sitzungen nach dem Schließen des Fensters sind und wie viel Zeit zum Zurückkehren bleiben soll.",
+        "en": "Consider which state the sessions are in after the window is closed, and how much time to return should remain."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Richtlinie unter Session Time Limits meldet getrennte Sitzungen nach der gewählten Zeit ab und gibt so Kapazität frei. Eine Stunde lässt genug Zeit für eine Wiederverbindung.",
+          "en": "The policy under Session Time Limits signs out disconnected sessions after the chosen time and so frees capacity. One hour leaves enough time to reconnect."
+        },
+        "wrong": {
+          "de": "Richtig ist das Zeitlimit für getrennte Sitzungen. Das Limit für aktive, aber inaktive Sitzungen betrifft verbundene User, und eine Minute stört die Arbeit. Drain mode blockiert neue Sitzungen, beendet aber keine bestehenden. Ein kleineres Session-Limit räumt ebenfalls nichts auf.",
+          "en": "The answer is the time limit for disconnected sessions. The limit for active but idle sessions targets connected users, and one minute disrupts work. Drain mode blocks new sessions but doesn't end existing ones. A lower session limit cleans up nothing either."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-create-assign-scaling-plan",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/start-virtual-machine-connect-faq"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.dynamic-drives",
+      "skill": "environments.experience",
+      "focus": ["redirection", "rdp-properties"],
+      "type": "single",
+      "prompt": "Photographers plug in memory card readers after their remote session has started and need the files there. Drives that are already present on the local PC at connection time should not be redirected. Which drive redirection setting should you choose on the host pool?",
+      "options": [
+        { "text": "Dynamic drives: redirect any drives that are connected later", "correct": true },
+        { "text": "Redirect all disk drives, including ones that are connected later" },
+        { "text": "Manually enter the drive letter of the local system drive" },
+        { "text": "Don't redirect any drives" }
+      ],
+      "hint": {
+        "de": "Entscheidend ist der Zeitpunkt, zu dem ein Laufwerk auftaucht.",
+        "en": "What matters is the moment at which a drive appears."
+      },
+      "explain": {
+        "correct": {
+          "de": "Dynamic drives leitet Laufwerke weiter, die erst später angeschlossen werden.",
+          "en": "Dynamic drives redirects drives that are connected later."
+        },
+        "wrong": {
+          "de": "Richtig ist Dynamic drives. Die Option für alle Laufwerke würde auch die schon vorhandenen weiterleiten. Das lokale Systemlaufwerk manuell einzutragen gibt genau das Falsche frei, und ohne Redirection kommen die Karten nie in der Sitzung an.",
+          "en": "The answer is Dynamic drives. The option for all drives would also redirect those already present. Entering the local system drive manually exposes exactly the wrong one, and without redirection the cards never reach the session."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-drives-storage"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.time-zone",
+      "skill": "environments.experience",
+      "focus": ["redirection", "user-settings"],
+      "type": "single",
+      "prompt": "A host pool in one Azure region serves users in several countries. Calendar entries and clocks in the session should follow the time zone of each user's local device. What should you do?",
+      "options": [
+        { "text": "Enable the Allow time zone redirection policy for the session hosts", "correct": true },
+        { "text": "Set the time zone of the golden image to that of the largest user group" },
+        { "text": "Enable location redirection for the host pool" },
+        { "text": "Set the Windows time zone on each session host to UTC" }
+      ],
+      "hint": {
+        "de": "Auf einem gemeinsam genutzten Host braucht jede Sitzung ihren eigenen Wert, abhängig vom Client.",
+        "en": "On a shared host, each session needs its own value that depends on the client."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit der Richtlinie Allow time zone redirection unter Device and Resource Redirection übernimmt die Sitzung die Zeitzone des Clients.",
+          "en": "With the Allow time zone redirection policy under Device and Resource Redirection, the session takes over the client's time zone."
+        },
+        "wrong": {
+          "de": "Richtig ist die Richtlinie Allow time zone redirection. Eine feste Zeitzone im Image oder UTC gilt für alle gleich. Location redirection übermittelt den Standort, ist aber nicht die Einstellung für die Zeitzone der Sitzung.",
+          "en": "The answer is the Allow time zone redirection policy. A fixed time zone in the image or UTC applies the same value to everyone. Location redirection passes the location, but it isn't the setting for the session time zone."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-customize-master-image"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.microphone-capture",
+      "skill": "environments.experience",
+      "focus": ["rdp-properties", "redirection"],
+      "type": "single",
+      "prompt": "A dictation application runs in a pooled host pool. Users hear sound on their local headsets, but the application receives no input from the headset microphone. Which RDP property should you set on the host pool?",
+      "options": [
+        { "text": "audiocapturemode:i:1", "correct": true },
+        { "text": "audiomode:i:0" },
+        { "text": "audiomode:i:1" },
+        { "text": "camerastoredirect:s:*" }
+      ],
+      "hint": {
+        "de": "Trenne die beiden Richtungen: Was funktioniert schon, und was fehlt?",
+        "en": "Separate the two directions: what already works and what is missing?"
+      },
+      "explain": {
+        "correct": {
+          "de": "audiocapturemode:i:1 aktiviert die Audioaufnahme vom lokalen Gerät in die Sitzung. Der Standard in den RDP Properties ist 0.",
+          "en": "audiocapturemode:i:1 enables audio capture from the local device into the session. The RDP property default is 0."
+        },
+        "wrong": {
+          "de": "Richtig ist audiocapturemode:i:1. audiomode steuert, wo Sound abgespielt wird: 0 auf dem lokalen Gerät, 1 in der Remotesitzung. camerastoredirect betrifft Kameras.",
+          "en": "The answer is audiocapturemode:i:1. audiomode controls where sound is played: 0 on the local device, 1 in the remote session. camerastoredirect concerns cameras."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-properties"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.multimedia-redirection",
+      "skill": "environments.experience",
+      "focus": ["redirection", "clients"],
+      "type": "single",
+      "prompt": "Users connect with Windows App on Windows and watch unprotected training videos in Microsoft Edge inside their session. Playback uses much session host CPU. You want the local devices to handle the video playback. What should you install on the session hosts, besides the Visual C++ Redistributable?",
+      "options": [
+        { "text": "The multimedia redirection service and its Edge browser extension", "correct": true },
+        { "text": "The Remote Desktop WebRTC Redirector Service and the Teams desktop client" },
+        { "text": "A GPU driver extension on virtual machines without a graphics processor" },
+        { "text": "The FSLogix agent with an Office container for the browser cache" }
+      ],
+      "hint": {
+        "de": "Gesucht ist etwas, das die Wiedergabe aus dem Browser auf den Client verlagert.",
+        "en": "Look for something that moves playback from the browser to the client."
+      },
+      "explain": {
+        "correct": {
+          "de": "Multimedia redirection besteht aus dem Dienst und einer Browser-Extension für Edge oder Chrome. Damit übernimmt das lokale Gerät die Wiedergabe.",
+          "en": "Multimedia redirection consists of the service and a browser extension for Edge or Chrome. The local device then handles playback."
+        },
+        "wrong": {
+          "de": "Richtig ist der Multimedia-Redirection-Dienst mit Extension. Der WebRTC Redirector Service gehört zur Teams-Optimierung. Ein GPU-Treiber hilft ohne Grafikprozessor nicht, und ein Office Container verlagert keine Wiedergabe.",
+          "en": "The answer is the multimedia redirection service with its extension. The WebRTC Redirector Service belongs to Teams optimization. A GPU driver doesn't help without a graphics processor, and an Office container moves no playback."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/multimedia-redirection-video-playback-calls"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.selected-monitors",
+      "skill": "environments.experience",
+      "focus": ["rdp-properties"],
+      "type": "multi",
+      "prompt": "Traders have three monitors. A full-screen remote session should span two adjacent monitors and leave the third for local applications. All traders have the same display IDs, 0 and 1 for the two monitors. Which TWO RDP properties produce this behavior?",
+      "options": [
+        { "text": "use multimon:i:1", "correct": true },
+        { "text": "selectedmonitors:s:0,1", "correct": true },
+        { "text": "use multimon:i:0" },
+        { "text": "screen mode id:i:1" },
+        { "text": "smart sizing:i:1" }
+      ],
+      "hint": {
+        "de": "Du brauchst eine Grundfunktion und eine Einschränkung darauf.",
+        "en": "You need a base capability and a restriction on top of it."
+      },
+      "explain": {
+        "correct": {
+          "de": "use multimon:i:1 erlaubt mehrere Displays, selectedmonitors:s:0,1 beschränkt die Sitzung auf die genannten IDs. Die Displays müssen nebeneinander liegen, die IDs zeigt mstsc.exe /l.",
+          "en": "use multimon:i:1 allows multiple displays, and selectedmonitors:s:0,1 limits the session to the listed IDs. The displays must be contiguous, and mstsc.exe /l shows the IDs."
+        },
+        "wrong": {
+          "de": "Richtig sind use multimon:i:1 und selectedmonitors:s:0,1. Mit multimon 0 läuft die Sitzung auf einem Display. screen mode id:i:1 ist der Fenstermodus, und smart sizing skaliert nur den Inhalt beim Ändern der Fenstergröße.",
+          "en": "The answers are use multimon:i:1 and selectedmonitors:s:0,1. With multimon 0 the session uses one display. screen mode id:i:1 is windowed mode, and smart sizing merely scales content when the window is resized."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-properties"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.usb-opaque",
+      "skill": "environments.experience",
+      "focus": ["redirection", "user-settings"],
+      "type": "multi",
+      "prompt": "A special USB measuring device has no high-level redirection method. Users plug it into their local Windows PCs and need it in Azure Virtual Desktop using opaque low-level USB redirection. Which THREE configurations are required?",
+      "options": [
+        { "text": "On the session hosts, disable the policy Do not allow supported Plug and Play device redirection", "correct": true },
+        { "text": "On the host pool, configure the USB device redirection RDP property", "correct": true },
+        { "text": "On the local PCs, use Group Policy to allow RDP redirection of other supported RemoteFX USB devices", "correct": true },
+        { "text": "On the session hosts, disable the policy Do not allow drive redirection" },
+        { "text": "On the host pool, configure the camera redirection RDP property" },
+        { "text": "On the local PCs, install the Remote Desktop Multimedia Redirection Service" }
+      ],
+      "hint": {
+        "de": "Denk an jede Stelle auf dem Weg vom Stecker bis zur Sitzung und an die passende Geräteart.",
+        "en": "Think of every place on the path from the plug to the session, and of the matching device type."
+      },
+      "explain": {
+        "correct": {
+          "de": "Opaque low-level USB redirection muss auf Session Host, Host Pool (usbdevicestoredirect) und lokalem Gerät konfiguriert sein. Auf dem lokalen Gerät nutzt du Group Policy.",
+          "en": "Opaque low-level USB redirection must be configured on the session host, the host pool (usbdevicestoredirect) and the local device. On the local device you use Group Policy."
+        },
+        "wrong": {
+          "de": "Richtig sind die Plug-and-Play-Richtlinie auf den Hosts, die USB-Property am Host Pool und die RemoteFX-USB-Richtlinie auf den PCs. Drive redirection und camera redirection sind High-Level-Methoden für andere Geräte. Der Multimedia-Redirection-Dienst dient der Videowiedergabe und Anrufen.",
+          "en": "The answers are the Plug and Play policy on the hosts, the USB property on the host pool and the RemoteFX USB policy on the PCs. Drive and camera redirection are high-level methods for other devices. The multimedia redirection service serves video playback and calls."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-usb"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.windows-app-clients",
+      "skill": "environments.experience",
+      "focus": ["clients"],
+      "type": "yesno",
+      "prompt": "You plan to roll out Windows App for access to Azure Virtual Desktop. For each statement, select Yes if it is true.",
+      "statements": [
+        { "text": "Users of Android and Chrome OS devices can use Windows App.", "answer": true },
+        { "text": "A contractor can sign in to Azure Virtual Desktop in Windows App with a personal Microsoft account.", "answer": false },
+        { "text": "Users can reach Azure Virtual Desktop with Windows App in a web browser.", "answer": true }
+      ],
+      "hint": {
+        "de": "Unterscheide zwischen unterstützten Plattformen und unterstützten Kontoarten.",
+        "en": "Distinguish between supported platforms and supported account types."
+      },
+      "explain": {
+        "correct": {
+          "de": "Windows App gibt es unter anderem für Android, Chrome OS und im Webbrowser. Für Azure Virtual Desktop ist ein Geschäfts-, Schul- oder Unikonto nötig.",
+          "en": "Windows App is available on Android, Chrome OS and in web browsers, among others. Azure Virtual Desktop requires a work or school account."
+        },
+        "wrong": {
+          "de": "Richtig: Android und Chrome OS werden unterstützt, ebenso der Zugriff im Webbrowser. Die Anmeldung mit einem persönlichen Microsoft-Konto wird nicht unterstützt, ein Contractor braucht also ein Geschäftskonto.",
+          "en": "Correct: Android and Chrome OS are supported, and so is access in a web browser. Signing in with a personal Microsoft account isn't supported, so a contractor needs a work account."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/windows-app/overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.personal-assignment-modes",
+      "skill": "environments.experience",
+      "focus": ["personal-assignment"],
+      "type": "yesno",
+      "prompt": "You manage personal host pools. For each statement, select Yes if it is true.",
+      "statements": [
+        { "text": "A newly created personal host pool uses the automatic assignment type unless you change it.", "answer": true },
+        { "text": "A pool with automatic assignment lets you give one user several desktops without changing the assignment type.", "answer": false },
+        { "text": "After you enable multiple desktops per user on a pool, you can turn the feature off again later.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überlege, welche Standardwerte neue Pools haben und welche Entscheidungen sich rückgängig machen lassen.",
+        "en": "Think about the defaults of new pools and which decisions can be reversed."
+      },
+      "explain": {
+        "correct": {
+          "de": "Automatic ist der Standard für neue Personal Pools. Mehrere Desktops pro User gibt es mit Direct assignment, und die einmal aktivierte Funktion lässt sich nicht deaktivieren.",
+          "en": "Automatic is the default for new personal pools. Multiple desktops per user require direct assignment, and once enabled the feature can't be disabled."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass neue Pools Automatic nutzen. Mehrere Desktops verlangen Direct assignment, und nach dem Aktivieren gibt es keinen Weg zurück. Die Falle ist, das wie eine umkehrbare Einstellung zu behandeln.",
+          "en": "It is true that new pools use automatic. Multiple desktops require direct assignment, and there is no way back after enabling them. The trap is treating this like a reversible setting."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.location-requirements",
+      "skill": "environments.experience",
+      "focus": ["redirection", "rdp-properties"],
+      "type": "multi",
+      "prompt": "A mapping app in a pooled host pool must use the physical position of each user's local device. You have already allowed location access on the local devices. Which TWO further requirements must you meet?",
+      "options": [
+        { "text": "Run a supported Windows 11 Enterprise release on the session hosts, with location enabled", "correct": true },
+        { "text": "Set the host pool RDP property redirectlocation to a value of 1", "correct": true },
+        { "text": "Run Windows Server 2022 on the session hosts, with the Desktop Experience feature" },
+        { "text": "Set the host pool RDP property enablerdsaadauth to a value of 1" },
+        { "text": "Enable the Allow time zone redirection policy on the session hosts" }
+      ],
+      "hint": {
+        "de": "Prüfe, welche Stellen neben dem lokalen Gerät beteiligt sind: das Betriebssystem in der Cloud und die Verbindungseinstellungen.",
+        "en": "Check which places besides the local device are involved: the operating system in the cloud and the connection settings."
+      },
+      "explain": {
+        "correct": {
+          "de": "Location redirection muss auf dem lokalen Gerät, auf dem Session Host und im Host Pool konfiguriert sein. Die Session Hosts brauchen Windows 11 Enterprise oder Enterprise multi-session ab 22H2, und redirectlocation:i:1 nutzt den Standort des lokalen Geräts.",
+          "en": "Location redirection must be configured on the local device, the session host and the host pool. Session hosts need Windows 11 Enterprise or Enterprise multi-session 22H2 or later, and redirectlocation:i:1 uses the local device's location."
+        },
+        "wrong": {
+          "de": "Richtig sind eine unterstützte Windows-11-Enterprise-Version mit aktivierter Ortung und redirectlocation mit dem Wert 1. Windows Server erfüllt die Voraussetzung nicht, enablerdsaadauth betrifft Single Sign-on, und die Zeitzonenumleitung überträgt keine Position.",
+          "en": "The answers are a supported Windows 11 Enterprise release with location enabled and redirectlocation set to 1. Windows Server doesn't meet the requirement, enablerdsaadauth concerns single sign-on, and time zone redirection passes no position."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-location"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.printer-redirection-behaviour",
+      "skill": "environments.experience",
+      "focus": ["printing", "redirection"],
+      "type": "yesno",
+      "prompt": "Users need their local printers in sessions on a pooled host pool. For each statement, select Yes if it is true.",
+      "statements": [
+        { "text": "If the host pool RDP property redirectprinters is set to 1, but the policy Do not allow client printer redirection is enabled on the session hosts, local printers are redirected.", "answer": false },
+        { "text": "A redirected printer relies on a driver for it being present on the local device.", "answer": true },
+        { "text": "Setting the policy Do not allow client printer redirection to Not configured blocks printer redirection.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überlege, was bei widersprüchlichen Einstellungen gilt und was ein negativ formulierter Policy-Name ohne Konfiguration bewirkt.",
+        "en": "Think about what applies when settings conflict, and what a negatively worded policy does when left unset."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei Konflikten gewinnt die restriktivste Einstellung. Das lokale Gerät braucht den Druckertreiber, während die Session den Remote Desktop Easy Print Treiber nutzt. Eine nicht konfigurierte Policy blockiert nichts.",
+          "en": "When settings conflict, the most restrictive one wins. The local device needs the printer driver, while the session uses the Remote Desktop Easy Print driver. An unconfigured policy blocks nothing."
+        },
+        "wrong": {
+          "de": "Wahr ist die Aussage zum Treiber auf dem lokalen Gerät. Die aktivierte Policy setzt sich gegen die Host-Pool-Eigenschaft durch, und Not configured lässt die Umleitung zu. Die Falle ist, die Host-Pool-Einstellung für übergeordnet zu halten.",
+          "en": "The true statement is the one about the driver on the local device. The enabled policy overrides the host pool property, and Not configured permits redirection. The trap is assuming the host pool setting takes precedence."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-printers"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.raw-label-printing",
+      "skill": "environments.experience",
+      "focus": ["printing", "rdp-properties"],
+      "type": "single",
+      "prompt": "A warehouse application in a remote session must send RAW print data to label printers attached to the users' local Windows devices. Printer redirection is already enabled on the host pool. Which RDP property should you add?",
+      "options": [
+        { "text": "SmartRawPrinters:s:*", "correct": true },
+        { "text": "redirectcomports:i:1" },
+        { "text": "usbdevicestoredirect:s:*" },
+        { "text": "devicestoredirect:s:*" }
+      ],
+      "hint": {
+        "de": "Achte auf das Datenformat, das die Anwendung verlangt, und darauf, dass die Druckerumleitung bleiben soll.",
+        "en": "Focus on the data format the application requires, and note that printer redirection stays in place."
+      },
+      "explain": {
+        "correct": {
+          "de": "SmartRawPrinters aktiviert RAW-Druck für umgeleitete Drucker. Der Wert * oder ein Präfix des Treibernamens legt fest, für welche Drucker das gilt.",
+          "en": "SmartRawPrinters enables RAW printing for redirected printers. The value * or a driver name prefix defines which printers it applies to."
+        },
+        "wrong": {
+          "de": "Richtig ist SmartRawPrinters:s:*. redirectcomports leitet serielle Ports um, usbdevicestoredirect betrifft Low-Level-USB-Umleitung, und devicestoredirect steuert Plug-and-Play-Geräte. Keine davon schaltet RAW-Druck für die umgeleiteten Drucker ein.",
+          "en": "The answer is SmartRawPrinters:s:*. redirectcomports redirects serial ports, usbdevicestoredirect concerns low-level USB redirection, and devicestoredirect controls Plug and Play devices. None of them turns on RAW printing for redirected printers."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-printers"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.camera-specific",
+      "skill": "environments.experience",
+      "focus": ["redirection", "rdp-properties"],
+      "type": "single",
+      "prompt": "Users' laptops have a built-in webcam and an external document camera. In sessions on a host pool, only the document camera model should be redirected. How should you configure the host pool?",
+      "options": [
+        { "text": "Set camerastoredirect to the device instance path of the document camera", "correct": true },
+        { "text": "Set camerastoredirect to an asterisk and disable the webcam on the session hosts" },
+        { "text": "Set redirected video capture encoding quality to the value for low compression" },
+        { "text": "Enable the policy Do not allow video capture redirection on the session hosts" }
+      ],
+      "hint": {
+        "de": "Gesucht ist eine Auswahl einzelner Hardware, nicht ein Alles-oder-nichts-Schalter.",
+        "en": "You need to select particular hardware, not flip an all-or-nothing switch."
+      },
+      "explain": {
+        "correct": {
+          "de": "camerastoredirect kann einzelne Kameras über ihren device instance path umleiten. Damit gelangt nur die gewünschte Kamera in die Session.",
+          "en": "camerastoredirect can redirect specific cameras by their device instance path. Only the wanted camera then reaches the session."
+        },
+        "wrong": {
+          "de": "Richtig ist camerastoredirect mit dem device instance path der Dokumentenkamera. Der Stern leitet jede Kamera um, und die Webcam ist ein Gerät des Laptops, nicht des Session Hosts. Die Encoding-Qualität wählt keine Geräte aus, und die Policy blockiert auch die Dokumentenkamera.",
+          "en": "The answer is camerastoredirect with the document camera's device instance path. The asterisk redirects every camera, and the webcam belongs to the laptop, not the session host. Encoding quality selects no devices, and the policy blocks the document camera too."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-camera-webcam-video-capture"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.camera-quality",
+      "skill": "environments.experience",
+      "focus": ["rdp-properties", "redirection"],
+      "type": "single",
+      "prompt": "Dermatologists use a redirected camera in a remote application that is not Microsoft Teams. Images look blurry because of compression, and network bandwidth is plentiful. What should you change in the host pool RDP properties?",
+      "options": [
+        { "text": "Set redirected video capture encoding quality to 2", "correct": true },
+        { "text": "Set redirected video capture encoding quality to 0" },
+        { "text": "Set camerastoredirect to an asterisk for the pool" },
+        { "text": "Set dynamic resolution to 1 for the desktop sessions" }
+      ],
+      "hint": {
+        "de": "Die Kamera funktioniert schon. Es geht darum, wie stark ihr Bild unterwegs komprimiert wird.",
+        "en": "The camera already works. The issue is how heavily its picture is compressed on the way."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der Wert 2 steht für geringe Kompression und hohe Bildqualität. Bei ausreichender Bandbreite passt das zur Anforderung.",
+          "en": "A value of 2 means low compression and high picture quality. With plenty of bandwidth, it fits the requirement."
+        },
+        "wrong": {
+          "de": "Richtig ist redirected video capture encoding quality mit dem Wert 2. Der Wert 0 ist der Standard mit hoher Kompression. camerastoredirect wählt nur aus, welche Kameras umgeleitet werden, und dynamic resolution passt die Auflösung der Session beim Ändern der Fenstergröße an.",
+          "en": "The answer is redirected video capture encoding quality set to 2. The value 0 is the default with high compression. camerastoredirect just selects which cameras are redirected, and dynamic resolution adjusts the session resolution on window resize."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-camera-webcam-video-capture",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-properties"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.smartcard-verify",
+      "skill": "environments.experience",
+      "focus": ["redirection"],
+      "type": "single",
+      "prompt": "A user reports that an application in their remote session doesn't find the smart card inserted in the reader on their local device. Which command should you run inside the session to check whether the reader and card are visible there?",
+      "options": [
+        { "text": "certutil -scinfo", "correct": true },
+        { "text": "dsregcmd /status" },
+        { "text": "gpresult /r" },
+        { "text": "klist tickets" }
+      ],
+      "hint": {
+        "de": "Du willst die Hardware und ihre Zertifikate sehen, nicht den Gerätestatus, Richtlinien oder Anmeldetickets.",
+        "en": "You want to see the hardware and its certificates, not device state, policies or logon tickets."
+      },
+      "explain": {
+        "correct": {
+          "de": "certutil -scinfo listet in der Remote Session die umgeleiteten Smartcard-Reader und Karten auf.",
+          "en": "certutil -scinfo lists the redirected smart card readers and cards inside the remote session."
+        },
+        "wrong": {
+          "de": "Richtig ist certutil -scinfo. dsregcmd /status zeigt den Join- und SSO-Status des Geräts, gpresult /r die angewendeten Richtlinien und klist die Kerberos-Tickets. Keiner davon listet Reader auf.",
+          "en": "The answer is certutil -scinfo. dsregcmd /status shows device join and SSO state, gpresult /r shows applied policies, and klist shows Kerberos tickets. None of them lists readers."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-smart-cards"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.ipad-app-protection",
+      "skill": "environments.experience",
+      "focus": ["clients", "redirection"],
+      "type": "single",
+      "prompt": "Contractors use Windows App on personal iPads that are not enrolled in device management. They must be unable to copy data between their session and the iPad. Employees on Windows devices use the same host pool and must keep clipboard access. What should you configure?",
+      "options": [
+        { "text": "An Intune app protection policy that blocks cut, copy and paste for Windows App", "correct": true },
+        { "text": "An Intune device configuration profile that restricts the clipboard on the iPads" },
+        { "text": "The host pool RDP property redirectclipboard with a value that disables it" },
+        { "text": "A session host policy that enables Do not allow Clipboard redirection" }
+      ],
+      "hint": {
+        "de": "Zwei Bedingungen entscheiden: Die Geräte sind nicht registriert, und die andere Benutzergruppe darf nichts verlieren.",
+        "en": "Two conditions decide: the devices aren't enrolled, and the other user group must lose nothing."
+      },
+      "explain": {
+        "correct": {
+          "de": "App protection policies gelten für Windows App auf iOS/iPadOS auch auf nicht verwalteten Geräten. Das Blockieren von Cut, Copy und Paste deaktiviert dort die Clipboard redirection.",
+          "en": "App protection policies apply to Windows App on iOS/iPadOS even on unmanaged devices. Blocking cut, copy and paste disables clipboard redirection there."
+        },
+        "wrong": {
+          "de": "Richtig ist die Intune app protection policy für Windows App. Ein device configuration profile setzt registrierte Geräte voraus. Die Host-Pool-Eigenschaft und die Session-Host-Policy würden auch den Windows-Nutzern die Zwischenablage nehmen.",
+          "en": "The answer is the Intune app protection policy for Windows App. A device configuration profile requires enrolled devices. The host pool property and the session host policy would also take the clipboard away from the Windows users."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/client-device-redirection-intune"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.keyboard-windowed",
+      "skill": "environments.experience",
+      "focus": ["rdp-properties", "user-settings"],
+      "type": "single",
+      "prompt": "Users run their remote desktop in a window on their local Windows device. Key combinations such as Alt+Tab must act inside the remote desktop whenever that window has focus. Which RDP property meets the requirement?",
+      "options": [
+        { "text": "keyboardhook:i:1", "correct": true },
+        { "text": "keyboardhook:i:0" },
+        { "text": "keyboardhook:i:2" },
+        { "text": "keyboardhook:i:3" }
+      ],
+      "hint": {
+        "de": "Beachte, dass die Sitzung nicht im Vollbild läuft und es um einen Desktop geht, nicht um eine einzelne App.",
+        "en": "Note that the session isn't full screen and this is about a desktop, not a single app."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit dem Wert 1 gelten Windows-Tastenkombinationen in der Desktop-Session, sobald sie den Fokus hat, auch im Fenstermodus.",
+          "en": "With a value of 1, Windows key combinations apply in the desktop session whenever it has focus, including in windowed mode."
+        },
+        "wrong": {
+          "de": "Richtig ist keyboardhook:i:1. Beim Wert 0 gelten die Kombinationen lokal. Der Standardwert 2 wirkt in Desktop-Sessions nur im Vollbild und ist die typische Falle. Der Wert 3 ist für RemoteApp gedacht.",
+          "en": "The answer is keyboardhook:i:1. With 0, the combinations apply locally. The default 2 affects desktop sessions only in full screen, which is the typical trap. The value 3 is meant for RemoteApp."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-properties"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.desktop-display-name",
+      "skill": "environments.experience",
+      "focus": ["user-settings", "clients"],
+      "type": "single",
+      "prompt": "In their feed, users see a published desktop named Session Desktop. You want it to appear as Finance Desktop without redeploying anything. What should you do?",
+      "options": [
+        { "text": "Run Update-AzWvdDesktop and set the FriendlyName parameter", "correct": true },
+        { "text": "Run Update-AzWvdSessionHost and set the FriendlyName parameter" },
+        { "text": "Run Update-AzWvdHostPool and set the FriendlyName parameter" },
+        { "text": "Run Update-AzWvdApplication and set the FriendlyName parameter" }
+      ],
+      "hint": {
+        "de": "Frage dich, welches Objekt der Benutzer im Feed tatsächlich sieht.",
+        "en": "Ask yourself which object the user actually sees in the feed."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der Anzeigename eines veröffentlichten Desktops gehört zum Desktop-Objekt und wird mit Update-AzWvdDesktop über FriendlyName geändert.",
+          "en": "A published desktop's display name belongs to the desktop object and is changed with Update-AzWvdDesktop through FriendlyName."
+        },
+        "wrong": {
+          "de": "Richtig ist Update-AzWvdDesktop. Update-AzWvdSessionHost benennt einzelne Session Hosts in Personal Host Pools, Update-AzWvdHostPool ändert den Host Pool, und Update-AzWvdApplication gilt für veröffentlichte Anwendungen.",
+          "en": "The answer is Update-AzWvdDesktop. Update-AzWvdSessionHost names individual session hosts in personal host pools, Update-AzWvdHostPool changes the host pool, and Update-AzWvdApplication applies to published applications."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/customize-feed-for-virtual-desktop-users"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.personal-host-friendly-name",
+      "skill": "environments.experience",
+      "focus": ["personal-assignment", "user-settings"],
+      "type": "single",
+      "prompt": "A developer has two assigned desktops in a personal host pool and cannot tell them apart in Windows App. You want each machine to show its own descriptive name. What should you do?",
+      "options": [
+        { "text": "Set a friendly name on each session host with Azure PowerShell", "correct": true },
+        { "text": "Set a friendly name on the desktop in the application group" },
+        { "text": "Rename each virtual machine's computer name inside Windows" },
+        { "text": "Add an Azure resource tag with the name to each virtual machine" }
+      ],
+      "hint": {
+        "de": "Der Name muss pro Maschine unterschiedlich sein und im Dienst hinterlegt werden, ohne die VMs selbst umzubauen.",
+        "en": "The name must differ per machine and be stored in the service, without altering the VMs themselves."
+      },
+      "explain": {
+        "correct": {
+          "de": "In Personal Host Pools kann jeder Session Host einen eigenen friendly name bekommen, gesetzt mit Update-AzWvdSessionHost und dem Parameter FriendlyName.",
+          "en": "In personal host pools, each session host can have its own friendly name, set with Update-AzWvdSessionHost and the FriendlyName parameter."
+        },
+        "wrong": {
+          "de": "Richtig ist der friendly name pro Session Host per Azure PowerShell. Der friendly name des Desktops gilt für den veröffentlichten Desktop der Application Group, nicht für einzelne Maschinen. Umbenennen in Windows oder ein Resource Tag ist nicht der Weg für Anzeigenamen im Feed.",
+          "en": "The answer is a friendly name per session host through Azure PowerShell. The desktop's friendly name applies to the application group's published desktop, not individual machines. Renaming in Windows or adding a resource tag isn't how feed display names are set."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/customize-feed-for-virtual-desktop-users"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

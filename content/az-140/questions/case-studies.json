@@ -1,0 +1,989 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "caseStudies": [
+    {
+      "id": "az140.case.fabrikam",
+      "title": "Fabrikam",
+      "sections": [
+        { "heading": "Overview", "text": "Fabrikam is an engineering services company with a head office in Frankfurt and a growing branch in the United States. It is moving its desktops to Azure Virtual Desktop. Office staff share pooled Windows 11 Enterprise multi-session hosts, and developers will later receive personal desktops." },
+        { "heading": "Current environment", "text": "The head office is connected to the Azure virtual network through ExpressRoute. Session hosts are Microsoft Entra joined. The first pooled host pool does not use a session host configuration, and its application group is already assigned to a group named AVD-Office. A technician builds the golden image by hand on an Azure virtual machine." },
+        { "heading": "Planned changes", "text": "Image creation will be automated with Azure VM Image Builder, and images will be published to an Azure Compute Gallery. FSLogix profiles will be stored on an Azure Files SMB share with identity-based access. A second pooled host pool that uses a session host configuration will receive monthly image changes through session host update. A scaling plan with power management autoscaling will reduce compute costs." },
+        { "heading": "Requirements", "text": "New image versions must be tested before regular deployments pick them up. Office staff must not receive local administrator rights. Storage administrators must configure Windows ACLs without using the storage account key. Head office clients must use a direct UDP path to session hosts over ExpressRoute through a listener on the hosts, without depending on STUN." }
+      ]
+    },
+    {
+      "id": "az140.case.northwind",
+      "title": "Northwind Traders",
+      "sections": [
+        { "heading": "Overview", "text": "Northwind Traders is a wholesale company with a head office and two warehouses. It plans a new Azure Virtual Desktop environment in a single Azure region. The company has an AD DS forest that is synchronized to Microsoft Entra ID, and the session hosts will be joined to AD DS." },
+        { "heading": "Users", "text": "About 300 order-entry clerks use the same business applications during office hours. 20 design engineers each work on a machine with individually installed tools and large local project data. Their manager decides which engineer gets which machine. 60 employees of independent retailers pay Northwind a fee to use Northwind's ordering application, hosted in Azure Virtual Desktop. Northwind creates accounts for them. All internal users have Microsoft 365 E3." },
+        { "heading": "Planned changes", "text": "The clerks get a pooled host pool with Windows 11 Enterprise multi-session. The engineers get a personal host pool. A line-of-business tool packaged as MSIX must be provided to selected clerks without installing it into the session host image. Application packages will be stored on an Azure Files share that uses AD DS authentication." },
+        { "heading": "Requirements", "text": "Compute costs for the clerks' host pool must be kept low by running as few session hosts as the load allows. Each engineer must reach the specific machine chosen by the manager. Licensing for the retailer employees must be compliant. Finance users who open confidential price lists in a full desktop must be prevented from capturing the screen, including with tools running inside the session host. If someone photographs the screen with a phone, the security team must be able to trace the photo to a session." }
+      ]
+    },
+    {
+      "id": "az140.case.litware",
+      "title": "Litware",
+      "sections": [
+        { "heading": "Overview", "text": "Litware is an insurance services company with offices in Hamburg and Vienna. It runs Azure Virtual Desktop with pooled host pools on Windows 11 Enterprise multi-session for claims handlers and a separate pooled host pool for external appraisers." },
+        { "heading": "Current environment", "text": "User profiles are stored in FSLogix profile containers on an SMB share. All users have a Microsoft 365 subscription. Claims handlers use Microsoft Teams for video calls and OneDrive for their documents. The claims host pool publishes a full desktop." },
+        { "heading": "Planned changes", "text": "To save costs, the claims session hosts will be deallocated overnight and started by Start VM on Connect when early users sign in. An application team will start publishing individual applications as RemoteApp. Appraisers need to paste text from their local devices into their sessions." },
+        { "heading": "Requirements", "text": "Permissions must follow least privilege. Teams calls must use media optimization. Teams cache folders must be left out of the profile containers and must not be stored in another network location. Documents in OneDrive must be available on the claims session hosts in a supported configuration." }
+      ]
+    },
+    {
+      "id": "az140.case.adatum",
+      "title": "Adatum",
+      "sections": [
+        { "heading": "Overview", "text": "Adatum is a logistics company with offices in Munich and Madrid. Dispatchers work on pooled Windows 11 Enterprise multi-session hosts in one Azure region, and a small team of route analysts will get its own host pool in the same region." },
+        { "heading": "Current environment", "text": "Session hosts are Microsoft Entra joined and single sign-on is enabled. The dispatchers' host pool does not use a session host configuration. A default route sends outbound traffic from the session host subnet to Azure Firewall in a hub virtual network. FSLogix profile containers are stored on one Azure Files share. All users have Microsoft Entra ID P1." },
+        { "heading": "Planned changes", "text": "The operations team will create additional session host VMs with its own deployment scripts, outside the Azure Virtual Desktop service, and add them to the dispatchers' host pool in three weekly waves. Multifactor authentication will be enforced with Conditional Access. The support team will use Azure Virtual Desktop Insights." },
+        { "heading": "Requirements", "text": "All new session hosts must be licensed correctly. Remote sessions must not drop when the firewall scales in. The support team must be able to view Insights data with least privilege. Dispatcher profiles must stay available if one storage service in the region has an outage. The route analysts' profile storage must offer latency of about 1 ms without the team operating storage VMs." }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "az140.images.golden-vm-prep",
+      "caseStudy": "az140.case.fabrikam",
+      "skill": "infrastructure.images",
+      "focus": ["manual-image", "case-studies"],
+      "type": "yesno",
+      "prompt": "The technician documents how to prepare the golden image by hand. For each proposed step, select Yes if it follows Microsoft's guidance for an Azure Virtual Desktop image.",
+      "statements": [
+        { "text": "Deploy the base virtual machine with the Login with Microsoft Entra ID option selected, so that the image is ready for Microsoft Entra joined hosts.", "answer": false },
+        { "text": "Take a snapshot of the virtual machine before running Sysprep for the final capture.", "answer": true },
+        { "text": "Install the Azure Virtual Desktop agent and register the base virtual machine to the host pool, so that it can be tested and then captured.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überlege bei jedem Schritt, was davon im Image zurückbleibt und was beim Erstellen neuer Hosts stören oder verloren gehen kann.",
+        "en": "For each step, think about what stays inside the image and what could get in the way or be lost when new hosts are built."
+      },
+      "explain": {
+        "correct": {
+          "de": "Ein Snapshot vor der finalen Erfassung ist empfohlen, denn ein generalisierter VM lässt sich nicht wieder starten.",
+          "en": "A snapshot before the final capture is recommended, because a generalized VM can't be started again."
+        },
+        "wrong": {
+          "de": "Richtig ist nur der Snapshot vor Sysprep. Die Basis-VM wird ohne die Option Login with Microsoft Entra ID bereitgestellt; den Join bekommen die Session Hosts erst bei ihrer eigenen Bereitstellung. Den Agent und die Registrierung im Host Pool lässt du im Image weg, weil das Registration Token abläuft und neue Hosts dann nicht beitreten können.",
+          "en": "The correct step is the snapshot before Sysprep. The base VM is deployed without the Login with Microsoft Entra ID option; session hosts get joined during their own deployment. Leave the agent and host pool registration out of the image, because the registration token expires and new hosts then fail to join."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-golden-image",
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/generalize"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.gallery-test-version",
+      "caseStudy": "az140.case.fabrikam",
+      "skill": "infrastructure.images",
+      "focus": ["compute-gallery", "image-lifecycle", "case-studies"],
+      "type": "single",
+      "prompt": "A new image version is added to the existing image definition. Testers must be able to deploy it by its version number, but deployments that request the latest version must not use it yet. What should you do?",
+      "options": [
+        { "text": "Enable exclude from latest on the new version", "correct": true },
+        { "text": "Set an end-of-life date on the new version" },
+        { "text": "Add a delete lock to the new image version" },
+        { "text": "Set the new version's replica count to one" }
+      ],
+      "hint": {
+        "de": "Gesucht ist eine Eigenschaft, die steuert, welche Version bei einer Anfrage ohne feste Versionsnummer ausgewählt wird.",
+        "en": "Look for a property that controls which version is picked when a request names no fixed version number."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit excludeFromLatest wird die Version bei Bereitstellungen mit latest übergangen, bleibt aber gezielt über ihre Versionsnummer nutzbar.",
+          "en": "With excludeFromLatest the version is skipped by deployments that use latest, while it can still be targeted by its version number."
+        },
+        "wrong": {
+          "de": "Richtig ist, exclude from latest für die neue Version zu aktivieren. Ein End-of-Life-Datum beschreibt den Lebenszyklus, ein Lock schützt vor dem Löschen, und die Replica-Anzahl steuert die Skalierung. Keine dieser Einstellungen ist dafür gedacht, die Version aus latest herauszuhalten.",
+          "en": "The right answer is to enable exclude from latest on the new version. An end-of-life date describes the lifecycle, a lock protects against deletion, and the replica count controls scale. None of these is meant to keep the version out of latest."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/azure-compute-gallery"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.builder-prerequisites",
+      "caseStudy": "az140.case.fabrikam",
+      "skill": "infrastructure.images",
+      "focus": ["image-builder", "case-studies"],
+      "type": "multi",
+      "prompt": "You set up Azure VM Image Builder to produce Fabrikam's images and publish them to the Azure Compute Gallery. Which TWO items do you need to provide?",
+      "options": [
+        { "text": "A user-assigned managed identity that has rights to distribute the image", "correct": true },
+        { "text": "An image template that defines the source, customizations and distribution", "correct": true },
+        { "text": "A system-assigned managed identity on the virtual machine used for the build" },
+        { "text": "A build virtual machine that you deploy beforehand and keep between runs" },
+        { "text": "A host pool registration token that the build uses to publish the image" }
+      ],
+      "hint": {
+        "de": "Trenne, was du dem Dienst mitgeben musst, von dem, was er während eines Laufs selbst bereitstellt.",
+        "en": "Separate what you have to hand to the service from what it provisions itself during a run."
+      },
+      "explain": {
+        "correct": {
+          "de": "Du beschreibst den Build in einem Image Template, und für die Verteilung in die Gallery braucht der Dienst eine user-assigned managed identity mit passenden Rechten.",
+          "en": "You describe the build in an image template, and distributing to the gallery requires a user-assigned managed identity with suitable permissions."
+        },
+        "wrong": {
+          "de": "Richtig sind die user-assigned managed identity und das Image Template. Eine system-assigned identity auf der Build-VM ersetzt das nicht. Die Build-VM samt Netzwerk und Disk stellt der Dienst selbst bereit und löscht sie nach dem Lauf. Ein Registration Token gehört zum Beitritt von Session Hosts, nicht zum Image-Build.",
+          "en": "The right answers are the user-assigned managed identity and the image template. A system-assigned identity on the build VM doesn't replace that. The service deploys the build VM with its network and disk itself and deletes them after the run. A registration token is for session hosts joining a pool, not for building images."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/image-builder-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.host-update-behaviour",
+      "caseStudy": "az140.case.fabrikam",
+      "skill": "operations.resiliency",
+      "focus": ["host-updates", "case-studies"],
+      "type": "yesno",
+      "prompt": "You plan the monthly session host update for the second host pool, which also has the scaling plan assigned. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "Tools that administrators installed manually on the current session hosts are carried over to the updated hosts.", "answer": false },
+        { "text": "Autoscale should be disabled for the host pool while the update runs.", "answer": true },
+        { "text": "You can define how many session hosts may be unavailable at the same time during the update.", "answer": true }
+      ],
+      "hint": {
+        "de": "Denk daran, dass die VMs bei diesem Vorgang neu erstellt werden, und überlege, was das für Inhalte, Kapazität und andere Automatismen bedeutet.",
+        "en": "Remember that the VMs are recreated in this process, and consider what that means for their contents, capacity and other automation."
+      },
+      "explain": {
+        "correct": {
+          "de": "Während eines Updates sollte Autoscale deaktiviert sein, und über die Batch-Größe legst du fest, wie viele Hosts gleichzeitig ausfallen dürfen.",
+          "en": "Autoscale should be disabled during an update, and the batch size sets how many hosts may be unavailable at once."
+        },
+        "wrong": {
+          "de": "Manuell installierte Tools bleiben nicht erhalten: Die Hosts werden aus der Konfiguration neu erstellt. Solche Anpassungen gehören ins Image, in Intune oder Group Policy oder in das Custom Configuration Script. Das Abschalten von Autoscale und die begrenzte Batch-Größe treffen dagegen zu.",
+          "en": "Manually installed tools are not kept: hosts are recreated from the configuration. Put such changes into the image, Intune or Group Policy, or the custom configuration script. Disabling autoscale and limiting the batch size are correct."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.entra-vm-signin",
+      "caseStudy": "az140.case.fabrikam",
+      "skill": "security.identity",
+      "focus": ["azure-rbac", "case-studies"],
+      "type": "single",
+      "prompt": "Members of AVD-Office see their desktop in the first host pool but are not allowed to sign in to the session hosts. Which role should you assign to the group on the resource group that contains the session hosts?",
+      "options": [
+        { "text": "Virtual Machine User Login", "correct": true },
+        { "text": "Virtual Machine Administrator Login" },
+        { "text": "Desktop Virtualization User" },
+        { "text": "Virtual Machine Contributor" }
+      ],
+      "hint": {
+        "de": "Die Zuweisung zur Application Group ist schon da. Es fehlt die Berechtigung auf Ebene der VMs, und zwar ohne erhöhte Rechte im Betriebssystem.",
+        "en": "The application group assignment is already in place. What is missing is a permission at the VM level, without elevated rights inside the operating system."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei Microsoft Entra joined Hosts ohne session host configuration brauchen Benutzer zusätzlich die Rolle Virtual Machine User Login.",
+          "en": "For Microsoft Entra joined hosts without a session host configuration, users additionally need the Virtual Machine User Login role."
+        },
+        "wrong": {
+          "de": "Richtig ist Virtual Machine User Login. Virtual Machine Administrator Login würde lokale Adminrechte geben, was die Anforderungen ausschließen. Desktop Virtualization User regelt den Zugriff auf die Application Group, und Virtual Machine Contributor verwaltet VMs, ist aber nicht die Anmeldeberechtigung.",
+          "en": "The right role is Virtual Machine User Login. Virtual Machine Administrator Login would grant local admin rights, which the requirements rule out. Desktop Virtualization User governs access to the application group, and Virtual Machine Contributor manages VMs but is not the sign-in permission."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/azure-ad-joined-session-hosts"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.share-acl-role",
+      "caseStudy": "az140.case.fabrikam",
+      "skill": "infrastructure.storage",
+      "focus": ["file-shares", "case-studies"],
+      "type": "single",
+      "prompt": "Which Azure role should the storage administrators receive for the profile share so that they can meet the requirement for configuring permissions, without being given broader management rights?",
+      "options": [
+        { "text": "Storage File Data SMB Share Elevated Contributor", "correct": true },
+        { "text": "Storage File Data SMB Share Contributor" },
+        { "text": "Storage File Data SMB Share Reader" },
+        { "text": "Storage Account Contributor" }
+      ],
+      "hint": {
+        "de": "Unterscheide zwischen dem Verwalten der Azure-Ressource, dem Arbeiten mit Dateien und dem Ändern der Berechtigungen auf der Freigabe.",
+        "en": "Distinguish between managing the Azure resource, working with files and changing the permissions on the share."
+      },
+      "explain": {
+        "correct": {
+          "de": "Storage File Data SMB Share Elevated Contributor erlaubt es, Windows ACLs auch auf dem Root der Freigabe zu setzen, ohne den Storage Account Key zu verwenden.",
+          "en": "Storage File Data SMB Share Elevated Contributor allows setting Windows ACLs, including on the share root, without using the storage account key."
+        },
+        "wrong": {
+          "de": "Richtig ist Storage File Data SMB Share Elevated Contributor. Die Rolle Storage File Data SMB Share Contributor ist als Standard für Benutzer gedacht und reicht dafür nicht, Reader erlaubt nur Lesezugriff, und Storage Account Contributor ist eine breite Verwaltungsrolle für das Storage Account.",
+          "en": "The right role is Storage File Data SMB Share Elevated Contributor. Storage File Data SMB Share Contributor is meant as the default for users and isn't enough here, Reader gives read access, and Storage Account Contributor is a broad management role for the storage account."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/fslogix/how-to-configure-storage-permissions"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.shortpath-managed",
+      "caseStudy": "az140.case.fabrikam",
+      "skill": "infrastructure.networking",
+      "focus": ["rdp-transport", "case-studies"],
+      "type": "single",
+      "prompt": "What should you configure to meet the network requirement for the head office clients?",
+      "options": [
+        { "text": "An RDP Shortpath listener on the hosts, with inbound UDP 3390 allowed", "correct": true },
+        { "text": "A network security rule on the hosts, with inbound TCP 3389 allowed" },
+        { "text": "A network security rule on the hosts, with inbound UDP 3478 allowed" },
+        { "text": "A private endpoint for the host pool's connection sub-resource, with default settings" }
+      ],
+      "hint": {
+        "de": "Achte auf Protokoll, Richtung und darauf, welche Komponente die Verbindung auf dem Host annimmt, wenn kein Vermittlungsserver beteiligt sein soll.",
+        "en": "Pay attention to protocol, direction and which component accepts the connection on the host when no intermediary server should be involved."
+      },
+      "explain": {
+        "correct": {
+          "de": "Für managed networks wie ExpressRoute aktivierst du den UDP-Listener von RDP Shortpath auf den Session Hosts; der Standardport ist UDP 3390.",
+          "en": "For managed networks such as ExpressRoute you enable the RDP Shortpath UDP listener on the session hosts; the default port is UDP 3390."
+        },
+        "wrong": {
+          "de": "Richtig ist der RDP-Shortpath-Listener mit eingehendem UDP 3390. TCP 3389 ist klassisches RDP und liefert keinen Shortpath, UDP 3478 gehört zu STUN/TURN, und bei Private Link ist direktes UDP ohne zusätzliches Opt-in blockiert.",
+          "en": "The right answer is the RDP Shortpath listener with inbound UDP 3390. TCP 3389 is classic RDP and gives you no Shortpath, UDP 3478 belongs to STUN/TURN, and with Private Link direct UDP is blocked unless you opt in."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-shortpath",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-overview"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.autoscale-role",
+      "caseStudy": "az140.case.fabrikam",
+      "skill": "operations.monitoring",
+      "focus": ["autoscale", "case-studies"],
+      "type": "single",
+      "prompt": "Before you create the power management scaling plan, you must grant the Azure Virtual Desktop service principal permission to start and stop session hosts. Which assignment should you create?",
+      "options": [
+        { "text": "Desktop Virtualization Power On Off Contributor on the subscription", "correct": true },
+        { "text": "Desktop Virtualization Power On Off Contributor on the hosts' resource group" },
+        { "text": "Desktop Virtualization Contributor on the resource group of the host pool" },
+        { "text": "Virtual Machine Contributor on the resource group of the session hosts" }
+      ],
+      "hint": {
+        "de": "Prüfe sowohl, wie eng die Rolle zur Aufgabe passt, als auch, auf welcher Ebene die Funktion die Berechtigung laut Dokumentation erwartet.",
+        "en": "Check both how closely the role fits the task and at which level the feature expects the permission according to the documentation."
+      },
+      "explain": {
+        "correct": {
+          "de": "Autoscale braucht die Rolle Desktop Virtualization Power On Off Contributor mit der Subscription als Scope.",
+          "en": "Autoscale needs the Desktop Virtualization Power On Off Contributor role with the subscription as its scope."
+        },
+        "wrong": {
+          "de": "Richtig ist Desktop Virtualization Power On Off Contributor auf der Subscription. Die Falle ist der kleinere Scope: Auf einer Resource Group funktioniert Autoscale nicht richtig, obwohl das nach Least Privilege klingt. Die anderen Rollen sind nicht die für Autoscale vorgesehene Rolle.",
+          "en": "The right assignment is Desktop Virtualization Power On Off Contributor on the subscription. The trap is the narrower scope: on a resource group, autoscale doesn't work properly, even though it sounds like least privilege. The other roles are not the one intended for autoscale."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-scaling-plan"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.clerk-load-balancing",
+      "caseStudy": "az140.case.northwind",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["pool-architecture"],
+      "type": "single",
+      "prompt": "Which load-balancing configuration should you use for the clerks' host pool to meet the cost requirement?",
+      "options": [
+        { "text": "Depth-first with a max session limit sized to the VM", "correct": true },
+        { "text": "Breadth-first with a max session limit sized to the VM" },
+        { "text": "Breadth-first with the default max session limit" },
+        { "text": "Personal assignment with automatic desktop allocation" }
+      ],
+      "hint": {
+        "de": "Überlege, wie neue Sitzungen verteilt werden müssen, damit möglichst viele VMs unbenutzt bleiben.",
+        "en": "Think about how new sessions must be distributed so that as many VMs as possible stay unused."
+      },
+      "explain": {
+        "correct": {
+          "de": "Depth-first füllt zuerst den Session Host mit den meisten Sitzungen bis zum Max session limit. So bleiben weitere Hosts frei und müssen nicht laufen.",
+          "en": "Depth-first fills the session host with the most sessions up to the max session limit first, so other hosts stay empty and don't need to run."
+        },
+        "wrong": {
+          "de": "Richtig ist Depth-first mit passendem Max session limit. Breadth-first verteilt neue Sitzungen auf die weniger belasteten Hosts, egal welches Limit du setzt. Personal assignment ordnet jedem User eine eigene VM zu und ist für ein pooled Host Pool kein Load Balancing.",
+          "en": "The answer is depth-first with a suitable max session limit. Breadth-first spreads new sessions across the less loaded hosts whatever limit you set. Personal assignment gives each user their own VM and isn't load balancing for a pooled host pool."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/host-pool-load-balancing"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.engineer-direct-assignment",
+      "caseStudy": "az140.case.northwind",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["pool-architecture", "personal-assignment"],
+      "type": "multi",
+      "prompt": "You set the engineers' host pool to the direct assignment type. Which TWO assignments does each engineer need to reach the machine chosen by the manager?",
+      "options": [
+        { "text": "An assignment of the user to the host pool through its application group", "correct": true },
+        { "text": "An assignment of the user to the chosen session host", "correct": true },
+        { "text": "An assignment of the user to a depth-first load-balancing rule" },
+        { "text": "An assignment of the Virtual Machine Contributor role on the chosen VM" },
+        { "text": "An assignment of the user to a scaling plan for the host pool" }
+      ],
+      "hint": {
+        "de": "Ein User muss den Pool nutzen dürfen und es muss festgelegt sein, welche Maschine ihm gehört.",
+        "en": "A user must be allowed to use the pool, and it must be defined which machine belongs to them."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei Direct assignment weist du den User dem Host Pool zu und zusätzlich einem konkreten Session Host. Fehlt die zweite Zuweisung, sieht er \"No resources available\".",
+          "en": "With direct assignment you assign the user to the host pool and also to a specific session host. Without the second assignment they see \"No resources available\"."
+        },
+        "wrong": {
+          "de": "Richtig sind die Zuweisung zum Host Pool und zum gewählten Session Host. Load Balancing gilt nur für pooled Pools, eine Azure-Rolle auf der VM gibt Verwaltungsrechte statt eines Desktops, und ein Scaling Plan steuert Betriebszeiten.",
+          "en": "The answer is the assignment to the host pool and to the chosen session host. Load balancing applies to pooled pools, an Azure role on the VM grants management rights rather than a desktop, and a scaling plan controls running times."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/host-pool-load-balancing"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.retailer-licensing",
+      "caseStudy": "az140.case.northwind",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["licensing-model"],
+      "type": "yesno",
+      "prompt": "You plan licensing for the retailer employees. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "Northwind should enroll the Azure subscription in per-user access pricing for these users.", "answer": true },
+        { "text": "Per-user access pricing for these users includes Microsoft Office licenses.", "answer": false },
+        { "text": "Per-user access pricing could be used if the retailers' host pool ran Windows Server.", "answer": false }
+      ],
+      "hint": {
+        "de": "Prüfe, für welchen Nutzungszweck, welche Produkte und welche Betriebssysteme das Angebot für Externe gilt.",
+        "en": "Check which purpose, which products and which operating systems the offer for external people covers."
+      },
+      "explain": {
+        "correct": {
+          "de": "Zahlende externe Kunden sind External commercial purposes. Dafür enrollst du die Subscription in per-user access pricing. Das deckt Azure Virtual Desktop und FSLogix ab, aber kein Office, und gilt nicht für Windows Server.",
+          "en": "Paying outside customers are external commercial purposes, so you enroll the subscription in per-user access pricing. It covers Azure Virtual Desktop and FSLogix but not Office, and isn't available for Windows Server."
+        },
+        "wrong": {
+          "de": "Richtig: Enrollment ist nötig, Office ist nicht enthalten, und für Windows Server gibt es per-user access pricing nicht. Die Falle ist, den Preis für Externe als Komplettpaket zu sehen.",
+          "en": "Correct: enrollment is needed, Office isn't included, and per-user access pricing isn't available for Windows Server. The trap is treating the external price as an all-in bundle."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/licensing"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.depth-first-limit",
+      "caseStudy": "az140.case.northwind",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["sizing", "pool-architecture"],
+      "type": "yesno",
+      "prompt": "A max session limit is set on the clerks' pooled host pool. For each statement about operating it, select Yes if it is correct.",
+      "statements": [
+        { "text": "If you lower the max session limit, sessions above the new limit on a host are disconnected.", "answer": false },
+        { "text": "A clerk with an existing session on a host in drain mode can be reconnected to that host.", "answer": true },
+        { "text": "When each host has reached the limit, you need to raise the limit or add session hosts to take more sessions.", "answer": true }
+      ],
+      "hint": {
+        "de": "Unterscheide zwischen neuen Verbindungen und Sitzungen, die bereits bestehen.",
+        "en": "Distinguish between new connections and sessions that already exist."
+      },
+      "explain": {
+        "correct": {
+          "de": "Ein niedrigeres Max session limit lässt bestehende Sitzungen unberührt. Drain mode hält neue User fern, leitet aber User mit bestehender Sitzung weiter dorthin. Sind alle Hosts voll, brauchst du ein höheres Limit oder mehr Hosts.",
+          "en": "A lower max session limit doesn't affect existing sessions. Drain mode keeps new users away but still redirects users with an existing session. When all hosts are full, you need a higher limit or more hosts."
+        },
+        "wrong": {
+          "de": "Richtig: Das Senken trennt keine Sitzungen, Reconnect auf einen Host in Drain mode geht, und bei vollen Hosts musst du Limit oder Kapazität erhöhen. Die Falle ist, Limit und Drain mode als Mittel zum Abmelden zu verstehen.",
+          "en": "Correct: lowering the limit disconnects nobody, reconnecting to a draining host works, and full hosts require a higher limit or more capacity. The trap is treating the limit and drain mode as ways to remove sessions."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/host-pool-load-balancing"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.finance-capture-block",
+      "caseStudy": "az140.case.northwind",
+      "skill": "security.protection",
+      "focus": ["security-protection"],
+      "type": "single",
+      "prompt": "What should you configure on the finance session hosts to meet the screen capture requirement?",
+      "options": [
+        { "text": "The screen capture protection setting that blocks on client and server", "correct": true },
+        { "text": "The screen capture protection setting that blocks capture on the client" },
+        { "text": "The watermarking setting with the Connection ID as embedded content" },
+        { "text": "A host pool RDP property that disables clipboard redirection" }
+      ],
+      "hint": {
+        "de": "Achte darauf, von wo aus die Aufnahme laut Anforderung auch versucht werden kann.",
+        "en": "Pay attention to where, according to the requirement, a capture attempt can also come from."
+      },
+      "explain": {
+        "correct": {
+          "de": "\"Block screen capture on client and server\" verhindert Aufnahmen vom lokalen Gerät und auch durch Tools und Dienste innerhalb der VM. Du setzt es per Intune oder Group Policy auf den Session Hosts.",
+          "en": "\"Block screen capture on client and server\" prevents capture from the local device and also by tools and services inside the VM. You set it with Intune or Group Policy on the session hosts."
+        },
+        "wrong": {
+          "de": "Richtig ist die Variante für Client und Server. \"Block screen capture on client\" schützt nur gegen Aufnahmen vom lokalen Gerät. Watermarking hilft beim Nachverfolgen, blockiert aber nichts, und Clipboard redirection betrifft Kopieren, nicht Bildschirmaufnahmen.",
+          "en": "The answer is the client and server variant. \"Block screen capture on client\" protects against capture from the local device. Watermarking helps tracing but blocks nothing, and clipboard redirection concerns copying, not screen capture."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/screen-capture-protection"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.photo-watermark",
+      "caseStudy": "az140.case.northwind",
+      "skill": "security.protection",
+      "focus": ["security-protection"],
+      "type": "yesno",
+      "prompt": "To meet the photo tracing requirement, you plan to enable watermarking on the finance session hosts. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "The security team can look up the Connection ID from the QR code in Log Analytics.", "answer": true },
+        { "text": "A RemoteApp published from these session hosts shows the same watermark as the full desktop.", "answer": false },
+        { "text": "Users connecting with a client that does not support watermarking get a session without the QR code.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überlege, in welchen Verbindungsarten das Wasserzeichen erscheint und was bei ungeeigneten Clients passiert.",
+        "en": "Consider in which connection types the mark appears and what happens with unsuitable clients."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der QR-Code enthält standardmäßig die Connection ID, die du in AVD Insights oder über WVDConnections in Log Analytics findest. Watermarking gilt für Remote Desktops, nicht für RemoteApp. Nicht unterstützte Clients können sich nicht verbinden.",
+          "en": "The QR code contains the Connection ID by default, which you can find in AVD Insights or through WVDConnections in Log Analytics. Watermarking applies to remote desktops, not RemoteApp. Unsupported clients can't connect."
+        },
+        "wrong": {
+          "de": "Richtig: Nur die Suche in Log Analytics stimmt. RemoteApp-Verbindungen sind erlaubt, aber ohne Wasserzeichen, und ein nicht unterstützter Client wird abgewiesen, statt eine ungeschützte Sitzung zu bekommen.",
+          "en": "Correct: only the Log Analytics lookup is true. RemoteApp connections are allowed but carry no watermark, and an unsupported client is refused rather than given an unmarked session."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/watermarking"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.appattach-share-access",
+      "caseStudy": "az140.case.northwind",
+      "skill": "environments.apps",
+      "focus": ["app-attach"],
+      "type": "single",
+      "prompt": "You use app attach for the MSIX tool. Which identities need read access to the package share and its files?",
+      "options": [
+        { "text": "The computer objects of the session hosts", "correct": true },
+        { "text": "The user accounts of the selected clerks" },
+        { "text": "The managed identity of the Azure Compute Gallery" },
+        { "text": "The accounts of the Azure Virtual Desktop administrators" }
+      ],
+      "hint": {
+        "de": "Überlege, wer das Paket-Image technisch vom SMB-Share einbindet.",
+        "en": "Think about what technically mounts the package image from the SMB share."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Session Hosts mounten die Images vom SMB-Share, daher brauchen ihre Computerobjekte Lesezugriff. Bei Azure Files mit AD DS sind das Storage File Data SMB Share Reader plus NTFS-Rechte.",
+          "en": "The session hosts mount the images from the SMB share, so their computer objects need read access. With Azure Files and AD DS that means Storage File Data SMB Share Reader plus NTFS permissions."
+        },
+        "wrong": {
+          "de": "Richtig sind die Computerobjekte der Session Hosts. Die Clerks bekommen die Anwendung zugewiesen, mounten das Share aber nicht mit ihren eigenen Rechten. Das ist die Falle, wenn du an FSLogix-Profile denkst. Gallery und Admins sind am Einbinden nicht beteiligt.",
+          "en": "The answer is the session host computer objects. The clerks get the application assigned but don't mount the share with their own permissions, which is the trap if you think of FSLogix profiles. The gallery and administrators aren't involved in mounting."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/app-attach-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.startvm-role",
+      "caseStudy": "az140.case.litware",
+      "skill": "environments.experience",
+      "focus": ["start-vm-on-connect", "case-studies"],
+      "type": "single",
+      "prompt": "Which role should you assign to the Azure Virtual Desktop service principal, at a scope that contains the claims host pool and its session hosts, so that the planned overnight change works?",
+      "options": [
+        { "text": "Desktop Virtualization Power On Contributor", "correct": true },
+        { "text": "Desktop Virtualization Power On Off Contributor" },
+        { "text": "Desktop Virtualization Host Pool Contributor" },
+        { "text": "Virtual Machine Contributor" }
+      ],
+      "hint": {
+        "de": "Überlege, welche Aktion der Dienst bei einer Anmeldung wirklich ausführen muss, und vergib nicht mehr als das.",
+        "en": "Think about which action the service really has to perform at sign-in, and grant no more than that."
+      },
+      "explain": {
+        "correct": {
+          "de": "Start VM on Connect braucht für den Service Principal die Rolle Desktop Virtualization Power On Contributor in einem Scope, der Host Pool und VMs enthält.",
+          "en": "Start VM on Connect needs the Desktop Virtualization Power On Contributor role for the service principal at a scope that contains the host pool and VMs."
+        },
+        "wrong": {
+          "de": "Richtig ist Desktop Virtualization Power On Contributor. Power On Off Contributor erlaubt auch das Ausschalten und ist hier mehr als nötig. Host Pool Contributor braucht das Konto, das das Feature konfiguriert, und Virtual Machine Contributor ist viel zu weit gefasst.",
+          "en": "The answer is Desktop Virtualization Power On Contributor. Power On Off Contributor also covers turning machines off, which is more than needed. Host Pool Contributor is what the account configuring the feature needs, and Virtual Machine Contributor is far too broad."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/start-virtual-machine-connect"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.startvm-pooled-behaviour",
+      "caseStudy": "az140.case.litware",
+      "skill": "environments.experience",
+      "focus": ["start-vm-on-connect", "case-studies"],
+      "type": "yesno",
+      "prompt": "You enable Start VM on Connect on the claims host pool. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "If no session host in the pool is running, a user's connection attempt through Azure Virtual Desktop can start one.", "answer": true },
+        { "text": "A user who connects to a deallocated session host directly by its IP address causes that virtual machine to start.", "answer": false },
+        { "text": "When many users connect while the hosts are deallocated, the feature can start several virtual machines within the same minute.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überlege, welcher Weg überhaupt über den Dienst läuft und wie vorsichtig der Dienst beim Hochfahren in einem gepoolten Host Pool vorgeht.",
+        "en": "Think about which connection path goes through the service at all, and how cautiously the service powers up machines in a pooled host pool."
+      },
+      "explain": {
+        "correct": {
+          "de": "In gepoolten Host Pools startet das Feature eine VM, wenn keine läuft, und höchstens eine alle fünf Minuten. Weitere folgen erst, wenn die erste ihr Session Limit erreicht.",
+          "en": "In pooled host pools the feature starts a VM when none is on, at most one every five minutes. More follow only when the first reaches its session limit."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass ein Verbindungsversuch über Azure Virtual Desktop einen Host starten kann. Eine direkte Verbindung per IP oder Name startet keine VM. Mehrere Starts in derselben Minute gibt es nicht; andere Anmeldungen in diesem Fenster können \"No resources available\" bekommen.",
+          "en": "The correct point is that a connection attempt through Azure Virtual Desktop can start a host. A direct connection by IP or name doesn't start a VM. Several starts in the same minute don't happen; other sign-ins in that window can get \"No resources available\"."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/start-virtual-machine-connect"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.clipboard-conflict",
+      "caseStudy": "az140.case.litware",
+      "skill": "environments.experience",
+      "focus": ["redirection", "case-studies"],
+      "type": "single",
+      "prompt": "In the appraisers' host pool, you set the RDP property so that the local clipboard is available in the remote session. After reconnecting, appraisers still can't paste. What is a likely cause?",
+      "options": [
+        { "text": "A policy on the session hosts has Do not allow Clipboard redirection enabled", "correct": true },
+        { "text": "A policy on the session hosts has Do not allow Clipboard redirection disabled" },
+        { "text": "The default of a newly created host pool takes precedence over your RDP property" },
+        { "text": "The clipboard RDP property takes effect when set on the application group instead" }
+      ],
+      "hint": {
+        "de": "Mehrere Stellen können dieselbe Umleitung steuern. Überlege, welches Ergebnis entsteht, wenn sie sich widersprechen.",
+        "en": "Several places can control the same redirection. Think about the result when they disagree."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei Widersprüchen zwischen Host-Pool-Einstellung und Intune oder Group Policy gilt die restriktivste. Eine aktivierte Richtlinie Do not allow Clipboard redirection blockiert also.",
+          "en": "When the host pool setting and Intune or Group Policy disagree, the most restrictive one applies. An enabled Do not allow Clipboard redirection policy therefore blocks it."
+        },
+        "wrong": {
+          "de": "Richtig ist die aktivierte Richtlinie auf den Session Hosts. Steht sie auf Disabled, erlaubt sie die Umleitung. Der Standard neuer Host Pools (Clipboard aus) wird durch deine geänderte Property ersetzt, und gesetzt wird sie am Host Pool, nicht an der Application Group.",
+          "en": "The answer is the enabled policy on the session hosts. Set to Disabled, it allows redirection. The default of new host pools (clipboard off) is replaced by the property you changed, and the property is set on the host pool, not the application group."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-clipboard"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.teams-optimization-setup",
+      "caseStudy": "az140.case.litware",
+      "skill": "environments.apps",
+      "focus": ["teams", "case-studies"],
+      "type": "multi",
+      "prompt": "You prepare the image for the claims session hosts to meet the Teams requirement. Which TWO actions follow Microsoft's setup guidance?",
+      "options": [
+        { "text": "Set the IsWVDEnvironment value under the Teams registry key to 1", "correct": true },
+        { "text": "Install Teams per-machine on the pooled session hosts", "correct": true },
+        { "text": "Let each user install Teams into their profile at first sign-in" },
+        { "text": "Build the image from a Windows Enterprise N edition" },
+        { "text": "Install the WebRTC Redirector Service on users' local devices instead of the hosts" }
+      ],
+      "hint": {
+        "de": "Überlege, was auf den Session Hosts selbst vorbereitet sein muss, wenn sich viele Benutzer dieselben Maschinen teilen.",
+        "en": "Think about what has to be prepared on the session hosts themselves when many users share them."
+      },
+      "explain": {
+        "correct": {
+          "de": "Auf den Session Hosts setzt du IsWVDEnvironment auf 1, und in gepoolten Host Pools muss Teams per-machine installiert sein.",
+          "en": "On the session hosts you set IsWVDEnvironment to 1, and pooled host pools require Teams installed per-machine."
+        },
+        "wrong": {
+          "de": "Richtig sind der Registry-Wert IsWVDEnvironment und die Installation per-machine. Eine Installation pro Benutzerprofil passt nicht zu gepoolten Hosts, N-Editionen werden nicht unterstützt, und der WebRTC Redirector Service gehört auf die Session Hosts.",
+          "en": "The answers are the IsWVDEnvironment registry value and the per-machine installation. A per-profile installation doesn't suit pooled hosts, N editions aren't supported, and the WebRTC Redirector Service belongs on the session hosts."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/teams-on-avd"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.fslogix.redirections-xml",
+      "caseStudy": "az140.case.litware",
+      "skill": "environments.fslogix",
+      "focus": ["profile-container", "case-studies"],
+      "type": "single",
+      "prompt": "What should you do to meet the requirement for the Teams cache folders?",
+      "options": [
+        { "text": "Put a redirections.xml file on a share and set RedirXMLSourceFolder to that folder", "correct": true },
+        { "text": "Use Group Policy folder redirection to move the cache folders to a file share" },
+        { "text": "Create an App Masking rule set that hides the cache folders from claims handlers" },
+        { "text": "Add an ODFC container and keep the cache folders in it next to the profile" }
+      ],
+      "hint": {
+        "de": "Achte auf beide Bedingungen: Die Daten sollen nicht im Container landen und auch nicht an einen anderen Ort im Netzwerk wandern.",
+        "en": "Watch both conditions: the data should not end up in the container, and it should not move to another network location either."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit redirections.xml schließt du Teile des Profils vom FSLogix Container aus. RedirXMLSourceFolder zeigt auf den Ordner der Datei; Benutzer brauchen dort Leserechte.",
+          "en": "A redirections.xml file excludes parts of the profile from the FSLogix container. RedirXMLSourceFolder points to the folder holding the file, and users need read access there."
+        },
+        "wrong": {
+          "de": "Richtig ist redirections.xml mit RedirXMLSourceFolder. Folder redirection und ein ODFC Container speichern die Daten nur woanders im Netzwerk. App Masking steuert die Sichtbarkeit, nicht was im Profile Container gespeichert wird.",
+          "en": "The answer is redirections.xml with RedirXMLSourceFolder. Folder redirection and an ODFC container merely store the data elsewhere on the network. App Masking controls visibility, not what is stored in the profile container."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/fslogix/tutorial-redirections-xml"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.publish-remoteapp-role",
+      "caseStudy": "az140.case.litware",
+      "skill": "environments.apps",
+      "focus": ["app-groups", "case-studies"],
+      "type": "single",
+      "prompt": "Which role should the application team receive on the resource group so that its members can publish the individual applications?",
+      "options": [
+        { "text": "Desktop Virtualization Application Group Contributor", "correct": true },
+        { "text": "Desktop Virtualization Host Pool Contributor" },
+        { "text": "Desktop Virtualization Workspace Contributor" },
+        { "text": "Desktop Virtualization User" }
+      ],
+      "hint": {
+        "de": "Überlege, welches Azure Virtual Desktop-Objekt beim Veröffentlichen tatsächlich geändert wird.",
+        "en": "Think about which Azure Virtual Desktop object actually changes when something is published."
+      },
+      "explain": {
+        "correct": {
+          "de": "Zum Veröffentlichen von Anwendungen brauchst du Desktop Virtualization Application Group Contributor auf der Resource Group oder Subscription.",
+          "en": "Publishing applications requires Desktop Virtualization Application Group Contributor on the resource group or subscription."
+        },
+        "wrong": {
+          "de": "Richtig ist Desktop Virtualization Application Group Contributor, weil RemoteApps in einer Application Group veröffentlicht werden. Die Rollen für Host Pool und Workspace verwalten andere Objekte, und Desktop Virtualization User dient der Nutzung.",
+          "en": "The answer is Desktop Virtualization Application Group Contributor, because RemoteApps are published in an application group. The host pool and workspace roles manage other objects, and Desktop Virtualization User is for using resources."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/publish-applications-stream-remoteapp"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.preferred-group-type",
+      "caseStudy": "az140.case.litware",
+      "skill": "environments.apps",
+      "focus": ["app-groups", "case-studies"],
+      "type": "single",
+      "prompt": "The application team adds a RemoteApp application group to the claims host pool and assigns the claims handlers, who keep their desktop assignment. The handlers still see the desktop but not the RemoteApps. What explains this?",
+      "options": [
+        { "text": "The preferred application group type of the host pool is Desktop", "correct": true },
+        { "text": "The RemoteApp group needs to be registered in a second workspace" },
+        { "text": "The handlers need the Virtual Machine User Login role on the new group" },
+        { "text": "The session hosts need to be restarted before the feed lists RemoteApps" }
+      ],
+      "hint": {
+        "de": "Beide Zuweisungen stammen aus demselben Host Pool. Suche nach einer Einstellung, die zwischen ihnen entscheidet.",
+        "en": "Both assignments come from the same host pool. Look for a setting that decides between them."
+      },
+      "explain": {
+        "correct": {
+          "de": "Wer Desktop- und RemoteApp-Gruppen aus demselben Host Pool hat, bekommt nur die Art, die der preferred application group type des Host Pools vorgibt.",
+          "en": "Users with both desktop and RemoteApp groups from one host pool only get the type set by the host pool's preferred application group type."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass der preferred application group type auf Desktop steht. Ein zweiter Workspace ändert daran nichts, Virtual Machine User Login regelt die Anmeldung an VMs, und ein Neustart der Hosts hebt die Vorgabe nicht auf.",
+          "en": "The answer is that the preferred application group type is Desktop. A second workspace doesn't change that, Virtual Machine User Login governs signing in to VMs, and restarting the hosts doesn't lift the preference."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/publish-applications-stream-remoteapp"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.onedrive-nonpersistent",
+      "caseStudy": "az140.case.litware",
+      "skill": "environments.apps",
+      "focus": ["onedrive", "case-studies"],
+      "type": "yesno",
+      "prompt": "You plan OneDrive on the claims session hosts. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "The OneDrive sync app should be installed per machine on these session hosts.", "answer": true },
+        { "text": "Using the sync app with FSLogix on these non-persistent desktops is a supported scenario for the claims handlers.", "answer": true },
+        { "text": "The sync app supports several simultaneously running instances of the same FSLogix container.", "answer": false }
+      ],
+      "hint": {
+        "de": "Denke an nicht persistente Desktops: Wo liegt die Installation, was hält die Benutzerdaten, und wie oft darf dieser Datenspeicher gleichzeitig aktiv sein?",
+        "en": "Think about non-persistent desktops: where the installation lives, what holds the user data, and how often that data store may be active at once."
+      },
+      "explain": {
+        "correct": {
+          "de": "Nicht persistente AVD-Desktops mit FSLogix und Microsoft 365-Abo werden unterstützt. Die Sync App muss dort per machine installiert sein.",
+          "en": "Non-persistent AVD desktops with FSLogix and a Microsoft 365 subscription are supported. The sync app must be installed per machine there."
+        },
+        "wrong": {
+          "de": "Richtig sind die Installation per machine und die Unterstützung mit FSLogix. Mehrere gleichzeitige Instanzen desselben Containers unterstützt die Sync App nicht.",
+          "en": "The correct statements are the per-machine installation and the support with FSLogix. The sync app doesn't support multiple simultaneous instances of the same container."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/sharepoint/sync-vdi-support"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.registration-waves",
+      "caseStudy": "az140.case.adatum",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["automation", "case-studies"],
+      "type": "yesno",
+      "prompt": "The operations team plans the three weekly waves of new session hosts. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "One registration key with an expiration time 25 days ahead can serve the three waves.", "answer": true },
+        { "text": "A VM built by the team's scripts needs the Azure Virtual Desktop Agent and Agent Boot Loader, installed with the registration token.", "answer": true },
+        { "text": "A registered spare host that stays powered off for four months can be started and put into service with its existing machine token.", "answer": false }
+      ],
+      "hint": {
+        "de": "Unterscheide zwischen dem, was ein Host zum Beitreten braucht, und dem, was ihn danach dauerhaft mit dem Dienst verbunden hält. Beides hat eine Laufzeit.",
+        "en": "Separate what a host needs in order to join from what keeps it connected to the service afterwards. Both have a lifetime."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Gültigkeit eines Registration Keys legst du selbst fest, bis zu 27 Tage. VMs, die außerhalb des Dienstes entstehen, bekommen Agent und Boot Loader mit diesem Token.",
+          "en": "You choose how long a registration key is valid, up to 27 days. VMs created outside the service get the agent and boot loader installed with that token."
+        },
+        "wrong": {
+          "de": "Richtig sind der Key mit 25 Tagen Laufzeit und die Installation von Agent und Agent Boot Loader mit dem Token. Die Falle ist der ausgeschaltete Reservehost: Nach mehr als 90 Tagen ohne Start läuft sein Machine Token ab. Er sollte mindestens alle 90 Tage für 20 Minuten laufen.",
+          "en": "The correct statements are the key valid for 25 days and the installation of the agent and Agent Boot Loader with the token. The trap is the powered-off spare: after more than 90 days without running, its machine token expires. It should run for at least 20 minutes every 90 days."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/add-session-hosts-host-pool"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.script-vm-license",
+      "caseStudy": "az140.case.adatum",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["license-config", "case-studies"],
+      "type": "single",
+      "prompt": "A check of the first wave shows that the license type of the script-built VMs is blank. What should the team do to meet the licensing requirement?",
+      "options": [
+        { "text": "Set the license type of each VM to Windows_Client and update the VM", "correct": true },
+        { "text": "Set the license type of each VM to Windows_Server to use Azure Hybrid Benefit" },
+        { "text": "Deploy an RDS license server and point each new session host to it" },
+        { "text": "Generate a new registration key and register each VM to the host pool again" }
+      ],
+      "hint": {
+        "de": "Achte darauf, welches Betriebssystem die Hosts verwenden und auf welchem Weg sie erstellt wurden. Die Lizenz ist eine Eigenschaft der Azure-Ressource.",
+        "en": "Look at which operating system the hosts run and how they were created. Licensing is a property of the Azure resource."
+      },
+      "explain": {
+        "correct": {
+          "de": "Hosts, die nicht über das Portal oder das Microsoft ARM Template entstehen, bekommen die Lizenz nicht automatisch. Bei Windows-Client-VMs setzt du LicenseType auf Windows_Client und führst Update-AzVM aus.",
+          "en": "Hosts that aren't created through the portal or Microsoft's ARM template don't get the license automatically. For Windows client VMs you set LicenseType to Windows_Client and run Update-AzVM."
+        },
+        "wrong": {
+          "de": "Richtig ist, den License Type auf Windows_Client zu setzen und die VM zu aktualisieren. Windows_Server und ein RDS License Server gehören zu Windows-Server-Hosts, hier läuft aber Windows 11 Enterprise multi-session. Eine erneute Registrierung ändert nichts an der Lizenz der VM.",
+          "en": "The right action is to set the license type to Windows_Client and update the VM. Windows_Server and an RDS license server belong to Windows Server hosts, but these run Windows 11 Enterprise multi-session. Registering again doesn't change the VM's license."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/apply-windows-license"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.firewall-scale-in",
+      "caseStudy": "az140.case.adatum",
+      "skill": "infrastructure.networking",
+      "focus": ["host-network-design", "network-troubleshooting", "case-studies"],
+      "type": "single",
+      "prompt": "Dispatchers report that their sessions disconnect whenever Azure Firewall scales in. What should you change to meet the requirement?",
+      "options": [
+        { "text": "Add a route for the WindowsVirtualDesktop service tag with next hop type Internet", "correct": true },
+        { "text": "Enable TLS inspection for the session host traffic in the firewall policy" },
+        { "text": "Enable DNS Proxy in the firewall policy and point the virtual network to it" },
+        { "text": "Add a route for the session host subnet prefix with next hop type Virtual network" }
+      ],
+      "hint": {
+        "de": "Frage dich, welchen Weg die Verbindungen der Hosts nehmen und ob sie überhaupt durch das Gerät laufen müssen, dessen Instanzen sich ändern.",
+        "en": "Ask which path the hosts' connections take and whether they need to pass through the device whose instances change."
+      },
+      "explain": {
+        "correct": {
+          "de": "Beim Forced Routing über die Firewall können Scale-ins Verbindungen trennen. Eine spezifischere Route für den Service Tag WindowsVirtualDesktop mit Next Hop Internet führt diesen Verkehr an der Firewall vorbei.",
+          "en": "With forced routing through the firewall, scale-ins can drop connections. A more specific route for the WindowsVirtualDesktop service tag with next hop Internet sends that traffic around the firewall."
+        },
+        "wrong": {
+          "de": "Richtig ist die Route für den Service Tag WindowsVirtualDesktop mit Next Hop Internet. TLS Inspection soll bei Azure Virtual Desktop nicht verwendet werden. DNS Proxy braucht man für FQDNs in Network Rules, ändert aber nichts am Weg der Sitzungen. Eine Route für das eigene Subnetz betrifft den Verkehr zum Dienst nicht.",
+          "en": "The right change is the route for the WindowsVirtualDesktop service tag with next hop Internet. TLS inspection shouldn't be used with Azure Virtual Desktop. DNS Proxy is needed for FQDNs in network rules but doesn't change the path of sessions. A route for the local subnet doesn't affect traffic to the service."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/firewall/protect-azure-virtual-desktop"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.mfa-target-apps",
+      "caseStudy": "az140.case.adatum",
+      "skill": "security.identity",
+      "focus": ["conditional-access", "entra-sso", "case-studies"],
+      "type": "multi",
+      "prompt": "Which TWO target resources should you include in the Conditional Access configuration that enforces multifactor authentication for Adatum's remote sessions?",
+      "options": [
+        { "text": "Azure Virtual Desktop", "correct": true },
+        { "text": "Windows Cloud Login", "correct": true },
+        { "text": "Azure Virtual Desktop Azure Resource Manager Provider" },
+        { "text": "Windows Azure Service Management API" },
+        { "text": "Microsoft Azure Windows Virtual Machine Sign-in" }
+      ],
+      "hint": {
+        "de": "Verfolge die Verbindung: Zuerst meldet man sich beim Dienst an, danach an der Sitzung selbst. Beachte, wie Adatum die zweite Anmeldung eingerichtet hat.",
+        "en": "Follow the connection: first a user authenticates to the service, then to the session itself. Note how Adatum set up that second sign-in."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die App Azure Virtual Desktop deckt den Zugriff auf den Dienst ab. Weil Single Sign-On aktiviert ist, gehört zusätzlich Windows Cloud Login in die Konfiguration, denn darüber läuft die Anmeldung an der Sitzung.",
+          "en": "The Azure Virtual Desktop app covers access to the service. Because single sign-on is enabled, Windows Cloud Login also belongs in the configuration, since the session sign-in goes through it."
+        },
+        "wrong": {
+          "de": "Richtig sind Azure Virtual Desktop und Windows Cloud Login. Den Azure Virtual Desktop Azure Resource Manager Provider sollst du laut Doku nicht auswählen, obwohl der Name passend klingt. Die Service Management API schützt die Azure-Verwaltung, und die VM Sign-in App ist nicht die App für die Anmeldung mit Single Sign-On.",
+          "en": "The correct resources are Azure Virtual Desktop and Windows Cloud Login. The documentation says not to select the Azure Virtual Desktop Azure Resource Manager Provider, even though its name sounds fitting. The Service Management API protects Azure management, and the VM sign-in app isn't the one used for sign-in with single sign-on."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-mfa"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.insights-reader-roles",
+      "caseStudy": "az140.case.adatum",
+      "skill": "operations.monitoring",
+      "focus": ["insights", "case-studies"],
+      "type": "single",
+      "prompt": "Which role assignments should the support team receive to meet the Insights requirement?",
+      "options": [
+        { "text": "Desktop Virtualization Reader on the resource group and Log Analytics Reader on the workspace", "correct": true },
+        { "text": "Desktop Virtualization Contributor on the resource group and Log Analytics Contributor on the workspace" },
+        { "text": "Desktop Virtualization Host Pool Reader on the host pool and Log Analytics Reader on the workspace" },
+        { "text": "Desktop Virtualization User Session Operator on the resource group and Monitoring Reader on the host pool" }
+      ],
+      "hint": {
+        "de": "Die Ansicht kombiniert Informationen über die Ressourcen des Dienstes mit gesammelten Protokolldaten. Für beides braucht es Zugriff, aber keine Änderungsrechte.",
+        "en": "The view combines information about the service's resources with collected log data. Both need access, but no rights to change anything."
+      },
+      "explain": {
+        "correct": {
+          "de": "Zum Anzeigen von Insights brauchst du Desktop Virtualization Reader auf Ressourcengruppe oder Subscription mit Host Pools, Workspaces und Session Hosts sowie Log Analytics Reader auf dem Log Analytics Workspace.",
+          "en": "Viewing Insights needs Desktop Virtualization Reader on the resource group or subscription containing host pools, workspaces and session hosts, plus Log Analytics Reader on the Log Analytics workspace."
+        },
+        "wrong": {
+          "de": "Richtig sind Desktop Virtualization Reader auf der Ressourcengruppe und Log Analytics Reader auf dem Workspace. Die Contributor-Rollen erlauben Änderungen, die niemand braucht. Host Pool Reader auf dem Host Pool erfasst Workspaces und Session Hosts nicht, und der User Session Operator ist für die Verwaltung von Benutzersitzungen gedacht und gibt keinen Zugriff auf die Protokolldaten.",
+          "en": "The right pair is Desktop Virtualization Reader on the resource group and Log Analytics Reader on the workspace. The Contributor roles allow changes nobody needs. Host Pool Reader on the host pool doesn't cover workspaces and session hosts, and User Session Operator is meant for managing user sessions and gives no access to the log data."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/insights"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.cloud-cache-providers",
+      "caseStudy": "az140.case.adatum",
+      "skill": "operations.resiliency",
+      "focus": ["disaster-recovery", "cloud-cache", "case-studies"],
+      "type": "single",
+      "prompt": "Which design meets the availability requirement for the dispatcher profiles?",
+      "options": [
+        { "text": "Cloud Cache with an Azure Files share and an Azure NetApp Files volume in the region", "correct": true },
+        { "text": "Cloud Cache with two Azure Files shares in separate storage accounts in the region" },
+        { "text": "VHDLocations pointing to the current share, changed to zone-redundant storage" },
+        { "text": "VHDLocations pointing to the current share, protected by scheduled Azure Backup" }
+      ],
+      "hint": {
+        "de": "Die Anforderung nennt den Ausfall eines ganzen Dienstes. Prüfe bei jedem Entwurf, ob danach noch ein unabhängiger Speicherort übrig bleibt, den die Hosts direkt nutzen.",
+        "en": "The requirement names an outage of a whole service. For each design, check whether an independent location remains that the hosts can use right away."
+      },
+      "explain": {
+        "correct": {
+          "de": "Cloud Cache hält mehrere Provider aus dem lokalen Cache der VM aktuell. Microsoft empfiehlt unterschiedliche Provider in derselben Region, damit ein Ausfall nicht beide trifft, etwa Azure Files und Azure NetApp Files.",
+          "en": "Cloud Cache keeps several providers up to date from the VM's local cache. Microsoft recommends different providers in the same region so one outage doesn't hit both, for example Azure Files and Azure NetApp Files."
+        },
+        "wrong": {
+          "de": "Richtig ist Cloud Cache mit einem Azure Files Share und einem Azure NetApp Files Volume. Zwei Azure Files Shares sind laut Doku nicht ausreichend voneinander isoliert. Zonenredundanz schützt vor dem Ausfall einer Zone, bleibt aber derselbe Dienst. Ein Backup erlaubt eine Wiederherstellung, hält die Profile während des Ausfalls aber nicht verfügbar.",
+          "en": "The right design is Cloud Cache with an Azure Files share and an Azure NetApp Files volume. According to the documentation, two Azure Files shares aren't isolated enough. Zone redundancy protects against a zone failure but remains the same service. A backup allows a restore but doesn't keep profiles available during the outage."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/fslogix/concepts-container-high-availability"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.analyst-low-latency",
+      "caseStudy": "az140.case.adatum",
+      "skill": "infrastructure.storage",
+      "focus": ["storage-planning", "netapp-files", "case-studies"],
+      "type": "single",
+      "prompt": "Which storage solution should you recommend for the route analysts' profile containers, assuming it is offered in Adatum's region?",
+      "options": [
+        { "text": "Azure NetApp Files", "correct": true },
+        { "text": "Azure Files premium file shares" },
+        { "text": "Azure Files standard file shares" },
+        { "text": "Storage Spaces Direct on Azure VMs" }
+      ],
+      "hint": {
+        "de": "Zwei Kriterien entscheiden: die genannte Latenz und wer die Infrastruktur unter dem Speicher betreibt.",
+        "en": "Two criteria decide: the stated latency and who runs the infrastructure underneath the storage."
+      },
+      "explain": {
+        "correct": {
+          "de": "Azure NetApp Files ist ein verwalteter Dienst mit einer Latenz von rund 1 ms.",
+          "en": "Azure NetApp Files is a managed service with latency of about 1 ms."
+        },
+        "wrong": {
+          "de": "Richtig ist Azure NetApp Files. Premium File Shares sind für mittlere und schwere Workloads geeignet und verlockend, die Doku nennt für Azure Files aber rund 3 ms. Standard Shares sind für leichte Workloads gedacht. Storage Spaces Direct müsste das Team auf eigenen VMs betreiben.",
+          "en": "The right choice is Azure NetApp Files. Premium file shares suit medium and heavy workloads and are tempting, but the documentation lists about 3 ms for Azure Files. Standard shares are meant for light workloads. With Storage Spaces Direct the team would have to run its own VMs."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/store-fslogix-profile"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

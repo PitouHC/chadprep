@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.resiliency.active-passive-user-move",
+      "skill": "operations.resiliency",
+      "focus": ["disaster-recovery"],
+      "type": "single",
+      "prompt": "Pooled host pools exist in two regions in an active-passive design. Profiles are already replicated, and the session hosts in the secondary region are running. The primary region fails. What must an administrator do so that users get their desktops from the secondary region?",
+      "options": [
+        { "text": "Move the user assignments from the primary application groups to the secondary ones", "correct": true },
+        { "text": "Change the load balancing algorithm of the secondary host pool to depth-first" },
+        { "text": "Change the deployment scope of the primary host pool from regional to geographical" },
+        { "text": "Start an Azure Site Recovery test failover for the primary pooled session hosts" }
+      ],
+      "hint": {
+        "de": "In diesem Design wartet die zweite Umgebung. Überlege, wodurch Azure Virtual Desktop festlegt, welche Ressourcen im Feed einer Person erscheinen.",
+        "en": "In this design the second environment is waiting. Think about what determines in Azure Virtual Desktop which resources show up in a person's feed."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei active-passive ist der Failover eine Aktion des Admins: Die Benutzer werden von den application groups des primären Host Pools auf die des sekundären umgestellt, und zwar für alle application groups.",
+          "en": "In active-passive, failover is an admin action: users are moved from the application groups of the primary host pool to those of the secondary one, for all application groups."
+        },
+        "wrong": {
+          "de": "Richtig ist, die Benutzerzuweisungen auf die sekundären application groups umzuziehen. Load balancing verteilt nur Sitzungen innerhalb eines Pools, das deployment scope lässt sich nach dem Erstellen nicht ändern, und ein Test-Failover mit Site Recovery gibt niemandem Zugriff auf den zweiten Pool.",
+          "en": "The answer is to move the user assignments to the secondary application groups. Load balancing just distributes sessions within a pool, the deployment scope can't be changed after creation, and a Site Recovery test failover doesn't give anyone access to the second pool."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/azure-virtual-desktop/azure-virtual-desktop-multi-region-bcdr",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/service-architecture-resilience"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.personal-region-recovery",
+      "skill": "operations.resiliency",
+      "focus": ["disaster-recovery"],
+      "type": "single",
+      "prompt": "Engineers use personal desktops on which they install their own tools and keep working data on the local disks. After a regional outage, each engineer must get their machine back in a second region in its recent state. Which approach should you use?",
+      "options": [
+        { "text": "Replicate the session host VMs to the second region with Azure Site Recovery", "correct": true },
+        { "text": "Replicate the golden image to the second region with Azure Compute Gallery" },
+        { "text": "Replicate the engineers' profiles to the second region with FSLogix Cloud Cache" },
+        { "text": "Spread the session host VMs across availability zones in the primary region" }
+      ],
+      "hint": {
+        "de": "Wichtig ist, was alles auf der einzelnen Maschine liegt und welcher Ausfall abgedeckt werden muss.",
+        "en": "What matters is everything that lives on each individual machine and which kind of outage has to be covered."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei personal Host Pools hat jede Person eine fest zugewiesene VM mit eigenem Zustand. Azure Site Recovery repliziert diese VMs in die sekundäre Region.",
+          "en": "In personal host pools each person has a permanently assigned VM with its own state. Azure Site Recovery replicates those VMs to the secondary region."
+        },
+        "wrong": {
+          "de": "Richtig ist die Replikation der VMs mit Azure Site Recovery. Ein repliziertes golden image enthält weder selbst installierte Tools noch lokale Daten, Cloud Cache sichert nur Profil-Container, und availability zones helfen nicht beim Ausfall der ganzen Region.",
+          "en": "The answer is replicating the VMs with Azure Site Recovery. A replicated golden image holds neither self-installed tools nor local data, Cloud Cache covers just profile containers, and availability zones don't help when the whole region fails."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/azure-virtual-desktop/azure-virtual-desktop-multi-region-bcdr"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.secondary-capacity",
+      "skill": "operations.resiliency",
+      "focus": ["disaster-recovery"],
+      "type": "single",
+      "prompt": "Your disaster recovery plan starts several hundred deallocated session hosts in a secondary region. Management requires a guarantee that compute capacity is available for these VMs when the plan is invoked. What should you configure?",
+      "options": [
+        { "text": "On-demand capacity reservations for the VM sizes in the secondary region", "correct": true },
+        { "text": "An increase of the vCPU quota for the VM family in the secondary region" },
+        { "text": "A scaling plan with an early ramp-up schedule for the secondary host pool" },
+        { "text": "A maximum session limit with spare headroom on the secondary host pool" }
+      ],
+      "hint": {
+        "de": "Trenne zwischen der Erlaubnis, VMs zu erstellen, und der Zusage, dass dafür auch Hardware bereitsteht.",
+        "en": "Separate permission to create VMs from a promise that hardware will actually be there for them."
+      },
+      "explain": {
+        "correct": {
+          "de": "On-demand capacity reservations reservieren Compute-Kapazität in der sekundären Region im Voraus und garantieren so, dass die VMs bei Bedarf starten.",
+          "en": "On-demand capacity reservations reserve compute capacity in the secondary region in advance, which guarantees VM startup when needed."
+        },
+        "wrong": {
+          "de": "Richtig sind on-demand capacity reservations. Quota erlaubt zwar die Anzahl an vCPUs, garantiert aber keine physische Kapazität. Ein scaling plan und das session limit steuern nur, wie vorhandene Hosts gestartet und belegt werden.",
+          "en": "The answer is on-demand capacity reservations. Quota permits a number of vCPUs but doesn't guarantee physical capacity. A scaling plan and the session limit just control how existing hosts are started and filled."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/azure-virtual-desktop/azure-virtual-desktop-multi-region-bcdr"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.shared-responsibility",
+      "skill": "operations.resiliency",
+      "focus": ["disaster-recovery"],
+      "type": "yesno",
+      "prompt": "You write the business continuity plan for an Azure Virtual Desktop deployment whose session hosts run in one Azure region. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "Microsoft replicates your session host VMs to a second region as part of the Azure Virtual Desktop service.", "answer": false },
+        { "text": "Azure Virtual Desktop includes a native feature that fails your host pools over to another region.", "answer": false },
+        { "text": "If a Microsoft-run service component has an outage in one region, traffic is redirected to an available instance in a nearby region.", "answer": true }
+      ],
+      "hint": {
+        "de": "Unterscheide bei jeder Aussage zwischen dem, was Microsoft als Dienst betreibt, und dem, was in deiner eigenen Subscription liegt.",
+        "en": "For each statement, distinguish between what Microsoft runs as a service and what lives in your own subscription."
+      },
+      "explain": {
+        "correct": {
+          "de": "Microsoft betreibt Komponenten wie web, broker und gateway service und leitet bei einem regionalen Ausfall auf die nächste verfügbare Instanz um.",
+          "en": "Microsoft runs components such as the web, broker and gateway services and redirects traffic to the next available instance during a regional outage."
+        },
+        "wrong": {
+          "de": "Die Replikation deiner Session Hosts und ein Failover deiner Host Pools übernimmt der Dienst nicht: Session Hosts, Profile, Apps und Daten liegen in deiner Verantwortung, und Azure Virtual Desktop hat keine native DR-Funktion. Die Umleitung bei Ausfällen der Microsoft-Komponenten trifft dagegen zu.",
+          "en": "The service doesn't replicate your session hosts or fail over your host pools: session hosts, profiles, apps and data are your responsibility, and Azure Virtual Desktop has no native disaster recovery feature. Redirection during outages of the Microsoft-run components is correct."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/service-architecture-resilience",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/disaster-recovery"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.files-vaulted-backup",
+      "skill": "operations.resiliency",
+      "focus": ["backup-restore"],
+      "type": "single",
+      "prompt": "FSLogix profile containers are stored on an Azure file share. Backups must be kept off the source storage account so that recovery does not depend on the availability of the source data. What should you configure?",
+      "options": [
+        { "text": "Azure Backup for the share with the Vault-Standard tier", "correct": true },
+        { "text": "Azure Backup for the share with the Snapshot tier" },
+        { "text": "Soft delete for the file shares in the storage account" },
+        { "text": "Zone-redundant storage for the source storage account" }
+      ],
+      "hint": {
+        "de": "Frage dich bei jeder Option, wo die gesicherten Daten physisch liegen.",
+        "en": "For each option, ask where the protected data physically ends up."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Vault-Standard tier überträgt die Daten in den Vault. Das ergibt ein Offsite-Backup ohne harte Abhängigkeit von der Verfügbarkeit der Quelldaten.",
+          "en": "The Vault-Standard tier transfers the data to the vault, giving an offsite backup with no hard dependency on the availability of the source data."
+        },
+        "wrong": {
+          "de": "Richtig ist Azure Backup mit der Vault-Standard tier. Bei der Snapshot tier bleiben die Snapshots auf dem Quell-Share, soft delete bewahrt gelöschte Shares im selben Storage Account auf, und Zonenredundanz ist Replikation des Accounts, kein getrenntes Backup.",
+          "en": "The answer is Azure Backup with the Vault-Standard tier. With the Snapshot tier, snapshots stay on the source share, soft delete retains deleted shares in the same storage account, and zone redundancy is replication of the account rather than a separate backup."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/backup/azure-file-share-backup-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.files-restore-options",
+      "skill": "operations.resiliency",
+      "focus": ["backup-restore"],
+      "type": "yesno",
+      "prompt": "An Azure file share with user data is protected by Azure Backup with both snapshot and vaulted recovery points. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "From a vaulted backup, you can currently pick a single file and restore just that item.", "answer": false },
+        { "text": "A restore can target an alternate location instead of the original file share location.", "answer": true },
+        { "text": "When restored items conflict with existing ones, you can choose to skip or overwrite them.", "answer": true }
+      ],
+      "hint": {
+        "de": "Prüfe, welche Wahlmöglichkeiten beim Ziel und beim Umgang mit vorhandenen Dateien bestehen und ob sich die beiden Arten von Wiederherstellungspunkten gleich verhalten.",
+        "en": "Check which choices exist for the destination and for existing files, and whether both kinds of recovery points behave the same."
+      },
+      "explain": {
+        "correct": {
+          "de": "Du kannst an den ursprünglichen oder einen alternativen Ort wiederherstellen und bei Konflikten zwischen Überspringen und Überschreiben wählen.",
+          "en": "You can restore to the original or an alternate location and choose between skip and overwrite when there are conflicts."
+        },
+        "wrong": {
+          "de": "Eine einzelne Datei direkt aus einem vaulted backup geht derzeit nicht: Dort wird nur die Wiederherstellung des ganzen Shares unterstützt. Die Aussagen zum alternativen Ziel und zur Konfliktbehandlung stimmen.",
+          "en": "Picking a single file from a vaulted backup isn't currently possible: it supports full share recovery. The statements about the alternate destination and conflict handling are correct."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/backup/restore-afs"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.storage-unplanned-failover",
+      "skill": "operations.resiliency",
+      "focus": ["disaster-recovery"],
+      "type": "multi",
+      "prompt": "A geo-redundant storage account holds a file share with user data. The primary region has an outage and you start a customer-managed unplanned failover. Which TWO outcomes should you plan for?",
+      "options": [
+        { "text": "Writes that had not yet replicated to the secondary region are lost", "correct": true },
+        { "text": "The account is locally redundant in the new primary region afterwards", "correct": true },
+        { "text": "The account stays geo-redundant with the old primary as its new secondary" },
+        { "text": "The failover waits until pending writes have reached the secondary region" }
+      ],
+      "hint": {
+        "de": "Bedenke, dass die ursprüngliche Region in dieser Lage nicht mitwirken kann, und was das für Datenstand und Schutzniveau bedeutet.",
+        "en": "Consider that the original region can't cooperate in this situation, and what that means for data currency and protection level."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei einem unplanned failover gehen noch nicht replizierte Daten verloren, und der Account ist in der neuen primären Region danach LRS. Geo-Redundanz musst du erneut aktivieren.",
+          "en": "In an unplanned failover, data not yet replicated is lost, and the account is LRS in the new primary region afterwards. You have to re-enable geo-redundancy."
+        },
+        "wrong": {
+          "de": "Richtig sind der Verlust noch nicht replizierter Writes und LRS nach dem Failover. Geo-Redundanz ohne Datenverlust ist das Verhalten eines planned failover, der eine andere Situation voraussetzt als diesen Ausfall.",
+          "en": "The correct outcomes are loss of unreplicated writes and LRS after the failover. Keeping geo-redundancy without expected data loss is how a planned failover behaves, which is not what you start in this outage."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/storage/common/storage-disaster-recovery-guidance"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.update-halt-continue",
+      "skill": "operations.resiliency",
+      "focus": ["host-updates"],
+      "type": "single",
+      "prompt": "A session host update is rolling through a host pool in batches. An urgent business event begins, so no further batches should start for a few hours. Afterwards, the same update must continue. What should you do?",
+      "options": [
+        { "text": "Pause the update and resume it after the event", "correct": true },
+        { "text": "Cancel the update and resume it after the event" },
+        { "text": "Turn on drain mode for the hosts still waiting" },
+        { "text": "Reduce the batch size of the running update to zero" }
+      ],
+      "hint": {
+        "de": "Entscheidend ist, dass derselbe Vorgang später weiterlaufen soll. Überlege, welche Aktion umkehrbar ist.",
+        "en": "The key point is that the same operation has to carry on later. Think about which action is reversible."
+      },
+      "explain": {
+        "correct": {
+          "de": "Ein pausiertes Update schließt die laufende Aktivität ab und kann anschließend fortgesetzt werden.",
+          "en": "A paused update completes its current activity and can then be resumed."
+        },
+        "wrong": {
+          "de": "Richtig ist Pause und späteres Resume. Ein abgebrochenes Update lässt sich nicht fortsetzen und kann einen uneinheitlichen Stand der Hosts hinterlassen. Drain mode sperrt nur neue Sitzungen und hält das Update nicht an. Die Batch-Größe ist kein Mittel, um einen laufenden Vorgang anzuhalten.",
+          "en": "The answer is to pause and resume later. A cancelled update can't be resumed and may leave the hosts in an inconsistent state. Drain mode just blocks new sessions and doesn't halt the update. Batch size isn't the way to hold a running operation."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update-configure"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.update-unrecoverable-host",
+      "skill": "operations.resiliency",
+      "focus": ["host-updates"],
+      "type": "single",
+      "prompt": "After a session host update, one session host is in a state from which it could not be recovered. What does the update process do to protect users from this host?",
+      "options": [
+        { "text": "It enables drain mode on the session host", "correct": true },
+        { "text": "It restores the host from its previous image" },
+        { "text": "It removes the host from the host pool" },
+        { "text": "It adds an autoscale exclusion tag to the host" }
+      ],
+      "hint": {
+        "de": "Gesucht ist die Maßnahme, die verhindert, dass jemand neu auf dieser Maschine landet.",
+        "en": "Look for the measure that keeps anyone from newly landing on that machine."
+      },
+      "explain": {
+        "correct": {
+          "de": "Lässt sich ein Session Host nach dem Update nicht wiederherstellen, wird für ihn drain mode aktiviert, sodass er keine neuen Sitzungen annimmt.",
+          "en": "If a session host isn't recoverable after an update, its drain mode setting is enabled so it doesn't accept new sessions."
+        },
+        "wrong": {
+          "de": "Richtig ist das Aktivieren von drain mode. Ein automatisches Zurücksetzen auf das alte Image oder das Entfernen aus dem Pool beschreibt die Doku für diesen Fall nicht, und ein exclusion tag nimmt Hosts nur aus dem autoscale heraus, ohne Verbindungen zu verhindern.",
+          "en": "The answer is enabling drain mode. The documentation doesn't describe reverting to the old image or removing the host from the pool in this case, and an exclusion tag just takes hosts out of autoscale without preventing connections."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update-configure",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/drain-mode"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.active-active-design",
+      "skill": "operations.resiliency",
+      "focus": ["disaster-recovery", "cloud-cache"],
+      "type": "multi",
+      "prompt": "You design pooled host pools in two regions that are both in use, with an active-active approach. Profile data loss in a regional outage must be near zero, and users who can reach both regions must not see duplicate entries within one workspace. Which TWO measures should you include?",
+      "options": [
+        { "text": "Use FSLogix Cloud Cache to write profiles to storage in both regions", "correct": true },
+        { "text": "Publish the host pool of each region through a separate workspace", "correct": true },
+        { "text": "Point VHDLocations in both regions to one geo-redundant storage account" },
+        { "text": "Replicate the pooled session hosts across regions with Azure Site Recovery" }
+      ],
+      "hint": {
+        "de": "Ein Teil der Lösung betrifft den Weg der Profildaten, der andere die Darstellung im Feed.",
+        "en": "One part of the solution concerns the path of profile data, the other how things appear in the feed."
+      },
+      "explain": {
+        "correct": {
+          "de": "Active-active braucht Cloud Cache, um ein RPO nahe null zu erreichen, und getrennte Workspaces vermeiden doppelte Einträge im Feed.",
+          "en": "Active-active needs Cloud Cache to reach near-zero RPO, and separate workspaces avoid duplicate feed entries."
+        },
+        "wrong": {
+          "de": "Richtig sind Cloud Cache über beide Regionen und je ein eigener Workspace. Ein einzelner geo-redundanter Storage Account liefert in der zweiten Region keine aktive Schreibkopie und repliziert asynchron. Pooled Hosts sind zustandslos und werden in beiden Regionen bereitgestellt, statt sie mit Site Recovery zu replizieren.",
+          "en": "The correct measures are Cloud Cache across both regions and a separate workspace for each. A single geo-redundant storage account gives no active writable copy in the second region and replicates asynchronously. Pooled hosts are stateless and are deployed in both regions rather than replicated with Site Recovery."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/azure-virtual-desktop/azure-virtual-desktop-multi-region-bcdr"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "$schema": "../../schema/exam.schema.json",
+  "schema": 1,
+  "id": "az-140",
+  "code": "AZ-140",
+  "title": "Configuring and Operating Microsoft Azure Virtual Desktop",
+  "certification": "Microsoft Certified: Azure Virtual Desktop Specialty",
+  "status": "active",
+  "successor": null,
+  "outline": {
+    "version": "2026-07-20",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-140"
+  },
+  "simulation": {
+    "questions": 50,
+    "minutes": 100,
+    "passingScore": 700
+  },
+  "domains": [
+    {
+      "id": "infrastructure",
+      "title": "Plan and implement an Azure Virtual Desktop infrastructure",
+      "weight": [
+        40,
+        45
+      ],
+      "skills": [
+        {
+          "id": "infrastructure.networking",
+          "title": "Plan, implement, and manage networking for Azure Virtual Desktop"
+        },
+        {
+          "id": "infrastructure.storage",
+          "title": "Plan and implement storage for Azure Virtual Desktop user data"
+        },
+        {
+          "id": "infrastructure.plan-hosts",
+          "title": "Plan host pools and session hosts"
+        },
+        {
+          "id": "infrastructure.implement-hosts",
+          "title": "Implement host pools and session hosts"
+        },
+        {
+          "id": "infrastructure.images",
+          "title": "Create and manage session host images"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Plan and implement identity and security",
+      "weight": [
+        15,
+        20
+      ],
+      "skills": [
+        {
+          "id": "security.identity",
+          "title": "Plan and implement identity integration"
+        },
+        {
+          "id": "security.protection",
+          "title": "Plan and implement security"
+        }
+      ]
+    },
+    {
+      "id": "environments",
+      "title": "Plan and implement user environments and apps",
+      "weight": [
+        20,
+        25
+      ],
+      "skills": [
+        {
+          "id": "environments.fslogix",
+          "title": "Plan and implement FSLogix"
+        },
+        {
+          "id": "environments.experience",
+          "title": "Plan and implement user experience and client settings"
+        },
+        {
+          "id": "environments.apps",
+          "title": "Install and configure apps on a session host"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "title": "Monitor and maintain an Azure Virtual Desktop infrastructure",
+      "weight": [
+        10,
+        15
+      ],
+      "skills": [
+        {
+          "id": "operations.monitoring",
+          "title": "Monitor and manage Azure Virtual Desktop services"
+        },
+        {
+          "id": "operations.resiliency",
+          "title": "Plan and implement updates, backups, and disaster recovery"
+        }
+      ]
+    }
+  ],
+  "focusAreas": [
+    {
+      "id": "networking",
+      "title": "Networking",
+      "description": {
+        "de": "Netzwerke für Azure Virtual Desktop planen, anbinden, absichern und Verbindungsprobleme beheben.",
+        "en": "Plan, connect, secure and troubleshoot networking for Azure Virtual Desktop."
+      }
+    },
+    {
+      "id": "network-capacity",
+      "parent": "networking",
+      "title": "Capacity and bandwidth"
+    },
+    {
+      "id": "host-network-design",
+      "parent": "networking",
+      "title": "Session host network design"
+    },
+    {
+      "id": "rdp-transport",
+      "parent": "networking",
+      "title": "RDP Shortpath, Multipath and QoS"
+    },
+    {
+      "id": "private-link",
+      "parent": "networking",
+      "title": "Private Link"
+    },
+    {
+      "id": "network-troubleshooting",
+      "parent": "networking",
+      "title": "Connectivity monitoring and troubleshooting"
+    },
+    {
+      "id": "user-storage",
+      "title": "User data storage",
+      "description": {
+        "de": "Speicher für Benutzerdaten und FSLogix mit Azure Files oder Azure NetApp Files planen und einrichten.",
+        "en": "Plan and implement storage for user data and FSLogix with Azure Files or Azure NetApp Files."
+      }
+    },
+    {
+      "id": "storage-planning",
+      "parent": "user-storage",
+      "title": "Storage planning"
+    },
+    {
+      "id": "storage-accounts",
+      "parent": "user-storage",
+      "title": "Storage accounts"
+    },
+    {
+      "id": "file-shares",
+      "parent": "user-storage",
+      "title": "File shares and permissions"
+    },
+    {
+      "id": "netapp-files",
+      "parent": "user-storage",
+      "title": "Azure NetApp Files"
+    },
+    {
+      "id": "host-planning",
+      "title": "Host pool planning",
+      "description": {
+        "de": "Ressourcenorganisation, Betriebssystem, Lizenzmodell, Host-Pool-Architektur und Kapazität planen.",
+        "en": "Plan resource organization, operating system, licensing model, host pool architecture and capacity."
+      }
+    },
+    {
+      "id": "resource-organization",
+      "parent": "host-planning",
+      "title": "Resource organization"
+    },
+    {
+      "id": "os-choice",
+      "parent": "host-planning",
+      "title": "Session host operating system"
+    },
+    {
+      "id": "licensing-model",
+      "parent": "host-planning",
+      "title": "Licensing model"
+    },
+    {
+      "id": "pool-architecture",
+      "parent": "host-planning",
+      "title": "Host pool architecture"
+    },
+    {
+      "id": "sizing",
+      "parent": "host-planning",
+      "title": "Performance and VM sizing"
+    },
+    {
+      "id": "host-deployment",
+      "title": "Host pool deployment",
+      "description": {
+        "de": "Host Pools und Session Hosts bereitstellen, automatisieren, konfigurieren und lizenzieren.",
+        "en": "Deploy, automate, configure and license host pools and session hosts."
+      }
+    },
+    {
+      "id": "portal-deployment",
+      "parent": "host-deployment",
+      "title": "Deployment in the Azure portal"
+    },
+    {
+      "id": "automation",
+      "parent": "host-deployment",
+      "title": "Automation with scripts and templates"
+    },
+    {
+      "id": "host-settings",
+      "parent": "host-deployment",
+      "title": "Host pool and session host settings"
+    },
+    {
+      "id": "license-config",
+      "parent": "host-deployment",
+      "title": "License configuration and eligibility"
+    },
+    {
+      "id": "images",
+      "title": "Session host images",
+      "description": {
+        "de": "Images erstellen, anpassen, aktualisieren, speichern und für Session Hosts verwenden.",
+        "en": "Create, customize, update, store and deploy session host images."
+      }
+    },
+    {
+      "id": "manual-image",
+      "parent": "images",
+      "title": "Manual image creation"
+    },
+    {
+      "id": "image-builder",
+      "parent": "images",
+      "title": "Azure VM Image Builder"
+    },
+    {
+      "id": "image-lifecycle",
+      "parent": "images",
+      "title": "Image lifecycle and updates"
+    },
+    {
+      "id": "compute-gallery",
+      "parent": "images",
+      "title": "Azure Compute Gallery"
+    },
+    {
+      "id": "image-deployment",
+      "parent": "images",
+      "title": "Session hosts from custom images"
+    },
+    {
+      "id": "identity",
+      "title": "Identity integration",
+      "description": {
+        "de": "Identitätsszenario wählen, Zugriff und Rollen steuern und Anmeldung mit SSO und starker Authentifizierung einrichten.",
+        "en": "Choose an identity scenario, control access and roles, and set up sign-in with SSO and strong authentication."
+      }
+    },
+    {
+      "id": "identity-scenarios",
+      "parent": "identity",
+      "title": "Identity scenarios and host requirements"
+    },
+    {
+      "id": "azure-rbac",
+      "parent": "identity",
+      "title": "Azure RBAC"
+    },
+    {
+      "id": "conditional-access",
+      "parent": "identity",
+      "title": "Conditional Access"
+    },
+    {
+      "id": "authentication",
+      "parent": "identity",
+      "title": "Passwordless, smart card and MFA"
+    },
+    {
+      "id": "local-rights",
+      "parent": "identity",
+      "title": "Roles and rights on session hosts"
+    },
+    {
+      "id": "entra-sso",
+      "parent": "identity",
+      "title": "Microsoft Entra single sign-on"
+    },
+    {
+      "id": "security-protection",
+      "title": "Session host security",
+      "description": {
+        "de": "Session Hosts mit Defender-Diensten, Netzwerkschutz, sicherem Adminzugriff und Plattformschutz absichern.",
+        "en": "Protect session hosts with Defender services, network controls, secure admin access and platform protection."
+      }
+    },
+    {
+      "id": "defender",
+      "parent": "security-protection",
+      "title": "Microsoft Defender protection"
+    },
+    {
+      "id": "network-security",
+      "parent": "security-protection",
+      "title": "UDRs, NSGs and Azure Firewall"
+    },
+    {
+      "id": "admin-access",
+      "parent": "security-protection",
+      "title": "Azure Bastion and JIT access"
+    },
+    {
+      "id": "threat-protection",
+      "parent": "security-protection",
+      "title": "App Control and Controlled Folder Access"
+    },
+    {
+      "id": "trusted-vms",
+      "parent": "security-protection",
+      "title": "Trusted Launch and confidential VMs"
+    },
+    {
+      "id": "fslogix",
+      "title": "FSLogix",
+      "description": {
+        "de": "FSLogix-Container, Cloud Cache und Application Masking planen und konfigurieren.",
+        "en": "Plan and configure FSLogix containers, Cloud Cache and application masking."
+      }
+    },
+    {
+      "id": "fslogix-design",
+      "parent": "fslogix",
+      "title": "Configuration recommendations"
+    },
+    {
+      "id": "profile-container",
+      "parent": "fslogix",
+      "title": "Profile Containers"
+    },
+    {
+      "id": "odfc-container",
+      "parent": "fslogix",
+      "title": "ODFC containers"
+    },
+    {
+      "id": "cloud-cache",
+      "parent": "fslogix",
+      "title": "Cloud Cache"
+    },
+    {
+      "id": "app-masking",
+      "parent": "fslogix",
+      "title": "Application masking"
+    },
+    {
+      "id": "user-experience",
+      "title": "User experience and clients",
+      "description": {
+        "de": "Clients bereitstellen und Umleitung, Drucken, RDP-Eigenschaften, Sitzungen und Zuweisungen konfigurieren.",
+        "en": "Deploy clients and configure redirection, printing, RDP properties, sessions and assignments."
+      }
+    },
+    {
+      "id": "clients",
+      "parent": "user-experience",
+      "title": "Client choice, deployment and troubleshooting"
+    },
+    {
+      "id": "redirection",
+      "parent": "user-experience",
+      "title": "Device and multimedia redirection"
+    },
+    {
+      "id": "printing",
+      "parent": "user-experience",
+      "title": "Printing and Universal Print"
+    },
+    {
+      "id": "user-settings",
+      "parent": "user-experience",
+      "title": "Intune and Group Policy settings"
+    },
+    {
+      "id": "rdp-properties",
+      "parent": "user-experience",
+      "title": "RDP properties"
+    },
+    {
+      "id": "session-timeouts",
+      "parent": "user-experience",
+      "title": "Session timeouts"
+    },
+    {
+      "id": "start-vm-on-connect",
+      "parent": "user-experience",
+      "title": "Start VM on Connect"
+    },
+    {
+      "id": "personal-assignment",
+      "parent": "user-experience",
+      "title": "Personal desktop assignment"
+    },
+    {
+      "id": "apps",
+      "title": "Apps on session hosts",
+      "description": {
+        "de": "Apps bereitstellen, veröffentlichen und zuweisen, inklusive Microsoft 365 Apps, Teams und App attach.",
+        "en": "Deploy, publish and assign apps, including Microsoft 365 Apps, Teams and App attach."
+      }
+    },
+    {
+      "id": "app-groups",
+      "parent": "apps",
+      "title": "Application groups, assignment and RemoteApp"
+    },
+    {
+      "id": "m365-apps",
+      "parent": "apps",
+      "title": "Microsoft 365 Apps"
+    },
+    {
+      "id": "onedrive",
+      "parent": "apps",
+      "title": "OneDrive"
+    },
+    {
+      "id": "teams",
+      "parent": "apps",
+      "title": "Microsoft Teams"
+    },
+    {
+      "id": "browsers",
+      "parent": "apps",
+      "title": "Browsers"
+    },
+    {
+      "id": "app-attach",
+      "parent": "apps",
+      "title": "App attach and packaging"
+    },
+    {
+      "id": "monitoring",
+      "title": "Monitoring and capacity",
+      "description": {
+        "de": "Logs und Insights auswerten, Kapazität optimieren, Autoscaling einrichten und Sitzungen verwalten.",
+        "en": "Analyze logs and Insights, optimize capacity, configure autoscaling and manage sessions."
+      }
+    },
+    {
+      "id": "log-collection",
+      "parent": "monitoring",
+      "title": "Log collection and Azure Monitor"
+    },
+    {
+      "id": "insights",
+      "parent": "monitoring",
+      "title": "Azure Virtual Desktop Insights workbooks"
+    },
+    {
+      "id": "autoscale",
+      "parent": "monitoring",
+      "title": "Capacity optimization and autoscaling"
+    },
+    {
+      "id": "session-management",
+      "parent": "monitoring",
+      "title": "Active session management"
+    },
+    {
+      "id": "resiliency",
+      "title": "Updates, backup and recovery",
+      "description": {
+        "de": "Updates, Disaster Recovery, Multi-Region-Betrieb und Backups planen.",
+        "en": "Plan updates, disaster recovery, multi-region deployments and backups."
+      }
+    },
+    {
+      "id": "host-updates",
+      "parent": "resiliency",
+      "title": "Session host update strategy"
+    },
+    {
+      "id": "disaster-recovery",
+      "parent": "resiliency",
+      "title": "Disaster recovery and multi-region"
+    },
+    {
+      "id": "backup-restore",
+      "parent": "resiliency",
+      "title": "Backup and restore"
+    },
+    {
+      "id": "case-studies",
+      "title": "Case studies",
+      "description": {
+        "de": "Fallstudien: ein Unternehmensszenario mit mehreren Fragen über mehrere Bereiche.",
+        "en": "Case studies: one company scenario with several questions across domains."
+      }
+    }
+  ],
+  "questionFiles": [
+    "questions/infrastructure-networking.json",
+    "questions/infrastructure-storage.json",
+    "questions/infrastructure-plan-hosts.json",
+    "questions/infrastructure-implement-hosts.json",
+    "questions/infrastructure-images.json",
+    "questions/security-identity.json",
+    "questions/security-protection.json",
+    "questions/environments-fslogix.json",
+    "questions/environments-experience.json",
+    "questions/environments-apps.json",
+    "questions/operations-monitoring.json",
+    "questions/operations-resiliency.json",
+    "questions/case-studies.json"
+  ]
+}

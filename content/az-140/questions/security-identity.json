@@ -1,0 +1,633 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.identity.assign-users-extra-role",
+      "skill": "security.identity",
+      "focus": ["azure-rbac"],
+      "type": "single",
+      "prompt": "An administrator has the Desktop Virtualization Contributor role on the resource group with the Azure Virtual Desktop objects. They can edit application groups but cannot assign users to them. Which additional role should they receive?",
+      "options": [
+        { "text": "User Access Administrator", "correct": true },
+        { "text": "Desktop Virtualization Application Group Contributor" },
+        { "text": "Desktop Virtualization User" },
+        { "text": "Desktop Virtualization Host Pool Contributor" },
+        { "text": "Desktop Virtualization User Session Operator" }
+      ],
+      "hint": {
+        "de": "Überlege, was beim Zuweisen von Benutzern in Azure technisch eigentlich erstellt wird.",
+        "en": "Think about what Azure actually creates when you assign users to something."
+      },
+      "explain": {
+        "correct": {
+          "de": "Benutzer zuzuweisen bedeutet, eine Rollenzuweisung zu erstellen. Die Desktop-Virtualization-Rolle enthält das nicht, deshalb brauchst du zusätzlich User Access Administrator.",
+          "en": "Assigning users means creating a role assignment. The Desktop Virtualization role doesn't include that, so User Access Administrator is needed in addition."
+        },
+        "wrong": {
+          "de": "Richtig ist User Access Administrator. Auch der Application Group Contributor verwaltet Application Groups ohne die Zuweisung von Benutzern oder Gruppen. Desktop Virtualization User erlaubt nur die Nutzung der Apps.",
+          "en": "The correct role is User Access Administrator. The Application Group Contributor also manages application groups without assigning users or groups. Desktop Virtualization User merely lets someone use the apps."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rbac"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.helpdesk-session-role",
+      "skill": "security.identity",
+      "focus": ["azure-rbac"],
+      "type": "single",
+      "prompt": "Help desk staff must send messages to users, disconnect sessions and sign users out in one host pool. They must not remove session hosts or change drain mode. Which role should you assign on that host pool?",
+      "options": [
+        { "text": "Desktop Virtualization User Session Operator", "correct": true },
+        { "text": "Desktop Virtualization Session Host Operator" },
+        { "text": "Desktop Virtualization Host Pool Contributor" },
+        { "text": "Desktop Virtualization Contributor" },
+        { "text": "Desktop Virtualization Reader" }
+      ],
+      "hint": {
+        "de": "Trenne zwischen Aufgaben an den Verbindungen der Leute und Aufgaben an den Maschinen.",
+        "en": "Separate tasks that act on people's connections from tasks that act on the machines."
+      },
+      "explain": {
+        "correct": {
+          "de": "Diese Rolle erlaubt Nachrichten, Trennen und Abmelden, aber weder das Entfernen von Session Hosts noch das Ändern des Drain Mode.",
+          "en": "This role allows messaging, disconnecting and signing users out, but neither removing session hosts nor changing drain mode."
+        },
+        "wrong": {
+          "de": "Richtig ist Desktop Virtualization User Session Operator. Der Session Host Operator ist die Falle: Er kann Session Hosts entfernen und den Drain Mode ändern. Contributor-Rollen geben deutlich mehr, Reader lässt keine Änderungen zu.",
+          "en": "The correct role is Desktop Virtualization User Session Operator. The Session Host Operator is the trap: it can remove session hosts and change drain mode. The Contributor roles grant much more, and Reader permits no changes."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rbac"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.user-account-source",
+      "skill": "security.identity",
+      "focus": ["identity-scenarios"],
+      "type": "yesno",
+      "prompt": "You review which accounts can be used to access Azure Virtual Desktop. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "A user whose account exists in Active Directory Domain Services but is not synchronized to Microsoft Entra ID can be assigned a desktop.", "answer": false },
+        { "text": "A cloud-only Microsoft Entra user can use session hosts that are Microsoft Entra joined.", "answer": true },
+        { "text": "A user can sign in to Azure Virtual Desktop with a personal Microsoft account.", "answer": false }
+      ],
+      "hint": {
+        "de": "Frag dich bei jedem Konto, welches Verzeichnis den Zugriff auf den Dienst authentifiziert.",
+        "en": "For each account, ask which directory authenticates access to the service."
+      },
+      "explain": {
+        "correct": {
+          "de": "Benutzerkonten müssen in Microsoft Entra ID existieren. Reine Cloud-Benutzer mit Entra-joined Hosts sind ein unterstütztes Szenario.",
+          "en": "User accounts must exist in Microsoft Entra ID. Cloud-only users with Entra joined hosts are a supported scenario."
+        },
+        "wrong": {
+          "de": "Richtig: Ein reines AD-DS-Konto ohne Synchronisierung reicht nicht, ein Entra-Cloud-Benutzer funktioniert mit Entra-joined Hosts, und persönliche Microsoft-Konten werden nicht unterstützt. Die Falle ist die Annahme, dass ein Domänenkonto genügt, weil die Hosts in der Domäne sind.",
+          "en": "Correct is: an unsynchronized AD DS account isn't enough, a cloud-only Entra user works with Entra joined hosts, and personal Microsoft accounts aren't supported. The trap is assuming a domain account suffices because the hosts are domain joined."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.sso-setup-steps",
+      "skill": "security.identity",
+      "focus": ["entra-sso"],
+      "type": "multi",
+      "prompt": "Your session hosts are Microsoft Entra joined and there are no domain controllers. You want to enable single sign-on with Microsoft Entra ID. Which TWO actions are required?",
+      "options": [
+        { "text": "Enable the remote desktop protocol setting on the Windows Cloud Login service principal", "correct": true },
+        { "text": "Add enablerdsaadauth:i:1 to the host pool RDP properties", "correct": true },
+        { "text": "Create a Kerberos server object in Active Directory" },
+        { "text": "Add redirectwebauthn:i:1 to the host pool RDP properties" },
+        { "text": "Enable legacy per-user multifactor authentication for the users" }
+      ],
+      "hint": {
+        "de": "Eine Änderung erfolgt auf Tenant-Ebene, eine am Host Pool. Beachte, welche Infrastruktur laut Szenario fehlt.",
+        "en": "One change happens at tenant level and one at the host pool. Note which infrastructure the scenario lacks."
+      },
+      "explain": {
+        "correct": {
+          "de": "Du aktivierst RDP-Authentifizierung am Service Principal Windows Cloud Login und setzt am Host Pool die RDP-Eigenschaft enablerdsaadauth auf 1.",
+          "en": "You enable RDP authentication on the Windows Cloud Login service principal and set the host pool RDP property enablerdsaadauth to 1."
+        },
+        "wrong": {
+          "de": "Richtig sind die Einstellung am Windows Cloud Login Service Principal und enablerdsaadauth:i:1. Ein Kerberos Server Object brauchst du bei Hybrid Join oder Entra Join mit AD-Domänencontrollern. redirectwebauthn steuert passwortlose Anmeldung innerhalb der Sitzung, und Per-User MFA muss für Entra-joined Hosts deaktiviert sein.",
+          "en": "The correct actions are the setting on the Windows Cloud Login service principal and enablerdsaadauth:i:1. A Kerberos server object is needed for hybrid join or Entra join with AD domain controllers. redirectwebauthn controls in-session passwordless sign-in, and per-user MFA must be disabled for Entra joined hosts."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-single-sign-on",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-mfa"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.sso-join-type",
+      "skill": "security.identity",
+      "focus": ["entra-sso", "identity-scenarios"],
+      "type": "single",
+      "prompt": "A host pool has session hosts that are joined only to a Microsoft Entra Domain Services managed domain. The company now requires Microsoft Entra single sign-on for the session sign-in. What should you do?",
+      "options": [
+        { "text": "Deploy session hosts that are Microsoft Entra joined or hybrid joined", "correct": true },
+        { "text": "Set the single sign-on RDP property on the existing host pool" },
+        { "text": "Create a Kerberos server object for the managed domain" },
+        { "text": "Enroll the existing session hosts in Microsoft Intune" },
+        { "text": "Add a Conditional Access policy for the Windows Cloud Login app" }
+      ],
+      "hint": {
+        "de": "Prüfe zuerst die Voraussetzungen an die Maschinen, bevor du an Einstellungen drehst.",
+        "en": "Check what the feature requires of the machines before you change any settings."
+      },
+      "explain": {
+        "correct": {
+          "de": "Single Sign-On setzt Session Hosts voraus, die Microsoft Entra joined oder Entra hybrid joined sind. Reiner Entra-Domain-Services-Join wird nicht unterstützt.",
+          "en": "Single sign-on requires session hosts that are Microsoft Entra joined or Entra hybrid joined. Joining only Entra Domain Services isn't supported."
+        },
+        "wrong": {
+          "de": "Richtig ist, Hosts mit Entra Join oder Hybrid Join bereitzustellen. RDP-Eigenschaft, Kerberos Server Object und Conditional Access ändern nichts am nicht unterstützten Join-Typ. Intune-Verwaltung ist bei Hosts in Entra Domain Services außerdem nicht möglich.",
+          "en": "The correct action is deploying Entra joined or hybrid joined hosts. The RDP property, a Kerberos server object and Conditional Access don't change the unsupported join type. Intune management also isn't available for hosts joined to Entra Domain Services."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-single-sign-on",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.sso-consent-prompt",
+      "skill": "security.identity",
+      "focus": ["entra-sso"],
+      "type": "single",
+      "prompt": "Single sign-on is enabled. Users who connect to a large pooled host pool repeatedly see a prompt asking them to allow the remote desktop connection to a session host. You want to suppress the prompt. What should you configure?",
+      "options": [
+        { "text": "Add a device group with the session hosts as a target device group in Microsoft Entra ID", "correct": true },
+        { "text": "Increase the sign-in frequency in the Conditional Access policy for Windows Cloud Login" },
+        { "text": "Assign the users the Virtual Machine User Login role on the session host resource group" },
+        { "text": "Create a Kerberos server object and link it to the organizational unit of the hosts" },
+        { "text": "Exclude the Azure Windows VM Sign-In app from the Conditional Access policy" }
+      ],
+      "hint": {
+        "de": "Die Abfrage bezieht sich auf das Vertrauen in einzelne Zielmaschinen, nicht auf die Identität der Person.",
+        "en": "The prompt is about trusting individual destination machines, not about who the person is."
+      },
+      "explain": {
+        "correct": {
+          "de": "Du kannst die Zustimmungsabfrage ausblenden, indem du eine oder mehrere Gerätegruppen mit den Session Hosts als Target Device Groups hinterlegst, am besten dynamische Gruppen.",
+          "en": "You can hide the consent prompt by configuring one or more device groups containing the session hosts as target device groups, preferably dynamic groups."
+        },
+        "wrong": {
+          "de": "Richtig ist die Target Device Group. Ohne sie merkt sich Entra ID nur eine begrenzte Zahl von Hosts für 30 Tage. Sign-in Frequency, RBAC-Rolle, Kerberos Server Object und die VM-Sign-In-Ausnahme steuern Anmeldung oder Zugriff, nicht diese Zustimmung.",
+          "en": "The correct configuration is the target device group. Without it, Entra ID remembers only a limited number of hosts for 30 days. Sign-in frequency, the RBAC role, a Kerberos server object and the VM sign-in exclusion control authentication or access, not this consent."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-single-sign-on"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.sso-lock-behavior",
+      "skill": "security.identity",
+      "focus": ["entra-sso", "authentication"],
+      "type": "single",
+      "prompt": "With Microsoft Entra single sign-on, users report that their remote session disconnects when it locks. Management wants the session to show a lock screen inside the remote session instead. What should you do?",
+      "options": [
+        { "text": "Configure the session hosts to show the remote lock screen", "correct": true },
+        { "text": "Shorten the Conditional Access sign-in frequency period" },
+        { "text": "Increase the disconnected session time limit on the hosts" },
+        { "text": "Remove the single sign-on property from the application group" },
+        { "text": "Enable Start VM on Connect on the host pool" }
+      ],
+      "hint": {
+        "de": "Das beschriebene Verhalten ist ein Standard, den man auf den Maschinen umstellen kann.",
+        "en": "The described behaviour is a default that can be changed on the machines."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei Single Sign-On ist Trennen beim Sperren der Standard. Du kannst stattdessen den Remote-Sperrbildschirm konfigurieren.",
+          "en": "With single sign-on, disconnecting on lock is the default. You can configure the remote lock screen instead."
+        },
+        "wrong": {
+          "de": "Richtig ist, den Remote-Sperrbildschirm zu konfigurieren. Sign-in Frequency betrifft die erneute Authentifizierung, das Zeitlimit für getrennte Sitzungen greift erst nach dem Trennen, und die SSO-Eigenschaft liegt am Host Pool, nicht an der Application Group. Start VM on Connect startet nur ausgeschaltete VMs.",
+          "en": "The correct action is configuring the remote lock screen. Sign-in frequency concerns reauthentication, the disconnected-session limit applies after disconnection, and the SSO property sits on the host pool, not the application group. Start VM on Connect starts deallocated VMs."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-single-sign-on"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.per-user-mfa-error",
+      "skill": "security.identity",
+      "focus": ["authentication", "conditional-access"],
+      "type": "single",
+      "prompt": "Users of Microsoft Entra joined session hosts get the message that the sign-in method they are trying to use isn't allowed. The tenant enforces MFA with Conditional Access, and some users were also set up with MFA in the older per-user settings. What should you do first?",
+      "options": [
+        { "text": "Disable legacy per-user MFA for the affected users", "correct": true },
+        { "text": "Add the Azure Virtual Desktop Azure Resource Manager Provider to the policy" },
+        { "text": "Assign the affected users the Desktop Virtualization User role again" },
+        { "text": "Convert the session hosts to Microsoft Entra hybrid join" },
+        { "text": "Enable smart card redirection on the host pool" }
+      ],
+      "hint": {
+        "de": "Achte darauf, dass zwei Mechanismen für denselben Zweck gleichzeitig aktiv sind.",
+        "en": "Notice that two mechanisms for the same purpose are active at once."
+      },
+      "explain": {
+        "correct": {
+          "de": "Für Verbindungen zu Entra-joined Session Hosts muss das alte Per-User MFA deaktiviert sein, sonst erscheint genau diese Meldung.",
+          "en": "For connections to Entra joined session hosts, legacy per-user MFA must be disabled; otherwise exactly this message appears."
+        },
+        "wrong": {
+          "de": "Richtig ist, Per-User MFA zu deaktivieren und MFA über Conditional Access zu erzwingen. Den Resource Manager Provider sollst du nicht in die Richtlinie aufnehmen. Rolle, Join-Typ und Smartcard-Umleitung haben mit dem Konflikt nichts zu tun.",
+          "en": "The correct action is disabling per-user MFA and enforcing MFA through Conditional Access. The Resource Manager Provider shouldn't be added to the policy. The role, join type and smart card redirection are unrelated to the conflict."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-mfa"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.every-time-reauth",
+      "skill": "security.identity",
+      "focus": ["conditional-access", "entra-sso"],
+      "type": "yesno",
+      "prompt": "Single sign-on is enabled and you plan Conditional Access sign-in frequency settings. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "The Every time option is supported for the Windows Cloud Login app.", "answer": true },
+        { "text": "A user in a connected session is prompted again as soon as the configured period expires.", "answer": false },
+        { "text": "A reconnection after a network interruption can lead to a new authentication prompt.", "answer": true }
+      ],
+      "hint": {
+        "de": "Überlege, wann der Client überhaupt ein neues Token anfordern muss.",
+        "en": "Consider when the client needs to request a new token at all."
+      },
+      "explain": {
+        "correct": {
+          "de": "Every time wird für Windows Cloud Login bei SSO unterstützt. Neu authentifiziert wird erst, wenn ein neues Access Token gebraucht wird, etwa beim erneuten Verbinden.",
+          "en": "Every time is supported for Windows Cloud Login with SSO. Reauthentication happens when a new access token is needed, for example on reconnect."
+        },
+        "wrong": {
+          "de": "Richtig: Every time gilt für Windows Cloud Login, eine laufende Sitzung wird beim Ablauf der Zeit nicht sofort unterbrochen, und nach einer Netzwerkunterbrechung kann eine neue Abfrage kommen. Die Falle ist, Sign-in Frequency als Sitzungs-Timeout zu verstehen.",
+          "en": "Correct is: Every time applies to Windows Cloud Login, a running session isn't interrupted the moment the period expires, and a reconnect after a network interruption can prompt again. The trap is treating sign-in frequency as a session timeout."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-mfa"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.smartcard-line-of-sight",
+      "skill": "security.identity",
+      "focus": ["authentication", "identity-scenarios"],
+      "type": "multi",
+      "prompt": "Remote users sign in to hybrid joined session hosts with Windows Hello for Business without single sign-on. Session sign-in fails when they work from home. Which TWO options would give their client devices what they need?",
+      "options": [
+        { "text": "A VPN connection that reaches a domain controller", "correct": true },
+        { "text": "A Kerberos Key Distribution Center proxy", "correct": true },
+        { "text": "Redirection of WebAuthn requests in the RDP properties" },
+        { "text": "An NTLM fallback through the Remote Desktop gateway" },
+        { "text": "The Virtual Machine User Login role on the session hosts" }
+      ],
+      "hint": {
+        "de": "Überlege, welches Protokoll diese Anmeldemethode nutzt und wen der Client dafür erreichen muss.",
+        "en": "Consider which protocol this sign-in method uses and what the client must be able to reach for it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Windows Hello for Business nutzt bei der Sitzungsanmeldung ohne SSO nur Kerberos. Der Client braucht daher Sicht auf einen Domänencontroller, etwa per VPN oder über einen KDC Proxy.",
+          "en": "Without SSO, Windows Hello for Business session sign-in uses Kerberos only, so the client needs line of sight to a domain controller, for example through a VPN or a KDC proxy."
+        },
+        "wrong": {
+          "de": "Richtig sind die VPN-Verbindung und der KDC Proxy. WebAuthn-Redirection betrifft die Authentifizierung innerhalb der Sitzung, NTLM ist für diese Methode kein Weg, und die RBAC-Rolle löst kein Erreichbarkeitsproblem.",
+          "en": "The correct options are the VPN connection and the KDC proxy. WebAuthn redirection concerns authentication inside the session, NTLM isn't a path for this method, and the RBAC role doesn't solve a reachability problem."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/authentication"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.guest-host-requirements",
+      "skill": "security.identity",
+      "focus": ["identity-scenarios"],
+      "type": "single",
+      "prompt": "Consultants will access an Azure Virtual Desktop host pool with external identities that are invited as guests to your Microsoft Entra tenant. They don't need Kerberos or NTLM access to on-premises resources. Which session host setup supports them?",
+      "options": [
+        { "text": "Microsoft Entra joined hosts with single sign-on configured", "correct": true },
+        { "text": "Microsoft Entra hybrid joined hosts with a Kerberos server object" },
+        { "text": "Hosts joined to Microsoft Entra Domain Services with synchronized users" },
+        { "text": "Active Directory joined hosts that clients reach through a KDC proxy" },
+        { "text": "Microsoft Entra hybrid joined hosts with a Conditional Access MFA policy" }
+      ],
+      "hint": {
+        "de": "Überlege, bei welchem Aufbau ein Konto ohne Objekt in deiner lokalen Domäne die Sitzung erreicht.",
+        "en": "Think about which design lets an account without an object in your local domain get into the session."
+      },
+      "explain": {
+        "correct": {
+          "de": "Externe Identitäten werden auf Microsoft Entra joined Session Hosts mit konfiguriertem Single Sign-on unterstützt.",
+          "en": "External identities are supported on Microsoft Entra joined session hosts with single sign-on configured."
+        },
+        "wrong": {
+          "de": "Richtig sind Entra joined Hosts mit Single Sign-on. Hybrid joined, Entra Domain Services und Active Directory setzen auf eine Domäne, was für externe Identitäten nicht unterstützt wird. Kerberos server object, KDC Proxy oder MFA-Richtlinie ändern daran nichts.",
+          "en": "The right setup is Entra joined hosts with single sign-on. Hybrid join, Entra Domain Services and Active Directory rely on a domain, which isn't supported for external identities. A Kerberos server object, KDC proxy or MFA policy doesn't change that."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/authentication"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.vm-access-role-facts",
+      "skill": "security.identity",
+      "focus": ["local-rights", "azure-rbac"],
+      "type": "yesno",
+      "prompt": "You plan access to Microsoft Entra joined session hosts in a host pool without a session host configuration. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "A user who holds the Owner role on a session host VM, and no sign-in role, can sign in to Windows on it with a Microsoft Entra account.", "answer": false },
+        { "text": "A Virtual Machine User Login assignment on a resource group can cover the session hosts in that group.", "answer": true },
+        { "text": "The Desktop Virtualization Contributor role gives its holder access to the compute resources of the session hosts.", "answer": false }
+      ],
+      "hint": {
+        "de": "Trenne zwischen dem Verwalten von Azure-Objekten und der Anmeldung am Betriebssystem, und denk an die Vererbung von Scopes.",
+        "en": "Separate managing Azure objects from signing in to the operating system, and think about scope inheritance."
+      },
+      "explain": {
+        "correct": {
+          "de": "Owner allein berechtigt nicht zur Anmeldung. Die Login-Rollen lassen sich auf VM, Resource Group oder Subscription zuweisen. Desktop Virtualization Contributor gewährt keinen Zugriff auf Compute-Ressourcen.",
+          "en": "Owner alone doesn't grant sign-in. The login roles can be assigned on the VM, resource group or subscription. Desktop Virtualization Contributor grants no access to compute resources."
+        },
+        "wrong": {
+          "de": "Richtig: Owner reicht nicht für die Anmeldung, eine Zuweisung auf der Resource Group wirkt auf die Hosts darin, und Desktop Virtualization Contributor umfasst keine Compute-Ressourcen. Die Falle ist, weitreichende Verwaltungsrollen mit Anmelderechten gleichzusetzen.",
+          "en": "Correct: Owner isn't enough to sign in, a resource group assignment applies to the hosts in it, and Desktop Virtualization Contributor doesn't include compute resources. The trap is equating broad management roles with sign-in rights."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/devices/howto-vm-sign-in-azure-ad-windows",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/azure-ad-joined-session-hosts",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/rbac"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.entra-host-local-admin",
+      "skill": "security.identity",
+      "focus": ["local-rights", "azure-rbac"],
+      "type": "single",
+      "prompt": "A group of desktop engineers must sign in to Microsoft Entra joined session hosts with local administrator rights using their own accounts. The host pool has no session host configuration, and the engineers shouldn't get rights to manage the VMs in Azure. What should you assign to the group on the session host resource group?",
+      "options": [
+        { "text": "The Virtual Machine Administrator Login role", "correct": true },
+        { "text": "The Virtual Machine Contributor role" },
+        { "text": "The Desktop Virtualization Session Host Operator role" },
+        { "text": "The Desktop Virtualization Host Pool Contributor role" },
+        { "text": "The Desktop Virtualization Virtual Machine Contributor role" }
+      ],
+      "hint": {
+        "de": "Gesucht ist eine Berechtigung für die Anmeldung im Betriebssystem, nicht für das Verwalten von Azure-Ressourcen.",
+        "en": "You need a permission about signing in to the operating system, not about managing Azure resources."
+      },
+      "explain": {
+        "correct": {
+          "de": "Virtual Machine Administrator Login erlaubt die Anmeldung an Entra joined VMs mit Administratorrechten, ohne die VMs in Azure verwalten zu dürfen.",
+          "en": "Virtual Machine Administrator Login allows signing in to Entra joined VMs with administrator privileges without permission to manage the VMs in Azure."
+        },
+        "wrong": {
+          "de": "Richtig ist Virtual Machine Administrator Login. Virtual Machine Contributor verwaltet VMs, gewährt aber allein keine Anmeldung. Die Desktop-Virtualization-Rollen betreffen AVD-Objekte oder den Zugriff des Dienstes auf VMs, nicht deine lokalen Rechte in Windows.",
+          "en": "The right role is Virtual Machine Administrator Login. Virtual Machine Contributor manages VMs but doesn't grant sign-in by itself. The Desktop Virtualization roles concern AVD objects or the service's access to VMs, not local rights in Windows."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/azure-ad-joined-session-hosts",
+        "https://learn.microsoft.com/en-us/entra/identity/devices/howto-vm-sign-in-azure-ad-windows"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.delegate-vm-login-assignment",
+      "skill": "security.identity",
+      "focus": ["azure-rbac", "local-rights"],
+      "type": "single",
+      "prompt": "A team lead must be able to grant and remove the Azure sign-in roles for Microsoft Entra joined session hosts. The team lead shouldn't manage the VMs themselves. Which role fits this task most narrowly?",
+      "options": [
+        { "text": "Virtual Machine Data Access Administrator", "correct": true },
+        { "text": "Virtual Machine Administrator Login" },
+        { "text": "Virtual Machine Contributor" },
+        { "text": "Desktop Virtualization Contributor" },
+        { "text": "Owner" }
+      ],
+      "hint": {
+        "de": "Die Person soll Rollenzuweisungen schreiben können, und zwar in möglichst engem Rahmen.",
+        "en": "The person needs to write role assignments, within as tight a frame as possible."
+      },
+      "explain": {
+        "correct": {
+          "de": "Virtual Machine Data Access Administrator ist dafür gedacht, die VM-Anmelderollen zuzuweisen, ohne die VMs zu verwalten.",
+          "en": "Virtual Machine Data Access Administrator is meant for assigning the VM sign-in roles without managing the VMs."
+        },
+        "wrong": {
+          "de": "Richtig ist Virtual Machine Data Access Administrator. Virtual Machine Administrator Login erlaubt die Anmeldung, aber keine Rollenzuweisung. Virtual Machine Contributor und Desktop Virtualization Contributor vergeben keine Rollen, und Owner geht weit über die Aufgabe hinaus.",
+          "en": "The right role is Virtual Machine Data Access Administrator. Virtual Machine Administrator Login allows signing in but not assigning roles. Virtual Machine Contributor and Desktop Virtualization Contributor don't assign roles, and Owner goes far beyond the task."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/entra/identity/devices/howto-vm-sign-in-azure-ad-windows"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.unjoined-client-entra-hosts",
+      "skill": "security.identity",
+      "focus": ["identity-scenarios", "authentication"],
+      "type": "single",
+      "prompt": "Session hosts are Microsoft Entra joined and single sign-on isn't configured. Users on macOS and on Windows PCs that aren't joined or registered to your tenant can't connect. Signing in to the session with username and password is acceptable. What should you do?",
+      "options": [
+        { "text": "Add targetisaadjoined:i:1 to the custom RDP properties", "correct": true },
+        { "text": "Add redirectwebauthn:i:1 to the custom RDP properties" },
+        { "text": "Create a Kerberos server object in your on-premises domain" },
+        { "text": "Assign the users the Desktop Virtualization Reader role" },
+        { "text": "Join the session hosts to Microsoft Entra Domain Services" }
+      ],
+      "hint": {
+        "de": "Das Problem hängt davon ab, welche Beziehung der Client zum Tenant hat. Suche eine Einstellung auf Ebene des Host Pools, die das berücksichtigt.",
+        "en": "The problem depends on the client's relationship to the tenant. Look for a host pool level setting that accounts for it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Clients ohne passende Beziehung zum Tenant sowie macOS brauchen targetisaadjoined:i:1. Diese Verbindungen sind auf Benutzername und Kennwort beschränkt.",
+          "en": "Clients without a matching relationship to the tenant, as well as macOS, need targetisaadjoined:i:1. These connections are restricted to username and password."
+        },
+        "wrong": {
+          "de": "Richtig ist targetisaadjoined:i:1. redirectwebauthn betrifft die passwortlose Authentifizierung innerhalb der Sitzung. Ein Kerberos server object dient dem Zugriff auf Domänenressourcen, die Reader-Rolle erlaubt nur das Ansehen, und ein anderer Join-Typ ist nicht nötig.",
+          "en": "The correct action is targetisaadjoined:i:1. redirectwebauthn concerns passwordless authentication inside the session. A Kerberos server object serves access to domain resources, the Reader role permits viewing, and a different join type isn't needed."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/azure-ad-joined-session-hosts"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.sso-domain-admin-blocked",
+      "skill": "security.identity",
+      "focus": ["entra-sso", "authentication"],
+      "type": "single",
+      "prompt": "Single sign-on works for users on Microsoft Entra hybrid joined session hosts, and a Kerberos server object exists. An administrator who is a member of Domain Admins can't sign in to a session with single sign-on. What is the most likely reason?",
+      "options": [
+        { "text": "The default password replication policy denies that group", "correct": true },
+        { "text": "The account is missing from the consent prompt device group" },
+        { "text": "The host pool lacks the RDP property for single sign-on" },
+        { "text": "The Windows Cloud Login service principal rejects synchronized accounts" },
+        { "text": "The client PC has no line of sight to a KDC proxy for NTLM" }
+      ],
+      "hint": {
+        "de": "Andere Benutzer haben keine Probleme. Was unterscheidet hoch privilegierte Konten beim Kerberos server object, das wie ein schreibgeschützter Domänencontroller behandelt wird?",
+        "en": "Other users have no problem. What sets highly privileged accounts apart for the Kerberos server object, which is treated like a read-only domain controller?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Die standardmäßige Password Replication Policy für RODCs verweigert die Replikation für Domain Admins und Administrators. Microsoft empfiehlt ohnehin keine Verbindung mit Domain-Admin-Konten.",
+          "en": "The default password replication policy for RODCs denies replication for Domain Admins and Administrators. Microsoft doesn't recommend connecting with domain admin accounts anyway."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass die Standard-Password-Replication-Policy die Gruppe ausschließt. Die Device Group steuert nur den Consent-Prompt, und eine fehlende RDP-Eigenschaft würde alle Benutzer treffen. Der Service Principal und ein NTLM-Weg erklären das Verhalten nicht.",
+          "en": "The reason is that the default password replication policy excludes the group. The device group controls the consent prompt, and a missing RDP property would affect every user. The service principal and an NTLM path don't explain the behaviour."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-single-sign-on"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.sso-setup-admin-role",
+      "skill": "security.identity",
+      "focus": ["entra-sso", "azure-rbac"],
+      "type": "single",
+      "prompt": "An engineer must change the Microsoft Entra tenant settings that enable single sign-on for Azure Virtual Desktop. Which Microsoft Entra role should you assign to follow least privilege?",
+      "options": [
+        { "text": "Cloud Application Administrator", "correct": true },
+        { "text": "Conditional Access Administrator" },
+        { "text": "Global Administrator" },
+        { "text": "Intune Administrator" },
+        { "text": "Authentication Policy Administrator" }
+      ],
+      "hint": {
+        "de": "Die Änderung erfolgt an einem Service Principal. Welcher Verwaltungsbereich ist dafür zuständig?",
+        "en": "The change is made on a service principal. Which administrative area owns that?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Für die SSO-Konfiguration im Tenant reicht die Rolle Application Administrator oder Cloud Application Administrator.",
+          "en": "Tenant configuration for SSO requires the Application Administrator or Cloud Application Administrator role."
+        },
+        "wrong": {
+          "de": "Richtig ist Cloud Application Administrator. Global Administrator würde funktionieren, ist aber viel zu weit gefasst. Conditional Access, Intune und Authentication Policy Administrator verwalten andere Bereiche als Service Principals.",
+          "en": "The right role is Cloud Application Administrator. Global Administrator would work but is far too broad. The Conditional Access, Intune and Authentication Policy Administrator roles manage areas other than service principals."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-single-sign-on"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.workspace-admin-roles",
+      "skill": "security.identity",
+      "focus": ["azure-rbac"],
+      "type": "multi",
+      "prompt": "An operator must manage all aspects of Azure Virtual Desktop workspaces and see the applications in the related application groups, without changing those groups. Which TWO roles should you assign?",
+      "options": [
+        { "text": "Desktop Virtualization Workspace Contributor", "correct": true },
+        { "text": "Desktop Virtualization Application Group Reader", "correct": true },
+        { "text": "Desktop Virtualization Application Group Contributor" },
+        { "text": "Desktop Virtualization Host Pool Reader" },
+        { "text": "Desktop Virtualization User" }
+      ],
+      "hint": {
+        "de": "Betrachte die beiden Anforderungen getrennt: Wo braucht die Person Änderungsrechte, und wo reicht Ansehen?",
+        "en": "Treat the two requirements separately: where does the person need to change things, and where is viewing enough?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Der Workspace Contributor verwaltet Workspaces, braucht aber zusätzlich Application Group Reader, um die Anwendungen in zugehörigen Application Groups zu sehen.",
+          "en": "Workspace Contributor manages workspaces but additionally needs Application Group Reader to see the applications in related application groups."
+        },
+        "wrong": {
+          "de": "Richtig sind Desktop Virtualization Workspace Contributor und Application Group Reader. Application Group Contributor würde Änderungen an den Gruppen erlauben. Host Pool Reader zeigt Host Pools, und Desktop Virtualization User dient der Nutzung veröffentlichter Ressourcen.",
+          "en": "The right pair is Desktop Virtualization Workspace Contributor and Application Group Reader. Application Group Contributor would allow changes to the groups. Host Pool Reader shows host pools, and Desktop Virtualization User is for using published resources."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rbac"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.insession-smartcard",
+      "skill": "security.identity",
+      "focus": ["authentication"],
+      "type": "multi",
+      "prompt": "Users are already signed in to their session. An application inside the session must now use the smart card in the reader on their local device. Which TWO requirements must be met?",
+      "options": [
+        { "text": "The smart card drivers are installed on the session host", "correct": true },
+        { "text": "Smart card redirection is enabled for the connection", "correct": true },
+        { "text": "The client has a KDC proxy configured for the host pool" },
+        { "text": "WebAuthn redirection is enabled in the RDP properties" },
+        { "text": "Entra certificate-based authentication is configured" }
+      ],
+      "hint": {
+        "de": "Der Sitzungsaufbau ist schon erledigt. Überlege, was Gerät und Remote-Seite brauchen, damit eine Anwendung dort mit der Hardware arbeitet.",
+        "en": "Session sign-in is already done. Think about what the device and the remote side need for an application there to work with the hardware."
+      },
+      "explain": {
+        "correct": {
+          "de": "Für Smartcards innerhalb der Sitzung müssen die Treiber auf dem Session Host installiert und die Smartcard-Umleitung aktiviert sein.",
+          "en": "For smart cards inside the session, the drivers must be installed on the session host and smart card redirection must be enabled."
+        },
+        "wrong": {
+          "de": "Richtig sind die Treiber auf dem Session Host und die Smartcard-Umleitung. Ein KDC Proxy hilft bei der Anmeldung an der Sitzung ohne Sicht auf den Domänencontroller. WebAuthn-Umleitung betrifft passwortlose Verfahren, und Entra certificate-based authentication die Anmeldung am Dienst.",
+          "en": "The right requirements are drivers on the session host and smart card redirection. A KDC proxy helps session sign-in without line of sight to a domain controller. WebAuthn redirection concerns passwordless methods, and Entra certificate-based authentication concerns service sign-in."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/authentication"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.auth-phase-behaviour",
+      "skill": "security.identity",
+      "focus": ["authentication", "conditional-access"],
+      "type": "yesno",
+      "prompt": "You document how users authenticate to Azure Virtual Desktop. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "Conditional Access policies are enforced when the user authenticates to the cloud service with Microsoft Entra ID.", "answer": true },
+        { "text": "Without single sign-on, the client can ask for session host credentials on a new connection if they weren't saved in the client.", "answer": true },
+        { "text": "A passwordless method such as a FIDO key can be used for the sign-in to the service.", "answer": true }
+      ],
+      "hint": {
+        "de": "Unterscheide die Anmeldung am Dienst von der Anmeldung an der Remote-Sitzung.",
+        "en": "Distinguish signing in to the service from signing in to the remote session."
+      },
+      "explain": {
+        "correct": {
+          "de": "Conditional Access greift bei der Anmeldung am Cloud-Dienst. Ohne SSO fragt der Client nach den Anmeldedaten für den Session Host, sofern sie nicht gespeichert sind. Passwortlose Verfahren von Entra ID wie FIDO-Schlüssel funktionieren für den Dienst.",
+          "en": "Conditional Access applies at cloud service authentication. Without SSO the client prompts for session host credentials unless saved. Passwordless methods supported by Entra ID, such as FIDO keys, work for the service."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass jede der Aussagen zutrifft: Entra ID setzt Conditional Access beim Dienst durch, ohne SSO sind separate Anmeldedaten für den Host nötig, und FIDO-Schlüssel sind für den Dienst nutzbar. Die Falle ist, die Phasen zu vermischen und Einschränkungen der Sitzungsanmeldung auf den Dienst zu übertragen.",
+          "en": "Each statement is correct: Entra ID enforces Conditional Access for the service, without SSO the host needs its own credentials, and FIDO keys are usable for the service. The trap is mixing up the phases and applying session sign-in limits to the service."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/authentication"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

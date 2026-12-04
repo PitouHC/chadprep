@@ -1,0 +1,627 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.protection.bastion-native-sku",
+      "skill": "security.protection",
+      "focus": ["admin-access"],
+      "type": "single",
+      "prompt": "Administrators must connect to session hosts that have no public IP address, using the native RDP client on their own computers through Azure Bastion. Which is the lowest Bastion SKU that meets this requirement?",
+      "options": [
+        { "text": "Standard", "correct": true },
+        { "text": "Developer" },
+        { "text": "Basic" },
+        { "text": "Premium" }
+      ],
+      "hint": {
+        "de": "Entscheidend ist, mit welchem Programm die Admins sich verbinden wollen, und dass die kleinste passende Stufe gesucht ist.",
+        "en": "What matters is which program the administrators want to connect with, and that you need the smallest tier that fits."
+      },
+      "explain": {
+        "correct": {
+          "de": "Verbindungen über den native client gibt es ab dem Standard SKU. Die Ziel-VMs brauchen dafür keine öffentliche IP.",
+          "en": "Native client connections are available from the Standard SKU upward. The target VMs need no public IP for this."
+        },
+        "wrong": {
+          "de": "Richtig ist Standard. Basic und Developer reichen für die Verbindung mit dem native client nicht aus. Premium kann es zwar, ist aber nicht die niedrigste passende Stufe und lohnt sich erst für Funktionen wie Session Recording.",
+          "en": "The answer is Standard. Basic and Developer don't offer native client connections. Premium does, but it isn't the lowest fitting tier and pays off for features such as session recording."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/bastion/bastion-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.jit-behaviour",
+      "skill": "security.protection",
+      "focus": ["admin-access"],
+      "type": "yesno",
+      "prompt": "You plan to protect the RDP management port of your session hosts with just-in-time (JIT) VM access in Microsoft Defender for Cloud. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "JIT VM access requires Defender for Servers Plan 2.", "answer": true },
+        { "text": "When the approved time window expires, an RDP session that is still open gets disconnected.", "answer": false },
+        { "text": "An approved request opens the port to the requester's IP address for the approved duration.", "answer": true }
+      ],
+      "hint": {
+        "de": "Überlege, was JIT an den Netzwerkregeln ändert und was diese Änderungen für bestehende Verbindungen bedeuten.",
+        "en": "Consider what JIT changes in the network rules and what those changes mean for existing connections."
+      },
+      "explain": {
+        "correct": {
+          "de": "JIT gehört zu Defender for Servers Plan 2. Nach Genehmigung erlaubt Defender for Cloud eingehenden Traffic von der IP des Anfragenden für die genehmigte Zeit; danach werden die NSG-Regeln wiederhergestellt, bestehende Verbindungen bleiben bestehen.",
+          "en": "JIT is part of Defender for Servers Plan 2. After approval, Defender for Cloud allows inbound traffic from the requester's IP for the approved time; afterwards the NSG rules are restored while established connections continue."
+        },
+        "wrong": {
+          "de": "Richtig: Die Aussagen zum Plan und zur Freigabe für die IP des Anfragenden stimmen. Die Falle ist das Ablaufen des Zeitfensters: Es sperrt neue Verbindungen, trennt aber eine laufende RDP-Sitzung nicht.",
+          "en": "Correct: the statements about the plan and about opening the port to the requester's IP are true. The trap is expiry: it blocks new connections but doesn't cut a running RDP session."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.boot-integrity-attestation",
+      "skill": "security.protection",
+      "focus": ["trusted-vms"],
+      "type": "single",
+      "prompt": "Your session hosts are Generation 2 trusted launch VMs with Secure Boot and vTPM enabled. The security team wants Microsoft Defender for Cloud to attest remotely that the hosts booted with an unaltered boot chain. What should you add?",
+      "options": [
+        { "text": "The Guest Attestation extension on each session host", "correct": true },
+        { "text": "A Defender for Endpoint onboarding script on each session host" },
+        { "text": "An App Control for Business policy for the session hosts" },
+        { "text": "A disk encryption set for the OS disks of the session hosts" }
+      ],
+      "hint": {
+        "de": "Secure Boot und vTPM sind schon da. Frag dich, welche Komponente die Messwerte aus dem Startvorgang zur Prüfung nach außen meldet.",
+        "en": "Secure Boot and vTPM are already there. Ask which component reports the measurements from startup to an outside verifier."
+      },
+      "explain": {
+        "correct": {
+          "de": "Boot integrity monitoring nutzt Remote Attestation über Defender for Cloud und setzt neben Secure Boot und vTPM die Guest Attestation extension voraus.",
+          "en": "Boot integrity monitoring uses remote attestation through Defender for Cloud and needs the Guest Attestation extension in addition to Secure Boot and vTPM."
+        },
+        "wrong": {
+          "de": "Richtig ist die Guest Attestation extension. Defender for Endpoint erkennt Bedrohungen im laufenden System, App Control steuert, welcher Code laufen darf, und ein disk encryption set verwaltet Schlüssel für Datenträger. Keines davon liefert die Boot-Attestierung.",
+          "en": "The answer is the Guest Attestation extension. Defender for Endpoint detects threats in the running system, App Control governs which code may run, and a disk encryption set manages disk keys. None of these delivers boot attestation."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/trusted-launch"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.confidential-vm-limits",
+      "skill": "security.protection",
+      "focus": ["trusted-vms"],
+      "type": "yesno",
+      "prompt": "A legal department requires session hosts that are isolated from the Azure virtualization stack, and you evaluate confidential VMs. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "Confidential VMs provide a hardware-enforced boundary between the workload and the hypervisor.", "answer": true },
+        { "text": "You can turn on confidential OS disk encryption after the session host has been deployed.", "answer": false },
+        { "text": "You can use Azure Site Recovery to replicate these session hosts to another region.", "answer": false }
+      ],
+      "hint": {
+        "de": "Der zusätzliche Schutz hat Einschränkungen bei nachträglichen Änderungen und bei manchen Plattformdiensten.",
+        "en": "The extra protection comes with restrictions on later changes and on some platform services."
+      },
+      "explain": {
+        "correct": {
+          "de": "Confidential VMs trennen die Workload hardwarebasiert von Hypervisor und Host-Management. Die Verschlüsselung des OS-Datenträgers wählst du beim Deployment, und Azure Site Recovery wird nicht unterstützt.",
+          "en": "Confidential VMs separate the workload in hardware from the hypervisor and host management. You choose confidential OS disk encryption at deployment, and Azure Site Recovery isn't supported."
+        },
+        "wrong": {
+          "de": "Richtig: Nur die Hardwaregrenze zum Hypervisor trifft zu. Confidential OS disk encryption lässt sich nach dem Deployment nicht ändern, und für die Wiederherstellung in einer anderen Region brauchst du einen anderen Weg als Azure Site Recovery.",
+          "en": "Correct: only the hardware boundary to the hypervisor is true. Confidential OS disk encryption can't be changed after deployment, and recovery in another region needs an approach other than Azure Site Recovery."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/confidential-computing/confidential-vm-overview"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.app-control-per-group",
+      "skill": "security.protection",
+      "focus": ["threat-protection"],
+      "type": "single",
+      "prompt": "Accounting and sales users share the same pooled multi-session host pool. Each group must be able to run a different set of approved applications on those shared hosts. What should you use to enforce the difference between the groups?",
+      "options": [
+        { "text": "AppLocker rules assigned to the two user groups", "correct": true },
+        { "text": "App Control for Business policies targeted at the two user groups" },
+        { "text": "Controlled folder access with a separate allowed app list per group" },
+        { "text": "RemoteApp application groups that publish different apps to each group" }
+      ],
+      "hint": {
+        "de": "Beide Gruppen sitzen auf denselben Maschinen. Prüfe, welche Technik innerhalb eines Geräts nach Identität unterscheiden kann und wirklich das Ausführen steuert.",
+        "en": "Both groups sit on the same machines. Check which technology can distinguish by identity within one device and actually governs execution."
+      },
+      "explain": {
+        "correct": {
+          "de": "AppLocker-Richtlinien können für einzelne Benutzer und Gruppen gelten und eignen sich deshalb für unterschiedliche Regeln auf gemeinsam genutzten Computern.",
+          "en": "AppLocker policies can apply to individual users and groups, which makes them suitable for different rules on shared computers."
+        },
+        "wrong": {
+          "de": "Richtig ist AppLocker. App Control for Business gilt für das ganze Gerät und alle seine Benutzer. Controlled folder access schützt Ordner vor Änderungen, und RemoteApp steuert nur die Veröffentlichung, ist aber keine Sicherheitsfunktion.",
+          "en": "The answer is AppLocker. App Control for Business applies to the whole device and all its users. Controlled folder access protects folders against changes, and RemoteApp shapes what is published but isn't a security feature."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol-and-applocker-overview",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/security-recommendations"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.cfa-rollout",
+      "skill": "security.protection",
+      "focus": ["threat-protection"],
+      "type": "multi",
+      "prompt": "You want to protect user documents on session hosts against ransomware with controlled folder access. A line-of-business app that writes to the Documents folder must keep working after enforcement. Which TWO actions should you take?",
+      "options": [
+        { "text": "Run controlled folder access in audit mode first and review the events", "correct": true },
+        { "text": "Add the line-of-business app to the list of allowed apps", "correct": true },
+        { "text": "Remove the Documents folder from the default protected folders" },
+        { "text": "Add the app's installation folder to the list of protected folders" },
+        { "text": "Switch the policy to the mode that blocks disk sector changes" }
+      ],
+      "hint": {
+        "de": "Du willst vorab sehen, was blockiert würde, und eine Ausnahme für das Programm, ohne den Schutz der Dateien aufzugeben.",
+        "en": "You want to see in advance what would be blocked and grant the program an exception without giving up file protection."
+      },
+      "explain": {
+        "correct": {
+          "de": "Audit mode zeigt, welche Zugriffe blockiert würden, ohne zu blockieren. Die allowed apps list erlaubt der Fachanwendung Änderungen in geschützten Ordnern.",
+          "en": "Audit mode shows which access would be blocked without blocking it. The allowed apps list lets the business app change files in protected folders."
+        },
+        "wrong": {
+          "de": "Richtig: zuerst audit mode und die App zu den allowed apps hinzufügen. Die Standardordner lassen sich nicht entfernen, weitere geschützte Ordner geben der App keine Rechte, und der Modus für Datenträgeränderungen schützt die Dokumente nicht.",
+          "en": "Correct: use audit mode first and add the app to the allowed apps. Default folders can't be removed, protecting more folders grants the app nothing, and the disk-modification mode doesn't protect the documents."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/defender-endpoint/controlled-folders"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.cfa-third-party-av",
+      "skill": "security.protection",
+      "focus": ["threat-protection", "defender"],
+      "type": "single",
+      "prompt": "You deploy a controlled folder access policy to session hosts, but it does not protect any folders. The hosts use a third-party product as the primary antivirus. What is required for the feature to work?",
+      "options": [
+        { "text": "Microsoft Defender Antivirus in active mode with real-time protection", "correct": true },
+        { "text": "Microsoft Defender Antivirus in passive mode next to the third-party product" },
+        { "text": "An AppLocker policy that allows the processes of the third-party product" },
+        { "text": "A trusted launch configuration with Secure Boot and vTPM on the hosts" }
+      ],
+      "hint": {
+        "de": "Die Funktion ist Teil einer bestimmten Schutz-Engine. Überlege, in welchem Zustand diese sein muss.",
+        "en": "The feature is part of a particular protection engine. Think about the state that engine must be in."
+      },
+      "explain": {
+        "correct": {
+          "de": "Controlled folder access setzt Microsoft Defender Antivirus als primäres Antivirus im active mode mit eingeschalteter real-time protection voraus.",
+          "en": "Controlled folder access requires Microsoft Defender Antivirus as the primary antivirus in active mode with real-time protection on."
+        },
+        "wrong": {
+          "de": "Richtig ist Defender Antivirus im active mode mit real-time protection. Im passive mode neben einem Drittprodukt reicht es nicht. AppLocker und trusted launch sind andere Schutzebenen und keine Voraussetzung dafür.",
+          "en": "The answer is Defender Antivirus in active mode with real-time protection. Passive mode next to a third-party product isn't enough. AppLocker and trusted launch are other protection layers and no prerequisite."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/defender-endpoint/controlled-folders"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.mde-nonpersistent-onboard",
+      "skill": "security.protection",
+      "focus": ["defender"],
+      "type": "single",
+      "prompt": "Non-persistent session hosts are created from a golden image and reuse their device names. You need to onboard them to Microsoft Defender for Endpoint so that each device name gets a single entry in the device inventory. What should you do?",
+      "options": [
+        { "text": "Add the non-persistent onboarding scripts as a startup script in the image, without onboarding the image", "correct": true },
+        { "text": "Onboard the golden image with the local onboarding script, then generalize and capture the image" },
+        { "text": "Onboard one template VM, verify it in the device inventory, and clone the session hosts from that VM" },
+        { "text": "Run the standard onboarding script on the golden image and delete duplicate device entries afterwards" }
+      ],
+      "hint": {
+        "de": "Achte darauf, wann sich eine Maschine registriert: Eine Kennung, die schon im Image steckt, wird mitkopiert.",
+        "en": "Pay attention to when a machine registers: an identity already inside the image gets copied along."
+      },
+      "explain": {
+        "correct": {
+          "de": "Für einen Eintrag pro Gerät legst du Onboard-NonPersistentMachine.ps1 und das Onboarding-Skript als Startup-Skript im primary image ab. Das Onboarding läuft erst auf der bereitgestellten VM.",
+          "en": "For a single entry per device you place Onboard-NonPersistentMachine.ps1 and the onboarding script in the primary image as startup scripts. Onboarding then runs on the provisioned VM."
+        },
+        "wrong": {
+          "de": "Richtig ist das Startup-Skript im Image ohne Onboarding des Images. Wird das Image oder eine Template-VM selbst onboarded, kann die senseGuid mitgeklont werden, und neue VMs erscheinen nicht korrekt als eigene Geräte.",
+          "en": "The answer is the startup script in the image without onboarding the image. Onboarding the image or a template VM can clone the senseGuid, so provisioned VMs don't show up correctly as their own devices."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/defender-endpoint/configure-endpoints-vdi"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.shared-security-intelligence",
+      "skill": "security.protection",
+      "focus": ["defender"],
+      "type": "single",
+      "prompt": "On a pooled host pool that uses Microsoft Defender Antivirus, definition updates cause CPU and disk spikes because every session host processes them. You need to reduce this load while keeping the hosts up to date. What should you configure?",
+      "options": [
+        { "text": "A shared security intelligence location for VDI clients", "correct": true },
+        { "text": "A longer interval between security intelligence update checks" },
+        { "text": "Exclusions for the FSLogix profile container files on each host" },
+        { "text": "Randomized start times for the scheduled antivirus scans" }
+      ],
+      "hint": {
+        "de": "Das Problem ist die wiederholte Verarbeitung der Updates auf jeder einzelnen VM, während die Aktualität erhalten bleiben soll.",
+        "en": "The problem is the repeated processing of updates on every single VM, while freshness must be preserved."
+      },
+      "explain": {
+        "correct": {
+          "de": "Shared security intelligence verlagert das Entpacken der Updates auf einen Host mit gemeinsamem Speicherort und spart so CPU, Datenträger und Arbeitsspeicher auf jeder VM.",
+          "en": "Shared security intelligence offloads unpacking of updates to a host with a shared location, saving CPU, disk and memory on each VM."
+        },
+        "wrong": {
+          "de": "Richtig ist der shared security intelligence location. Seltenere Updateprüfungen verschlechtern die Aktualität. FSLogix-Ausschlüsse und zufällige Scanzeiten sind sinnvoll, ändern aber nichts daran, dass jede VM die Updates selbst verarbeitet.",
+          "en": "The answer is the shared security intelligence location. Checking less often hurts freshness. FSLogix exclusions and randomized scans are useful but don't change that each VM processes the updates itself."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/deployment-vdi-microsoft-defender-antivirus"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.nsg-service-tags",
+      "skill": "security.protection",
+      "focus": ["network-security"],
+      "type": "multi",
+      "prompt": "A network security group on the session host subnet blocks outbound internet traffic. You need to allow session hosts to reach Azure Virtual Desktop and Microsoft Entra ID without maintaining IP address lists. Which TWO rules should you add?",
+      "options": [
+        { "text": "Outbound TCP 443 to the WindowsVirtualDesktop service tag", "correct": true },
+        { "text": "Outbound TCP 443 to the AzureActiveDirectory service tag", "correct": true },
+        { "text": "Inbound TCP 3389 from the WindowsVirtualDesktop service tag" },
+        { "text": "Inbound TCP 443 from the AzureActiveDirectory service tag" },
+        { "text": "Outbound TCP 443 to the WindowsVirtualDesktop FQDN tag" }
+      ],
+      "hint": {
+        "de": "Kläre, wer die Verbindung aufbaut und welche Arten von Zielangaben eine NSG versteht.",
+        "en": "Work out who initiates the connection and which kinds of destination a network security group understands."
+      },
+      "explain": {
+        "correct": {
+          "de": "Session Hosts bauen die Verbindungen ausgehend auf. Service tags wie WindowsVirtualDesktop und AzureActiveDirectory kannst du in NSG-Regeln verwenden und musst keine IP-Listen pflegen.",
+          "en": "Session hosts initiate the connections outbound. Service tags such as WindowsVirtualDesktop and AzureActiveDirectory work in NSG rules, so you maintain no IP lists."
+        },
+        "wrong": {
+          "de": "Richtig sind die beiden ausgehenden Regeln mit service tags. Für Azure Virtual Desktop brauchen die Hosts keine eingehenden Ports, und FQDN tags gehören zu Azure Firewall, nicht zu NSGs.",
+          "en": "The answers are the two outbound rules with service tags. Azure Virtual Desktop needs no inbound ports on the hosts, and FQDN tags belong to Azure Firewall, not to network security groups."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/required-fqdn-endpoint"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.temp-disk-cache-encryption",
+      "skill": "security.protection",
+      "focus": ["security-protection"],
+      "type": "single",
+      "prompt": "A compliance rule requires that the temporary disks and disk caches of new session hosts are encrypted, in addition to the managed disks. The encryption must not consume CPU of the session host VMs. What should you configure?",
+      "options": [
+        { "text": "Encryption at host", "correct": true },
+        { "text": "Azure Disk Encryption with BitLocker" },
+        { "text": "Server-side encryption with a disk encryption set" },
+        { "text": "Confidential OS disk encryption" }
+      ],
+      "hint": {
+        "de": "Prüfe jede Möglichkeit an zwei Punkten: welche Speicherorte sie abdeckt und wo die Rechenarbeit anfällt.",
+        "en": "Test each choice on two points: which storage locations it covers and where the computing work happens."
+      },
+      "explain": {
+        "correct": {
+          "de": "Encryption at host verschlüsselt zusätzlich temporäre Datenträger und Caches und nutzt dafür keine CPU der VM.",
+          "en": "Encryption at host also encrypts temporary disks and caches and doesn't use the VM's CPU for it."
+        },
+        "wrong": {
+          "de": "Richtig ist Encryption at host. Azure Disk Encryption deckt die Speicherorte ab, rechnet aber in der VM. Server-side encryption mit einem disk encryption set regelt vor allem eigene Schlüssel für Managed Disks, nicht temporäre Datenträger und Caches. Confidential OS disk encryption zielt auf den OS-Datenträger und nutzt VM-CPU.",
+          "en": "The answer is encryption at host. Azure Disk Encryption covers the locations but computes inside the VM. Server-side encryption with a disk encryption set mainly gives you your own keys for managed disks, not coverage of temp disks and caches. Confidential OS disk encryption targets the OS disk and uses VM CPU."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.local-admin-password",
+      "skill": "security.protection",
+      "focus": ["admin-access"],
+      "type": "single",
+      "prompt": "Your session hosts are Microsoft Entra joined. Each host must have a different local administrator password that is changed regularly and that authorized helpdesk staff can retrieve. What should you configure?",
+      "options": [
+        { "text": "Windows LAPS with backup to Microsoft Entra ID", "correct": true },
+        { "text": "Windows LAPS with backup to Windows Server Active Directory" },
+        { "text": "A Group Policy preference that sets the local administrator password" },
+        { "text": "A password stored as a secret in Azure Key Vault and set in the image" }
+      ],
+      "hint": {
+        "de": "Achte darauf, in welchem Verzeichnis die Computerobjekte dieser Hosts existieren, und dass jeder Host einen eigenen Wert braucht.",
+        "en": "Pay attention to which directory holds the computer objects of these hosts, and that each host needs its own value."
+      },
+      "explain": {
+        "correct": {
+          "de": "Windows LAPS verwaltet und rotiert das lokale Administratorkennwort pro Gerät. Reine Entra-joined Geräte sichern es in Microsoft Entra ID, wo berechtigte Admins es abrufen können.",
+          "en": "Windows LAPS manages and rotates the local administrator password per device. Entra-only joined devices back it up to Microsoft Entra ID, where authorized admins can retrieve it."
+        },
+        "wrong": {
+          "de": "Richtig ist Windows LAPS mit Backup nach Microsoft Entra ID. Ein Backup in Windows Server Active Directory passt nicht zu Geräten, die nur Entra joined sind. Eine Group Policy preference oder ein Kennwort im Image gibt vielen Hosts denselben Wert und rotiert ihn nicht pro Gerät.",
+          "en": "The answer is Windows LAPS with backup to Microsoft Entra ID. Backup to Windows Server Active Directory doesn't fit devices that are only Entra joined. A Group Policy preference or a password in the image gives many hosts the same value without per-device rotation."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.pass-the-hash",
+      "skill": "security.protection",
+      "focus": ["threat-protection"],
+      "type": "single",
+      "prompt": "Many users share each multi-session host. The security team wants to prevent malware that gains administrator rights on a host from stealing the NTLM hashes and Kerberos tickets of signed-in domain users, by isolating these secrets with virtualization-based security. What should you enable?",
+      "options": [
+        { "text": "Credential Guard", "correct": true },
+        { "text": "Windows LAPS" },
+        { "text": "Controlled folder access" },
+        { "text": "Secure Boot with a vTPM" }
+      ],
+      "hint": {
+        "de": "Es geht um Geheimnisse im Speicher laufender Sitzungen, nicht um Dateien, den Startvorgang oder lokale Konten.",
+        "en": "This is about secrets held while sessions are running, not about files, the boot process or local accounts."
+      },
+      "explain": {
+        "correct": {
+          "de": "Credential Guard isoliert NTLM-Hashes, Kerberos TGTs und Domänenanmeldedaten mit virtualization-based security und erschwert so pass-the-hash und pass-the-ticket.",
+          "en": "Credential Guard isolates NTLM hashes, Kerberos TGTs and domain credentials with virtualization-based security, countering pass-the-hash and pass-the-ticket."
+        },
+        "wrong": {
+          "de": "Richtig ist Credential Guard. Windows LAPS verwaltet das lokale Administratorkennwort. Controlled folder access schützt Dateien in Ordnern. Secure Boot und vTPM sind eine Grundlage für die Startsicherheit, isolieren die Anmeldedaten aber nicht selbst.",
+          "en": "The answer is Credential Guard. Windows LAPS manages the local administrator password. Controlled folder access protects files in folders. Secure Boot and vTPM are a base for boot security but don't isolate the credentials themselves."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.credential-guard-impact",
+      "skill": "security.protection",
+      "focus": ["threat-protection", "trusted-vms"],
+      "type": "yesno",
+      "prompt": "You plan to enable Credential Guard on your session hosts. For each statement, select Yes if it is true.",
+      "statements": [
+        { "text": "Credential Guard protects the password hashes of local accounts stored in the Security Accounts Manager (SAM) database.", "answer": false },
+        { "text": "A legacy application that relies on NTLMv1 for single sign-on can stop working.", "answer": true },
+        { "text": "You can use Credential Guard on Generation 1 session host VMs.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überlege, welche Arten von Geheimnissen isoliert werden, welche alten Protokolle darunter leiden und welche Plattform die VM bieten muss.",
+        "en": "Consider which kinds of secrets get isolated, which old protocols suffer, and what platform the VM has to offer."
+      },
+      "explain": {
+        "correct": {
+          "de": "Credential Guard bricht Anwendungen, die NTLMv1, Kerberos DES oder unconstrained delegation brauchen. In VMs setzt es Generation 2 voraus.",
+          "en": "Credential Guard breaks applications that need NTLMv1, Kerberos DES or unconstrained delegation. In VMs it requires Generation 2."
+        },
+        "wrong": {
+          "de": "Richtig: Die NTLMv1-Aussage trifft zu. Die SAM-Datenbank mit lokalen Konten schützt Credential Guard nicht, und Generation 1 VMs werden nicht unterstützt.",
+          "en": "Correct view: the NTLMv1 statement is true. Credential Guard doesn't protect the SAM database with local accounts, and Generation 1 VMs aren't supported."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.asr-office-spawn",
+      "skill": "security.protection",
+      "focus": ["threat-protection", "defender"],
+      "type": "single",
+      "prompt": "Session hosts run Microsoft Defender Antivirus. Users receive documents with malicious macros that launch PowerShell from Word and Excel. You need to stop this behaviour while users keep working with Office documents. What should you configure?",
+      "options": [
+        { "text": "An attack surface reduction rule for Office child processes", "correct": true },
+        { "text": "An attack surface reduction rule for executable content from email" },
+        { "text": "Controlled folder access in block mode for the users' Documents folders" },
+        { "text": "An attack surface reduction rule for credential stealing from LSASS" }
+      ],
+      "hint": {
+        "de": "Der Moment zählt: Das Dokument ist bereits geöffnet und stößt dann etwas Weiteres an.",
+        "en": "The moment matters: the document is already open and then sets something else in motion."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die ASR-Regel für Office child processes verhindert, dass Word, Excel und andere Office-Apps untergeordnete Prozesse wie PowerShell starten.",
+          "en": "The ASR rule for Office child processes stops Word, Excel and other Office apps from creating child processes such as PowerShell."
+        },
+        "wrong": {
+          "de": "Richtig ist die ASR-Regel für Office child processes. Die E-Mail-Regel blockiert ausführbare Inhalte aus Mail und Webmail, nicht den Start aus einem geöffneten Dokument. Controlled folder access schützt Dateien vor Änderungen. Die LSASS-Regel schützt den Speicher mit Anmeldedaten.",
+          "en": "The answer is the ASR rule for Office child processes. The email rule blocks executable content from mail and webmail, not a launch from an open document. Controlled folder access protects files from changes. The LSASS rule protects the memory holding credentials."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.defender-servers-plans",
+      "skill": "security.protection",
+      "focus": ["defender"],
+      "type": "yesno",
+      "prompt": "Your Windows Server session hosts share an Azure subscription with other servers. You evaluate Microsoft Defender for Servers. For each statement, select Yes if it is true.",
+      "statements": [
+        { "text": "Agentless vulnerability scanning of the session hosts requires Plan 2.", "answer": true },
+        { "text": "File integrity monitoring on the session hosts is included in Plan 1.", "answer": false },
+        { "text": "Plan 1 can be enabled on individual session host VMs.", "answer": true }
+      ],
+      "hint": {
+        "de": "Trenne den Einstiegsplan mit Endpoint-Schutz von den zusätzlichen Funktionen und denke an die Ebene, auf der man aktiviert.",
+        "en": "Separate the entry-level plan with endpoint protection from the extra capabilities, and think about the level at which you enable it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Agentless scanning gehört zu Plan 2. Plan 1 lässt sich pro Ressource aktivieren.",
+          "en": "Agentless scanning belongs to Plan 2. Plan 1 can be enabled per resource."
+        },
+        "wrong": {
+          "de": "Richtig: File integrity monitoring ist eine Funktion von Plan 2, nicht von Plan 1. Plan 1 konzentriert sich auf die Defender for Endpoint-Integration und lässt sich pro Ressource aktivieren; agentless scanning braucht Plan 2.",
+          "en": "Correct view: file integrity monitoring is a Plan 2 capability, not Plan 1. Plan 1 focuses on Defender for Endpoint integration and can be enabled per resource; agentless scanning needs Plan 2."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-servers-overview"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.bastion-peered-hub",
+      "skill": "security.protection",
+      "focus": ["admin-access", "network-security"],
+      "type": "single",
+      "prompt": "Session hosts are spread across several spoke virtual networks that are each peered with a hub network, but not with each other. Company policy requires administrators to connect through Azure Bastion. Several administrators must be able to open RDP sessions to different hosts at the same time without public IP addresses on the hosts. You want to minimize the number of Bastion deployments. What should you deploy?",
+      "options": [
+        { "text": "A Basic SKU Bastion host in the hub virtual network", "correct": true },
+        { "text": "A Developer SKU Bastion in the hub virtual network" },
+        { "text": "A Basic SKU Bastion host in each spoke virtual network" },
+        { "text": "A Basic SKU Bastion host in one of the spoke virtual networks" }
+      ],
+      "hint": {
+        "de": "Prüfe, was gleichzeitige Verbindungen erlaubt und wie weit eine einzelne Bereitstellung reichen kann.",
+        "en": "Check what supports simultaneous connections and how far a single deployment can reach."
+      },
+      "explain": {
+        "correct": {
+          "de": "Über virtual network peering kann eine Bastion-Bereitstellung im Hub mehrere virtuelle Netzwerke bedienen, und das Basic SKU ist eine dedizierte Bereitstellung.",
+          "en": "With virtual network peering, one Bastion deployment in the hub can serve multiple virtual networks, and the Basic SKU is a dedicated deployment."
+        },
+        "wrong": {
+          "de": "Richtig ist ein Basic SKU Bastion im Hub. Das Developer SKU läuft auf geteilter Infrastruktur und verbindet nur eine VM gleichzeitig. Ein Bastion pro Spoke erhöht unnötig die Anzahl. Ein Bastion in nur einem Spoke erreicht die anderen Spokes nicht, weil Peerings nicht transitiv sind und die Spokes nicht miteinander verbunden sind.",
+          "en": "The answer is a Basic SKU Bastion in the hub. The Developer SKU runs on shared infrastructure and connects one VM at a time. A Bastion per spoke raises the count for no reason. A Bastion in one spoke can't reach the other spokes, because peerings aren't transitive and the spokes aren't peered with each other."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
+        "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-peering"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.bastion-private-only",
+      "skill": "security.protection",
+      "focus": ["admin-access", "network-security"],
+      "type": "single",
+      "prompt": "Administrators reach your Azure networks over ExpressRoute private peering. A security policy forbids a public IP address on the Azure Bastion deployment that they use to manage session hosts. Which Bastion SKU should you deploy?",
+      "options": [
+        { "text": "Premium", "correct": true },
+        { "text": "Standard" },
+        { "text": "Basic" },
+        { "text": "Developer" }
+      ],
+      "hint": {
+        "de": "Die Vorgabe betrifft die Bereitstellung selbst, nicht die Ziel-VMs.",
+        "en": "The requirement concerns the deployment itself, not the target VMs."
+      },
+      "explain": {
+        "correct": {
+          "de": "Eine private-only Bereitstellung ohne öffentliche IP-Adresse unterstützt das Premium SKU.",
+          "en": "The Premium SKU supports a private-only deployment without a public IP address."
+        },
+        "wrong": {
+          "de": "Richtig ist Premium. Standard bringt zwar Funktionen wie native client und IP-basierte Verbindungen mit, aber keine private-only Bereitstellung. Basic und Developer bieten diese ebenfalls nicht.",
+          "en": "The answer is Premium. Standard adds features such as native client and IP-based connections but no private-only deployment. Basic and Developer don't offer it either."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/bastion/bastion-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.jit-firewall-policy",
+      "skill": "security.protection",
+      "focus": ["admin-access", "network-security"],
+      "type": "single",
+      "prompt": "You want just-in-time (JIT) VM access to manage the inbound rules of the Azure Firewall that protects your session hosts. The firewall is managed through Azure Firewall Manager with a firewall policy, and JIT does not work with it. What is required for JIT to support the firewall?",
+      "options": [
+        { "text": "A firewall that uses classic rules", "correct": true },
+        { "text": "A firewall of the Premium tier" },
+        { "text": "A firewall policy with DNS Proxy enabled" },
+        { "text": "A firewall rule for the WindowsVirtualDesktop FQDN tag" }
+      ],
+      "hint": {
+        "de": "Die Einschränkung hängt daran, auf welche Art die Regeln der Firewall verwaltet werden.",
+        "en": "The limitation depends on the way the firewall's rules are managed."
+      },
+      "explain": {
+        "correct": {
+          "de": "JIT unterstützt keine Azure Firewall, die über Azure Firewall Manager verwaltet wird. Die Firewall muss classic rules statt firewall policies nutzen.",
+          "en": "JIT doesn't support an Azure Firewall managed by Azure Firewall Manager. The firewall has to use classic rules instead of firewall policies."
+        },
+        "wrong": {
+          "de": "Richtig ist eine Firewall mit classic rules. Ein Premium-Tier, DNS Proxy oder eine Regel mit dem FQDN tag ändern nichts daran, dass die Regelverwaltung über eine firewall policy nicht unterstützt wird.",
+          "en": "The answer is a firewall that uses classic rules. A Premium tier, DNS Proxy or an FQDN tag rule don't change that rule management through a firewall policy isn't supported."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.watermark-device-id",
+      "skill": "security.protection",
+      "focus": ["security-protection"],
+      "type": "multi",
+      "prompt": "You enable watermarking and want the QR code to contain the device ID of the session host instead of the connection ID. Which TWO requirements must the host pool meet?",
+      "options": [
+        { "text": "The host pool is a personal host pool", "correct": true },
+        { "text": "The session hosts are Microsoft Entra joined or hybrid joined", "correct": true },
+        { "text": "The host pool is pooled and uses depth-first load balancing" },
+        { "text": "The session hosts are joined to Microsoft Entra Domain Services" },
+        { "text": "The users connect to applications published as RemoteApp" }
+      ],
+      "hint": {
+        "de": "Die Kennung eines Geräts hilft beim Zurückverfolgen nur, wenn der Host eindeutig zugeordnet ist und ein passendes Geräteobjekt hat.",
+        "en": "A device identifier helps tracing only if the host maps clearly to someone and has a suitable device object."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Device ID als Inhalt gibt es nur bei personal host pools, deren Session Hosts Microsoft Entra joined oder hybrid joined sind.",
+          "en": "Embedding the device ID is available only for personal host pools whose session hosts are Microsoft Entra joined or hybrid joined."
+        },
+        "wrong": {
+          "de": "Richtig sind der personal host pool und der Entra join bzw. hybrid join. Pooled mit depth-first erfüllt die Bedingung nicht, Entra Domain Services ist keine der beiden Join-Arten, und bei RemoteApp-Verbindungen gibt es kein Watermark.",
+          "en": "The answers are the personal host pool and the Entra or hybrid join. Pooled with depth-first doesn't qualify, Entra Domain Services is neither of these join types, and RemoteApp connections aren't watermarked."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/watermarking"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

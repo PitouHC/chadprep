@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.apps.appattach-registration-type",
+      "skill": "environments.apps",
+      "focus": ["app-attach"],
+      "type": "single",
+      "prompt": "You deliver 15 applications to a pooled host pool with app attach. Most users open only two or three of them per day, and sign-ins must stay as short as possible. What should you configure for the packages?",
+      "options": [
+        { "text": "Set the registration type to On-demand", "correct": true },
+        { "text": "Set the registration type to Log on blocking" },
+        { "text": "Set the application state of the packages to inactive" },
+        { "text": "Set the packages to fail the health check if staging fails" }
+      ],
+      "hint": {
+        "de": "Frag dich, wann die Arbeit für eine App anfallen soll, die vielleicht nie geöffnet wird.",
+        "en": "Ask yourself when the work for an app should happen if it might never be opened."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei On-demand wird die App beim Anmelden nur teilweise registriert; der Rest passiert erst beim Start der App.",
+          "en": "With On-demand, an app is only partially registered at sign-in; the rest happens when the app is started."
+        },
+        "wrong": {
+          "de": "Richtig ist der registration type On-demand. Log on blocking registriert jede App vollständig während der Anmeldung und kann sie verlangsamen. Inaktive Pakete werden den Usern gar nicht bereitgestellt, und die Health-Check-Einstellung beschleunigt die Anmeldung nicht.",
+          "en": "The right choice is the On-demand registration type. Log on blocking fully registers every app during sign-in and can slow it down. Inactive packages aren't offered to users at all, and the health check setting doesn't speed up sign-in."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/app-attach-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.appattach-version-update",
+      "skill": "environments.apps",
+      "focus": ["app-attach"],
+      "type": "yesno",
+      "prompt": "You update an application that is delivered with app attach to a new package image while users are working. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "The existing package can be updated in place with the new image and keeps its assignments.", "answer": true },
+        { "text": "An in-place update can use a new image that has the same version number as the current one.", "answer": false },
+        { "text": "You should keep the old image available until users who still use it have finished.", "answer": true }
+      ],
+      "hint": {
+        "de": "Überlege, was laufende Sitzungen noch brauchen und woran ein neuer Stand eines Pakets erkennbar sein muss.",
+        "en": "Think about what running sessions still need and how a new state of a package has to be distinguishable."
+      },
+      "explain": {
+        "correct": {
+          "de": "Ein in-place Update ersetzt das Image und behält die Zuweisungen. Das alte Image sollte bleiben, bis niemand mehr damit arbeitet; neue Versionen kommen bei der nächsten Anmeldung an.",
+          "en": "An in-place update replaces the image and keeps the assignments. The old image should stay until nobody uses it anymore; users get the new version at their next sign-in."
+        },
+        "wrong": {
+          "de": "Richtig sind das in-place Update mit erhaltenen Zuweisungen und das Aufbewahren des alten Images. Die Versionsnummer darf beim in-place Update höher oder niedriger sein, aber nicht dieselbe.",
+          "en": "The correct statements are the in-place update that keeps assignments and keeping the old image. For an in-place update the version number can be higher or lower, but it can't be the same."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/app-attach-overview",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/app-attach-setup"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.appattach-image-format",
+      "skill": "environments.apps",
+      "focus": ["app-attach"],
+      "type": "single",
+      "prompt": "All session hosts run Windows 11 multi-session. You create new disk images for MSIX packages used with app attach and want fast unmounting with little CPU load. Which image format should you use?",
+      "options": [
+        { "text": "A CimFS image", "correct": true },
+        { "text": "A VHDX image" },
+        { "text": "A VHD image" },
+        { "text": "An ISO image" }
+      ],
+      "hint": {
+        "de": "Das Betriebssystem aller Hosts ist neu genug für die von Microsoft empfohlene Variante.",
+        "en": "The operating system on every host is new enough for the variant Microsoft recommends."
+      },
+      "explain": {
+        "correct": {
+          "de": "CimFS wird für Windows 11 Session Hosts empfohlen und war in Microsofts Test beim Unmounten deutlich schneller, ohne CPU-Spitzen.",
+          "en": "CimFS is recommended for Windows 11 session hosts and unmounted much faster in Microsoft's test, without CPU spikes."
+        },
+        "wrong": {
+          "de": "Richtig ist CimFS. VHDX funktioniert zwar, ist aber nicht die schnellste Wahl; VHD wird nicht empfohlen, und ISO gehört nicht zu den Disk-Image-Formaten von app attach.",
+          "en": "The right choice is CimFS. VHDX works but isn't the fastest choice; VHD isn't recommended, and ISO isn't one of the app attach disk image formats."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/app-attach-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.remoteapp-store-app-path",
+      "skill": "environments.apps",
+      "focus": ["app-groups"],
+      "type": "single",
+      "prompt": "You publish a Microsoft Store app that is installed on the session hosts as a RemoteApp. The published app must keep starting after the Store app is updated. How should you define the application?",
+      "options": [
+        { "text": "As a file path that uses shell:AppsFolder with the package family name and app ID", "correct": true },
+        { "text": "As a file path to the executable in its versioned folder under C:\\Program Files\\WindowsApps" },
+        { "text": "As a Start menu source that points to a copy of the executable in a custom folder on each host" },
+        { "text": "As a file path to explorer.exe with a command line that opens the product page in the Store" }
+      ],
+      "hint": {
+        "de": "Welche Art der Adressierung ändert sich nicht, wenn eine neue Version installiert wird?",
+        "en": "Which way of addressing the app stays the same when a new version is installed?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei Store-Apps ändern sich die Pfade zur .exe mit Updates. Der Pfad shell:AppsFolder\\<PackageFamilyName>!<AppId> bleibt stabil.",
+          "en": "For Store apps, the .exe paths change with updates. The path shell:AppsFolder\\<PackageFamilyName>!<AppId> stays stable."
+        },
+        "wrong": {
+          "de": "Richtig ist der Pfad mit shell:AppsFolder, Package Family Name und App-ID. Der versionierte Ordner unter WindowsApps ändert sich beim Update, eine kopierte .exe wird nicht mitaktualisiert, und die Store-Seite startet die App nicht.",
+          "en": "The right choice is the shell:AppsFolder path with package family name and app ID. The versioned folder under WindowsApps changes on update, a copied .exe isn't updated, and the Store page doesn't start the app."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/publish-applications-stream-remoteapp"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.shared-activation-license-plan",
+      "skill": "environments.apps",
+      "focus": ["m365-apps"],
+      "type": "single",
+      "prompt": "A small company has Microsoft 365 Business Standard licenses. Its users will run Microsoft 365 desktop apps on pooled multi-session hosts, which requires shared computer activation. What should you do?",
+      "options": [
+        { "text": "Move the users to Microsoft 365 Business Premium", "correct": true },
+        { "text": "Keep Business Standard and enable the policy Use shared computer activation" },
+        { "text": "Move the users to the Microsoft 365 Apps for business subscription" },
+        { "text": "Keep Business Standard and set SharedComputerLicensing in the deployment tool" }
+      ],
+      "hint": {
+        "de": "Eine technische Einstellung hilft wenig, wenn der Plan der User die Funktion nicht enthält.",
+        "en": "A technical setting helps little if the users' plan doesn't include the capability."
+      },
+      "explain": {
+        "correct": {
+          "de": "Shared computer activation gibt es für Microsoft 365 Apps for enterprise, Project- und Visio-Desktop-Pläne sowie Business Premium.",
+          "en": "Shared computer activation is available with Microsoft 365 Apps for enterprise, Project and Visio desktop plans, and Business Premium."
+        },
+        "wrong": {
+          "de": "Richtig ist der Wechsel zu Business Premium. Business Standard enthält die Funktion nicht, egal ob du sie per Policy oder Deployment Tool aktivierst, und für Apps for business wird sie nicht unterstützt.",
+          "en": "The right choice is moving to Business Premium. Business Standard doesn't include the feature, whether you enable it by policy or deployment tool, and it isn't supported for Apps for business."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365-apps/licensing-activation/overview-shared-computer-activation"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.shared-activation-behaviour",
+      "skill": "environments.apps",
+      "focus": ["m365-apps"],
+      "type": "yesno",
+      "prompt": "You enable shared computer activation for Microsoft 365 Apps for enterprise on pooled session hosts without single sign-on. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "Roaming the folder that holds the licensing token with the user profile is advisable in this setup.", "answer": true },
+        { "text": "A license assigned to one administrator who activates each host covers the other users of that host.", "answer": false },
+        { "text": "The licensing token stays valid without renewal for as long as the session host exists.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überlege, an wen die Aktivierung gebunden ist und wie lange ihr Nachweis hält.",
+        "en": "Think about whom the activation is tied to and how long its proof lasts."
+      },
+      "explain": {
+        "correct": {
+          "de": "Ohne SSO sollte der Licensing-Ordner mit dem Profil roamen, damit User nicht auf jedem Host erneut aktivieren müssen.",
+          "en": "Without SSO, the Licensing folder should roam with the profile so users don't have to activate again on each host."
+        },
+        "wrong": {
+          "de": "Richtig ist nur das Roamen des Licensing-Ordners. Jeder User braucht eine eigene Lizenz und meldet sich mit dem eigenen Konto an, und das Token gilt 30 Tage und wird erneuert.",
+          "en": "The only correct statement is roaming the Licensing folder. Every user needs their own license and signs in with their own account, and the token is valid for 30 days and gets renewed."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365-apps/licensing-activation/overview-shared-computer-activation"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.onedrive-silent-policies",
+      "skill": "environments.apps",
+      "focus": ["onedrive"],
+      "type": "multi",
+      "prompt": "On Microsoft Entra joined session hosts, users must be signed in to the OneDrive sync app without typing credentials, and their known folders such as Documents must be redirected to OneDrive without any user action. Which TWO policies should you configure?",
+      "options": [
+        { "text": "Silently sign in users to the OneDrive sync app with their Windows credentials", "correct": true },
+        { "text": "Silently move Windows known folders to OneDrive", "correct": true },
+        { "text": "Prompt users to move Windows known folders to OneDrive" },
+        { "text": "Prevent users from turning off Known Folder Move" },
+        { "text": "Prevent users from moving their Windows known folders to OneDrive" }
+      ],
+      "hint": {
+        "de": "Zwei Anforderungen, je eine Policy. Prüfe bei jeder Option, ob sie etwas selbst ausführt oder nur anbietet, schützt oder verbietet.",
+        "en": "Two requirements, one policy each. For every option, check whether it carries something out itself or merely offers, protects or forbids it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die eine Policy meldet die User mit ihren Windows credentials an, die andere leitet die known folders ohne Interaktion um.",
+          "en": "One policy signs users in with their Windows credentials, the other redirects the known folders without interaction."
+        },
+        "wrong": {
+          "de": "Richtig sind „Silently sign in users …“ und „Silently move Windows known folders to OneDrive“. Die Prompt-Policy braucht eine Aktion der User. „Prevent users from turning off …“ hält nur eine bestehende Umleitung fest, und die letzte Policy blockiert sie sogar.",
+          "en": "The correct ones are \"Silently sign in users …\" and \"Silently move Windows known folders to OneDrive\". The prompt policy needs user action. \"Prevent users from turning off …\" merely keeps an existing redirection in place, and the last policy even blocks it."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/sharepoint/use-silent-account-configuration",
+        "https://learn.microsoft.com/en-us/sharepoint/redirect-known-folders"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.onedrive-silent-signin-failure",
+      "skill": "environments.apps",
+      "focus": ["onedrive"],
+      "type": "single",
+      "prompt": "Silent OneDrive account configuration is enabled on hybrid joined session hosts. Most users are signed in to the sync app without interaction, but a small group using the same hosts is not. What is a likely cause?",
+      "options": [
+        { "text": "The accounts of these users require multifactor authentication", "correct": true },
+        { "text": "The accounts of these users are synchronized from on-premises AD DS" },
+        { "text": "These users have Files On-Demand turned on for their OneDrive libraries" },
+        { "text": "These users already have their known folders redirected into OneDrive" }
+      ],
+      "hint": {
+        "de": "Welche Eigenschaft eines Kontos würde eine Anmeldung ganz ohne Eingabe verhindern?",
+        "en": "Which property of an account would stand in the way of a sign-in without any input?"
+      },
+      "explain": {
+        "correct": {
+          "de": "User, für die MFA erforderlich ist, werden nicht still angemeldet.",
+          "en": "Users who are required to use MFA aren't signed in silently."
+        },
+        "wrong": {
+          "de": "Richtig ist die MFA-Pflicht dieser Konten. Aus AD DS synchronisierte Konten sind auf hybrid joined Geräten der normale Fall, und Files On-Demand oder Known Folder Move betreffen Dateien, nicht diese Anmeldung.",
+          "en": "The cause is the MFA requirement on these accounts. Accounts synchronized from AD DS are the normal case on hybrid joined devices, and Files On-Demand or Known Folder Move concern files, not this sign-in."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/sharepoint/use-silent-account-configuration"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.teams-image-install-updates",
+      "skill": "environments.apps",
+      "focus": ["teams"],
+      "type": "multi",
+      "prompt": "You add the new Microsoft Teams to a golden image. It must be installed for all users from an MSIX file that you downloaded beforehand, and it must not update itself between image releases. Which TWO actions should you perform?",
+      "options": [
+        { "text": "Run teamsbootstrapper.exe -p -o with the path to the MSIX file", "correct": true },
+        { "text": "Set disableAutoUpdate to 1 under HKLM\\SOFTWARE\\Microsoft\\Teams", "correct": true },
+        { "text": "Set IsWVDEnvironment to 1 under HKLM\\SOFTWARE\\Microsoft\\Teams" },
+        { "text": "Set Updates Enabled to FALSE in the Office Deployment Tool configuration" },
+        { "text": "Run teamsbootstrapper.exe -x while signed in as an administrator" }
+      ],
+      "hint": {
+        "de": "Ordne jeder der beiden Anforderungen eine Aktion zu und prüfe, welches Produkt eine Einstellung tatsächlich steuert.",
+        "en": "Match one action to each of the two requirements and check which product a setting actually controls."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der Bootstrapper installiert mit -p für alle User, -o nutzt die lokale MSIX-Datei. disableAutoUpdate=1 stoppt die Selbstaktualisierung.",
+          "en": "The bootstrapper installs for all users with -p, and -o uses the local MSIX file. disableAutoUpdate=1 stops self-updating."
+        },
+        "wrong": {
+          "de": "Richtig sind teamsbootstrapper.exe -p -o und disableAutoUpdate=1. IsWVDEnvironment dient der Medienoptimierung, die ODT-Update-Einstellung steuert Office, und -x deinstalliert.",
+          "en": "The correct actions are teamsbootstrapper.exe -p -o and disableAutoUpdate=1. IsWVDEnvironment is for media optimization, the ODT update setting controls Office, and -x uninstalls."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/microsoftteams/new-teams-vdi-requirements-deploy"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.edge-onprem-sync-policy",
+      "skill": "environments.apps",
+      "focus": ["browsers"],
+      "type": "single",
+      "prompt": "Users of non-persistent session hosts need their Microsoft Edge favorites and settings in every session. Company rules forbid Edge cloud sync, so the data must travel through the Windows profile in your own environment. Which Edge policy should you enable?",
+      "options": [
+        { "text": "RoamingProfileSupportEnabled", "correct": true },
+        { "text": "ForceSync" },
+        { "text": "SyncDisabled" },
+        { "text": "AllowDeletingBrowserHistory" }
+      ],
+      "hint": {
+        "de": "Gesucht ist der Mechanismus, der ohne Microsoft-Cloud auskommt und Daten als Datei mitnimmt.",
+        "en": "You need the mechanism that works without the Microsoft cloud and carries the data along as a file."
+      },
+      "explain": {
+        "correct": {
+          "de": "RoamingProfileSupportEnabled aktiviert on-premises sync: Edge speichert die Daten in profile.pb, die mit dem Profil roamt.",
+          "en": "RoamingProfileSupportEnabled turns on on-premises sync: Edge stores the data in profile.pb, which roams with the profile."
+        },
+        "wrong": {
+          "de": "Richtig ist RoamingProfileSupportEnabled. ForceSync erzwingt die Cloud-Synchronisierung, SyncDisabled schaltet sie nur ab, ohne einen Ersatz zu aktivieren, und AllowDeletingBrowserHistory regelt das Löschen des Verlaufs.",
+          "en": "The right choice is RoamingProfileSupportEnabled. ForceSync forces cloud sync, SyncDisabled merely turns it off without enabling a replacement, and AllowDeletingBrowserHistory controls deleting history."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-on-premises-sync",
+        "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-enterprise-sync"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

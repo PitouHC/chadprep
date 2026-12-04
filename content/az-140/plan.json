@@ -1,0 +1,51 @@
+{
+  "exam": "az-140",
+  "target": 250,
+  "split": "bullets",
+  "typeMix": {
+    "single": 0.65,
+    "yesno": 0.2,
+    "multi": 0.15
+  },
+  "caseStudies": {
+    "target": 4
+  },
+  "skills": {
+    "infrastructure.networking": {
+      "bullets": 5
+    },
+    "infrastructure.storage": {
+      "bullets": 5
+    },
+    "infrastructure.plan-hosts": {
+      "bullets": 6
+    },
+    "infrastructure.implement-hosts": {
+      "bullets": 4
+    },
+    "infrastructure.images": {
+      "bullets": 7
+    },
+    "security.identity": {
+      "bullets": 7
+    },
+    "security.protection": {
+      "bullets": 7
+    },
+    "environments.fslogix": {
+      "bullets": 5
+    },
+    "environments.experience": {
+      "bullets": 11
+    },
+    "environments.apps": {
+      "bullets": 10
+    },
+    "operations.monitoring": {
+      "bullets": 6
+    },
+    "operations.resiliency": {
+      "bullets": 4
+    }
+  }
+}

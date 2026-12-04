@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.networking.bandwidth-estimates",
+      "skill": "infrastructure.networking",
+      "focus": ["network-capacity"],
+      "type": "yesno",
+      "prompt": "You estimate the bandwidth for a branch office whose users work in Word, browse the web and watch videos in Azure Virtual Desktop sessions. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "Switching to H.264/AVC 444 mode lowers the estimated bandwidth for each of these three workloads.", "answer": false },
+        { "text": "A user who minimizes the session window causes little or no graphics traffic during that time.", "answer": true },
+        { "text": "The published workload estimates can be applied unchanged to users who work with two 1920x1080 monitors.", "answer": false }
+      ],
+      "hint": {
+        "de": "Vergleiche, wie sich Text und bewegte Bilder je nach Grafikmodus verhalten, und prüfe, für welche Anzeige die Zahlen gelten.",
+        "en": "Compare how text work and moving pictures behave per graphics mode, and check which display setup the figures assume."
+      },
+      "explain": {
+        "correct": {
+          "de": "Ein minimierter Client erzeugt kaum Grafikverkehr, weil nur Änderungen übertragen werden, die angezeigt werden müssen.",
+          "en": "A minimized client produces hardly any graphics traffic, because only changes that need to be shown are transmitted."
+        },
+        "wrong": {
+          "de": "Richtig ist nur die Aussage zum minimierten Fenster. H.264/AVC 444 senkt den Bedarf beim Surfen und bei Videos deutlich, bei Word steigt er aber. Die Schätzwerte gelten für einen einzelnen 1920x1080-Monitor; mit einem zweiten Bildschirm musst du mehr einplanen.",
+          "en": "The correct statement is the one about the minimized window. H.264/AVC 444 clearly lowers the need for browsing and video, but Word goes up. The estimates assume a single 1920x1080 monitor, so you need to plan more for a second screen."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-bandwidth"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.qos-dscp",
+      "skill": "infrastructure.networking",
+      "focus": ["network-capacity", "rdp-transport"],
+      "type": "multi",
+      "prompt": "Users connect to session hosts over ExpressRoute. During busy hours, other traffic degrades their sessions. The network team can honor DSCP markings on every hop. Which TWO actions should you take to prioritize the session traffic?",
+      "options": [
+        { "text": "Enable RDP Shortpath for managed networks on the session hosts", "correct": true },
+        { "text": "Create a policy-based QoS rule that sets a DSCP value for UDP source port 3390", "correct": true },
+        { "text": "Create a policy-based QoS rule that sets a DSCP value for TCP destination port 443" },
+        { "text": "Enable RDP Shortpath for public networks with STUN on the session hosts" },
+        { "text": "Send the session traffic through a proxy server that tags the packets" }
+      ],
+      "hint": {
+        "de": "Überlege, welches Transportprotokoll im privaten Netz sich markieren lässt und was dafür auf den Hosts vorhanden sein muss.",
+        "en": "Think about which transport on a private network can be marked, and what the hosts need to have in place for it."
+      },
+      "explain": {
+        "correct": {
+          "de": "QoS setzt RDP Shortpath for managed networks voraus. Die Richtlinie markiert dann den UDP-Verkehr der Session Hosts vom Quellport 3390, empfohlen mit DSCP 46.",
+          "en": "QoS requires RDP Shortpath for managed networks. The policy then marks the session hosts' UDP traffic from source port 3390, with DSCP 46 recommended."
+        },
+        "wrong": {
+          "de": "Richtig sind RDP Shortpath for managed networks und die QoS-Regel für UDP-Quellport 3390. Für den Reverse-Connect-Transport über TCP 443 wird QoS nicht unterstützt. Shortpath for public networks ist für Verbindungen über öffentliche Netze gedacht, und ein Proxy wird für diesen Verkehr nicht empfohlen.",
+          "en": "The right actions are RDP Shortpath for managed networks and the QoS rule for UDP source port 3390. QoS isn't supported for the reverse connect transport over TCP 443. Shortpath for public networks targets connections over public networks, and a proxy isn't recommended for this traffic."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-quality-of-service-qos"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.privatelink-provider",
+      "skill": "infrastructure.networking",
+      "focus": ["private-link"],
+      "type": "single",
+      "prompt": "You have an existing host pool, workspace and a subnet reserved for private endpoints. You plan to use Azure Private Link with Azure Virtual Desktop in this subscription for the first time. What should you do before you create the private endpoints?",
+      "options": [
+        { "text": "Re-register the Microsoft.DesktopVirtualization resource provider", "correct": true },
+        { "text": "Delegate the subnet to the Microsoft.DesktopVirtualization/hostpools service" },
+        { "text": "Enable a service endpoint for Azure Virtual Desktop on the endpoint subnet" },
+        { "text": "Create a Private Link service in front of the session host load balancer" }
+      ],
+      "hint": {
+        "de": "Die Voraussetzung liegt auf Ebene der Subscription, nicht im virtuellen Netzwerk.",
+        "en": "The prerequisite sits at subscription level, not inside the virtual network."
+      },
+      "explain": {
+        "correct": {
+          "de": "Vor der Nutzung von Private Link musst du den Resource Provider Microsoft.DesktopVirtualization in jeder betroffenen Subscription neu registrieren.",
+          "en": "Before you use Private Link, you have to re-register the Microsoft.DesktopVirtualization resource provider in each affected subscription."
+        },
+        "wrong": {
+          "de": "Richtig ist, den Resource Provider Microsoft.DesktopVirtualization neu zu registrieren. Subnet Delegation und Service Endpoints sind andere Netzwerkfunktionen und keine Voraussetzung für Private Endpoints von Azure Virtual Desktop. Einen Private Link service baust du für eigene Dienste, hier stellt Microsoft den Dienst bereit.",
+          "en": "The right step is to re-register the Microsoft.DesktopVirtualization resource provider. Subnet delegation and service endpoints are different network features and no prerequisite for Azure Virtual Desktop private endpoints. A Private Link service is what you build for your own services; here Microsoft provides the service."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-setup"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.privatelink-count",
+      "skill": "infrastructure.networking",
+      "focus": ["private-link", "host-network-design"],
+      "type": "single",
+      "prompt": "Your deployment has three host pools and two workspaces that publish their application groups to users. All connections, including feed discovery and feed download, must use private endpoints from one virtual network. What is the minimum number of Azure Virtual Desktop private endpoints?",
+      "options": [
+        { "text": "Six", "correct": true },
+        { "text": "Five" },
+        { "text": "Seven" },
+        { "text": "Three" }
+      ],
+      "hint": {
+        "de": "Ordne jedem der drei Endpunkttypen zu, auf welche Ressource er sich bezieht und wie oft du ihn brauchst.",
+        "en": "Map each of the three endpoint types to the resource it belongs to and how often you need it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Du brauchst je Host Pool einen connection-Endpunkt (3), je Workspace einen feed-Endpunkt (2) und einen global-Endpunkt für das gesamte Deployment (1).",
+          "en": "You need one connection endpoint per host pool (3), one feed endpoint per workspace (2) and one global endpoint for the whole deployment (1)."
+        },
+        "wrong": {
+          "de": "Richtig sind sechs. Bei fünf fehlt der global-Endpunkt für die initiale Feed Discovery. Sieben ergäbe sich, wenn jeder der beiden Workspaces einen eigenen global-Endpunkt bekäme, es genügt aber einer. Drei deckt nur die Host Pools ab.",
+          "en": "The right number is six. Five misses the global endpoint for initial feed discovery. Seven would result from giving each of the two workspaces its own global endpoint, but one is enough. Three covers the host pools alone."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-setup",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-overview"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.privatelink-agent-restart",
+      "skill": "infrastructure.networking",
+      "focus": ["private-link", "network-troubleshooting"],
+      "type": "single",
+      "prompt": "You added a private endpoint to an existing host pool and changed its network access settings. The running session hosts must now pick up the new configuration with as little disruption as possible. What should you do on each session host?",
+      "options": [
+        { "text": "Restart the RDAgentBootLoader service", "correct": true },
+        { "text": "Reinstall the agent with a new registration key" },
+        { "text": "Restart the Remote Desktop Services service" },
+        { "text": "Run a Group Policy update with the force switch" }
+      ],
+      "hint": {
+        "de": "Welche Komponente auf dem Host hält die Verbindung zum Dienst und muss neu starten, ohne dass du neu bereitstellst?",
+        "en": "Which component on the host maintains the link to the service and needs a fresh start, without redeploying anything?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Nach Änderungen an Private Endpoint oder Netzwerkkonfiguration eines Host Pools startest du den Dienst RDAgentBootLoader auf den Session Hosts neu (oder den ganzen Host).",
+          "en": "After changing a host pool's private endpoint or network configuration, you restart the RDAgentBootLoader service on the session hosts (or restart the host)."
+        },
+        "wrong": {
+          "de": "Richtig ist der Neustart von RDAgentBootLoader. Eine Neuinstallation mit neuem Registration Key ist unnötig aufwendig. Remote Desktop Services neu zu starten trennt Sitzungen und ist nicht der dokumentierte Schritt. Ein Group Policy Update ändert nichts an der Verbindung des Agents.",
+          "en": "The right step is restarting RDAgentBootLoader. Reinstalling with a new registration key is needless effort. Restarting Remote Desktop Services drops sessions and isn't the documented step. A Group Policy update does nothing for the agent's connection."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.proxy-requirements",
+      "skill": "infrastructure.networking",
+      "focus": ["host-network-design", "network-troubleshooting"],
+      "type": "multi",
+      "prompt": "Company policy requires session host traffic for Azure Virtual Desktop to pass through a proxy server. The current proxy demands user authentication and decrypts TLS, and session hosts have connection problems. Which TWO changes should you make for this traffic?",
+      "options": [
+        { "text": "Exclude it from TLS inspection on the proxy", "correct": true },
+        { "text": "Allow it through the proxy without authentication", "correct": true },
+        { "text": "Authenticate it with the computer account through Kerberos" },
+        { "text": "Deploy the proxy's root certificate to the session hosts" },
+        { "text": "Move the proxy to a central region in another Azure geography" }
+      ],
+      "hint": {
+        "de": "Prüfe beide genannten Eigenschaften des Proxys darauf, ob die Dienstkomponenten damit umgehen sollen.",
+        "en": "Check both proxy behaviors named in the scenario against what the service components should have to deal with."
+      },
+      "explain": {
+        "correct": {
+          "de": "Für Azure Virtual Desktop soll der Proxy weder TLS aufbrechen noch Authentifizierung verlangen. Die Komponenten auf dem Session Host unterstützen keine Proxy-Authentifizierung.",
+          "en": "For Azure Virtual Desktop the proxy should neither break TLS nor require authentication. The session host components don't support proxy authentication."
+        },
+        "wrong": {
+          "de": "Richtig sind der Ausschluss von der TLS Inspection und der Zugriff ohne Authentifizierung. Auch Kerberos mit dem Computerkonto bleibt Proxy-Authentifizierung. Ein verteiltes Root-Zertifikat behält die Entschlüsselung bei. Proxys sollen in derselben Azure Geography wie Hosts und Clients stehen.",
+          "en": "The right changes are excluding the traffic from TLS inspection and letting it pass without authentication. Kerberos with the computer account is still proxy authentication. Deploying a root certificate keeps decryption in place. Proxies should be in the same Azure geography as hosts and clients."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/proxy-server-support"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.shortpath-port-range",
+      "skill": "infrastructure.networking",
+      "focus": ["rdp-transport", "host-network-design"],
+      "type": "single",
+      "prompt": "Remote users connect with RDP Shortpath for public networks. The security team wants session hosts to use a small, predictable range of local UDP ports for these connections instead of the default ephemeral range. What should you configure?",
+      "options": [
+        { "text": "The policy that sets a port range for Shortpath on unmanaged networks", "correct": true },
+        { "text": "The UDP port of the Shortpath listener for managed networks" },
+        { "text": "An inbound network security group rule for UDP ports 38300 to 39299" },
+        { "text": "An outbound network security group rule that allows UDP port 3478" }
+      ],
+      "hint": {
+        "de": "Du willst steuern, welche Quellports der Host wählt, nicht bloß filtern, was durchkommt.",
+        "en": "You want to control which source ports the host picks, not merely filter what gets through."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Richtlinie \"Use port range for RDP Shortpath for unmanaged networks\" begrenzt die UDP-Ports auf dem Session Host, standardmäßig ab 38300 mit einem Pool von 1000 Ports.",
+          "en": "The policy \"Use port range for RDP Shortpath for unmanaged networks\" limits the UDP ports on the session host, by default starting at 38300 with a pool of 1000 ports."
+        },
+        "wrong": {
+          "de": "Richtig ist die Richtlinie für den Portbereich bei unmanaged networks. Der Listener-Port (Standard 3390) gehört zu managed networks. Eine NSG-Regel filtert Verkehr, ändert aber nicht, welche Ports der Host verwendet. Port 3478 ist der STUN/TURN-Zielport, nicht der lokale Bereich.",
+          "en": "The right setting is the port range policy for unmanaged networks. The listener port (default 3390) belongs to managed networks. An NSG rule filters traffic but doesn't change which ports the host uses. Port 3478 is the STUN/TURN destination port, not the local range."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-rdp-shortpath"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.shortpath-precedence",
+      "skill": "infrastructure.networking",
+      "focus": ["rdp-transport", "network-troubleshooting"],
+      "type": "single",
+      "prompt": "On a host pool, the networking setting for relayed UDP connections through TURN is set to Disabled. A Group Policy on the session hosts allows RDP Shortpath for public networks, including relayed connections. Which behavior should you expect?",
+      "options": [
+        { "text": "Relayed UDP is not used, because the more restrictive setting applies", "correct": true },
+        { "text": "Relayed UDP is used, because the setting on the session host takes precedence" },
+        { "text": "Relayed UDP is used for users who connect from behind a symmetric NAT" },
+        { "text": "Session connections fail until both settings are configured identically" }
+      ],
+      "hint": {
+        "de": "Zwei Konfigurationsebenen widersprechen sich. Überlege, nach welchem Prinzip der Dienst das auflöst.",
+        "en": "Two configuration levels disagree. Think about the principle used to resolve that."
+      },
+      "explain": {
+        "correct": {
+          "de": "Widersprechen sich Host-Pool-Einstellung und Session-Host-Einstellung, gewinnt die restriktivere. Relayed UDP bleibt damit aus.",
+          "en": "When the host pool setting and the session host setting conflict, the more restrictive one wins. Relayed UDP therefore stays off."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass relayed UDP nicht genutzt wird. Die Group Policy auf dem Host hat keinen Vorrang vor einem Disabled am Host Pool, auch nicht für Clients hinter symmetric NAT. Die Verbindung scheitert deshalb nicht, sie nutzt einen anderen erlaubten Transport.",
+          "en": "The expected behavior is that relayed UDP isn't used. The host's Group Policy doesn't override Disabled on the host pool, not even for clients behind symmetric NAT. Connections don't fail because of this; they use another allowed transport."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-rdp-shortpath"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.shortpath-nat-test",
+      "skill": "infrastructure.networking",
+      "focus": ["network-troubleshooting", "rdp-transport"],
+      "type": "single",
+      "prompt": "Sessions from a branch office with a direct internet connection fall back to TCP although RDP Shortpath for public networks is enabled. You need to check from an affected network location whether TURN servers are reachable and which NAT type is in use. What should you use?",
+      "options": [
+        { "text": "avdnettest.exe", "correct": true },
+        { "text": "The Connection Information dialog" },
+        { "text": "Azure Virtual Desktop Insights" },
+        { "text": "Test-NetConnection with port 3478" }
+      ],
+      "hint": {
+        "de": "Du brauchst eine aktive Prüfung des Netzwerkpfads, nicht die Anzeige oder Auswertung bereits bestehender Sitzungen.",
+        "en": "You need an active probe of the network path, not a view or report of sessions that already happened."
+      },
+      "explain": {
+        "correct": {
+          "de": "avdnettest.exe prüft DNS, die Erreichbarkeit der TURN-Server über Port 3478 und meldet den NAT-Typ.",
+          "en": "avdnettest.exe checks DNS, reachability of the TURN servers on port 3478 and reports the NAT type."
+        },
+        "wrong": {
+          "de": "Richtig ist avdnettest.exe. Der Connection-Information-Dialog zeigt den verwendeten Transport, aber nicht den NAT-Typ. Insights wertet Telemetrie aus. Test-NetConnection testet mit -Port eine TCP-Verbindung und sagt nichts über UDP oder NAT aus.",
+          "en": "The right tool is avdnettest.exe. The Connection Information dialog shows the transport in use, not the NAT type. Insights analyzes telemetry. Test-NetConnection with -Port tests a TCP connection and says nothing about UDP or NAT."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-desktop/troubleshoot-rdp-shortpath"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.private-subnet-outbound",
+      "skill": "infrastructure.networking",
+      "focus": ["host-network-design", "network-troubleshooting"],
+      "type": "single",
+      "prompt": "You create a new virtual network with a current API version and deploy session hosts into its subnet without further network resources. The hosts can't activate Windows or reach Azure Virtual Desktop. They need outbound internet access without a public IP address per VM and without a firewall. What should you add?",
+      "options": [
+        { "text": "A NAT gateway associated with the session host subnet", "correct": true },
+        { "text": "A route table that sends 0.0.0.0/0 to the next hop type Internet" },
+        { "text": "An NSG rule that allows outbound traffic to the WindowsVirtualDesktop tag" },
+        { "text": "A private endpoint for the host pool in the session host subnet" }
+      ],
+      "hint": {
+        "de": "Überlege, was ein neues Subnetz heute standardmäßig nicht mehr mitbringt. Regeln und Routen allein ersetzen das nicht.",
+        "en": "Think about what a new subnet no longer provides by default. Rules and routes alone don't replace it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Subnetze in neuen virtuellen Netzwerken sind bei aktuellen API-Versionen standardmäßig privat, ohne default outbound access. Ein NAT gateway ist die empfohlene explizite Outbound-Methode.",
+          "en": "With current API versions, subnets in new virtual networks are private by default, without default outbound access. A NAT gateway is the recommended explicit outbound method."
+        },
+        "wrong": {
+          "de": "Richtig ist das NAT gateway am Subnetz. Routen mit next hop Internet funktionieren in privaten Subnetzen nicht. Eine NSG-Regel erlaubt Verkehr, schafft aber keinen Weg nach draußen. Ein Private Endpoint deckt weder Windows-Aktivierung noch allgemeinen Internetzugriff ab.",
+          "en": "The right addition is the NAT gateway on the subnet. Routes with next hop Internet don't work in private subnets. An NSG rule permits traffic but creates no path out. A private endpoint covers neither Windows activation nor general internet access."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

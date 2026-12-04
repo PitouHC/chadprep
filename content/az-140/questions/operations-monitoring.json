@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.monitoring.network-data-table",
+      "skill": "operations.monitoring",
+      "focus": ["log-collection"],
+      "type": "single",
+      "prompt": "Users at a branch office report lagging sessions. Network data logging is enabled on the host pool and sent to Log Analytics. Which table should you query to compare round-trip time and available bandwidth per connection?",
+      "options": [
+        { "text": "WVDConnectionNetworkData", "correct": true },
+        { "text": "WVDConnections" },
+        { "text": "WVDCheckpoints" },
+        { "text": "WVDAgentHealthStatus" }
+      ],
+      "hint": {
+        "de": "Gesucht sind laufend erfasste Messwerte zur Leitung, nicht der Ablauf oder Status einer Verbindung.",
+        "en": "You need measurements of the link collected during sessions, not the course or status of a connection."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Round-Trip-Zeit und die geschätzte Bandbreite stehen in WVDConnectionNetworkData. Über die CorrelationId verknüpfst du die Werte mit der jeweiligen Verbindung.",
+          "en": "Round-trip time and estimated bandwidth are stored in WVDConnectionNetworkData. The CorrelationId links the values to the individual connection."
+        },
+        "wrong": {
+          "de": "Richtig ist WVDConnectionNetworkData. WVDConnections liegt nahe, beschreibt aber die Verbindungen selbst und dient hier als Join-Partner. WVDCheckpoints hält Zwischenschritte von Aktivitäten fest, WVDAgentHealthStatus den Zustand des Agents auf den Session Hosts.",
+          "en": "The right table is WVDConnectionNetworkData. WVDConnections is tempting, but it describes the connections themselves and serves as the join partner here. WVDCheckpoints records intermediate steps of activities, and WVDAgentHealthStatus the state of the agent on session hosts."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/connection-quality-monitoring"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.graphics-data-choppy",
+      "skill": "operations.monitoring",
+      "focus": ["log-collection"],
+      "type": "single",
+      "prompt": "Designers report choppy video in their sessions although round-trip time looks normal. You need to see whether frames are skipped and how long encoding on the server and rendering on the client take. Which data should you collect and query?",
+      "options": [
+        { "text": "Connection graphics data", "correct": true },
+        { "text": "Connection network data" },
+        { "text": "Host pool checkpoint logs" },
+        { "text": "Autoscale diagnostic logs" }
+      ],
+      "hint": {
+        "de": "Die gesuchten Werte betreffen die Verarbeitung einzelner Bilder entlang der Strecke von Host zu Gerät.",
+        "en": "The values you need concern how individual images are processed on the way from host to device."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Connection Graphics Data (Tabelle ConnectionGraphicsData, Preview) enthalten unter anderem End-to-End-Verzögerung, Encoding- und Rendering-Zeiten und den Anteil übersprungener Frames. Sie ist für Meldungen über langsame oder ruckelige Darstellung gedacht.",
+          "en": "Connection graphics data (the ConnectionGraphicsData table, preview) includes end-to-end delay, encoding and rendering delays and the percentage of frames skipped. It is meant for reports of slow or choppy experiences."
+        },
+        "wrong": {
+          "de": "Richtig sind die Connection Graphics Data. Die Netzwerkdaten liefern Round-Trip-Zeit und Bandbreite, aber nichts zu Encoding, Rendering oder Frames. Checkpoints zeigen Schritte von Aktivitäten, Autoscale-Logs die Entscheidungen des Skalierungsplans.",
+          "en": "The right choice is connection graphics data. Network data gives round-trip time and bandwidth but nothing about encoding, rendering or frames. Checkpoints show steps of activities, and autoscale logs show what the scaling plan did."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/connection-latency"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.insights-host-requirements",
+      "skill": "operations.monitoring",
+      "focus": ["insights"],
+      "type": "multi",
+      "prompt": "You set up Azure Virtual Desktop Insights for a new host pool. Which THREE items do the session hosts need so that their performance counters and event logs reach the Log Analytics workspace?",
+      "options": [
+        { "text": "Azure Monitor Agent", "correct": true },
+        { "text": "A data collection rule association", "correct": true },
+        { "text": "A system-assigned managed identity", "correct": true },
+        { "text": "Azure Diagnostics extension" },
+        { "text": "Network Watcher Agent extension" },
+        { "text": "A Recovery Services vault registration" }
+      ],
+      "hint": {
+        "de": "Folge dem Weg der Messwerte: Wer liest sie auf dem Host, wer gibt vor, was relevant ist, und womit weist sich die VM aus?",
+        "en": "Follow the path of the measurements: who reads them on the host, who says what is relevant, and how does the VM prove who it is?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Insights braucht auf den Session Hosts den Azure Monitor Agent, eine Zuordnung zu einer Data Collection Rule und eine system-assigned managed identity.",
+          "en": "Insights needs the Azure Monitor Agent on the session hosts, an association with a data collection rule and a system-assigned managed identity."
+        },
+        "wrong": {
+          "de": "Richtig sind Azure Monitor Agent, Data-Collection-Rule-Zuordnung und system-assigned managed identity. Die Azure Diagnostics Extension klingt passend, ist aber nicht der Agent, den Insights verwendet. Network Watcher dient der Netzwerkdiagnose und ein Recovery Services Vault dem Backup.",
+          "en": "The right three are the Azure Monitor Agent, the data collection rule association and the system-assigned managed identity. The Azure Diagnostics extension sounds fitting but isn't the agent Insights uses. Network Watcher is for network diagnostics and a Recovery Services vault is for backup."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/insights"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.diagnostics-behaviour",
+      "skill": "operations.monitoring",
+      "focus": ["log-collection"],
+      "type": "yesno",
+      "prompt": "You plan to send Azure Virtual Desktop diagnostics to a Log Analytics workspace. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "A diagnostic setting on a host pool also collects the diagnostics of the related workspace object.", "answer": false },
+        { "text": "A connection attempt that fails before reaching the Azure Virtual Desktop service is recorded in the diagnostics tables.", "answer": false },
+        { "text": "After the first set-up, it can take a few hours until data appears.", "answer": true }
+      ],
+      "hint": {
+        "de": "Überlege, wo eine Einstellung gilt und was der Dienst überhaupt mitbekommen kann.",
+        "en": "Consider where a setting applies and what the service is able to notice at all."
+      },
+      "explain": {
+        "correct": {
+          "de": "Diagnostic Settings richtest du pro Objekt ein. Was den Dienst nie erreicht, taucht nicht auf, und nach der ersten Einrichtung kann es einige Stunden dauern.",
+          "en": "Diagnostic settings are configured per object. What never reaches the service doesn't show up, and after first set-up it can take a few hours."
+        },
+        "wrong": {
+          "de": "Richtig ist: Jedes Objekt wie Host Pool, Application Group oder Workspace braucht eine eigene Einstellung. Verbindungen, die den Dienst nicht erreichen, fehlen in den Tabellen, dafür musst du auf dem Client oder im Netzwerk suchen. Eine Wartezeit von einigen Stunden am Anfang ist dagegen normal.",
+          "en": "The facts are: each object such as a host pool, application group or workspace needs its own setting. Connections that don't reach the service are missing from the tables, so you have to look on the client or network. An initial wait of a few hours, however, is normal."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/diagnostics-log-analytics"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.drain-for-maintenance",
+      "skill": "operations.monitoring",
+      "focus": ["session-management"],
+      "type": "single",
+      "prompt": "A session host in a pooled host pool needs troubleshooting this evening. Starting now, new users must be sent to other hosts, while people already working on it must be able to continue. What should you do?",
+      "options": [
+        { "text": "Turn on drain mode for the session host", "correct": true },
+        { "text": "Remove the session host from the host pool" },
+        { "text": "Deallocate the session host virtual machine" },
+        { "text": "Switch the host pool to depth-first balancing" }
+      ],
+      "hint": {
+        "de": "Die Maßnahme darf nur einen Host betreffen und laufende Arbeit nicht unterbrechen.",
+        "en": "The action must affect a single host and must not interrupt running work."
+      },
+      "explain": {
+        "correct": {
+          "de": "Im Drain Mode nimmt der Host keine neuen Sitzungen an, neue Verbindungen gehen an andere Hosts. Bestehende Sitzungen laufen weiter, bis die Benutzer sich abmelden oder ein Admin sie beendet.",
+          "en": "In drain mode the host accepts no new sessions and new connections go to other hosts. Existing sessions stay active until users sign out or an admin ends them."
+        },
+        "wrong": {
+          "de": "Richtig ist der Drain Mode. Entfernen oder Deallocate trifft auch die Leute, die gerade arbeiten. Depth-first ändert die Verteilung im gesamten Pool und schließt den Host nicht aus, sondern kann ihn sogar weiter füllen.",
+          "en": "The right action is drain mode. Removing or deallocating the host also hits people who are working. Depth-first changes distribution for the whole pool and doesn't exclude the host; it may even keep filling it."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/drain-mode"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.rampdown-force-logoff",
+      "skill": "operations.monitoring",
+      "focus": ["autoscale", "session-management"],
+      "type": "yesno",
+      "prompt": "A pooled scaling plan has force sign-out of users enabled for the ramp-down phase. For each statement about what autoscale does, select Yes if it is correct.",
+      "statements": [
+        { "text": "It puts the session host with the fewest user sessions into drain mode.", "answer": true },
+        { "text": "Signed-in users on that host receive a notification before they are signed out.", "answer": true },
+        { "text": "The virtual machine is deallocated after the configured wait time.", "answer": true }
+      ],
+      "hint": {
+        "de": "Spiel den Ablauf durch, mit dem ein belegter Host abends möglichst schonend geleert wird.",
+        "en": "Walk through how an occupied host is emptied in the evening with as little disruption as possible."
+      },
+      "explain": {
+        "correct": {
+          "de": "Autoscale wählt den Host mit den wenigsten Sitzungen, versetzt ihn in den Drain Mode, benachrichtigt die Benutzer und gibt die VM nach der Wartezeit frei (deallocate).",
+          "en": "Autoscale picks the host with the fewest sessions, puts it into drain mode, notifies the users and deallocates the VM after the wait time."
+        },
+        "wrong": {
+          "de": "Alle Aussagen treffen zu: Der am wenigsten belegte Host geht in den Drain Mode, die Benutzer werden gewarnt und nach der eingestellten Wartezeit wird die VM freigegeben. So sind möglichst wenige Personen betroffen und sie können noch speichern.",
+          "en": "Each statement is correct: the least occupied host goes into drain mode, users are warned, and the VM is deallocated after the configured wait time. This affects as few people as possible and gives them time to save."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-scaling-plan"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.minimum-host-percentage",
+      "skill": "operations.monitoring",
+      "focus": ["autoscale"],
+      "type": "single",
+      "prompt": "A pooled host pool has 10 session hosts. In the scaling plan, the minimum percentage of hosts for the ramp-up phase is 25 percent. How many session hosts does this setting keep available at a minimum?",
+      "options": [
+        { "text": "3", "correct": true },
+        { "text": "2" },
+        { "text": "4" },
+        { "text": "1" }
+      ],
+      "hint": {
+        "de": "Der rechnerische Anteil ergibt keine ganze Zahl. Entscheidend ist, wie Autoscale damit umgeht.",
+        "en": "The calculated share isn't a whole number. What matters is how autoscale treats that."
+      },
+      "explain": {
+        "correct": {
+          "de": "25 Prozent von 10 sind 2,5. Autoscale rundet auf die nächste ganze Zahl auf, also 3 Hosts.",
+          "en": "25 percent of 10 is 2.5. Autoscale rounds up to the nearest whole number, so 3 hosts."
+        },
+        "wrong": {
+          "de": "Richtig sind 3 Hosts. Wer 2,5 abschneidet, landet bei 2, doch Autoscale rundet immer auf. 1 und 4 passen nicht zum eingestellten Anteil.",
+          "en": "The right number is 3. Cutting off 2.5 leads to 2, but autoscale rounds up. 1 and 4 don't match the configured share."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-scaling-plan"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.personal-scaling-plan",
+      "skill": "operations.monitoring",
+      "focus": ["autoscale"],
+      "type": "yesno",
+      "prompt": "You create a scaling plan for personal host pools whose users have FSLogix profile containers. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "The schedule can deallocate a desktop a set time after the user disconnects.", "answer": true },
+        { "text": "The plan can be assigned to host pools whose type matches the type chosen in the plan.", "answer": true },
+        { "text": "Hibernate is a supported disconnect action for these users.", "answer": false }
+      ],
+      "hint": {
+        "de": "Prüfe bei jeder Aktion auch, ob die Art der Profilverwaltung dabei eine Rolle spielt.",
+        "en": "For each action, also check whether the way profiles are handled matters."
+      },
+      "explain": {
+        "correct": {
+          "de": "Persönliche Zeitpläne bieten Timer für Trennen und Abmelden mit Aktionen wie Deallocate. Der Host-Pool-Typ muss zum Plan passen, und Hibernate wird mit FSLogix nicht unterstützt.",
+          "en": "Personal schedules offer disconnect and sign-out timers with actions such as deallocate. The host pool type must match the plan, and hibernate isn't supported with FSLogix."
+        },
+        "wrong": {
+          "de": "Richtig ist: Deallocate nach einer Trennung und die Zuordnung zu passenden Host-Pool-Typen funktionieren. Die Falle ist Hibernate: Die Aktion gibt es zwar in persönlichen Zeitplänen, mit FSLogix oder App Attach wird sie aber nicht unterstützt.",
+          "en": "The facts are: deallocating after a disconnect and assigning to matching host pool types both work. The trap is hibernate: personal schedules offer the action, but it isn't supported with FSLogix or app attach."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-scaling-plan"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.rampdown-stop-condition",
+      "skill": "operations.monitoring",
+      "focus": ["autoscale", "session-management"],
+      "type": "single",
+      "prompt": "During ramp-down of a pooled scaling plan, users are not forced to sign out. A host must not be stopped while someone has a disconnected session on it with open documents. What should you configure?",
+      "options": [
+        { "text": "Stop VMs when they have no active or disconnected sessions", "correct": true },
+        { "text": "Stop VMs when they have no active sessions" },
+        { "text": "Raise the capacity threshold for the ramp-down phase" },
+        { "text": "Use depth-first load balancing for the ramp-down phase" }
+      ],
+      "hint": {
+        "de": "Entscheidend ist, welche Zustände einer Sitzung einen Host als belegt gelten lassen.",
+        "en": "What decides it is which session states make a host count as occupied."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit dieser Stoppbedingung bleibt ein Host an, solange noch aktive oder getrennte Sitzungen darauf liegen.",
+          "en": "With this stop condition a host stays on while it still holds active or disconnected sessions."
+        },
+        "wrong": {
+          "de": "Richtig ist die Bedingung ohne aktive und ohne getrennte Sitzungen. Die Variante mit nur aktiven Sitzungen würde Hosts mit getrennten Sitzungen stoppen. Capacity Threshold und Load Balancing steuern Kapazität und Verteilung, schützen aber keine getrennte Sitzung.",
+          "en": "The right setting is the condition requiring no active or disconnected sessions. The variant that looks at active sessions would stop hosts holding disconnected ones. Capacity threshold and load balancing steer capacity and distribution but don't protect a disconnected session."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-scaling-plan"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.service-health-alerts",
+      "skill": "operations.monitoring",
+      "focus": ["log-collection"],
+      "type": "single",
+      "prompt": "The operations team wants an email when Microsoft reports a problem in the Azure Virtual Desktop service that affects user connectivity, or publishes a related advisory. What should you configure?",
+      "options": [
+        { "text": "Alerts in Azure Service Health", "correct": true },
+        { "text": "A log search alert on the WVDErrors table" },
+        { "text": "A metric alert on session host CPU usage" },
+        { "text": "Email notifications in Microsoft Defender for Cloud" }
+      ],
+      "hint": {
+        "de": "Achte darauf, wer die Information veröffentlicht: Es geht nicht um Daten aus deiner eigenen Umgebung.",
+        "en": "Pay attention to who publishes the information: it isn't about data from your own environment."
+      },
+      "explain": {
+        "correct": {
+          "de": "Azure Service Health meldet Service Issues und Health Advisories zu Azure Virtual Desktop und kann dich per E-Mail oder SMS benachrichtigen.",
+          "en": "Azure Service Health reports service issues and health advisories for Azure Virtual Desktop and can notify you by email or SMS."
+        },
+        "wrong": {
+          "de": "Richtig sind Alerts in Azure Service Health. Ein Alert auf WVDErrors reagiert auf Fehler in deinen Diagnosedaten, nicht auf Meldungen von Microsoft. CPU-Metriken betreffen deine VMs, Defender for Cloud meldet Sicherheitsthemen.",
+          "en": "The right choice is alerts in Azure Service Health. An alert on WVDErrors reacts to errors in your diagnostics data, not to Microsoft's announcements. CPU metrics concern your VMs, and Defender for Cloud reports security topics."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-service-alerts"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "exam": "az-140",
+  "questions": [
+    {
+      "id": "az140.plan-hosts.client-os-shared",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["os-choice"],
+      "type": "single",
+      "prompt": "You plan pooled session hosts in Azure. Several users must work on each host at the same time, and the hosts must run a Windows client operating system. Which operating system should you choose?",
+      "options": [
+        { "text": "Windows 11 Enterprise multi-session", "correct": true },
+        { "text": "Windows 11 Enterprise (single-session)" },
+        { "text": "Windows Server 2025 Datacenter edition" },
+        { "text": "Windows 11 Enterprise N, 64-bit edition" }
+      ],
+      "hint": {
+        "de": "Prüf beide Anforderungen getrennt: die Art des Betriebssystems und wie viele Leute gleichzeitig auf einem Host arbeiten.",
+        "en": "Check both requirements separately: the kind of operating system and how many people work on one host at once."
+      },
+      "explain": {
+        "correct": {
+          "de": "Windows 11 Enterprise multi-session ist ein Client-Betriebssystem, das mehrere gleichzeitige interaktive Sitzungen erlaubt.",
+          "en": "Windows 11 Enterprise multi-session is a client operating system that allows several concurrent interactive sessions."
+        },
+        "wrong": {
+          "de": "Richtig ist Windows 11 Enterprise multi-session. Die normale Enterprise-Edition bedient eine Person pro Host, Windows Server ist kein Client-Betriebssystem, und N-Editionen werden für Session Hosts nicht unterstützt.",
+          "en": "The answer is Windows 11 Enterprise multi-session. The regular Enterprise edition serves one person per host, Windows Server isn't a client operating system, and N editions aren't supported for session hosts."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-multisession-faq",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.multisession-constraints",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["os-choice"],
+      "type": "yesno",
+      "prompt": "Your team plans to use Windows 11 Enterprise multi-session. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "You can upgrade an existing Windows 11 Enterprise virtual machine to the multi-session edition.", "answer": false },
+        { "text": "Some application installers can block installation because the system reports the same ProductType value as Windows Server.", "answer": true },
+        { "text": "The hosts can be activated against your on-premises Key Management Service (KMS) server.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überleg, worin sich diese Edition trotz ihres vertrauten Aussehens bei Bereitstellung, Aktivierung und App-Kompatibilität unterscheidet.",
+        "en": "Think about how this edition differs in deployment, activation and app compatibility despite looking familiar."
+      },
+      "explain": {
+        "correct": {
+          "de": "Ein Wechsel der Edition bei einer bestehenden VM wird nicht unterstützt, und die Aktivierung gegen On-Premises-KMS funktioniert nicht. Weil multi-session ProductType 3 meldet, können sich Installer wie auf einem Server verhalten.",
+          "en": "Changing the edition of an existing VM isn't supported, and activation against on-premises KMS doesn't work. Because multi-session reports ProductType 3, installers can behave as they would on a server."
+        },
+        "wrong": {
+          "de": "Richtig: Ein Upgrade einer vorhandenen Enterprise-VM geht nicht, die ProductType-Meldung kann Installer blockieren, und On-Premises-KMS aktiviert diese Edition nicht. Die Falle ist, sie wie eine gewöhnliche Enterprise-Installation zu behandeln.",
+          "en": "Correct: you can't upgrade an existing Enterprise VM, the reported ProductType can block installers, and on-premises KMS doesn't activate this edition. The trap is treating it like an ordinary Enterprise installation."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-multisession-faq"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.medium-workload-count",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["sizing"],
+      "type": "single",
+      "prompt": "A pooled host pool must support 240 concurrent users with a medium workload on multi-session VMs with 8 vCPUs each. Based on Microsoft's example maximum users per vCPU, what is the minimum number of session hosts, before adding any spare capacity?",
+      "options": [
+        { "text": "5 session hosts" },
+        { "text": "8 session hosts", "correct": true },
+        { "text": "15 session hosts" },
+        { "text": "30 session hosts" }
+      ],
+      "hint": {
+        "de": "Der Workload-Typ bestimmt, wie viele Personen sich einen virtuellen Prozessor teilen können.",
+        "en": "The workload type determines how many people can share one virtual processor."
+      },
+      "explain": {
+        "correct": {
+          "de": "Für medium nennt Microsoft maximal 4 User pro vCPU. Ein Host mit 8 vCPUs trägt damit 32 User, und 240 geteilt durch 32 ergibt aufgerundet 8 Hosts.",
+          "en": "For medium workloads Microsoft gives a maximum of 4 users per vCPU. A host with 8 vCPUs therefore carries 32 users, and 240 divided by 32 rounds up to 8 hosts."
+        },
+        "wrong": {
+          "de": "Richtig sind 8 Hosts. 5 ergibt sich mit dem Wert für light (6 pro vCPU), 15 mit dem für heavy (2) und 30 mit dem für power (1). Die Falle ist, den Wert eines anderen Workload-Typs zu nehmen.",
+          "en": "The answer is 8 hosts. 5 results from the light value (6 per vCPU), 15 from heavy (2) and 30 from power (1). The trap is using the value of a different workload type."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/session-host-virtual-machine-sizing-guidelines"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.multisession-vm-size",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["sizing"],
+      "type": "single",
+      "prompt": "You choose the VM size for multi-session session hosts that will serve several hundred users. Which size follows Microsoft's sizing guidance for multi-session VMs?",
+      "options": [
+        { "text": "2 vCPUs per VM, spread over many hosts" },
+        { "text": "16 vCPUs per VM, spread over several hosts", "correct": true },
+        { "text": "64 vCPUs per VM, spread over a few hosts" },
+        { "text": "96 vCPUs per VM, spread over two hosts" }
+      ],
+      "hint": {
+        "de": "Sehr kleine und sehr große Maschinen haben beide Nachteile, wenn sich viele Sitzungen eine davon teilen.",
+        "en": "Very small and very large machines both have drawbacks when many sessions share one."
+      },
+      "explain": {
+        "correct": {
+          "de": "Für multi-session empfiehlt Microsoft VMs mit 6 bis 24 vCPUs. 16 vCPUs liegen in diesem Bereich.",
+          "en": "For multi-session, Microsoft recommends VMs between 6 and 24 vCPUs. 16 vCPUs fall within that range."
+        },
+        "wrong": {
+          "de": "Richtig sind 16 vCPUs pro VM. 2 vCPUs liegen unter dem, was für eine stabile multi-session VM nötig ist, 64 und 96 vCPUs deutlich über der empfohlenen Obergrenze. Die Falle ist, möglichst wenige große Hosts für effizient zu halten.",
+          "en": "The answer is 16 vCPUs per VM. 2 vCPUs are below what a stable multi-session VM needs, and 64 or 96 vCPUs are far above the recommended upper limit. The trap is assuming that as few large hosts as possible is most efficient."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/session-host-virtual-machine-sizing-guidelines"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.gpu-series-hevc",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["sizing"],
+      "type": "single",
+      "prompt": "3D designers need GPU-accelerated session hosts. Their sessions must be able to use HEVC (H.265) hardware encoding. Which VM series should you choose?",
+      "options": [
+        { "text": "NVadsA10 v5-series", "correct": true },
+        { "text": "NVv4-series with AMD GPUs" },
+        { "text": "NCv3-series with NVIDIA GPUs" },
+        { "text": "NDv2-series with NVIDIA GPUs" }
+      ],
+      "hint": {
+        "de": "Eine GPU allein reicht nicht: Achte darauf, für welchen Zweck die Serie gedacht ist und welche Codecs sie kodieren kann.",
+        "en": "Having a GPU isn't enough: consider what each series is meant for and which codecs it can encode."
+      },
+      "explain": {
+        "correct": {
+          "de": "NVadsA10 v5 ist als Session Host unterstützt und kann HEVC und AVC mit der GPU kodieren.",
+          "en": "NVadsA10 v5 is supported for session hosts and can encode both HEVC and AVC on the GPU."
+        },
+        "wrong": {
+          "de": "Richtig ist die NVadsA10 v5-Serie. NVv4 wird zwar unterstützt, kodiert aber nur AVC. NCv3 und NDv2 sind in der Regel nicht als Session Hosts geeignet. Die Falle ist, jede GPU-Serie für gleichwertig zu halten.",
+          "en": "The answer is the NVadsA10 v5-series. NVv4 is supported but encodes AVC only. NCv3 and NDv2 are generally not appropriate as session hosts. The trap is treating every GPU series as equivalent."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/graphics-enable-gpu-acceleration"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.hevc-pool-design",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["pool-architecture"],
+      "type": "multi",
+      "prompt": "You design a Windows 11 host pool on GPU VMs whose size supports HEVC encoding. Users must get HEVC (H.265) full-screen video encoding. Which TWO design decisions should you make?",
+      "options": [
+        { "text": "Publish a full desktop through a desktop application group", "correct": true },
+        { "text": "Keep multimedia redirection disabled for these hosts", "correct": true },
+        { "text": "Publish the design tools through a RemoteApp application group" },
+        { "text": "Install the NVIDIA CUDA drivers instead of the GRID drivers" },
+        { "text": "Rebuild the session hosts on Windows Server 2025" }
+      ],
+      "hint": {
+        "de": "HEVC hat Voraussetzungen bei der Art der Veröffentlichung, beim Betriebssystem, bei Treibern und bei anderen Medienfunktionen.",
+        "en": "HEVC has requirements regarding how resources are published, the operating system, drivers and other media features."
+      },
+      "explain": {
+        "correct": {
+          "de": "HEVC braucht eine desktop application group, RemoteApp wird dafür nicht unterstützt, und multimedia redirection muss deaktiviert sein.",
+          "en": "HEVC needs a desktop application group, because RemoteApp isn't supported for it, and multimedia redirection has to be disabled."
+        },
+        "wrong": {
+          "de": "Richtig sind der volle Desktop über eine desktop application group und deaktivierte multimedia redirection. RemoteApp unterstützt HEVC nicht, für NVIDIA auf Session Hosts brauchst du GRID- statt CUDA-Treiber, und HEVC setzt Windows 10 oder 11 voraus.",
+          "en": "The answers are publishing a full desktop through a desktop application group and keeping multimedia redirection disabled. RemoteApp doesn't support HEVC, NVIDIA session hosts need GRID rather than CUDA drivers, and HEVC requires Windows 10 or 11."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/graphics-enable-gpu-acceleration"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.metadata-single-region",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["resource-organization"],
+      "type": "single",
+      "prompt": "Compliance requires that the names of your host pools, application groups and workspaces, and the user principal names, are stored in one chosen Azure region instead of across its wider geography. What should you choose?",
+      "options": [
+        { "text": "The Regional deployment scope for the service metadata", "correct": true },
+        { "text": "The Geographical deployment scope with that region selected" },
+        { "text": "Session hosts and virtual networks deployed in that region" },
+        { "text": "A resource group for the service objects in that region" }
+      ],
+      "hint": {
+        "de": "Frag dich, welche Einstellung steuert, wo der Dienst seine eigenen Objektdaten ablegt, im Unterschied zu deinen VMs und Containern in Azure.",
+        "en": "Ask which setting controls where the service keeps its own object data, as opposed to your VMs and containers in Azure."
+      },
+      "explain": {
+        "correct": {
+          "de": "Beim Regional scope werden die Metadaten in der gewählten Region gespeichert (mit Replikaten in der gepaarten Region für DR).",
+          "en": "With the Regional scope, metadata is stored in the chosen region (with replicas in the paired region for DR)."
+        },
+        "wrong": {
+          "de": "Richtig ist der Regional deployment scope. Beim Geographical scope liegen die Metadaten in der Geography der gewählten Region. Der Standort von Session Hosts oder Resource Group legt diesen Speicherort nicht fest.",
+          "en": "The answer is the Regional deployment scope. With the Geographical scope, metadata is stored in the geography of the chosen region. The location of session hosts or a resource group doesn't set this storage location."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/data-locations"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.windows-client-choice",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["clients"],
+      "type": "single",
+      "prompt": "Users on managed Windows 11 PCs will connect to a new Azure Virtual Desktop deployment. Which client should you plan to deploy to these PCs?",
+      "options": [
+        { "text": "Remote Desktop Connection (mstsc.exe)" },
+        { "text": "Windows App from Microsoft", "correct": true },
+        { "text": "RemoteApp and Desktop Connections" },
+        { "text": "Remote Desktop Connection Manager" }
+      ],
+      "hint": {
+        "de": "Eingebaute Werkzeuge für klassische Remotedesktop-Umgebungen sind nicht automatisch für diesen Cloud-Dienst unterstützt.",
+        "en": "Built-in tools for classic remote desktop environments aren't necessarily supported for this cloud service."
+      },
+      "explain": {
+        "correct": {
+          "de": "Windows App ist der Client für den Zugriff auf Azure Virtual Desktop, mit Anmeldung über ein Work- oder School-Konto.",
+          "en": "Windows App is the client for accessing Azure Virtual Desktop, signing in with a work or school account."
+        },
+        "wrong": {
+          "de": "Richtig ist Windows App. Die in Windows eingebauten Clients mstsc und RemoteApp and Desktop Connections (RADC) werden für Azure Virtual Desktop nicht unterstützt, und der Connection Manager ist ein Admin-Werkzeug für direkte RDP-Verbindungen.",
+          "en": "The answer is Windows App. The built-in mstsc and RemoteApp and Desktop Connections (RADC) clients aren't supported for Azure Virtual Desktop, and Connection Manager is an admin tool for direct RDP connections."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites",
+        "https://learn.microsoft.com/en-us/windows-app/overview"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.appgroup-layout",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["resource-organization", "pool-architecture"],
+      "type": "yesno",
+      "prompt": "You design the application groups and workspaces for a deployment. For each statement, select Yes if the design is supported.",
+      "statements": [
+        { "text": "A pooled host pool with two desktop application groups, one for each department", "answer": false },
+        { "text": "A pooled host pool with several RemoteApp application groups", "answer": true },
+        { "text": "A personal host pool with a RemoteApp application group for a line-of-business app", "answer": false },
+        { "text": "One application group registered to both the sales workspace and the finance workspace", "answer": false }
+      ],
+      "hint": {
+        "de": "Überleg, wie viele Objekte welcher Art zusammengehören dürfen und welche Pool-Typen was veröffentlichen können.",
+        "en": "Consider how many objects of each kind may belong together and what each pool type can publish."
+      },
+      "explain": {
+        "correct": {
+          "de": "Pro Host Pool gibt es höchstens eine desktop application group, aber mehrere RemoteApp groups sind möglich. RemoteApp groups gibt es nur bei pooled Host Pools, und eine application group gehört zu genau einem Workspace.",
+          "en": "A host pool has at most one desktop application group, while several RemoteApp groups are possible. RemoteApp groups exist only with pooled host pools, and an application group belongs to a single workspace."
+        },
+        "wrong": {
+          "de": "Richtig: Mehrere RemoteApp groups in einem pooled Pool werden unterstützt. Zwei desktop groups in einem Pool, eine RemoteApp group im personal Pool und eine group in zwei Workspaces werden nicht unterstützt. Die Falle ist, diese Zuordnungen für frei kombinierbar zu halten.",
+          "en": "Correct: several RemoteApp groups on a pooled pool are supported. Two desktop groups on one pool, a RemoteApp group on a personal pool and one group in two workspaces aren't. The trap is assuming these objects can be combined freely."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/terminology"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.host-region-latency",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["pool-architecture", "sizing"],
+      "type": "single",
+      "prompt": "Your host pool metadata is in a European geography. A new team in Australia needs desktops with low latency, and their application data is in Australia East. Where should you place the session hosts and their virtual network?",
+      "options": [
+        { "text": "Session hosts and virtual network in Australia East", "correct": true },
+        { "text": "Session hosts and virtual network in a European region" },
+        { "text": "Session hosts in Australia East, virtual network in Europe" },
+        { "text": "Session hosts in Europe, peered network in Australia East" }
+      ],
+      "hint": {
+        "de": "Trenne den Speicherort der Dienstobjekte vom Ort, an dem die Rechenleistung läuft, und prüf die Netzwerkregel für VMs.",
+        "en": "Separate where service objects are stored from where compute runs, and check the network rule for VMs."
+      },
+      "explain": {
+        "correct": {
+          "de": "Session Hosts können unabhängig vom Metadaten-Standort in jeder Azure-Region liegen. Ihr virtuelles Netzwerk muss in derselben Region wie die Hosts sein, und die Nähe zu Usern und Daten hält die Latenz niedrig.",
+          "en": "Session hosts can be in any Azure region regardless of where the metadata is. Their virtual network must be in the same region as the hosts, and proximity to users and data keeps latency low."
+        },
+        "wrong": {
+          "de": "Richtig ist, Session Hosts und virtuelles Netzwerk in Australia East bereitzustellen. Hosts in Europa liegen weit weg von Usern und Daten, auch mit Peering, und ein virtuelles Netzwerk in einer anderen Region als die Session Hosts ist nicht möglich.",
+          "en": "The answer is to deploy session hosts and virtual network in Australia East. Hosts in Europe are far from users and data, even with peering, and a virtual network in a different region from the session hosts isn't possible."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/data-locations"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    }
+  ]
+}
