@@ -42,7 +42,7 @@ No fact on an allowed page → no question. Thin docs → `"capped"` in plan.jso
 ## 3. Write the whole batch in one file
 
 Read once: `reference/quality-checklist.md`, `reference/schema.md`, and
-`reference/question-style-<exam>.md` if it exists. Then one Write of
+`content/<exam>/question-style.md` if it exists. Then one Write of
 `content/<exam>/batch.json`:
 
 ```json
@@ -93,14 +93,57 @@ The reviewer can be wrong: change nothing then and say why in your report.
 Then run `python tools/validate.py` and `python tools/quality.py <file>` once and
 report in one line per id. In `loop fix` runs, don't start the review yourself.
 
-## Starting a brand-new exam
+## Init mode (`<exam> init`): set up a brand-new exam
 
-Only when the exam does not exist yet: derive `content/<id>/exam.json` from the
-official study guide (domains, skills, weights verbatim; `outline.version` = the
-"skills measured as of" date), add it to `content/catalog.json`, create empty
-`questions/<skill>.json` files (`{"schema": 1, "exam": "<id>", "questions": []}`),
-run `python tools/plan.py <id> --init <total>` and set each skill's `bullets`
-(count of outline sub-bullets). Then run batches.
+author-loop.ps1 calls this when `content/<exam>/exam.json` does not exist. Write no
+questions in this mode. If the exam already exists, report that and stop.
+
+1. One WebFetch of the official study guide,
+   `https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/<exam>`,
+   with a narrow prompt: "List: exam code, exam title, certification name, the
+   'skills measured as of' date, each functional group with its percentage range,
+   and under each group its skills with the number of sub-bullets and a short
+   summary of each sub-bullet." No study guide page (404, retired exam, not a
+   Microsoft exam) → write nothing, report it, stop.
+2. One Write of `content/<exam>/outline-draft.json`:
+   ```json
+   { "code": "AZ-104", "title": "...", "certification": "Microsoft Certified: ...",
+     "status": "active", "successor": null,
+     "outline": { "version": "<skills measured as of, YYYY-MM-DD>", "url": "<study guide url>" },
+     "simulation": { "questions": 50, "minutes": 100, "passingScore": 700 },
+     "domains": [ { "id": "identity", "title": "<group title verbatim>", "weight": [20, 25],
+       "skills": [ { "id": "identity.entra-users", "title": "<skill title verbatim>", "bullets": 7 } ] } ],
+     "focusAreas": [
+       { "id": "entra-users", "title": "Users and groups",
+         "description": { "de": "...", "en": "..." } },
+       { "id": "external-users", "parent": "entra-users", "title": "External users" } ] }
+   ```
+   - Titles and weights verbatim from the study guide; ids lowercase slugs, short
+     (domain id one word, skill id `<domain>.<slug>`).
+   - `bullets` = number of sub-bullets of that skill in the study guide.
+   - Beta exams: `"status": "beta"`. `simulation`: the values above unless the
+     study guide states others.
+   - Focus areas: one top-level area per skill with a one-sentence description in
+     de and en; under it 3–8 children (no description) that group the skill's
+     sub-bullets into topics a learner would practice. Don't add case studies;
+     the script does.
+3. `python tools/new_exam.py <exam> --target <n>` with `<n>` from the prompt
+   (`<exam> init <n>`; without a number leave `--target` out). It validates, then writes exam.json, empty question files, plan.json
+   and the catalog entry. "NOT CREATED" → fix the draft with Edit and run it again.
+4. One Write of `content/<exam>/question-style.md`, 20–35 lines of English, based
+   on the study guide (audience profile and skills); every batch reads it, so keep
+   it short. Sections:
+   - `# <CODE> question style: <the exam's character in a few words>` and 2–3
+     sentences: who the candidate is, what they are expected to do and not do.
+   - `## Write questions like these`: 4–6 scenario patterns typical for this exam,
+     each with a short example of what is being decided.
+   - `## Do not write`: what is below, above or beside the exam's level.
+   - `## Case studies`: what the fictional company's profile should contain.
+   - `## Type mix`: what `yesno` and `multi` suit in this exam.
+   Style only: no product facts, limits or prices (those need a source), no rules
+   already in the quality checklist, nothing taken from real exam questions.
+5. `python tools/validate.py --stats` (must be 0 errors), then report in one line:
+   code, domains, skills, outline version. Stop; batches run in fresh sessions.
 
 ## Hard limits (never cross)
 

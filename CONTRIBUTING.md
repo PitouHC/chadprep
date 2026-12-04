@@ -86,6 +86,16 @@ Usual sections: Overview, Existing environment, Planned changes, Requirements, P
 
 ## Adding an exam
 
+The quick way needs Claude Code (`claude` in your PATH), PowerShell 7 and Python 3. In the repository folder, run:
+
+```
+pwsh tools/author-loop.ps1 az-104 -SetupOnly
+```
+
+If `content/az-104/exam.json` doesn't exist yet, a setup session reads the official study guide and writes `content/az-104/outline-draft.json` (domains, weights, skills, sub-bullet counts, focus areas). Then `python tools/new_exam.py az-104` turns the draft into `exam.json`, one empty question file per skill plus `case-studies.json`, `plan.json` (target 250, change it with `-Target 300`) and the catalog entry. It validates first and writes nothing if the draft has errors. The setup session also writes `content/az-104/question-style.md`, a short description of the exam's audience and question style that every batch reads. Check `exam.json` against the study guide and adjust the style file if needed, then run the same command without `-SetupOnly` to start writing questions. Without `-SetupOnly`, setup and question batches run in one go.
+
+To set an exam up by hand instead:
+
 1. Create `content/<exam-id>/exam.json` (see `schema/exam.schema.json`). Copy domains, weights and skill groups from the official study guide and set `outline.version` to its "skills measured as of" date.
 2. Add the exam to `content/catalog.json`.
 3. Add one question file per skill (`questions/<skill-with-dash>.json`, e.g. `microsoft-copilot.json`) and list them in `questionFiles`. An empty `"questions": []` is fine while the exam is being built.
