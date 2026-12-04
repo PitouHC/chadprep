@@ -628,6 +628,37 @@
       "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/authentication"],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.identity.entra-host-ca-weak-methods",
+      "skill": "security.identity",
+      "focus": ["conditional-access", "authentication"],
+      "type": "single",
+      "prompt": "Session hosts are Microsoft Entra joined and single sign-on isn't configured. A Conditional Access policy requires multifactor authentication for all resources. You must not restrict signing in to the session hosts to strong authentication methods such as Windows Hello for Business. What should you do?",
+      "options": [
+        { "text": "Exclude the Azure Windows VM Sign-In app from the policy", "correct": true },
+        { "text": "Exclude the Azure Virtual Desktop app from the policy" },
+        { "text": "Exclude the Windows Cloud Login app from the policy" },
+        { "text": "Add targetisaadjoined:i:1 to the custom RDP properties of the host pool" },
+        { "text": "Assign the Virtual Machine User Login role to the affected users again" }
+      ],
+      "hint": {
+        "de": "Überlege, an welcher Stufe der Verbindung die Anforderung greift: beim Dienst oder beim Host selbst.",
+        "en": "Think about which stage of the connection the requirement concerns: the service or the host itself."
+      },
+      "explain": {
+        "correct": {
+          "de": "Wenn du die Anmeldung an Entra joined Session Hosts nicht auf starke Methoden beschränken willst, musst du die App Azure Windows VM Sign-In aus der Conditional-Access-Richtlinie ausschließen.",
+          "en": "If you don't want to restrict signing in to Microsoft Entra joined session hosts to strong methods, you have to exclude the Azure Windows VM Sign-In app from the Conditional Access policy."
+        },
+        "wrong": {
+          "de": "Richtig ist, die App Azure Windows VM Sign-In auszuschließen. Ein Ausschluss von Azure Virtual Desktop nimmt die MFA für den Dienst weg und ändert nichts an der Anmeldung am Host. Windows Cloud Login ist relevant, wenn single sign-on aktiviert ist. targetisaadjoined:i:1 hilft Clients ohne passende Entra-Bindung beim Verbinden, und die Login-Rolle regelt die Berechtigung, nicht die Anmeldemethode.",
+          "en": "The right step is to exclude the Azure Windows VM Sign-In app. Excluding Azure Virtual Desktop removes MFA for the service and doesn't change the sign-in to the host. Windows Cloud Login matters when single sign-on is enabled. targetisaadjoined:i:1 helps clients without a matching Entra join connect, and the login role controls permission, not the authentication method."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-mfa"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }

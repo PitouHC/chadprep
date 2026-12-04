@@ -4,7 +4,7 @@ Practice for Microsoft 365 certification exams. Original questions, real explana
 
 > We all know braindumps are evil. They break the exam agreement you accept before every Microsoft exam, they cost money, and they teach you to recognize answers instead of understanding Teams, Intune or Entra. chadprep is the other way: questions written from the documentation, each one explained, so you can pass the exam *and* survive the first customer call afterwards.
 
-**Live:** https://pitouhc.github.io/chadprep/
+**Live:** [chadprep.hoormann.io](https://chadprep.hoormann.io)
 
 ## What you get
 

@@ -622,6 +622,39 @@
       "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/watermarking"],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.protection.clipboard-one-way",
+      "skill": "security.protection",
+      "focus": ["security-protection"],
+      "type": "single",
+      "prompt": "Call center agents must be able to paste text from their local devices into their Azure Virtual Desktop session. Nothing may be copied from the session to the local devices. The host pool RDP properties currently allow clipboard redirection. What should you configure for the session hosts?",
+      "options": [
+        { "text": "Restrict clipboard transfer from server to client, with transfers disabled", "correct": true },
+        { "text": "Restrict clipboard transfer from client to server, with transfers disabled" },
+        { "text": "The host pool RDP property redirectclipboard, changed to a value of 0" },
+        { "text": "The Group Policy setting Do not allow Clipboard redirection, set to Enabled" }
+      ],
+      "hint": {
+        "de": "Überlege, in welche Richtung Daten weiterhin fließen müssen und welche gesperrt werden soll.",
+        "en": "Consider which way data still has to flow and which way has to be blocked."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Übertragungsrichtung lässt sich auf den Session Hosts getrennt steuern. Wenn du den Transfer von server zu client deaktivierst, kann nichts aus der Session auf das lokale Gerät kopiert werden, während Einfügen in die Session möglich bleibt. Die RDP properties müssen clipboard redirection dafür weiterhin erlauben.",
+          "en": "The transfer direction can be controlled separately on the session hosts. Disabling transfer from server to client stops copying from the session to the local device, while pasting into the session remains possible. The RDP properties still have to allow clipboard redirection for this."
+        },
+        "wrong": {
+          "de": "Richtig ist die Einschränkung von server zu client. Die Richtung client zu server würde genau das Einfügen in die Session sperren. Mit redirectclipboard 0 oder der Policy Do not allow Clipboard redirection ist die Zwischenablage komplett blockiert, also in beide Richtungen.",
+          "en": "The answer is the restriction from server to client. The client to server direction would block exactly the pasting into the session. redirectclipboard 0 or the Do not allow Clipboard redirection policy blocks the clipboard completely, so in both directions."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/clipboard-transfer-direction-data-types",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-clipboard"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }

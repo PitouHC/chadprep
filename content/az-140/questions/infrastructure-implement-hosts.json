@@ -317,6 +317,160 @@
       ],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.failed-host-cleanup",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["portal-deployment", "host-settings"],
+      "type": "single",
+      "prompt": "In the Azure portal, you add session hosts to a pooled host pool that uses a session host configuration. You leave the failed session host cleanup policy at its default value. Two of the new VMs run into an error during creation. What happens to these two VMs?",
+      "options": [
+        { "text": "Both of them are kept in your environment", "correct": true },
+        { "text": "Both of them are removed from your environment" },
+        { "text": "One is kept for analysis and the other is removed" },
+        { "text": "Both are rebuilt until their creation succeeds" }
+      ],
+      "hint": {
+        "de": "Überlege, welchen Wert das Portal vorauswählt, wenn du beim Aufräumen nach Fehlern nichts änderst.",
+        "en": "Think about which value the portal preselects if you change nothing about cleanup after errors."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die failed session host cleanup policy legt fest, ob keine, einige oder alle Session Hosts behalten werden, bei deren Erstellung ein Fehler auftritt. Der Default im Azure portal ist KeepAll, beide VMs bleiben also erhalten.",
+          "en": "The failed session host cleanup policy determines whether to keep none, some or all session hosts that hit an error during creation. The Azure portal default is KeepAll, so both VMs are kept."
+        },
+        "wrong": {
+          "de": "Richtig ist: Beide VMs bleiben in deiner Umgebung, weil der Default im Azure portal KeepAll ist. Die Falle ist die Annahme, dass fehlgeschlagene VMs automatisch aufgeräumt werden. Willst du keine oder nur einige behalten, musst du die Policy selbst ändern.",
+          "en": "The answer is that both VMs are kept in your environment, because the Azure portal default is KeepAll. The trap is assuming that failed VMs are cleaned up automatically. To keep none or just some of them, you have to change the policy yourself."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/host-pool-management-approaches",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/add-session-hosts-host-pool"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.config-keyvault-secrets",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["portal-deployment", "host-settings"],
+      "type": "multi",
+      "prompt": "You prepare a host pool that uses a session host configuration. The session hosts will be joined to an Active Directory domain. Which TWO accounts need their credentials stored as secrets in a key vault before you create the session hosts?",
+      "options": [
+        { "text": "The local administrator account of the VMs", "correct": true },
+        { "text": "The account that joins the VMs to the domain", "correct": true },
+        { "text": "The account of the first user who gets a desktop" },
+        { "text": "The Azure account of the admin who creates the pool" },
+        { "text": "The access key of the FSLogix storage account" }
+      ],
+      "hint": {
+        "de": "Überlege, welche Anmeldedaten beim Erstellen und Einrichten einer neuen VM selbst gebraucht werden.",
+        "en": "Think about which sign-in data is needed while a new VM itself is being built and set up."
+      },
+      "explain": {
+        "correct": {
+          "de": "Für eine session host configuration legst du die Zugangsdaten des lokalen Administrators und bei AD DS Join auch die des Domain-Join-Kontos als Secrets im Key Vault ab, je ein Secret für Username und Passwort.",
+          "en": "For a session host configuration you store the local administrator credentials and, with AD DS join, the domain join credentials as key vault secrets, one secret for each username and password."
+        },
+        "wrong": {
+          "de": "Richtig sind das lokale Administratorkonto und das Domain-Join-Konto. Benutzerkonten und dein eigenes Azure-Konto werden beim Bereitstellen der VMs nicht als Secret hinterlegt. Der Storage Account Key gehört zum Profilspeicher, nicht zu diesen Voraussetzungen.",
+          "en": "The answers are the local administrator account and the domain join account. User accounts and your own Azure account aren't stored as secrets for building the VMs. The storage account key relates to profile storage, not to these prerequisites."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/deploy-azure-virtual-desktop"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.config-script-url",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["automation", "host-settings"],
+      "type": "single",
+      "prompt": "A session host configuration should run a custom PowerShell script after a session host update. The script currently sits on a file share that is reachable only from your corporate network. What should you do so that the configuration can use it?",
+      "options": [
+        { "text": "Host the script at a URL that resolves from the public internet", "correct": true },
+        { "text": "Enter the UNC path of the file share as the script location" },
+        { "text": "Publish the share's DNS name in a private DNS zone in Azure" },
+        { "text": "Copy the script to a folder on each of the current session hosts" }
+      ],
+      "hint": {
+        "de": "Die Konfiguration enthält das Skript nicht, sie verweist darauf. Überlege, welche Anforderung der Dienst an diesen Verweis stellt, den dein Firmennetz allein nicht erfüllt.",
+        "en": "The configuration doesn't contain the script, it points to it. Think about which requirement that pointer must meet that your corporate network alone doesn't satisfy."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei Custom Configuration Scripts in einer session host configuration muss die Script-URL aus dem öffentlichen Internet auflösbar sein.",
+          "en": "For custom configuration scripts in a session host configuration, the script URL must be resolvable from the public internet."
+        },
+        "wrong": {
+          "de": "Richtig ist eine öffentlich auflösbare URL. Ein UNC-Pfad ist keine solche URL, eine private DNS zone löst den Namen nur in verknüpften Netzen auf, und Kopien auf den alten Hosts gehen beim Austausch im Update verloren.",
+          "en": "The answer is a publicly resolvable URL. A UNC path isn't such a URL, a private DNS zone resolves the name just inside linked networks, and copies on the current hosts are lost when the update replaces them."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/deploy-azure-virtual-desktop"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.agent-update-behaviour",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["host-settings"],
+      "type": "yesno",
+      "prompt": "You explain to your operations team how the Azure Virtual Desktop Agent on session hosts is updated. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "The service rolls out a new agent version to session hosts in flights.", "answer": true },
+        { "text": "A normal agent update is expected to restart the session host VM.", "answer": false },
+        { "text": "The Agent Boot Loader is the component that loads the agent.", "answer": true },
+        { "text": "A failed agent update is recorded in the Application event log.", "answer": true }
+      ],
+      "hint": {
+        "de": "Denk daran, wie der Dienst laufende Benutzersitzungen bei der Wartung seiner Komponenten behandelt und welche Bausteine zusammenspielen.",
+        "en": "Consider how the service treats running user sessions while maintaining its components, and how those components work together."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der Dienst verteilt neue Agent-Versionen in Flights, der Agent Boot Loader lädt den Agent, und ein fehlgeschlagenes Update erscheint als Event ID 3277 im Application Log. Ein normales Update fährt die VM nicht herunter.",
+          "en": "The service rolls out new agent versions in flights, the Agent Boot Loader loads the agent, and a failed update appears as event ID 3277 in the Application log. A normal update doesn't shut down the VM."
+        },
+        "wrong": {
+          "de": "Richtig: Flights, der Boot Loader als Lader und der Eintrag im Application Log treffen zu. Falsch ist der Neustart, denn ein normales Update soll weder Benutzer trennen noch die VM herunterfahren. Die Falle ist, es wie ein Windows-Update zu behandeln.",
+          "en": "Correct: the flights, the boot loader loading the agent and the Application log entry are true. The restart is not, because a normal update shouldn't disconnect users or shut down the VM. The trap is treating it like a Windows update."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/agent-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.implement-hosts.vm-region-vnet",
+      "skill": "infrastructure.implement-hosts",
+      "focus": ["portal-deployment"],
+      "type": "single",
+      "prompt": "You create a host pool in the portal. The session host VMs must run in West Europe, but your only virtual network is in North Europe. What do you need before you can deploy the VMs as required?",
+      "options": [
+        { "text": "A virtual network in West Europe to attach the VMs to", "correct": true },
+        { "text": "A global peering that lets you select the North Europe network" },
+        { "text": "A host pool object whose metadata location is West Europe" },
+        { "text": "A workspace in West Europe that holds the application group" }
+      ],
+      "hint": {
+        "de": "Unterscheide zwischen dem Ort der Dienstobjekte und dem, was eine VM für ihre Netzwerkkarte braucht.",
+        "en": "Separate the location of service objects from what a VM needs for its network interface."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Region der Session-Host-VMs muss dieselbe sein wie die ihres Virtual Network. Für VMs in West Europe brauchst du also dort ein Netz.",
+          "en": "The region of the session host VMs must be the same as that of their virtual network, so VMs in West Europe need a network there."
+        },
+        "wrong": {
+          "de": "Richtig ist ein Virtual Network in West Europe. Global peering verbindet Netze, erlaubt aber nicht, eine VM in einem Netz einer anderen Region zu platzieren. Der Standort von Host Pool oder Workspace betrifft Metadaten, nicht das VM-Netz.",
+          "en": "The answer is a virtual network in West Europe. Global peering connects networks but doesn't let you place a VM in a network of another region. The location of the host pool or workspace concerns metadata, not the VM network."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/deploy-azure-virtual-desktop"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }

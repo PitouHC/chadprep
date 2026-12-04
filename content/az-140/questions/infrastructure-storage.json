@@ -318,6 +318,291 @@
       "sources": ["https://learn.microsoft.com/en-us/fslogix/how-to-configure-storage-permissions"],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.netapp-service-level-sizing",
+      "skill": "infrastructure.storage",
+      "focus": ["netapp-files", "storage-planning"],
+      "type": "single",
+      "prompt": "An Azure NetApp Files volume for profile containers has a quota of 2 TiB in a capacity pool with automatic QoS. The volume needs a throughput limit of at least 128 MiB/s. Which is the lowest service level that meets this?",
+      "options": [
+        { "text": "Standard" },
+        { "text": "Premium", "correct": true },
+        { "text": "Ultra" },
+        { "text": "Flexible" }
+      ],
+      "hint": {
+        "de": "Bei automatischem QoS hängt das Limit von zwei Größen ab. Rechne den Durchsatz pro TiB für jede Stufe aus.",
+        "en": "With automatic QoS the limit depends on two values. Work out the throughput per TiB for each level."
+      },
+      "explain": {
+        "correct": {
+          "de": "Premium liefert bis zu 64 MiB/s pro TiB. Bei 2 TiB Quota ergibt das 128 MiB/s.",
+          "en": "Premium provides up to 64 MiB/s per TiB. With a 2 TiB quota that is 128 MiB/s."
+        },
+        "wrong": {
+          "de": "Richtig ist Premium. Standard schafft mit 16 MiB/s pro TiB nur 32 MiB/s. Ultra (128 MiB/s pro TiB) reicht zwar, ist aber nicht die niedrigste passende Stufe. Flexible gibt es nur für Pools mit manuellem QoS.",
+          "en": "The right level is Premium. Standard offers 16 MiB/s per TiB, so just 32 MiB/s. Ultra (128 MiB/s per TiB) would work but isn't the lowest level that fits. Flexible is for manual QoS pools, not automatic QoS."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/azure-netapp-files/azure-netapp-files-service-levels"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.netapp-manual-qos",
+      "skill": "infrastructure.storage",
+      "focus": ["netapp-files"],
+      "type": "single",
+      "prompt": "A small Azure NetApp Files profile volume needs more throughput than its quota provides under automatic QoS. You must not enlarge the quota or move to a higher service level. The capacity pool has unused throughput. What should you use?",
+      "options": [
+        { "text": "A capacity pool with manual QoS", "correct": true },
+        { "text": "SMB Multichannel on a storage account" },
+        { "text": "Continuous availability on the volume" },
+        { "text": "A second delegated subnet for the volume" }
+      ],
+      "hint": {
+        "de": "Gesucht ist eine Möglichkeit, den Durchsatz von der Volume-Größe zu entkoppeln.",
+        "en": "You need a way to separate a volume's throughput from its size."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei manuellem QoS legst du den Durchsatz pro Volume fest, begrenzt durch Poolgröße mal Service Level.",
+          "en": "With manual QoS you set throughput per volume, capped by pool size times service level."
+        },
+        "wrong": {
+          "de": "Richtig ist ein Capacity Pool mit manuellem QoS. SMB Multichannel auf einem Storage Account gehört zu Azure Files. Continuous Availability dient der Ausfallsicherheit von SMB-Verbindungen, und ein weiteres delegiertes Subnetz ändert am Durchsatzlimit nichts.",
+          "en": "The right choice is a capacity pool with manual QoS. SMB Multichannel on a storage account belongs to Azure Files. Continuous availability is about resilient SMB connections, and another delegated subnet doesn't change the throughput limit."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/azure-netapp-files/azure-netapp-files-service-levels"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.netapp-ca-existing-volume",
+      "skill": "infrastructure.storage",
+      "focus": ["netapp-files", "file-shares"],
+      "type": "single",
+      "prompt": "You enabled continuous availability on an existing Azure NetApp Files SMB volume that holds FSLogix profile containers. Session hosts are already connected to the share. What must you do so that their connections use the new setting?",
+      "options": [
+        { "text": "Restart the connected session hosts", "correct": true },
+        { "text": "Rejoin the session hosts to the domain" },
+        { "text": "Recreate the volume's capacity pool" },
+        { "text": "Reset the computer account of the volume" }
+      ],
+      "hint": {
+        "de": "Überlege, was mit Sitzungen passiert, die vor der Änderung aufgebaut wurden.",
+        "en": "Think about what happens to sessions that were established before the change."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bestehende SMB-Sitzungen werden durch das Aktivieren allein nicht continuously available. Starte die verbundenen Windows-Systeme neu.",
+          "en": "Enabling the option doesn't make existing SMB sessions continuously available. Reboot the connected Windows systems."
+        },
+        "wrong": {
+          "de": "Richtig ist der Neustart der verbundenen Session Hosts. Domain Rejoin, ein neuer Capacity Pool oder ein Reset des Computerkontos sind dafür nicht nötig. Die Verbindungen müssen lediglich neu aufgebaut werden.",
+          "en": "The right step is restarting the connected session hosts. A domain rejoin, a new capacity pool or a computer account reset isn't needed; the connections just have to be established again."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/azure-netapp-files/enable-continuous-availability-existing-smb"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.netapp-entra-ds-connection",
+      "skill": "infrastructure.storage",
+      "focus": ["netapp-files"],
+      "type": "multi",
+      "prompt": "You create the Active Directory connection of a NetApp account for a Microsoft Entra Domain Services managed domain, so that SMB volumes can hold profile containers. Which TWO settings should you use?",
+      "options": [
+        { "text": "DNS servers: the IP addresses of the managed domain controllers", "correct": true },
+        { "text": "Organizational unit path: OU=AADDC Computers", "correct": true },
+        { "text": "LDAP over TLS: enabled for the connection to the managed domain" },
+        { "text": "Admin credentials: a group managed service account of the domain" }
+      ],
+      "hint": {
+        "de": "Überlege, wie die Namensauflösung dort funktioniert und in welchem Container du in diesem Dienst neue Objekte anlegen darfst.",
+        "en": "Consider how name resolution works there and in which container this service lets you create new objects."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei Entra Domain Services nutzt du die IPs der Domain Controller als DNS und den OU-Pfad OU=AADDC Computers.",
+          "en": "With Entra Domain Services you use the domain controller IPs as DNS and the OU path OU=AADDC Computers."
+        },
+        "wrong": {
+          "de": "Richtig sind die IPs der verwalteten Domain Controller als DNS und OU=AADDC Computers. LDAP over TLS sollst du hier nicht aktivieren. Als Admin-Konto braucht die Verbindung einen Domain-User, kein gMSA.",
+          "en": "The right settings are the managed domain controller IPs as DNS and OU=AADDC Computers. LDAP over TLS shouldn't be enabled here. The connection needs a domain user as admin account, not a gMSA."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/azure-netapp-files/create-active-directory-connections"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.adds-enable-method",
+      "skill": "infrastructure.storage",
+      "focus": ["storage-accounts", "file-shares"],
+      "type": "single",
+      "prompt": "Session hosts are joined to Active Directory Domain Services. You want the storage account with the profile share to authenticate SMB access against that domain, using the recommended method. What should you do on a domain-joined computer?",
+      "options": [
+        { "text": "Run Join-AzStorageAccount from AzFilesHybrid", "correct": true },
+        { "text": "Run Add-Computer with the storage account name" },
+        { "text": "Enable Microsoft Entra Kerberos on the account" },
+        { "text": "Enable Microsoft Entra Domain Services for it" }
+      ],
+      "hint": {
+        "de": "Die Identitätsquelle soll deine eigene Domain sein. Die Domain braucht dafür ein Objekt, das den Speicher vertritt.",
+        "en": "The identity source must be your own domain. That domain needs an object that represents the storage."
+      },
+      "explain": {
+        "correct": {
+          "de": "Empfohlen ist das Cmdlet Join-AzStorageAccount aus dem AzFilesHybrid-Modul. Es legt in AD DS ein Konto für den Storage Account an und aktiviert die Authentifizierung.",
+          "en": "The recommended way is the Join-AzStorageAccount cmdlet from the AzFilesHybrid module. It creates an account for the storage account in AD DS and enables authentication."
+        },
+        "wrong": {
+          "de": "Richtig ist Join-AzStorageAccount aus AzFilesHybrid. Add-Computer nimmt Windows-Rechner in eine Domain auf, keinen Storage Account. Entra Kerberos und Entra Domain Services sind andere Identitätsquellen, nicht deine AD-DS-Domain.",
+          "en": "The right action is running Join-AzStorageAccount from AzFilesHybrid. Add-Computer joins Windows machines, not a storage account. Entra Kerberos and Entra Domain Services are different identity sources, not your AD DS domain."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.adds-account-object-statements",
+      "skill": "infrastructure.storage",
+      "focus": ["storage-accounts"],
+      "type": "yesno",
+      "prompt": "You enable AD DS authentication for a storage account that hosts profile shares. For each statement, select Yes if it is true.",
+      "statements": [
+        { "text": "An object representing the storage account is created in AD DS.", "answer": true },
+        { "text": "For share access to work, an AD DS object for the storage account has to be synchronized to Microsoft Entra ID.", "answer": false },
+        { "text": "If a service logon account is used and its password can expire, you should update the password before the maximum age.", "answer": true }
+      ],
+      "hint": {
+        "de": "Trenne zwischen den Identitäten der Benutzer und dem Objekt, das für den Speicher steht. Denk auch an Kennwortrichtlinien.",
+        "en": "Separate user identities from the object that stands for the storage. Also consider password policies."
+      },
+      "explain": {
+        "correct": {
+          "de": "AD DS erhält ein Computer- oder Service-Logon-Konto für den Storage Account. Läuft dessen Kennwort ab, musst du es rechtzeitig aktualisieren.",
+          "en": "AD DS gets a computer or service logon account for the storage account. If its password expires, you must update it in time."
+        },
+        "wrong": {
+          "de": "Richtig: Das Objekt wird in AD DS angelegt, und ein ablaufendes Kennwort eines Service-Logon-Kontos aktualisierst du vor Ablauf. Falsch ist die Synchronisierung des Objekts: Synchronisiert werden müssen die hybriden Identitäten, die zugreifen, nicht das Konto des Storage Accounts.",
+          "en": "True: the object is created in AD DS, and an expiring service logon account password should be updated before its maximum age. The sync claim is false: the hybrid identities that access the share are synchronized, while the storage account's object doesn't need it."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.default-share-permission",
+      "skill": "infrastructure.storage",
+      "focus": ["file-shares", "storage-accounts"],
+      "type": "single",
+      "prompt": "A service on domain-joined servers accesses an Azure file share with AD DS authentication by using computer accounts, which are not synchronized to Microsoft Entra ID. How can you give these identities share-level access?",
+      "options": [
+        { "text": "Configure a default share-level permission", "correct": true },
+        { "text": "Assign an Azure role to each computer account" },
+        { "text": "Assign the Reader role on the resource group" },
+        { "text": "Add Windows ACL entries without share-level access" }
+      ],
+      "hint": {
+        "de": "RBAC-Zuweisungen brauchen ein Objekt in Entra ID. Gesucht ist ein Weg, der ohne dieses Objekt auskommt.",
+        "en": "RBAC assignments need an object in Entra ID. Look for a way that works without that object."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Default Share-Level Permission gilt für alle authentifizierten Identitäten und ist der Fallback für Identitäten, die sich nicht synchronisieren lassen.",
+          "en": "The default share-level permission applies to all authenticated identities and is the fallback for identities that can't be synchronized."
+        },
+        "wrong": {
+          "de": "Richtig ist eine Default Share-Level Permission auf dem Storage Account. Einem nicht synchronisierten Computerkonto kannst du keine Azure-Rolle zuweisen. Reader auf der Resource Group gewährt keinen SMB-Datenzugriff, und Windows ACLs allein ersetzen die Share-Level Permission nicht.",
+          "en": "The right approach is a default share-level permission on the storage account. You can't assign an Azure role to a computer account that isn't synchronized. Reader on the resource group grants no SMB data access, and Windows ACLs don't replace share-level permission."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.share-rbac-group-sync",
+      "skill": "infrastructure.storage",
+      "focus": ["file-shares"],
+      "type": "single",
+      "prompt": "An Azure file share uses AD DS authentication. You want to assign a share-level Azure role to a new AD DS security group of profile users, but the group is not available in the role assignment. The members are already hybrid identities. What should you do?",
+      "options": [
+        { "text": "Synchronize the group to Microsoft Entra ID", "correct": true },
+        { "text": "Create a cloud group with the same name" },
+        { "text": "Move the group into the storage account's OU" },
+        { "text": "Grant the group NTFS rights on the share root" }
+      ],
+      "hint": {
+        "de": "Azure RBAC kennt nur Objekte, die in deinem Tenant vorhanden sind, und die Zuordnung muss zur AD-Gruppe passen.",
+        "en": "Azure RBAC works with objects present in your tenant, and the object has to correspond to the AD group."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei hybriden Identitäten synchronisierst du Benutzer und Gruppen mit Entra Connect Sync oder Cloud Sync und weist die Rolle der synchronisierten Gruppe zu.",
+          "en": "For hybrid identities you sync both users and groups with Entra Connect Sync or Cloud Sync and assign the role to the synced group."
+        },
+        "wrong": {
+          "de": "Richtig ist, die Gruppe nach Entra ID zu synchronisieren. Eine gleichnamige Cloud-Gruppe ist nicht dasselbe Objekt wie die AD-Gruppe. Eine andere OU macht die Gruppe nicht in Entra ID sichtbar, und NTFS-Rechte ersetzen die Rollenzuweisung nicht.",
+          "en": "The right step is synchronizing the group to Entra ID. A cloud group with the same name isn't the same object as the AD group. Another OU doesn't make it visible in Entra ID, and NTFS rights don't replace the role assignment."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.storage.provisioned-v2-iops",
+      "skill": "infrastructure.storage",
+      "focus": ["storage-planning", "file-shares"],
+      "type": "single",
+      "prompt": "A new SSD Azure file share for profile containers holds little data but needs many IOPS during the morning sign-in peak. You want to raise IOPS without provisioning more storage. Which billing model should you choose?",
+      "options": [
+        { "text": "Provisioned v2", "correct": true },
+        { "text": "Provisioned v1" },
+        { "text": "Pay-as-you-go" },
+        { "text": "Reserved capacity for v1" }
+      ],
+      "hint": {
+        "de": "Achte darauf, in welchem Modell du Leistung und Kapazität getrennt einstellen kannst.",
+        "en": "Look for the model in which performance and capacity can be set separately."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei Provisioned v2 provisionierst du Storage, IOPS und Throughput getrennt voneinander.",
+          "en": "With provisioned v2 you provision storage, IOPS and throughput separately."
+        },
+        "wrong": {
+          "de": "Richtig ist Provisioned v2. Bei Provisioned v1 hängen IOPS und Throughput an der provisionierten Größe, daran ändert auch eine Reservierung nichts. Pay-as-you-go rechnet nach genutztem Speicher und Transaktionen ab, ohne dass du IOPS festlegst.",
+          "en": "The right model is provisioned v2. In provisioned v1, IOPS and throughput are tied to the provisioned size, and a reservation doesn't change that. Pay-as-you-go bills used storage and transactions without you setting IOPS."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/storage/files/understanding-billing"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }

@@ -309,6 +309,280 @@
       ],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.shortpath-throttle",
+      "skill": "infrastructure.networking",
+      "focus": ["network-capacity", "rdp-transport"],
+      "type": "single",
+      "prompt": "Session hosts use RDP Shortpath for managed networks over a WAN link that other business applications share. Each host must be held to a fixed maximum outbound rate for the UDP session traffic. What should you configure?",
+      "options": [
+        { "text": "A policy-based QoS rule with an outbound throttle rate for UDP source port 3390", "correct": true },
+        { "text": "A policy-based QoS rule with DSCP value 46 for UDP source port 3390" },
+        { "text": "A policy-based QoS rule with an outbound throttle rate for TCP source port 3390" },
+        { "text": "The Group Policy that sets a UDP port range for Shortpath on unmanaged networks" }
+      ],
+      "hint": {
+        "de": "Unterscheide zwischen dem Bevorzugen von Paketen und dem Begrenzen der Datenmenge, und prüfe, welches Protokoll Shortpath nutzt.",
+        "en": "Distinguish between prioritizing packets and limiting the amount of data, and check which protocol Shortpath uses."
+      },
+      "explain": {
+        "correct": {
+          "de": "Eine QoS-Richtlinie mit Throttle Rate begrenzt den ausgehenden Verkehr. Bei RDP Shortpath for managed networks gilt sie für UDP vom Quellport 3390 (svchost.exe).",
+          "en": "A QoS policy with a throttle rate limits outbound traffic. With RDP Shortpath for managed networks it applies to UDP from source port 3390 (svchost.exe)."
+        },
+        "wrong": {
+          "de": "Richtig ist die QoS-Regel mit Outbound Throttle Rate für UDP-Quellport 3390. Ein DSCP-Wert markiert Pakete zur Priorisierung, setzt aber keine Obergrenze. Eine Regel für TCP trifft den UDP-Verkehr nicht. Der Portbereich für unmanaged networks legt Ports fest, keine Bandbreite.",
+          "en": "The right choice is the QoS rule with an outbound throttle rate for UDP source port 3390. A DSCP value marks packets for priority but sets no ceiling. A TCP rule doesn't match the UDP traffic. The port range for unmanaged networks selects ports, not bandwidth."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-bandwidth"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.bandwidth-behavior",
+      "skill": "infrastructure.networking",
+      "focus": ["network-capacity"],
+      "type": "yesno",
+      "prompt": "You explain to the network team how Azure Virtual Desktop sessions consume bandwidth in the default graphics mode. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "When other applications on the link need bandwidth, the Remote Desktop Protocol can adapt image quality or frame rate.", "answer": true },
+        { "text": "On a 1920x1080 display, a PowerPoint workload is estimated to need several times the bandwidth of an Excel workload.", "answer": true },
+        { "text": "At an unchanged resolution, the frame rate of an application workload has no noticeable effect on the required bandwidth.", "answer": false }
+      ],
+      "hint": {
+        "de": "Überlege, was sich auf dem Bildschirm wie oft ändert und wie das Protokoll auf eine ausgelastete Leitung reagiert.",
+        "en": "Think about what changes on screen and how often, and how the protocol reacts to a busy link."
+      },
+      "explain": {
+        "correct": {
+          "de": "RDP erkennt die Netzwerkbedingungen laufend und passt Bildqualität oder Framerate an. PowerPoint liegt im Default-Modus bei etwa 4 bis 4,5 Mbps, Excel bei 150 bis 200 Kbps.",
+          "en": "RDP continuously detects network conditions and adjusts image quality or frame rate. In default mode PowerPoint is estimated at about 4 to 4.5 Mbps, Excel at 150 to 200 Kbps."
+        },
+        "wrong": {
+          "de": "Richtig sind die Aussagen zur Anpassung durch RDP und zum Unterschied zwischen PowerPoint und Excel. Falsch ist die Aussage zur Framerate: Neben der Auflösung bestimmt gerade die Framerate des Workloads, wie viel Bandbreite du brauchst.",
+          "en": "The correct statements are the ones about RDP adapting and about the gap between PowerPoint and Excel. The frame rate statement is wrong: besides resolution, the workload's frame rate is what drives how much bandwidth you need."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-bandwidth"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.privatelink-public-access",
+      "skill": "infrastructure.networking",
+      "focus": ["private-link"],
+      "type": "single",
+      "prompt": "A host pool uses Azure Private Link. Users on unmanaged home networks must keep reaching the service over the public internet, while the session hosts must communicate with it through private endpoints. Which public network access option should you select on the host pool?",
+      "options": [
+        { "text": "Enable public access for end users, use private access for session hosts", "correct": true },
+        { "text": "Disable public access on the workspace and use private access for its feed" },
+        { "text": "Disable public access and use private access" },
+        { "text": "Enable public access for session hosts, use private access for end users" }
+      ],
+      "hint": {
+        "de": "Prüfe für beide Seiten der Verbindung getrennt, welcher Weg erlaubt sein darf und welcher verlangt ist.",
+        "en": "Check each side of the connection separately: which path may be allowed and which one is required."
+      },
+      "explain": {
+        "correct": {
+          "de": "Diese Option lässt Benutzer über das öffentliche Internet zu, während die Session Hosts ausschließlich über Private Endpoints kommunizieren.",
+          "en": "This option admits users over the public internet, while the session hosts communicate through private endpoints."
+        },
+        "wrong": {
+          "de": "Richtig ist \"Enable public access for end users, use private access for session hosts\". Privater Zugriff nur für den Feed des Workspace sperrt die Heimnutzer vom Feed aus und regelt den Weg der Hosts nicht. Ohne öffentlichen Zugriff am Host Pool kommen die Heimnutzer nicht mehr rein. Die umgekehrte Variante vertauscht die beiden Anforderungen.",
+          "en": "The right option is \"Enable public access for end users, use private access for session hosts\". Private-only access on the workspace shuts home users out of the feed and doesn't govern the hosts' path. Disabling public access on the host pool locks out the home users. The reversed variant swaps the two requirements."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-setup"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.privatelink-shortpath",
+      "skill": "infrastructure.networking",
+      "focus": ["private-link", "rdp-transport"],
+      "type": "multi",
+      "prompt": "A host pool uses Azure Private Link. Users on a connected private network should also use RDP Shortpath for managed networks. Which TWO settings should you configure in the host pool networking options?",
+      "options": [
+        { "text": "Allow the direct UDP network path over Private Link", "correct": true },
+        { "text": "Turn off RDP Shortpath for public networks through both STUN and TURN", "correct": true },
+        { "text": "Turn on RDP Shortpath for public networks through STUN as a second path" },
+        { "text": "Turn on relayed UDP through TURN so that Private Link can carry the traffic" },
+        { "text": "Enable public access for end users so that UDP has a public route to the hosts" }
+      ],
+      "hint": {
+        "de": "UDP muss bewusst freigegeben werden, und Wege, die für öffentliche Netze gedacht sind, passen nicht zu diesem Aufbau.",
+        "en": "UDP needs a deliberate opt-in, and paths meant for public networks don't fit this setup."
+      },
+      "explain": {
+        "correct": {
+          "de": "UDP ist über Private Link blockiert, bis du den direkten UDP-Pfad erlaubst. Dabei müssen RDP Shortpath for public networks über STUN und TURN deaktiviert sein.",
+          "en": "UDP is blocked over Private Link until you opt in to the direct UDP path. RDP Shortpath for public networks through STUN and TURN has to be turned off along with it."
+        },
+        "wrong": {
+          "de": "Richtig sind das Erlauben des direkten UDP-Pfads über Private Link und das Abschalten von Shortpath for public networks über STUN und TURN. Bleiben STUN oder TURN aktiv, lässt das Portal die Konfiguration nicht speichern. Öffentlicher Zugriff für Endbenutzer gibt UDP über Private Link nicht frei.",
+          "en": "The right settings are allowing the direct UDP path over Private Link and turning off Shortpath for public networks through STUN and TURN. With STUN or TURN left on, the portal doesn't let you save. Public access for end users doesn't unblock UDP over Private Link."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.privatelink-global-zone",
+      "skill": "infrastructure.networking",
+      "focus": ["private-link", "network-troubleshooting"],
+      "type": "single",
+      "prompt": "You manage DNS for Azure Private Link manually. You create the private endpoint that Azure Virtual Desktop clients use for initial feed discovery. In which private DNS zone should the records for this endpoint be created?",
+      "options": [
+        { "text": "privatelink-global.wvd.microsoft.com", "correct": true },
+        { "text": "privatelink.wvd.microsoft.com" },
+        { "text": "privatelink.file.core.windows.net" },
+        { "text": "privatelink.azurewebsites.net" }
+      ],
+      "hint": {
+        "de": "Dieser Endpoint wird für die gesamte Bereitstellung gemeinsam genutzt und unterscheidet sich darin von den Endpoints für einzelne Ressourcen.",
+        "en": "This endpoint is shared by the whole deployment, which sets it apart from the endpoints for individual resources."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der Endpoint mit der Sub-Resource global dient der initialen Feed-Ermittlung und gehört in die Zone privatelink-global.wvd.microsoft.com.",
+          "en": "The endpoint with the global sub-resource serves initial feed discovery and belongs in the privatelink-global.wvd.microsoft.com zone."
+        },
+        "wrong": {
+          "de": "Richtig ist privatelink-global.wvd.microsoft.com. Die Zone privatelink.wvd.microsoft.com ist die Falle: Sie gilt für die Endpoints feed und connection. Die Zone für file.core.windows.net gehört zu Azure Files und die für azurewebsites.net zu App Service.",
+          "en": "The right zone is privatelink-global.wvd.microsoft.com. The trap is privatelink.wvd.microsoft.com, which serves the feed and connection endpoints. The file.core.windows.net zone belongs to Azure Files and the azurewebsites.net zone to App Service."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-setup"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.privatelink-global-workspace",
+      "skill": "infrastructure.networking",
+      "focus": ["private-link"],
+      "type": "single",
+      "prompt": "You are about to create the single private endpoint with the global sub-resource for your Azure Virtual Desktop deployment. Teams regularly create and remove the workspaces that publish their desktops. To which resource should you connect this endpoint, following Microsoft guidance?",
+      "options": [
+        { "text": "A separate workspace that has no application groups registered to it", "correct": true },
+        { "text": "The workspace that publishes the application groups of the largest team" },
+        { "text": "The host pool that has the highest number of session hosts" },
+        { "text": "The desktop application group that most of your users are assigned to" }
+      ],
+      "hint": {
+        "de": "Überlege, was mit der Feed-Ermittlung für alle passiert, wenn ein Team sein eigenes Objekt wieder löscht.",
+        "en": "Consider what happens to feed discovery for everyone when a team deletes its own object again."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der global Endpoint hängt an einem Workspace. Microsoft empfiehlt dafür einen eigenen Workspace ohne Anwendungsgruppen, damit Änderungen der Teams die Feed-Ermittlung nicht treffen.",
+          "en": "The global endpoint is attached to a workspace. Microsoft recommends a dedicated workspace without application groups, so that changes by the teams don't affect feed discovery."
+        },
+        "wrong": {
+          "de": "Richtig ist ein separater Workspace ohne Anwendungsgruppen. Der Workspace eines großen Teams wird produktiv genutzt und kann geändert oder entfernt werden. Host Pools bekommen den Endpoint mit der Sub-Resource connection, nicht global. Eine Anwendungsgruppe ist kein Ziel für diesen Endpoint.",
+          "en": "The right target is a separate workspace without application groups. A large team's workspace is in productive use and can be changed or removed. Host pools get the endpoint with the connection sub-resource, not global. An application group isn't a target for this endpoint."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.hub-gateway-transit",
+      "skill": "infrastructure.networking",
+      "focus": ["host-network-design"],
+      "type": "single",
+      "prompt": "Session hosts are in a spoke virtual network without a gateway. The spoke is peered with a hub virtual network that has a VPN gateway connected to your datacenter. The session hosts must reach on-premises servers through that gateway. How should you configure the peering?",
+      "options": [
+        { "text": "Allow gateway transit on the hub side and use remote gateways on the spoke side", "correct": true },
+        { "text": "Allow gateway transit on the spoke side and use remote gateways on the hub side" },
+        { "text": "Allow forwarded traffic on both sides and leave the gateway settings cleared" },
+        { "text": "Use remote gateways on both sides and leave the transit setting cleared" }
+      ],
+      "hint": {
+        "de": "Frage dich, welches Netz etwas anbietet und welches es nutzt. Weitergeleiteter Verkehr allein teilt noch kein Gateway.",
+        "en": "Ask which network offers something and which one consumes it. Forwarded traffic alone doesn't share a gateway."
+      },
+      "explain": {
+        "correct": {
+          "de": "Das Hub-VNet gibt sein Gateway per gateway transit frei, das Spoke-VNet nutzt es mit der Einstellung für remote gateways.",
+          "en": "The hub shares its gateway through gateway transit, and the spoke consumes it with the remote gateway setting."
+        },
+        "wrong": {
+          "de": "Richtig ist gateway transit auf der Hub-Seite und remote gateways auf der Spoke-Seite. Vertauscht funktioniert das nicht, weil das Gateway im Hub steht. Nur weitergeleiteten Verkehr zu erlauben, gibt dem Spoke keinen Zugriff auf das Gateway. Remote gateways auf beiden Seiten lässt offen, wer sein Gateway bereitstellt.",
+          "en": "The right setup is gateway transit on the hub side and remote gateways on the spoke side. Swapped, it fails because the gateway is in the hub. Allowing forwarded traffic doesn't give the spoke access to the gateway. Remote gateways on both sides leaves nobody offering a gateway."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-peering-gateway-transit"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.firewall-rule-design",
+      "skill": "infrastructure.networking",
+      "focus": ["host-network-design"],
+      "type": "yesno",
+      "prompt": "You plan to filter outbound traffic from session hosts with Azure Firewall and a firewall policy. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "Network rules that contain FQDNs work while DNS proxy is disabled in the firewall policy.", "answer": false },
+        { "text": "An IP Group that contains the session hosts can represent a host pool as the source of firewall rules.", "answer": true },
+        { "text": "Traffic from the hosts to 169.254.169.254 should be redirected through the firewall for inspection.", "answer": false }
+      ],
+      "hint": {
+        "de": "Prüfe, was die Namensauflösung in Regeln voraussetzt und welche Plattformadressen eine Sonderbehandlung brauchen.",
+        "en": "Check what name resolution in rules depends on, and which platform addresses need special treatment."
+      },
+      "explain": {
+        "correct": {
+          "de": "Mit einer IP Group, die die Session Hosts enthält, kannst du einen Host Pool als Quelle in Regeln abbilden.",
+          "en": "An IP Group containing the session hosts lets you express a host pool as the source in rules."
+        },
+        "wrong": {
+          "de": "Richtig ist nur die Aussage zur IP Group. FQDNs in network rules setzen aktiviertes DNS und DNS Proxy in der firewall policy voraus. Verkehr zum Instance Metadata Service unter 169.254.169.254 darf nicht abgefangen, über einen Proxy geschickt oder umgeleitet werden.",
+          "en": "The correct statement is the one about the IP Group. FQDNs in network rules require DNS and DNS proxy to be enabled in the firewall policy. Traffic to the Instance Metadata Service at 169.254.169.254 must not be intercepted, proxied or redirected."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/firewall/protect-azure-virtual-desktop",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/required-fqdn-endpoint"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.networking.shortpath-managed-no-listener",
+      "skill": "infrastructure.networking",
+      "focus": ["rdp-transport", "host-network-design"],
+      "type": "single",
+      "prompt": "Users reach session hosts over a site-to-site VPN. You want a direct UDP transport across this private connection, but the security team rejects opening any inbound listener port on the session hosts. What should you use?",
+      "options": [
+        { "text": "RDP Shortpath for managed networks that establishes the path with STUN", "correct": true },
+        { "text": "RDP Shortpath for managed networks with the UDP listener moved to a custom port" },
+        { "text": "The reverse connect transport with the host pool set to prefer direct paths" },
+        { "text": "RDP Shortpath for public networks that relays the traffic through TURN" }
+      ],
+      "hint": {
+        "de": "Zwei Anforderungen entscheiden: Die Verbindung soll direkt sein, und auf den Hosts darf nichts auf eingehende Pakete warten.",
+        "en": "Two requirements decide: the connection has to be direct, and nothing on the hosts may wait for incoming packets."
+      },
+      "explain": {
+        "correct": {
+          "de": "Für managed networks gibt es neben dem UDP-Listener die Variante mit STUN. Sie baut eine direkte UDP-Verbindung auf, ohne dass du einen eingehenden Port öffnest.",
+          "en": "For managed networks there is a STUN-based alternative to the UDP listener. It establishes a direct UDP connection without you opening an inbound port."
+        },
+        "wrong": {
+          "de": "Richtig ist RDP Shortpath for managed networks mit STUN. Ein Listener auf einem anderen Port ist immer noch ein eingehender Port. Reverse connect läuft über TCP. TURN leitet den Verkehr über ein Relay und ist damit kein direkter Pfad.",
+          "en": "The right choice is RDP Shortpath for managed networks using STUN. A listener on a different port is still an inbound port. Reverse connect runs over TCP. TURN sends traffic through a relay, so the path isn't direct."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-shortpath"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }

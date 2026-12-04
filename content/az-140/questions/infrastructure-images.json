@@ -579,6 +579,197 @@
       "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/custom-image-templates"],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.next-golden-base",
+      "skill": "infrastructure.images",
+      "focus": ["manual-image", "image-lifecycle"],
+      "type": "single",
+      "prompt": "Last month you prepared a virtual machine, generalized it and captured it as the session host image. This month a new line-of-business app must be added to the image. Which starting point follows Microsoft's guidance for a golden image?",
+      "options": [
+        { "text": "Deploy a new base VM from a clean source image and add the app", "correct": true },
+        { "text": "Create a VM from last month's custom image and add the app to it" },
+        { "text": "Start last month's captured VM again, add the app and rerun Sysprep" },
+        { "text": "Take one session host out of the pool, add the app and capture it" }
+      ],
+      "hint": {
+        "de": "Überlege, welche Altlasten eine Maschine mitbringt, die schon einmal vorbereitet oder produktiv genutzt wurde.",
+        "en": "Consider what a machine carries along if it has already been prepared once or used in production."
+      },
+      "explain": {
+        "correct": {
+          "de": "Microsoft rät davon ab, eine neue Basis-VM aus einem vorhandenen Custom Image zu erstellen. Starte mit einer neuen VM aus einem sauberen Quell-Image.",
+          "en": "Microsoft advises against creating a new base VM from an existing custom image. Start with a new VM from a clean source image."
+        },
+        "wrong": {
+          "de": "Richtig ist eine neue Basis-VM aus einem sauberen Quell-Image. Verlockend ist das Custom Image vom letzten Monat, genau davon wird aber abgeraten. Eine generalisierte und erfasste VM lässt sich nicht wieder starten, und ein Session Host aus dem Pool ist keine saubere Ausgangsbasis.",
+          "en": "The right answer is a new base VM from a clean source image. Last month's custom image is tempting, but that is exactly what the guidance advises against. A generalized and captured VM can't be started again, and a session host from the pool isn't a clean starting point."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-golden-image",
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/generalize"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.golden-capture-practices",
+      "skill": "infrastructure.images",
+      "focus": ["manual-image"],
+      "type": "yesno",
+      "prompt": "A colleague writes down working rules for capturing a golden image for session hosts by hand. For each statement, decide whether it matches Microsoft's guidance.",
+      "statements": [
+        { "text": "Antivirus software on the virtual machine should be disabled before Sysprep runs.", "answer": true },
+        { "text": "After the image has been captured, the captured virtual machine should be deleted.", "answer": true },
+        { "text": "A managed image is the recommended capture target for production environments.", "answer": false }
+      ],
+      "hint": {
+        "de": "Denke an Störquellen beim Generalisieren, an den Zustand der Maschine danach und daran, wo Images heute verwaltet werden.",
+        "en": "Think about what can disturb generalization, the state of the machine afterwards and where images are managed today."
+      },
+      "explain": {
+        "correct": {
+          "de": "Antivirus kann Probleme mit Sysprep verursachen und wird vorher deaktiviert. Die erfasste VM löschst du nach dem Capture, und dieselbe VM erfasst du nicht zweimal.",
+          "en": "Antivirus can cause Sysprep problems and is disabled beforehand. You delete the captured VM after the capture, and you don't capture the same VM twice."
+        },
+        "wrong": {
+          "de": "Für Produktivumgebungen wird Azure Compute Gallery empfohlen, nicht das managed image. Ein managed image ist zwar ein mögliches Ziel, bietet aber nicht die Versionierung und Replikation einer Gallery.",
+          "en": "For production, Azure Compute Gallery is the recommended target rather than a managed image. A managed image is a possible target, but it lacks the versioning and replication of a gallery."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-golden-image"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.update-schedule-rules",
+      "skill": "infrastructure.images",
+      "focus": ["image-deployment"],
+      "type": "yesno",
+      "prompt": "You plan a session host update that brings a new image to a pooled host pool with a session host configuration. For each statement, decide whether it is correct.",
+      "statements": [
+        { "text": "You can schedule the update to start three weeks from today.", "answer": false },
+        { "text": "Signed-in users can be shown a custom message before they are signed out.", "answer": true },
+        { "text": "A paused update that isn't resumed within two weeks is treated as cancelled.", "answer": true },
+        { "text": "A second update can be started on this host pool while the first one is still running.", "answer": false }
+      ],
+      "hint": {
+        "de": "Prüfe jede Aussage getrennt: Planungsfenster, Umgang mit angemeldeten Benutzern, Ruhezeiten und Parallelbetrieb.",
+        "en": "Check each statement on its own: planning window, handling of signed-in users, idle periods and parallel runs."
+      },
+      "explain": {
+        "correct": {
+          "de": "Benutzer bekommen vor dem Abmelden eine Benachrichtigung mit eigener Nachricht. Ein pausiertes Update, das nicht innerhalb von zwei Wochen fortgesetzt wird, gilt als abgebrochen.",
+          "en": "Users get a notification with a custom message before sign-out. A paused update that isn't resumed within two weeks counts as cancelled."
+        },
+        "wrong": {
+          "de": "Planen kannst du ein Update sofort oder bis zu zwei Wochen im Voraus, drei Wochen sind also zu weit. Pro Host Pool läuft immer nur ein Update gleichzeitig.",
+          "en": "You can schedule an update immediately or up to two weeks ahead, so three weeks is too far. A host pool runs one update at a time."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update-configure",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.regional-exclude-latest",
+      "skill": "infrastructure.images",
+      "focus": ["compute-gallery", "image-lifecycle"],
+      "type": "single",
+      "prompt": "A new image version is replicated to West Europe and East US, and deployments in both regions reference the latest version. West Europe should use the new version now. East US must keep receiving the previous one until local tests are finished. What should you configure on the new version?",
+      "options": [
+        { "text": "Exclude from latest on the East US target region", "correct": true },
+        { "text": "Exclude from latest on the image version as a whole" },
+        { "text": "An end-of-life date that falls after the East US tests" },
+        { "text": "A lower replica count for the East US target region" }
+      ],
+      "hint": {
+        "de": "Achte darauf, für welchen Geltungsbereich sich die beiden Regionen unterschiedlich verhalten sollen.",
+        "en": "Pay attention to the scope at which the two regions need to behave differently."
+      },
+      "explain": {
+        "correct": {
+          "de": "Exclude from latest lässt sich pro Zielregion setzen. Die regionale Einstellung hat Vorrang, sodass nur East US die neue Version bei latest überspringt.",
+          "en": "Exclude from latest can be set per target region. The regional setting takes precedence, so East US skips the new version when resolving latest."
+        },
+        "wrong": {
+          "de": "Richtig ist exclude from latest für die Zielregion East US. Auf der gesamten Version würde es auch West Europe zurückhalten. Ein End-of-Life-Datum ist nur informativ, und die Replica-Anzahl steuert die Skalierung, nicht die Auswahl von latest.",
+          "en": "The right answer is exclude from latest on the East US target region. Setting it on the whole version would also hold back West Europe. An end-of-life date is informational, and the replica count controls scale, not what latest resolves to."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/azure-compute-gallery",
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/shared-image-galleries"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.specialized-identity",
+      "skill": "infrastructure.images",
+      "focus": ["compute-gallery"],
+      "type": "single",
+      "prompt": "Each new session host needs its own machine identity. A colleague proposes creating the hosts from a specialized image version that was captured from a fully configured virtual machine. What is the problem with this proposal?",
+      "options": [
+        { "text": "The new VMs keep the computer name and accounts of the source VM", "correct": true },
+        { "text": "The new VMs run Windows setup again and lose the installed applications" },
+        { "text": "The image version has to stay in the region where the source VM runs" },
+        { "text": "The image definition has to be switched to generalized before deployment" }
+      ],
+      "hint": {
+        "de": "Überlege, was bei diesem Image-Typ gegenüber dem Ausgangssystem unverändert bleibt.",
+        "en": "Think about what stays unchanged from the original system with this type of image."
+      },
+      "explain": {
+        "correct": {
+          "de": "Specialized Images sind nicht generalisiert. VMs daraus behalten Computername und Konten der Quell-VM.",
+          "en": "Specialized images aren't generalized, so VMs created from them keep the source VM's computer name and accounts."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass die neuen VMs Computername und Konten der Quell-VM behalten. Ein erneutes Windows-Setup passiert bei specialized gerade nicht. Replikation in andere Regionen ist möglich, und der OS state einer Definition muss zum Image passen, statt vor dem Deployment umgestellt zu werden.",
+          "en": "The right answer is that the new VMs keep the source VM's computer name and accounts. Running Windows setup again is exactly what doesn't happen with specialized images. Replication to other regions is possible, and a definition's OS state has to match the image rather than be switched before deployment."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/shared-image-galleries",
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/azure-compute-gallery"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.images.update-new-image-compatibility",
+      "skill": "infrastructure.images",
+      "focus": ["image-deployment"],
+      "type": "single",
+      "prompt": "The session hosts of a pooled host pool are generation 2 VMs managed through a session host configuration. You pick a different image for a session host update. Besides being supported for Azure Virtual Desktop, what must the new image satisfy?",
+      "options": [
+        { "text": "It matches the VM generation of the current session hosts", "correct": true },
+        { "text": "It resides in the same resource group as the current session hosts" },
+        { "text": "It comes from Azure Marketplace like the first deployment did" },
+        { "text": "It is a specialized image captured from one of the current hosts" }
+      ],
+      "hint": {
+        "de": "Frage dich, welche technische Grundeigenschaft der virtuellen Hardware zwischen altem und neuem Stand zusammenpassen muss.",
+        "en": "Ask which basic property of the virtual hardware has to fit between the old and the new state."
+      },
+      "explain": {
+        "correct": {
+          "de": "Für ein session host update muss das neue Image für Azure Virtual Desktop unterstützt sein und dieselbe VM generation haben wie die vorhandenen Hosts.",
+          "en": "For a session host update the new image must be supported for Azure Virtual Desktop and have the same VM generation as the existing hosts."
+        },
+        "wrong": {
+          "de": "Richtig ist die passende VM generation. Die gleiche Resource Group ist keine Vorgabe. Marketplace ist nicht Pflicht, denn auch Azure Compute Gallery oder ein managed image sind möglich. Ein specialized Image eines vorhandenen Hosts ist nicht verlangt.",
+          "en": "The right answer is the matching VM generation. Sharing a resource group isn't a requirement. Marketplace isn't mandatory, since Azure Compute Gallery or a managed image work too. A specialized image from an existing host isn't asked for."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-update"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }

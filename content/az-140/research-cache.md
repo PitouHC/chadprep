@@ -555,7 +555,7 @@ Date: 2026-12-04
 ## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/add-session-hosts-host-pool
 Date: 2026-12-04
 - Pool with session host configuration: add hosts in portal under host pool > Session hosts > Add, enter number of session hosts; PowerShell can't add them at this time.
-- Optional there: failed session host cleanup policy (keep all/some/none that fail creation; default KeepAll) and drain mode policy (leave new hosts in drain mode for post-creation actions before users sign in; default False). Neither applies to session host update.
+- Optional there: change the failed session host cleanup policy or drain mode policy (this page gives no values or defaults; for the cleanup policy see host-pool-management-approaches).
 
 ## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/redirection-configure-drives-storage
 Date: 2026-12-04
@@ -838,3 +838,135 @@ Date: 2026-12-04
 - Manually adding users to the local Administrators group is not supported; authorize through Azure roles.
 - Assigning these roles needs Virtual Machine Data Access Administrator or a role with Microsoft.Authorization/roleAssignments/write, e.g. Role Based Access Control Administrator.
 - A system-assigned managed identity must be enabled before installing the sign-in extension.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/azure-local-overview
+Date: 2026-12-04
+- Azure Local session hosts for data locality (app and user data on-premises), poor connectivity to Azure, legacy on-prem apps; brokering needs connection to the Azure Virtual Desktop service in Azure.
+- Can't mix session hosts on Azure and on Azure Local in the same host pool. Not supported standalone outside Azure, multicloud or other Arc-enabled servers.
+- Fees: user access rights, Azure Local service fee, AVD for Azure Local fee per active vCPU.
+- Requires Azure Local 23H2 or later registered with Azure; OS Windows 11/10 Enterprise (single and multi-session), Windows Server 2025/2022/2019.
+
+## URL: https://learn.microsoft.com/en-us/windows-app/compare-platforms-features
+Date: 2026-12-04
+- Windows App in web browser (AVD) doesn't support multiple/external monitors, serial and USB ports, smart cards, multimedia redirection; printers and clipboard (text) supported.
+- iOS/iPadOS: no printers, serial/USB, multiple monitors. macOS: no serial/USB, scanners, multimedia redirection; no native printer drivers.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/terminology
+Date: 2026-12-04
+- Personal host pool: each session host assigned to an individual user, max session limit one, profile data can be on the OS disk. Pooled: users aren't assigned to session hosts; use FSLogix; update by redeploying hosts from updated images.
+
+## URL: https://learn.microsoft.com/en-us/azure/azure-netapp-files/azure-netapp-files-service-levels
+Date: 2026-12-04
+- Service level is a capacity pool attribute: Flexible (new manual QoS pools only), Standard 16, Premium 64, Ultra 128 MiB/s per provisioned TiB.
+- Auto QoS: volume throughput limit = pool service level x volume quota. Manual QoS: throughput set per volume, capped by pool size x service level.
+
+## URL: https://learn.microsoft.com/en-us/azure/azure-netapp-files/create-active-directory-connections
+Date: 2026-12-04
+- SMB volumes need an AD connection on the NetApp account; primary DNS, AD DNS domain name and site name required.
+- Admin account: AD DS domain user (not a gMSA) with rights to create computer accounts in the OU.
+- Entra Domain Services: use DC IPs as DNS, OU path OU=AADDC Computers, do not enable LDAP over TLS.
+
+## URL: https://learn.microsoft.com/en-us/azure/azure-netapp-files/enable-continuous-availability-existing-smb
+Date: 2026-12-04
+- Continuous availability is intended for FSLogix profile containers, app attach, Citrix App Layering, SQL Server on Windows.
+- Enable on existing volume via Edit; then reboot Windows systems connected to the share, existing sessions are not CA otherwise.
+
+## URL: https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable
+Date: 2026-12-04
+- Recommended: AzFilesHybrid module Join-AzStorageAccount, run on a domain-joined device.
+- Creates a computer account (default) or service logon account in AD DS representing the storage account; it need not sync to Entra ID.
+- Service logon account passwords can expire; update before maximum age.
+
+## URL: https://learn.microsoft.com/en-us/azure/storage/files/understanding-billing
+Date: 2026-12-04
+- Provisioned v2: storage, IOPS and throughput are provisioned separately; recommended for new deployments. Provisioned v1 ties IOPS and throughput to storage size.
+- Pay-as-you-go bills used storage plus transactions.
+
+## URL: https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions
+Date: 2026-12-04
+- Default share-level permission applies to all authenticated identities, set on the storage account; fallback for identities that cannot be synced (computer accounts, gMSA).
+- Specific users/groups get share-level permissions via Azure RBAC; for hybrid identities sync both users and groups from AD DS to Entra ID.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-setup
+Date: 2026-12-04
+- Host pool public network access options: enable from all networks; enable public access for end users, use private access for session hosts (feed over public internet, session hosts only via private endpoints); disable public access and use private access (feed and session hosts only via private endpoints).
+- Workspace: disable public access and use private access allows feed access only over private endpoints.
+- Do not block ports from clients or session hosts to the host pool connection private endpoint; TCP dynamic range 1-65535 is needed.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/private-link-overview
+Date: 2026-12-04
+- UDP over Private Link is blocked unless you opt in with Allow Direct UDP network path over Private Link (host pool Networking > Public access); required for RDP Shortpath with Private Link (managed networks); RDP Shortpath for public networks via STUN and via TURN must be turned off, otherwise the portal blocks saving.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/rdp-bandwidth
+Date: 2026-12-04
+- Excel 150-200 Kbps default / 400-500 AVC 444; PowerPoint 4-4.5 Mbps default / 1.6-1.8 AVC 444. Higher frame rate or display resolution raises bandwidth need.
+- Dynamic bandwidth allocation uses continuous network detection instead of hard limits and adjusts image quality/frame rate when other apps need bandwidth.
+- To limit bandwidth: QoS policy with throttle rate (svchost.exe, UDP, source port 3390); needs RDP Shortpath for managed networks, not supported for reverse connect.
+
+## URL: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-peering-gateway-transit
+Date: 2026-12-04
+- Hub-side peering: allow gateway or route server in hub to forward traffic to the peered VNet (AllowGatewayTransit). Spoke-side peering: enable spoke to use hub's remote gateway (UseRemoteGateways). Spoke has no VNet gateway of its own. Works with all VPN Gateway SKUs except Basic.
+
+## URL: https://learn.microsoft.com/en-us/azure/firewall/protect-azure-virtual-desktop
+Date: 2026-12-04
+- To identify a host pool as the source in firewall rules, create an IP Group containing the session hosts.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-diagnostics
+Date: 2026-12-04
+- Autoscale diagnostic settings (scaling plan > Diagnostic Settings, Autoscale logs) send to a storage account or Event Hubs; a storage account must be in the same region as the scaling plan.
+- Storage container insight-logs-autoscaling, JSON files; fields include CorrelationID, OperationName, ResultType, Message.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/insights-glossary
+Date: 2026-12-04
+- Time to connect: from opening a resource until desktop/app is ready; stages Connection and Logon; begins at WVDConnection state started.
+- Ends at WVDCheckpoints ShellReady (desktops) or RdpShellAppExecuted (RemoteApp, first app launch only).
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/insights-use-cases
+Date: 2026-12-04
+- Host Performance tab: Input delay by host and Median input delay over time; ideal below 100 ms. Connection Performance tab: RTT by gateway region. Utilization tab: Session history, Session host count. Connection Reliability tab: disconnections vs concurrent connections.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-status-health-checks
+Date: 2026-12-04
+- Available: passed all health checks. Needs Assistance: failed a non-fatal check, users can still connect but experience may degrade. Unavailable: VM off or fatal check failed, not load balanced.
+- Upgrade Failed: agent couldn't update/upgrade; doesn't affect existing or new sessions.
+- Fatal checks: SxS Stack Listener and Domain trust check. App Attach health check and Metadata service check are non-fatal.
+
+## URL: https://learn.microsoft.com/en-us/powershell/module/az.desktopvirtualization/remove-azwvdusersession
+Date: 2026-12-04
+- Remove-AzWvdUserSession removes a user session (HostPoolName, ResourceGroupName, SessionHostName, Id); -Force forces userSession deletion.
+- Disconnect-AzWvdUserSession disconnects a user session. Send-AzWvdUserSessionMessage sends a message (MessageTitle, MessageBody, UserSessionId).
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/insights-costs
+Date: 2026-12-04
+- Insights cost depends on GB ingested into Log Analytics plus retention; performance counters should be 80-99% of ingestion; AVD diagnostics are a tiny share (under 1% of storage costs) and should be kept.
+- Reduce cost: designated workspace, shorter retention, fixed pricing tier, daily ingestion cap, remove excess counters or lower their frequency.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/deploy-azure-virtual-desktop
+Date: 2026-12-04
+- Session host configuration prerequisites: a key vault with secrets for the VM local administrator account and, for AD DS join, the domain join account; one secret for each username and password.
+- Custom configuration PowerShell scripts in a session host configuration (run after an update): the script URL must be resolvable from the public internet.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/host-pool-management-approaches
+Date: 2026-12-04
+- Session host management policy, failed session host cleanup policy: determines whether to keep none, some, or all session hosts that encounter an error during session host creation; Azure portal default value KeepAll; doesn't apply to session host update.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type
+Date: 2026-12-04
+- Unassign or reassign a personal desktop: portal (session host > Unassign user / Assign to a different user) or Azure PowerShell (Invoke-AzRestMethod PATCH on the session host, assignedUser); Azure CLI cannot unassign or reassign.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/start-virtual-machine-connect
+Date: 2026-12-04
+- Configuring Start VM on Connect on a host pool requires the Desktop Virtualization Host Pool Contributor role.
+
+## URL: https://learn.microsoft.com/en-us/azure/storage/files/storage-files-prevent-file-share-deletion
+Date: 2026-12-04
+- Soft delete for Azure file shares protects against accidental deletion of an entire file share; works only at share level, not for individual files (use share snapshots or Azure file share backup for files).
+- Enabled at storage account level for all shares; on by default for new accounts. Retention default 7 days, configurable 1-365.
+- Undelete restores the share and its contents including snapshots to the state before deletion.
+
+## URL: https://learn.microsoft.com/en-us/azure/virtual-desktop/clipboard-transfer-direction-data-types
+Date: 2026-12-04
+- Clipboard transfer can be disabled per direction or limited to data types (plain text; plus images; plus RTF; plus HTML); applies on the session host regardless of client.
+- Intune/GPO settings "Restrict clipboard transfer from server to client" and "... from client to server", computer or user scope; if both configured, the stricter applies; restart session hosts.
+- Host pool RDP properties must allow clipboard redirection, otherwise the clipboard is blocked completely; direction settings only narrow it.
+- GPO settings need Windows 11 23H2 or later; registry values SCClipLevel and CSClipLevel (0 disables).

@@ -316,6 +316,38 @@
       ],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.resiliency.deleted-profile-share",
+      "skill": "operations.resiliency",
+      "focus": ["backup-restore"],
+      "type": "single",
+      "prompt": "FSLogix profile containers are stored on a classic SMB Azure file share. You want a share that an administrator deletes by mistake to be recoverable, together with its existing snapshots, for 30 days. What should you configure?",
+      "options": [
+        { "text": "Soft delete for file shares on the storage account", "correct": true },
+        { "text": "A daily schedule of share snapshots on the file share" },
+        { "text": "Geo-redundant storage for the storage account" },
+        { "text": "FSLogix Cloud Cache with a second storage provider" }
+      ],
+      "hint": {
+        "de": "Überlege, welche Maßnahme noch hilft, wenn das Objekt selbst samt Inhalt entfernt wurde.",
+        "en": "Consider which measure still helps once the object itself has been removed along with its contents."
+      },
+      "explain": {
+        "correct": {
+          "de": "Soft delete wird auf dem Storage Account aktiviert und hält eine gelöschte File Share für die eingestellte Zeit (1 bis 365 Tage) vor. Beim Wiederherstellen kommen auch ihre Snapshots zurück.",
+          "en": "Soft delete is enabled on the storage account and keeps a deleted file share for the configured period (1 to 365 days). Undeleting it also brings back its snapshots."
+        },
+        "wrong": {
+          "de": "Richtig ist soft delete für File Shares. Share snapshots helfen beim Zurückholen einzelner Dateien, schützen aber nicht selbst vor dem Löschen der ganzen Share. Geo-Redundanz und Cloud Cache zielen auf Ausfälle von Speicher oder Region, nicht darauf, eine versehentlich gelöschte Share mit ihren Snapshots wiederherzustellen.",
+          "en": "The answer is soft delete for file shares. Share snapshots help you get individual files back but aren't what protects the whole share against deletion. Geo-redundancy and Cloud Cache address storage or regional outages, not undeleting a mistakenly removed share with its snapshots."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-prevent-file-share-deletion"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }

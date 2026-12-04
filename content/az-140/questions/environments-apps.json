@@ -316,6 +316,253 @@
       ],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.edge-onprem-sync-settings",
+      "skill": "environments.apps",
+      "focus": ["browsers"],
+      "type": "yesno",
+      "prompt": "You use Microsoft Edge on-premises sync on non-persistent session hosts that are joined to Active Directory. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "The RoamingProfileLocation policy lets you move the sync data to a different location.", "answer": true },
+        { "text": "The ConfigureOnPremisesAccountAutoSignIn policy can tie the Edge profile to the user's Active Directory account.", "answer": true },
+        { "text": "Enabling the SyncDisabled policy turns off on-premises sync as well.", "answer": false },
+        { "text": "Roaming the Edge folder under %LocalAppData% is a supported substitute for roaming profile.pb.", "answer": false }
+      ],
+      "hint": {
+        "de": "Trenne zwischen Richtlinien für die Cloud-Synchronisierung und denen für die lokale Variante, und prüfe, welche Daten wirklich zum Roaming vorgesehen sind.",
+        "en": "Separate policies for cloud sync from those for the local variant, and check which data is really meant to roam."
+      },
+      "explain": {
+        "correct": {
+          "de": "RoamingProfileLocation verschiebt die Daten, und ConfigureOnPremisesAccountAutoSignIn bindet das Profil an das AD-Konto. SyncDisabled wirkt nicht auf on-premises sync, und als Roaming-Szenario wird nur profile.pb unterstützt.",
+          "en": "RoamingProfileLocation moves the data, and ConfigureOnPremisesAccountAutoSignIn ties the profile to the AD account. SyncDisabled has no effect on on-premises sync, and the supported roaming scenario covers profile.pb."
+        },
+        "wrong": {
+          "de": "Richtig sind die Aussagen zu RoamingProfileLocation und ConfigureOnPremisesAccountAutoSignIn. Die Falle: SyncDisabled klingt nach einem Hauptschalter, betrifft aber on-premises sync nicht. Das Roaming des Edge-Ordners unter %LocalAppData% wird nicht unterstützt.",
+          "en": "The correct statements are those about RoamingProfileLocation and ConfigureOnPremisesAccountAutoSignIn. The trap: SyncDisabled sounds like a master switch but doesn't affect on-premises sync. Roaming the Edge folder under %LocalAppData% isn't supported."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/deployedge/microsoft-edge-on-premises-sync"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.shared-activation-token-roaming",
+      "skill": "environments.apps",
+      "focus": ["m365-apps"],
+      "type": "single",
+      "prompt": "Pooled session hosts run Microsoft 365 Apps for enterprise with shared computer activation. Single sign-on is not available, and users are asked to sign in to activate whenever they land on a different host. What should you configure?",
+      "options": [
+        { "text": "Set SCLCacheOverride to 1 and point SCLCacheOverrideDirectory to a per-user location that roams", "correct": true },
+        { "text": "Set SharedComputerLicensing to 0 so that each session host keeps a device-wide activation for its users" },
+        { "text": "Move the update channel of the image to Monthly Enterprise Channel and rebuild the session hosts" },
+        { "text": "Enable Known Folder Move so that the Documents and Desktop folders of each user follow them" }
+      ],
+      "hint": {
+        "de": "Überlege, was bei der Aktivierung auf dem Host entsteht und beim Wechsel auf eine andere VM verloren geht.",
+        "en": "Think about what activation creates on the host and what gets lost when the user moves to another VM."
+      },
+      "explain": {
+        "correct": {
+          "de": "Das Lizenztoken liegt standardmäßig unter %localappdata%. Mit SCLCacheOverride und SCLCacheOverrideDirectory legst du es an einen Ort, der mit dem User roamt.",
+          "en": "The licensing token is stored under %localappdata% by default. SCLCacheOverride and SCLCacheOverrideDirectory put it in a location that roams with the user."
+        },
+        "wrong": {
+          "de": "Richtig ist, das Token über SCLCacheOverride und SCLCacheOverrideDirectory roamen zu lassen. Shared computer activation abzuschalten ist auf geteilten Hosts der falsche Weg, der Update Channel hat nichts mit der Aktivierung zu tun, und Known Folder Move nimmt den Token-Ordner nicht mit.",
+          "en": "The answer is to roam the token with SCLCacheOverride and SCLCacheOverrideDirectory. Turning off shared computer activation is wrong for shared hosts, the update channel is unrelated to activation, and Known Folder Move doesn't carry the token folder."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365-apps/licensing-activation/overview-shared-computer-activation"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.outlook-cached-mode-default-user",
+      "skill": "environments.apps",
+      "focus": ["m365-apps"],
+      "type": "single",
+      "prompt": "While preparing a golden image, you want every user who signs in later to start with predefined Outlook Cached Exchange Mode values, which are stored per user in the registry. What should you do?",
+      "options": [
+        { "text": "Load the default user's registry hive and add the values there", "correct": true },
+        { "text": "Add the values under HKEY_CURRENT_USER of your administrator account" },
+        { "text": "Add the values to the Click-to-Run Configuration key under HKLM" },
+        { "text": "Add the values as display settings in the Office Deployment Tool XML" }
+      ],
+      "hint": {
+        "de": "Die Werte gehören zu Usern, die es auf dem Image noch gar nicht gibt. Woher bekommt ein neues Profil seine Startwerte?",
+        "en": "The values belong to users who don't exist on the image yet. Where does a new profile get its starting values?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Neue Profile entstehen aus dem Default User. Deshalb lädst du dessen Registry-Hive und trägst die Cached-Mode-Werte dort ein.",
+          "en": "New profiles are created from the default user, so you load that registry hive and add the cached mode values there."
+        },
+        "wrong": {
+          "de": "Richtig ist, den Registry-Hive des Default Users zu laden. HKEY_CURRENT_USER deines Admin-Kontos gilt nur für dich, der Click-to-Run-Konfigurationsschlüssel steuert die Office-Installation, und die Display-Einstellungen im ODT regeln nicht den Cached Mode.",
+          "en": "The answer is to load the default user's registry hive. HKEY_CURRENT_USER of your admin account applies to you, the Click-to-Run configuration key controls the Office installation, and the ODT display settings don't govern cached mode."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/install-office-on-wvd-master-image"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.teams-meeting-addin-install",
+      "skill": "environments.apps",
+      "focus": ["teams"],
+      "type": "single",
+      "prompt": "You install the new Microsoft Teams on a golden image with teamsbootstrapper.exe. Outlook users on the pooled session hosts also need the Teams Meeting Add-in, installed for the whole machine. What should you do?",
+      "options": [
+        { "text": "Include the installTMA option when you run the bootstrapper", "correct": true },
+        { "text": "Install the Remote Desktop WebRTC Redirector Service on the image" },
+        { "text": "Set IsWVDEnvironment to 1 under the Teams registry key in HKLM" },
+        { "text": "Set disableAutoUpdate to 1 under the Teams registry key in HKLM" }
+      ],
+      "hint": {
+        "de": "Gefragt ist, wie die Outlook-Erweiterung auf die Maschine kommt, nicht wie Medien oder Updates laufen.",
+        "en": "The question is how the Outlook extension gets onto the machine, not how media or updates behave."
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Option installTMA des Bootstrappers installiert das Teams Meeting Add-in maschinenweit.",
+          "en": "The installTMA option of the bootstrapper installs the Teams Meeting Add-in machine-wide."
+        },
+        "wrong": {
+          "de": "Richtig ist die Option installTMA. Der WebRTC Redirector Service und IsWVDEnvironment gehören zur Medienoptimierung, und disableAutoUpdate verhindert Updates von Teams. Keines davon installiert das Add-in.",
+          "en": "The answer is the installTMA option. The WebRTC Redirector Service and IsWVDEnvironment belong to media optimization, and disableAutoUpdate stops Teams updates. None of them installs the add-in."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/microsoftteams/new-teams-vdi-requirements-deploy"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.onedrive-sysprep-cleanup",
+      "skill": "environments.apps",
+      "focus": ["onedrive"],
+      "type": "single",
+      "prompt": "On a template VM you tested silent account configuration of the OneDrive sync app by signing in once. You now want to generalize the VM, and users of new session hosts must get a clean silent sign-in. What should you do before you run Sysprep?",
+      "options": [
+        { "text": "Delete the sign-in state values such as SilentBusinessConfigCompleted under HKCU", "correct": true },
+        { "text": "Delete the SilentAccountConfig policy value that you set under HKLM for the image" },
+        { "text": "Remove the per-machine sync app and let each user install it into their own profile" },
+        { "text": "Set the Known Folder Move policy so that users are prompted instead of moved silently" }
+      ],
+      "hint": {
+        "de": "Unterscheide zwischen der gewünschten Konfiguration für die Maschine und den Spuren, die dein Testlauf hinterlassen hat.",
+        "en": "Distinguish between the configuration you want on the machine and the traces your test run left behind."
+      },
+      "explain": {
+        "correct": {
+          "de": "Vor Sysprep löschst du die HKCU-Werte von OneDrive wie SilentBusinessConfigCompleted, ClientEverSignedIn und PersonalUnlinkedTimeStamp, die den Testlauf festhalten.",
+          "en": "Before Sysprep you delete the OneDrive HKCU values such as SilentBusinessConfigCompleted, ClientEverSignedIn and PersonalUnlinkedTimeStamp that record the test run."
+        },
+        "wrong": {
+          "de": "Richtig ist, die Anmeldestatus-Werte unter HKCU zu löschen. Ohne die SilentAccountConfig-Richtlinie gäbe es gar keine stille Anmeldung, eine Installation pro User passt nicht zu non-persistent Hosts, und die KFM-Prompt-Richtlinie betrifft die Ordnerumleitung.",
+          "en": "The answer is to delete the sign-in state values under HKCU. Without the SilentAccountConfig policy there'd be no silent sign-in, a per-user install doesn't suit non-persistent hosts, and the KFM prompt policy concerns folder redirection."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/sharepoint/use-silent-account-configuration"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.appattach-entra-share-role",
+      "skill": "environments.apps",
+      "focus": ["app-attach"],
+      "type": "single",
+      "prompt": "App attach images are stored in an Azure Files share that uses Microsoft Entra ID for authentication, and the session hosts are Microsoft Entra joined. Which role assignment on the storage account gives the required access?",
+      "options": [
+        { "text": "Reader and Data Access for the Azure Virtual Desktop service principals", "correct": true },
+        { "text": "Storage File Data SMB Share Reader for the computer accounts of the session hosts" },
+        { "text": "Reader and Data Access for the user group that is assigned to the applications" },
+        { "text": "Storage Blob Data Reader for the Azure Virtual Desktop service principals" }
+      ],
+      "hint": {
+        "de": "Prüfe zwei Dinge getrennt: welche Identität in diesem Szenario auf die Dateien zugreift und welche Rolle zu diesem Speichertyp passt.",
+        "en": "Check two things separately: which identity reaches the files in this scenario and which role fits this kind of storage."
+      },
+      "explain": {
+        "correct": {
+          "de": "Bei Azure Files mit Microsoft Entra ID bekommen die Service Principals von Azure Virtual Desktop die Rolle Reader and Data Access.",
+          "en": "With Azure Files and Microsoft Entra ID, the Azure Virtual Desktop service principals get the Reader and Data Access role."
+        },
+        "wrong": {
+          "de": "Richtig ist Reader and Data Access für die Azure-Virtual-Desktop-Service-Principals. Die SMB-Share-Rolle für Computerkonten gehört zum AD-DS-Szenario, die User der Apps sind nicht die benötigte Identität, und die Blob-Rolle gilt nicht für Dateifreigaben.",
+          "en": "The answer is Reader and Data Access for the Azure Virtual Desktop service principals. The SMB share role for computer accounts belongs to the AD DS scenario, the app users aren't the identity needed here, and the blob role doesn't apply to file shares."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/app-attach-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.appattach-user-visibility",
+      "skill": "environments.apps",
+      "focus": ["app-attach"],
+      "type": "multi",
+      "prompt": "You added an MSIX package with app attach and assigned it to a pooled host pool. A new user must be able to get the application. Which TWO further conditions must be met?",
+      "options": [
+        { "text": "The application is assigned to the user or to a group of the user", "correct": true },
+        { "text": "The user can sign in to the host pool through one of its application groups", "correct": true },
+        { "text": "The user has read permission on the file share that holds the package image" },
+        { "text": "The package is installed on each session host with Add-AppxPackage beforehand" },
+        { "text": "The user holds Desktop Virtualization Application Group Contributor on the pool" }
+      ],
+      "hint": {
+        "de": "Denk an den Weg des Users: Er muss in die Umgebung kommen und die Software muss ihm zugedacht sein. Wer liest eigentlich die Images?",
+        "en": "Follow the user's path: they need to get into the environment and the software must be meant for them. Who actually reads the images?"
+      },
+      "explain": {
+        "correct": {
+          "de": "App attach braucht drei Dinge: Die App ist dem Host Pool zugewiesen, der User kann sich dort anmelden (Desktop oder RemoteApp group mit der App), und die App ist dem User oder seiner Gruppe zugewiesen.",
+          "en": "App attach needs three things: the app is assigned to the host pool, the user can sign in there (desktop group or RemoteApp group with the app), and the app is assigned to the user or their group."
+        },
+        "wrong": {
+          "de": "Richtig sind die Zuweisung der App an den User und die Möglichkeit zur Anmeldung am Host Pool. Lesezugriff auf die Freigabe brauchen die Computerobjekte bzw. Service Principals, die Pakete werden dynamisch bereitgestellt statt installiert, und die Contributor-Rolle ist zum Verwalten da.",
+          "en": "The correct ones are assigning the app to the user and being able to sign in to the host pool. Share read access belongs to computer objects or service principals, packages are delivered dynamically instead of installed, and the contributor role is for management."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/app-attach-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.apps.appattach-prerequisites-check",
+      "skill": "environments.apps",
+      "focus": ["app-attach"],
+      "type": "yesno",
+      "prompt": "You plan to add an MSIX package to app attach for a host pool. For each statement, select Yes if the proposed setup meets the documented requirements.",
+      "statements": [
+        { "text": "The package is signed with an internal code signing certificate that the session hosts trust.", "answer": true },
+        { "text": "The SMB share with the image is in another Azure region than the session hosts.", "answer": false },
+        { "text": "You add the package while the session hosts of the selected host pool are deallocated.", "answer": false }
+      ],
+      "hint": {
+        "de": "Prüfe jeden Vorschlag gegen eine Voraussetzung: Vertrauen, Standort und Zustand der Umgebung.",
+        "en": "Check each proposal against one prerequisite: trust, location and state of the environment."
+      },
+      "explain": {
+        "correct": {
+          "de": "MSIX-Pakete brauchen ein gültiges Code-Signing-Zertifikat, dem die Session Hosts vertrauen. Die Freigabe soll in derselben Region liegen, und beim Hinzufügen muss mindestens ein Session Host eingeschaltet sein.",
+          "en": "MSIX packages need a valid code signing certificate trusted by the session hosts. The share belongs in the same region, and adding a package needs at least one powered-on session host."
+        },
+        "wrong": {
+          "de": "Richtig ist die Aussage zum vertrauenswürdigen internen Zertifikat. Eine Freigabe in einer anderen Region erfüllt die Vorgabe nicht, und mit ausschließlich deallokierten Hosts fehlt der eingeschaltete Session Host, den das Hinzufügen braucht.",
+          "en": "The correct statement is the one about the trusted internal certificate. A share in another region misses the requirement, and with the hosts deallocated there's no powered-on session host, which adding a package needs."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/app-attach-overview",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/app-attach-setup"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }

@@ -300,6 +300,252 @@
       "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/set-up-service-alerts"],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.time-to-connect",
+      "skill": "operations.monitoring",
+      "focus": ["insights"],
+      "type": "yesno",
+      "prompt": "You analyze the time to connect metric in Azure Virtual Desktop Insights. For each of the following statements, select Yes if the statement is true.",
+      "statements": [
+        { "text": "The measurement covers the sign-in on the session host in addition to routing the user to that host.", "answer": true },
+        { "text": "For a desktop session, the measurement ends when the shell is reported as ready.", "answer": true },
+        { "text": "For RemoteApp, the end point is based on the launch of the first app in the session.", "answer": true }
+      ],
+      "hint": {
+        "de": "Überlege, was die Metrik aus Sicht der Person abbilden soll: die Spanne vom Öffnen einer Ressource bis zu dem Moment, in dem sie damit arbeiten kann.",
+        "en": "Think about what the metric is meant to show from the user's point of view: the span from opening a resource to the moment it can be used."
+      },
+      "explain": {
+        "correct": {
+          "de": "Time to connect umfasst die Phasen Connection und Logon. Bei Desktops endet die Messung am Checkpoint ShellReady, bei RemoteApp am Checkpoint RdpShellAppExecuted, und zwar nur für den ersten App-Start.",
+          "en": "Time to connect covers the connection and logon stages. For desktops it ends at the ShellReady checkpoint, for RemoteApp at the RdpShellAppExecuted checkpoint, and only for the first app launch."
+        },
+        "wrong": {
+          "de": "Alle Aussagen treffen zu. Die Falle ist, die Metrik für reine Netzwerkzeit zu halten oder anzunehmen, dass jeder weitere RemoteApp-Start neu gemessen wird.",
+          "en": "Every statement is true. The trap is to read the metric as pure network time, or to assume that each further RemoteApp launch is measured again."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/insights-glossary"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.host-status-meaning",
+      "skill": "operations.monitoring",
+      "focus": ["session-management"],
+      "type": "yesno",
+      "prompt": "You review the status of the session hosts in a pooled host pool. For each of the following statements, select Yes if the statement is true.",
+      "statements": [
+        { "text": "Users can still connect to a session host that shows the status Needs assistance.", "answer": true },
+        { "text": "A session host with the status Upgrade failed stops serving its existing user sessions.", "answer": false },
+        { "text": "New sessions are load balanced to a session host that shows the status Unavailable.", "answer": false }
+      ],
+      "hint": {
+        "de": "Unterscheide bei jedem Status, ob die Verbindungsfähigkeit selbst betroffen ist oder etwas Begleitendes.",
+        "en": "For each status, work out whether the ability to serve connections is affected or something on the side."
+      },
+      "explain": {
+        "correct": {
+          "de": "Needs assistance bedeutet, dass ein nicht fataler Health Check fehlgeschlagen ist: Verbindungen gehen weiter, das Erlebnis kann aber schlechter sein. Upgrade failed betrifft weder bestehende noch neue Sitzungen. Ein Unavailable-Host wird nicht in die Lastverteilung einbezogen.",
+          "en": "Needs assistance means a non-fatal health check failed: connections still work, though the experience may degrade. Upgrade failed affects neither existing nor new sessions. An Unavailable host isn't included in load balancing."
+        },
+        "wrong": {
+          "de": "Richtig ist: Needs assistance lässt Verbindungen zu, Upgrade failed beendet keine Sitzungen, und Unavailable-Hosts bekommen keine neuen Sitzungen. Die Falle ist, jeden Warnstatus als Ausfall zu lesen.",
+          "en": "The correct reading: Needs assistance still allows connections, Upgrade failed doesn't stop sessions, and Unavailable hosts get no new sessions. The trap is to read each warning status as an outage."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-status-health-checks"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.fatal-health-check",
+      "skill": "operations.monitoring",
+      "focus": ["session-management"],
+      "type": "single",
+      "prompt": "A session host changed to the status Unavailable although the VM is running. You suspect that a fatal health check failed. Which failed check would explain this?",
+      "options": [
+        { "text": "Side-by-side (SxS) stack listener check", "correct": true },
+        { "text": "App attach health check" },
+        { "text": "Azure Instance Metadata Service check" },
+        { "text": "Geneva Monitoring Agent check" }
+      ],
+      "hint": {
+        "de": "Frage dich, welche Komponente man zwingend braucht, damit eine Remotesitzung auf dem Host überhaupt zustande kommt.",
+        "en": "Ask yourself which component is indispensable for a remote session to be established on the host at all."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der SxS Stack Listener ist ein fataler Check: Ohne ihn kann der Host keine Verbindungen annehmen und wird Unavailable.",
+          "en": "The SxS stack listener is a fatal check: without it the host can't accept connections and becomes Unavailable."
+        },
+        "wrong": {
+          "de": "Richtig ist der Side-by-side (SxS) Stack Listener Check. Der App attach Check und der Metadata Service Check sind nicht fatal, und der Geneva Monitoring Agent betrifft das Monitoring, weshalb er nicht als fatal gilt.",
+          "en": "The right choice is the side-by-side (SxS) stack listener check. The app attach check and the metadata service check are non-fatal, and the Geneva Monitoring Agent concerns monitoring and isn't classed as fatal."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/session-host-status-health-checks"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.autoscale-log-storage",
+      "skill": "operations.monitoring",
+      "focus": ["autoscale", "log-collection"],
+      "type": "single",
+      "prompt": "A scaling plan is deployed in West Europe. You want to archive its Autoscale logs to a storage account by using a diagnostic setting. What must be true for the storage account?",
+      "options": [
+        { "text": "It is located in West Europe", "correct": true },
+        { "text": "It is in the same resource group as the scaling plan" },
+        { "text": "It uses the premium file shares account kind" },
+        { "text": "It has a hierarchical namespace enabled" }
+      ],
+      "hint": {
+        "de": "Prüfe, welche Eigenschaft des Ziels zum Plan passen muss. Verwaltungsstruktur und Leistungsklasse sind verschiedene Dinge.",
+        "en": "Check which property of the destination has to match the plan. Management structure and performance tier are different matters."
+      },
+      "explain": {
+        "correct": {
+          "de": "Archivierst du Autoscale logs in einem storage account, muss dieser in derselben Region wie der scaling plan liegen.",
+          "en": "If you archive Autoscale logs to a storage account, it has to be in the same region as the scaling plan."
+        },
+        "wrong": {
+          "de": "Richtig ist, dass der storage account in West Europe liegt. Eine gemeinsame resource group ist nicht verlangt. Premium file shares sind für SMB-Freigaben wie FSLogix-Profile gedacht, und ein hierarchical namespace ist keine Voraussetzung für dieses Archiv.",
+          "en": "The requirement is that the storage account is located in West Europe. A shared resource group isn't required. Premium file shares are meant for SMB shares such as FSLogix profiles, and a hierarchical namespace isn't a prerequisite for this archive."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-diagnostics"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.scaling-plan-pooled-prereqs",
+      "skill": "operations.monitoring",
+      "focus": ["autoscale"],
+      "type": "multi",
+      "prompt": "You want to assign a new scaling plan to an existing pooled host pool that is currently scaled by an Azure Automation solution. Which TWO conditions should you meet so that autoscale works as intended?",
+      "options": [
+        { "text": "The host pool has a custom value for the maximum session limit", "correct": true },
+        { "text": "The Azure Automation scaling is no longer applied to this host pool", "correct": true },
+        { "text": "The host pool is switched to the personal host pool type" },
+        { "text": "The session hosts are moved into the scaling plan's resource group" },
+        { "text": "Drain mode is turned on for the session hosts before assignment" }
+      ],
+      "hint": {
+        "de": "Denke an zwei Dinge: Welche Angabe braucht autoscale, um Auslastung berechnen zu können, und was passiert, wenn mehrere Mechanismen dieselben VMs steuern?",
+        "en": "Think of two things: which figure autoscale needs to calculate utilization, and what happens when several mechanisms control the same VMs."
+      },
+      "explain": {
+        "correct": {
+          "de": "Pooled host pools brauchen für autoscale ein selbst gesetztes MaxSessionLimit, und autoscale soll nicht mit Skalierung per Azure Automation oder Logic Apps auf demselben host pool kombiniert werden.",
+          "en": "Pooled host pools need a custom MaxSessionLimit for autoscale, and autoscale shouldn't be combined with Azure Automation or Logic Apps scaling on the same host pool."
+        },
+        "wrong": {
+          "de": "Richtig sind der eigene Wert für das maximum session limit und das Entfernen der Azure-Automation-Skalierung. Der Wechsel zu personal ist unnötig, eine bestimmte resource group wird nicht verlangt, und drain mode würde neue Sitzungen blockieren.",
+          "en": "The right choices are a custom maximum session limit and removing the Azure Automation scaling. Switching to personal is unnecessary, no particular resource group is required, and drain mode would block new sessions."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-scaling-plan"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.force-delete-session",
+      "skill": "operations.monitoring",
+      "focus": ["session-management"],
+      "type": "single",
+      "prompt": "A user's session on a session host is stuck. A PowerShell script must delete this one user session by force, without changing how the host accepts other users. Which command should the script use?",
+      "options": [
+        { "text": "Remove-AzWvdUserSession with -Force", "correct": true },
+        { "text": "Disconnect-AzWvdUserSession" },
+        { "text": "Update-AzWvdSessionHost with -AllowNewSession $False" },
+        { "text": "Send-AzWvdUserSessionMessage" }
+      ],
+      "hint": {
+        "de": "Achte darauf, ob die Sitzung danach noch existieren darf, und darauf, welches Objekt verändert werden soll.",
+        "en": "Pay attention to whether the session may still exist afterwards, and to which object should be changed."
+      },
+      "explain": {
+        "correct": {
+          "de": "Remove-AzWvdUserSession löscht eine user session, und der Parameter -Force erzwingt das Löschen.",
+          "en": "Remove-AzWvdUserSession deletes a user session, and the -Force parameter forces the deletion."
+        },
+        "wrong": {
+          "de": "Richtig ist Remove-AzWvdUserSession mit -Force. Disconnect-AzWvdUserSession trennt nur die Verbindung zur Sitzung, Update-AzWvdSessionHost mit -AllowNewSession $False schaltet drain mode für den Host ein, und Send-AzWvdUserSessionMessage schickt lediglich eine Nachricht.",
+          "en": "The right choice is Remove-AzWvdUserSession with -Force. Disconnect-AzWvdUserSession just disconnects the session, Update-AzWvdSessionHost with -AllowNewSession $False turns on drain mode for the host, and Send-AzWvdUserSessionMessage merely sends a message."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/powershell/module/az.desktopvirtualization/remove-azwvdusersession",
+        "https://learn.microsoft.com/en-us/powershell/module/az.desktopvirtualization/disconnect-azwvdusersession"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.insights-cost-driver",
+      "skill": "operations.monitoring",
+      "focus": ["insights", "log-collection"],
+      "type": "single",
+      "prompt": "The Log Analytics costs for Azure Virtual Desktop Insights are higher than expected. You want to tune the data source that is expected to make up the largest share of ingestion. What should you review?",
+      "options": [
+        { "text": "The collected performance counters and how often they are sampled", "correct": true },
+        { "text": "The diagnostic categories enabled on the host pools" },
+        { "text": "The diagnostic categories enabled on the Azure Virtual Desktop workspaces" },
+        { "text": "The diagnostic categories enabled on the application groups" }
+      ],
+      "hint": {
+        "de": "Vergleiche, welche Datenquelle laufend auf jeder VM Messwerte erzeugt und welche nur bei Ereignissen im Dienst schreibt.",
+        "en": "Compare which data source keeps producing measurements on each VM and which writes when something happens in the service."
+      },
+      "explain": {
+        "correct": {
+          "de": "Performance counters sollen laut Doku etwa 80 bis 99 % der Ingestion von Insights ausmachen. Überflüssige Counter zu entfernen oder seltener abzufragen wirkt deshalb am stärksten, kann aber Visuals beeinflussen.",
+          "en": "According to the documentation, performance counters should account for roughly 80 to 99% of Insights ingestion. Removing excess counters or sampling them less often therefore has the biggest effect, although it can affect visuals."
+        },
+        "wrong": {
+          "de": "Richtig sind die performance counters samt Abfragehäufigkeit. Die Diagnosekategorien von host pools, workspaces und application groups machen nur einen sehr kleinen Teil der Kosten aus und sollten laut Doku erhalten bleiben.",
+          "en": "The right choice is the performance counters and their sampling frequency. The diagnostic categories of host pools, workspaces and application groups are a very small part of the cost, and the documentation advises keeping them."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/insights-costs"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.monitoring.insights-input-delay",
+      "skill": "operations.monitoring",
+      "focus": ["insights"],
+      "type": "single",
+      "prompt": "Users of a pooled host pool report that typed characters appear late. You want to compare input delay across the session hosts. Which tab of Azure Virtual Desktop Insights should you open?",
+      "options": [
+        { "text": "Host Performance", "correct": true },
+        { "text": "Connection Performance" },
+        { "text": "Connection Reliability" },
+        { "text": "Utilization" }
+      ],
+      "hint": {
+        "de": "Entscheidend ist, wo die gesuchte Messgröße entsteht: im Netzwerkpfad, beim Verbindungsaufbau oder auf der Maschine selbst.",
+        "en": "What matters is where the measurement you want originates: on the network path, during connecting or on the machine itself."
+      },
+      "explain": {
+        "correct": {
+          "de": "Der Tab Host Performance zeigt Input delay by host und den Median des input delay über die Zeit. Idealerweise liegt der Wert unter 100 ms.",
+          "en": "The Host Performance tab shows input delay by host and the median input delay over time. Ideally the value is below 100 ms."
+        },
+        "wrong": {
+          "de": "Richtig ist Host Performance. Connection Performance ist verlockend, zeigt aber die Netzwerklatenz wie die round-trip time nach gateway region. Connection Reliability behandelt Verbindungsabbrüche, Utilization Sitzungen und Anzahl der Hosts.",
+          "en": "The right choice is Host Performance. Connection Performance is tempting but shows network latency such as round-trip time by gateway region. Connection Reliability deals with disconnections, and Utilization with sessions and host counts."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/insights-use-cases"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }

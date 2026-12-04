@@ -318,6 +318,310 @@
       ],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.supported-host-configs",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["os-choice", "sizing"],
+      "type": "multi",
+      "prompt": "A colleague proposes several configurations for new Azure Virtual Desktop session hosts in Azure. Which TWO are supported?",
+      "options": [
+        { "text": "Windows Server 2022 on an x64-based VM size", "correct": true },
+        { "text": "Windows 11 Enterprise on an x64-based VM size", "correct": true },
+        { "text": "Windows 11 Enterprise LTSC on an x64-based VM size" },
+        { "text": "Windows 11 Enterprise on an Arm64-based VM size" },
+        { "text": "Windows Server 2022 with an ephemeral OS disk" }
+      ],
+      "hint": {
+        "de": "Prüfe bei jedem Vorschlag drei Dinge einzeln: Edition, Prozessorarchitektur und Art des Systemdatenträgers.",
+        "en": "Check three things separately in each proposal: edition, processor architecture and kind of system disk."
+      },
+      "explain": {
+        "correct": {
+          "de": "Unterstützt werden 64-Bit-Versionen von Windows 11 und 10 Enterprise (auch multi-session) sowie Windows Server 2016 bis 2025 auf passenden x64-VMs.",
+          "en": "Supported are 64-bit versions of Windows 11 and 10 Enterprise (including multi-session) and Windows Server 2016 through 2025 on suitable x64 VMs."
+        },
+        "wrong": {
+          "de": "Richtig sind Windows Server 2022 und Windows 11 Enterprise jeweils auf x64. LTSC-Editionen, Arm64-basierte VMs und ephemeral OS disks werden für Session Hosts nicht unterstützt, auch wenn das Betriebssystem sonst passt.",
+          "en": "The answers are Windows Server 2022 and Windows 11 Enterprise, each on x64. LTSC editions, Arm64-based VMs and ephemeral OS disks aren't supported for session hosts, even if the operating system otherwise fits."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.onprem-data-locality",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["pool-architecture"],
+      "type": "single",
+      "prompt": "A hospital wants to manage desktops with Azure Virtual Desktop, but the session hosts and the application and user data they work with must stay in the hospital's own datacenter. What should you plan?",
+      "options": [
+        { "text": "Session hosts on Azure Local in the datacenter", "correct": true },
+        { "text": "Session hosts in the nearest Azure region with ExpressRoute" },
+        { "text": "Session hosts in Azure with the Regional metadata scope" },
+        { "text": "Session hosts as Arc-enabled servers on the current hypervisor" }
+      ],
+      "hint": {
+        "de": "Achte darauf, wo die Rechenleistung laufen muss und welche Plattform der Dienst außerhalb der Cloud unterstützt.",
+        "en": "Consider where compute has to run and which platform the service supports outside the cloud."
+      },
+      "explain": {
+        "correct": {
+          "de": "Azure Virtual Desktop on Azure Local betreibt die Session Hosts in deinem Rechenzentrum, sodass App- und Userdaten On-Premises bleiben, während der Dienst in Azure das Brokering übernimmt.",
+          "en": "Azure Virtual Desktop on Azure Local runs the session hosts in your datacenter, so app and user data stay on-premises while the service in Azure does the brokering."
+        },
+        "wrong": {
+          "de": "Richtig sind Session Hosts auf Azure Local. ExpressRoute verbindet nur das Netzwerk, die Hosts liegen weiter in Azure. Der Metadata Scope betrifft Dienstobjekte, nicht den Ort der VMs. Andere Arc-enabled servers auf einem beliebigen Hypervisor unterstützt dieses Angebot nicht.",
+          "en": "The answer is session hosts on Azure Local. ExpressRoute only connects the network while the hosts stay in Azure. The metadata scope concerns service objects, not where VMs run. Other Arc-enabled servers on an arbitrary hypervisor aren't supported for this."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/azure-local-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.azure-local-constraints",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["pool-architecture", "licensing-model"],
+      "type": "yesno",
+      "prompt": "You plan Azure Virtual Desktop on Azure Local. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "One host pool can combine session hosts in Azure with session hosts on Azure Local.", "answer": false },
+        { "text": "Brokering of user connections depends on a connection to the Azure Virtual Desktop service in Azure.", "answer": true },
+        { "text": "A service fee for Azure Virtual Desktop on Azure Local is charged for each active virtual CPU.", "answer": true }
+      ],
+      "hint": {
+        "de": "Überlege, was lokal läuft, was weiterhin aus der Cloud kommt und wie sich das auf Aufbau und Kosten auswirkt.",
+        "en": "Think about what runs locally, what still comes from the cloud and how that affects design and cost."
+      },
+      "explain": {
+        "correct": {
+          "de": "Azure- und Azure-Local-Hosts lassen sich nicht im selben Host Pool mischen. Das Brokering braucht die Verbindung zum Dienst in Azure, und zusätzlich zu Nutzungsrechten und Azure-Local-Gebühr fällt eine Gebühr pro aktiver vCPU an.",
+          "en": "Azure and Azure Local hosts can't be mixed in one host pool. Brokering needs the connection to the service in Azure, and besides user access rights and the Azure Local fee there is a fee per active vCPU."
+        },
+        "wrong": {
+          "de": "Richtig: Gemischte Host Pools gehen nicht, das Brokering hängt am Dienst in Azure, und die Gebühr wird pro aktiver vCPU berechnet. Die Falle ist, Azure Local als eigenständige lokale Variante oder als bloße Erweiterung eines Azure-Pools zu sehen.",
+          "en": "Correct: mixed host pools aren't possible, brokering depends on the service in Azure, and the fee is charged per active vCPU. The trap is seeing Azure Local as a standalone local product or as a simple extension of an Azure pool."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/azure-local-overview"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.sizing-validation",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["sizing"],
+      "type": "single",
+      "prompt": "You estimated the number of multi-session session hosts from Microsoft's example workload table. The users run an unusual mix of line-of-business apps. What should you do before you commit to the production size?",
+      "options": [
+        { "text": "Test the estimate with a pilot or a load simulation", "correct": true },
+        { "text": "Take the table's users per vCPU figure as the final capacity" },
+        { "text": "Copy the vCPU and memory values of the users' current PCs" },
+        { "text": "Move the estimate to VMs with more than 32 cores for headroom" }
+      ],
+      "hint": {
+        "de": "Beispielwerte kennen deine Anwendungen nicht. Welche Maßnahme liefert Daten aus deinem eigenen Nutzungsverhalten?",
+        "en": "Example figures don't know your applications. Which step gives you data about your own usage?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Die Tabellen taugen nur für eine erste Schätzung. Mit einem Pilot oder einer Simulation prüfst du, wie sich deine tatsächliche Workload verhält, und passt die Größe an.",
+          "en": "The tables are only meant for an initial estimate. A pilot or a simulation shows how your actual workload behaves so you can adjust the size."
+        },
+        "wrong": {
+          "de": "Richtig ist, die Schätzung mit Pilot oder Load Simulation zu testen. Die Werte pro vCPU sind Beispiele, die Ausstattung heutiger PCs sagt nichts über geteilte Hosts, und von VMs mit mehr als 32 Kernen rät die Sizing-Richtlinie ab.",
+          "en": "The answer is to test the estimate with a pilot or load simulation. The per-vCPU figures are examples, current PC specs say little about shared hosts, and the sizing guidance advises against VMs with more than 32 cores."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/session-host-virtual-machine-sizing-guidelines"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.developer-persistent-desktop",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["pool-architecture", "personal-assignment"],
+      "type": "single",
+      "prompt": "Each developer needs a desktop on a machine that no other user is assigned to, and wants to keep profile data on that machine's OS disk. Which design should you choose?",
+      "options": [
+        { "text": "A personal host pool with a desktop application group", "correct": true },
+        { "text": "A pooled host pool with a desktop application group" },
+        { "text": "A pooled host pool with a RemoteApp application group" },
+        { "text": "A pooled host pool with a maximum session limit of one" }
+      ],
+      "hint": {
+        "de": "Frag dich, bei welchem Aufbau ein User dauerhaft an eine bestimmte VM gebunden ist. Die Zahl gleichzeitiger Sitzungen allein reicht dafür nicht.",
+        "en": "Ask which setup ties a user to a specific VM over time. The number of concurrent sessions alone doesn't do that."
+      },
+      "explain": {
+        "correct": {
+          "de": "In einem personal host pool ist jeder Session Host einem einzelnen User zugewiesen, der seine Profildaten auf dem OS-Datenträger speichern kann.",
+          "en": "In a personal host pool each session host is assigned to one individual user, who can store profile data on the OS disk."
+        },
+        "wrong": {
+          "de": "Richtig ist ein personal host pool mit desktop application group. In pooled host pools werden User nicht Session Hosts zugewiesen. Auch ein Session limit von eins sorgt nicht dafür, dass jemand wieder auf derselben VM landet.",
+          "en": "The answer is a personal host pool with a desktop application group. In pooled host pools users aren't assigned to session hosts. Even a session limit of one doesn't bring someone back to the same VM."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/terminology"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.internal-user-license",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["licensing-model"],
+      "type": "single",
+      "prompt": "Your company's employees, who all have Microsoft 365 E3 licenses, will use Windows 11 Enterprise multi-session desktops in Azure Virtual Desktop for internal work. What do you need for their Windows access rights?",
+      "options": [
+        { "text": "Their existing Microsoft 365 E3 licenses", "correct": true },
+        { "text": "Per-user access pricing on the Azure subscription" },
+        { "text": "Remote Desktop Services CALs with Software Assurance" },
+        { "text": "A Windows VDA per user add-on for each employee" }
+      ],
+      "hint": {
+        "de": "Entscheidend sind zwei Angaben: Wer nutzt die Desktops, und welches Betriebssystem läuft darauf?",
+        "en": "Two details decide it: who uses the desktops, and which operating system runs on them?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Für interne User mit Windows-Client-Desktops zählt eine berechtigte Lizenz pro User, und Microsoft 365 E3 gehört dazu.",
+          "en": "Internal users of Windows client desktops need an eligible per-user license, and Microsoft 365 E3 is one."
+        },
+        "wrong": {
+          "de": "Richtig: Die vorhandenen Microsoft 365 E3 Lizenzen reichen. Per-user access pricing ist für External commercial purposes gedacht, RDS CALs gelten für Windows Server Session Hosts, und Windows VDA per user wäre eine alternative berechtigte Lizenz, kein zusätzlicher Bedarf.",
+          "en": "The existing Microsoft 365 E3 licenses are enough. Per-user access pricing is for external commercial purposes, RDS CALs apply to Windows Server session hosts, and Windows VDA per user would be an alternative eligible license, not an extra requirement."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/licensing"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.pooled-win11-move",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["os-choice", "pool-architecture"],
+      "type": "single",
+      "prompt": "The session hosts of a pooled host pool run Windows 10 Enterprise multi-session. The users must move to Windows 11 Enterprise multi-session in a supported way. What should you plan?",
+      "options": [
+        { "text": "Deploy new session hosts from a Windows 11 image", "correct": true },
+        { "text": "Run an in-place upgrade on each existing session host" },
+        { "text": "Upgrade the existing hosts one at a time in drain mode" },
+        { "text": "Push a Windows 11 feature update to the hosts with Intune" }
+      ],
+      "hint": {
+        "de": "Prüfe, ob die vorhandenen VMs für diesen Versionssprung überhaupt weiterverwendet werden dürfen.",
+        "en": "Check whether the existing VMs may be reused for this version jump at all."
+      },
+      "explain": {
+        "correct": {
+          "de": "Ein In-place-Upgrade wird für pooled Session Hosts nicht unterstützt. Du stellst deshalb neue Hosts aus einem Windows-11-Image bereit und ersetzt die alten.",
+          "en": "In-place upgrades aren't supported for pooled session hosts. You therefore deploy new hosts from a Windows 11 image and replace the old ones."
+        },
+        "wrong": {
+          "de": "Richtig ist, neue Session Hosts aus einem Windows-11-Image bereitzustellen. Die anderen Wege sind alle ein In-place-Upgrade, auch wenn du Drain mode nutzt oder das Update über Intune verteilst.",
+          "en": "The answer is to deploy new session hosts from a Windows 11 image. The other routes are all in-place upgrades, even if you use drain mode or deliver the update through Intune."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-multisession-faq"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.assignment-type-change",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["personal-assignment"],
+      "type": "single",
+      "prompt": "An existing personal host pool uses automatic assignment. From now on, IT must choose which session host each new user receives. What should you do?",
+      "options": [
+        { "text": "Set the host pool's assignment type to direct", "correct": true },
+        { "text": "Set the host pool's load balancing to depth-first" },
+        { "text": "Set the new session hosts to drain mode" },
+        { "text": "Create a second desktop application group for new users" }
+      ],
+      "hint": {
+        "de": "Welche Einstellung bestimmt, wer die Zuordnung zwischen Person und Maschine trifft?",
+        "en": "Which setting decides who makes the match between a person and a machine?"
+      },
+      "explain": {
+        "correct": {
+          "de": "Den Personal desktop assignment type kannst du bei einem bestehenden Pool ändern, etwa im Portal unter Properties oder mit Update-AzWvdHostPool. Bei direct weist du jedem User den Host selbst zu.",
+          "en": "You can change the personal desktop assignment type of an existing pool, for example under Properties in the portal or with Update-AzWvdHostPool. With direct, you assign each user's host yourself."
+        },
+        "wrong": {
+          "de": "Richtig ist, den Assignment type auf direct zu setzen. Load balancing gilt nur für pooled host pools, Drain mode lenkt keine Zuordnung zu bestimmten Personen, und pro Host Pool gibt es nur eine desktop application group.",
+          "en": "The answer is to set the assignment type to direct. Load balancing applies to pooled host pools, drain mode doesn't match hosts to specific people, and a host pool can have only one desktop application group."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type",
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/host-pool-load-balancing"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.browser-client-gaps",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["clients"],
+      "type": "multi",
+      "prompt": "Contractors are expected to connect with Windows App in a web browser. Which TWO of their requirements would force you to plan an installed client instead?",
+      "options": [
+        { "text": "Spreading one remote session across several monitors", "correct": true },
+        { "text": "Redirecting local USB devices into the remote session", "correct": true },
+        { "text": "Copying text between the local device and the session" },
+        { "text": "Printing documents from the session on a local printer" },
+        { "text": "Opening a published desktop with a work account" }
+      ],
+      "hint": {
+        "de": "Überlege, welche Wünsche tieferen Zugriff auf die Hardware des Geräts brauchen, als ein Browser in dieser App bietet.",
+        "en": "Consider which needs require deeper access to the device's hardware than a browser offers in this app."
+      },
+      "explain": {
+        "correct": {
+          "de": "Im Webbrowser unterstützt Windows App weder mehrere Monitore noch USB-Redirection. Dafür brauchst du einen installierten Client auf einer passenden Plattform.",
+          "en": "In a web browser, Windows App supports neither multiple monitors nor USB redirection. Those need an installed client on a suitable platform."
+        },
+        "wrong": {
+          "de": "Richtig sind mehrere Monitore und USB-Redirection. Clipboard für Text, Drucken und die Anmeldung mit Geschäftskonto funktionieren auch im Browser.",
+          "en": "The answers are multiple monitors and USB redirection. Text clipboard, printing and signing in with a work account also work in the browser."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/windows-app/compare-platforms-features"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.plan-hosts.metadata-data-handling",
+      "skill": "infrastructure.plan-hosts",
+      "focus": ["resource-organization"],
+      "type": "yesno",
+      "prompt": "A data protection officer asks how Azure Virtual Desktop handles data locations. For each statement, select Yes if it is correct.",
+      "statements": [
+        { "text": "With the Regional deployment scope, service metadata is also replicated to the paired region for disaster recovery.", "answer": true },
+        { "text": "The deployment scope of the metadata also determines the region where users' application data is stored.", "answer": false }
+      ],
+      "hint": {
+        "de": "Trenne zwischen den Objekten, die der Dienst selbst verwaltet, und den Inhalten, mit denen deine User arbeiten.",
+        "en": "Separate the objects the service manages itself from the content your users work with."
+      },
+      "explain": {
+        "correct": {
+          "de": "Beim Regional scope liegen die Metadaten in der gewählten Region und werden für Disaster Recovery in die Paired Region repliziert. User- und App-Daten speichert der Dienst nicht, sie liegen in der Azure-Region, die du dafür wählst.",
+          "en": "With the Regional scope, metadata is stored in the chosen region and replicated to the paired region for disaster recovery. The service doesn't store user or app data; it lives in the Azure region you choose for it."
+        },
+        "wrong": {
+          "de": "Richtig: Die Replikation in die Paired Region findet statt, aber der Scope legt nicht fest, wo App-Daten liegen. Die Falle ist, Metadaten und Nutzdaten gleichzusetzen.",
+          "en": "Correct: replication to the paired region happens, but the scope doesn't decide where application data lives. The trap is treating metadata and user content as the same thing."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/data-locations"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }

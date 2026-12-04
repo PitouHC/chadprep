@@ -624,6 +624,68 @@
       ],
       "outline": "2026-07-20",
       "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.personal-reassign-script",
+      "skill": "environments.experience",
+      "focus": ["personal-assignment"],
+      "type": "single",
+      "prompt": "Developers change projects often. You need a script that moves an existing personal desktop from its current user to a different user and keeps the same session host VM. What should the script use?",
+      "options": [
+        { "text": "Azure PowerShell, sending a REST update to the session host", "correct": true },
+        { "text": "Azure CLI, running an update command against the session host" },
+        { "text": "Azure PowerShell, changing the host pool's assignment type" },
+        { "text": "Azure CLI, moving the application group role to the new user" }
+      ],
+      "hint": {
+        "de": "Überlege, an welchem Objekt die Zuordnung zwischen Person und Maschine hängt und welches Skript-Tool diese Änderung unterstützt.",
+        "en": "Think about which object holds the link between a person and a machine, and which scripting tool supports changing it."
+      },
+      "explain": {
+        "correct": {
+          "de": "Neu zuweisen kannst du per Skript mit Azure PowerShell: Mit Invoke-AzRestMethod schickst du ein PATCH an den Session Host und setzt dort den zugewiesenen User.",
+          "en": "You can script a reassignment with Azure PowerShell: Invoke-AzRestMethod sends a PATCH to the session host and sets the assigned user there."
+        },
+        "wrong": {
+          "de": "Richtig ist Azure PowerShell mit einem REST-Update auf den Session Host. Mit Azure CLI kannst du Personal Desktops weder neu zuweisen noch die Zuordnung aufheben. Der Assignment type des Host Pools regelt, wie Zuordnungen entstehen, und die Rolle auf der Application Group gibt Zugriff, ohne die Maschine umzuhängen.",
+          "en": "The answer is Azure PowerShell with a REST update to the session host. Azure CLI can't reassign or unassign personal desktops. The host pool's assignment type governs how assignments are made, and the application group role grants access without moving the machine."
+        }
+      },
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type"
+      ],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
+    },
+    {
+      "id": "az140.experience.startvm-configure-role",
+      "skill": "environments.experience",
+      "focus": ["start-vm-on-connect"],
+      "type": "single",
+      "prompt": "The permissions that let Azure Virtual Desktop power on session host VMs are already in place. A junior administrator must now turn on Start VM on Connect for an existing host pool. You must follow least privilege. Which role should the administrator get?",
+      "options": [
+        { "text": "Desktop Virtualization Host Pool Contributor", "correct": true },
+        { "text": "Desktop Virtualization Power On Contributor" },
+        { "text": "Desktop Virtualization Host Pool Reader" },
+        { "text": "Desktop Virtualization Contributor" }
+      ],
+      "hint": {
+        "de": "Trenne zwischen dem, was der Dienst zum Starten von VMs braucht, und dem, was eine Person zum Ändern einer Einstellung braucht.",
+        "en": "Separate what the service needs to start VMs from what a person needs to change a setting."
+      },
+      "explain": {
+        "correct": {
+          "de": "Um Start VM on Connect an einem Host Pool zu konfigurieren, brauchst du die Rolle Desktop Virtualization Host Pool Contributor.",
+          "en": "Configuring Start VM on Connect on a host pool requires the Desktop Virtualization Host Pool Contributor role."
+        },
+        "wrong": {
+          "de": "Richtig ist Desktop Virtualization Host Pool Contributor. Die Power On Contributor-Rolle bekommt der Azure Virtual Desktop service principal oder die managed identity des Host Pools, damit VMs starten können. Die Reader-Rolle erlaubt keine Änderungen, und Desktop Virtualization Contributor reicht weiter als nötig.",
+          "en": "The answer is Desktop Virtualization Host Pool Contributor. The Power On Contributor role goes to the Azure Virtual Desktop service principal or the host pool's managed identity so VMs can be started. The Reader role allows no changes, and Desktop Virtualization Contributor reaches further than needed."
+        }
+      },
+      "sources": ["https://learn.microsoft.com/en-us/azure/virtual-desktop/start-virtual-machine-connect"],
+      "outline": "2026-07-20",
+      "reviewed": "2026-12-04"
     }
   ]
 }
