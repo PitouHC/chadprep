@@ -9,10 +9,11 @@ Each question goes to questions/<skill>.json, or to the file named in the batch'
 "file" (e.g. "questions/case-studies.json"). "outline" and "reviewed" are filled in
 when missing (exam outline version, today).
 
-The batch is written, the full validator runs, and if it reports any error every
-touched file is restored, so a broken batch never lands. On success it prints one
-compact report: validator summary, give-away checks for the new ids only, and the
-next batch from plan.py. The batch file is deleted after a successful merge.
+The batch is written and the full validator runs. If it reports any error, or a new
+question has a give-away (tools/quality.py), a duplicate prompt or lacks a German or
+English text, every touched file is restored, so such a batch never lands. On success
+it prints the validator summary and the next batch from plan.py, queues the new ids
+for tools/review.py and deletes the batch file.
 Only the Python standard library is used.
 """
 import datetime
@@ -22,11 +23,11 @@ import sys
 from contextlib import redirect_stdout
 from pathlib import Path
 
+import quality
 import validate
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
-LONGEST_FACTOR = 1.25
 
 
 def scalar(v):
@@ -69,6 +70,34 @@ def append_items(raw, key, items):
     close_at = raw.index("\n  ]", open_at)
     body = "".join(",\n    " + fmt(x, 4, True) for x in items)
     return raw[:close_at] + body + raw[close_at:]
+
+
+def gate(exam_dir, new_q):
+    """Quality rules new questions must pass, beyond what validate.py enforces."""
+    prompts = {}
+    for f in (exam_dir / "questions").glob("*.json"):
+        for q in json.loads(f.read_text(encoding="utf-8")).get("questions", []):
+            prompts[q["prompt"]] = prompts.get(q["prompt"], 0) + 1
+    problems = []
+    for q in new_q:
+        notes = quality.question_notes(q)
+        explain = q.get("explain", {})
+        texts = [q.get("hint"), explain.get("correct"), explain.get("wrong")]
+        if any(not t or {"de", "en"} - set(t) for t in texts):
+            notes.append("hint and explain need both de and en")
+        if prompts.get(q["prompt"], 0) > 1:
+            notes.append("prompt duplicates an existing question")
+        problems += [f"{q['id']}: {n}" for n in notes]
+    return problems
+
+
+def queue_for_review(exam_id, ids):
+    """Remember new questions for tools/review.py (id -> failed reviews so far)."""
+    path = ROOT / ".claude" / "author-logs" / f"review-pending-{exam_id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    queue = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    queue.update({i: 0 for i in ids})
+    path.write_text(json.dumps(queue, indent=1) + "\n", encoding="utf-8")
 
 
 def main():
@@ -135,11 +164,14 @@ def main():
         validate.errors.clear()
         validate.warnings.clear()
         validate.main()
-    if validate.errors:
+    problems = list(validate.errors)
+    if not problems:
+        problems = gate(exam_dir, new_q)
+    if problems:
         for path, data in backup.items():
             path.write_bytes(data)
-        print("NOT ADDED, nothing changed. Fix these and run again:")
-        for e in validate.errors:
+        print("NOT ADDED, nothing changed. Fix these in the batch file and run again:")
+        for e in problems:
             print("ERROR   " + e)
         return 1
 
@@ -148,28 +180,7 @@ def main():
     for l in summary:
         print("  " + l)
 
-    # give-away checks for the new ids only
-    all_prompts = {}
-    for f in (exam_dir / "questions").glob("*.json"):
-        for q in json.load(open(f, encoding="utf-8")).get("questions", []):
-            all_prompts[q["prompt"]] = all_prompts.get(q["prompt"], 0) + 1
-    notes = []
-    for q in new_q:
-        if q["type"] == "single":
-            right = [len(o["text"]) for o in q["options"] if o.get("correct")]
-            wrong = [len(o["text"]) for o in q["options"] if not o.get("correct")]
-            if right[0] > max(wrong) * LONGEST_FACTOR:
-                notes.append(f"{q['id']}: correct option {right[0]} vs longest wrong {max(wrong)} chars (give-away)")
-        if q["type"] == "yesno":
-            a = [s["answer"] for s in q["statements"]]
-            if all(a) or not any(a):
-                notes.append(f"{q['id']}: all statements {'yes' if a[0] else 'no'} (vary the ratio)")
-        if all_prompts.get(q["prompt"], 0) > 1:
-            notes.append(f"{q['id']}: prompt duplicates an existing question")
-    print("  quality: " + ("ok" if not notes else f"{len(notes)} to fix (edit the file in place)"))
-    for n in notes:
-        print("    " + n)
-
+    queue_for_review(exam_id, [q["id"] for q in new_q])
     batch_path.unlink(missing_ok=True)
 
     import plan
@@ -187,4 +198,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main())

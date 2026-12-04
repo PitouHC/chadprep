@@ -51,22 +51,47 @@ Read once: `reference/quality-checklist.md`, `reference/schema.md`, and
 - Follow the style example from `--coverage`. Omit `outline` and `reviewed`; they
   are filled in. The target file follows from each question's `skill`; for a case
   study add `"file": "questions/case-studies.json"`.
-- Correct option not longer than the wrong ones; yes/no ratio varied;
-  `explain.wrong` names the right answer and the trap; de in "du" form.
+- No give-aways (rules in the quality checklist): hint without words from the
+  correct option, wrong answers without absolute words, correct option not longer,
+  yes/no ratio varied. `explain.wrong` names the right answer and the trap; de in
+  "du" form.
+- No fact twice: `--coverage` shows each question's answer. For a central term also
+  Grep the other files of the exam.
 
 ## 4. Add and check (one command)
 
 ```
 python tools/add_batch.py <exam> content/<exam>/batch.json
 ```
-It validates everything and writes nothing on error: fix `batch.json` with Edit
-and run it again. If it lists quality notes, fix those questions in the target file
-with Edit and run `python tools/validate.py` once. Do not run validate/quality/plan
-separately otherwise; add_batch already reports them.
+It validates everything and checks for give-aways, and writes nothing if anything
+fails: fix `batch.json` with Edit and run it again. Fix the cause (rethink the hint
+or the distractor); don't just swap in synonyms or pad options to get past the check.
+Do not run validate/quality/plan separately; add_batch already reports them.
 
-## 5. Report
+## 5. Independent review
 
-One line: skill, questions added, Ist/Soll from add_batch's output. Stop.
+Called as `<exam> loop`: skip this step, author-loop.ps1 runs the review itself.
+Otherwise run `python tools/review.py <exam>` (timeout 600000 ms). A fresh session
+answers the new questions without the key. On findings, do "Fix mode" once, then run
+the review once more.
+
+## 6. Report
+
+One line: skill, questions added, Ist/Soll from add_batch's output, review result. Stop.
+
+## Fix mode (`<exam> fix`)
+
+Skip steps 1–4. Read `.claude/author-logs/review-<exam>.md`. For each question under
+"Blocking" (the advice section needs no action), Grep
+the id in its file, Read only that question and check the point against its source.
+The reviewer can be wrong: change nothing then and say why in your report.
+- Fix the cause with Edit (hint and explanations must still match), set `reviewed`.
+- `duplicate` or unfixable, and the id is in `review-pending-<exam>.json` (so not yet
+  published): rewrite it to test a different fact, or remove it.
+- Already published ids: never change which fact they test and never remove them;
+  report them for Christoph instead.
+Then run `python tools/validate.py` and `python tools/quality.py <file>` once and
+report in one line per id. In `loop fix` runs, don't start the review yourself.
 
 ## Starting a brand-new exam
 

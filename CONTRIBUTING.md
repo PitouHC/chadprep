@@ -49,7 +49,7 @@ Questions live in `content/<exam>/questions/*.json`, and every file must be list
 | `prompt`, options, statements | English, like the real exam. |
 | `options` | Mark right answers with `"correct": true`, leave it out on wrong ones. The app shuffles; set `"shuffle": false` if the order matters. |
 | `statements` | For `yesno`: `{ "text": "...", "answer": true }`. The app shuffles them too, so explanations and hints must not refer to "the first/second/third statement". Vary the pattern, including all yes and all no: not every series should have exactly one "No". |
-| `hint` | Optional. A nudge, not the answer. |
+| `hint` | Optional. A nudge, not the answer: no words that only the correct option has. |
 | `explain` | Required. `correct` is shown after a right answer, `wrong` after a wrong one. `wrong` must say what the right answer is and why the trap is a trap. German and English; one language is fine for a first PR, the app shows a note. |
 | `sources` | At least one link to official Microsoft documentation that supports the answer (see the allowed/blocked hosts above). No forums. |
 | `outline` | The `outline.version` of `exam.json` you wrote the question for. When Microsoft updates the outline, the validator lists every question that needs a review. |
@@ -58,8 +58,12 @@ Questions live in `content/<exam>/questions/*.json`, and every file must be list
 ### What makes a good question
 
 - A scenario an admin actually meets, not trivia for its own sake. Numbers and limits are fine when they matter in practice (queue sizes, agent limits).
-- Wrong options are plausible: each one should break a stated constraint, not be obviously silly.
-- The right answer is not always the longest one. Keep all options about the same length and level of detail; `tools/quality.py` lists suspicious questions.
+- Wrong options are plausible: each one is a real alternative that breaks a stated constraint, not something invented or obviously silly.
+- Wrong options and false statements don't rely on absolute words ("only", "always", "never", "all" …). Make them wrong in substance.
+- Hints name a way of thinking. They don't repeat words that only the correct option has.
+- Each fact is asked once per exam.
+- The right answer is not always the longest one. Keep all options about the same length and level of detail, without padding wrong ones.
+- `python tools/quality.py <exam>` lists questions with detectable give-aways (length, hint, absolute words). It only compares words, so a clean result doesn't prove a question is good.
 - Explanations explain. "B is correct" teaches nothing; "B, because X; A would need Y" does.
 - No real company names except the usual fictional ones (Contoso, Fabrikam, …).
 
@@ -98,7 +102,8 @@ So an exam matches its outline from the start (rather than over-investing in one
    pwsh tools/author-loop.ps1 <exam-id>
    ```
    For example: `pwsh tools/author-loop.ps1 ab-731 -MaxRuns 5`. Every batch runs in a fresh headless Claude Code session, so the context stays small; a single `/loop` session keeps growing and costs many times the tokens. The script stops when `python tools/plan.py <exam> --done` reports complete, after two runs without new questions, or after `-MaxRuns`, and logs token usage per run to `.claude/author-logs/`.
-4. Helpers the skill uses so it never has to read whole files: `python tools/plan.py <exam> --coverage [skill]` (existing questions of a skill, focus gaps, sources used, a style example), `python tools/cache.py <exam> list|show|add` (the research cache of verified facts), and `python tools/add_batch.py <exam> <batch.json>` (adds a whole batch, validates, and writes nothing if there is an error).
+4. Helpers the skill uses so it never has to read whole files: `python tools/plan.py <exam> --coverage [skill]` (existing questions of a skill, focus gaps, sources used, a style example), `python tools/cache.py <exam> list|show|add` (the research cache of verified facts), and `python tools/add_batch.py <exam> <batch.json>` (adds a whole batch and writes nothing if there is a validation error, a detectable give-away, a duplicate prompt or a missing language).
+5. Independent review: `python tools/review.py <exam>` starts a fresh Claude Code session that gets the new questions with shuffled options, without answer key, hints or explanations, checks them against their sources. Blocking findings are answers that differ from the key, unsupported or ambiguous items, duplicates and wording errors; "guessable" is only advice unless you pass `--strict`. The loop runs it after every batch, followed by one fix session if needed (`-NoReview` skips it). Existing content can be reviewed with `--file <name>.json` or `--ids a,b`. A question that fails twice is listed in `.claude/author-logs/review-<exam>-manual.md` for a human.
 
 ## Before you open a pull request
 

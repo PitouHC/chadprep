@@ -192,7 +192,9 @@ def coverage(exam_id, exam, skill):
         for u in q.get("sources", []):
             srcs[u] = srcs.get(u, 0) + 1
         cs = " [case]" if q.get("caseStudy") else ""
-        print(f'  {q["id"]} | {q["type"]} | {",".join(q.get("focus", []))} | {q["prompt"][:90]}{cs}')
+        right = "; ".join(o["text"] for o in q.get("options", []) if o.get("correct"))
+        answer = f" -> {right[:60]}" if right else ""
+        print(f'  {q["id"]} | {q["type"]} | {",".join(q.get("focus", []))} | {q["prompt"][:90]}{answer}{cs}')
     parents = {f["id"]: f.get("parent") for f in exam.get("focusAreas", [])}
     used_parents = {parents.get(f) for f in focus} - {None}
     case_slugs = {c.rsplit(".", 1)[-1] for c in cases}
@@ -214,4 +216,5 @@ def coverage(exam_id, exam, skill):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main())
